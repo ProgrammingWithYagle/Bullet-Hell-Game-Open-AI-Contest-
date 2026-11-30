@@ -1,3 +1,4 @@
+import { catalogBeforeFreePlayBalance, messagesBeforeFreePlayBalance } from './helpers/pre-balance-content.ts';
 import { gunzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -16,7 +17,7 @@ const issued = JSON.parse(raw.toString('utf8'));
 const hash = (text: string | Buffer) => createHash('sha256').update(text).digest('hex');
 
 test('issued 106 restores all 24,133 local ownership fixtures under protocol 107', () => {
-  assert.equal(PROTOCOL, 107);
+  assert.equal(PROTOCOL, 108);
   assert.equal(issued.protocol, 106);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);
@@ -27,7 +28,7 @@ test('issued 106 restores all 24,133 local ownership fixtures under protocol 107
   assert(issued.controlledLocalFixture && !issued.onlineProof && !issued.privateRecordsRead);
   const original = data.specializationSkills.slice(0, 155);
   assert.deepEqual(original.map(node => node.id), issued.issuedSpecializationIds);
-  assert.equal(hash(JSON.stringify({ ...data, specializationSkills: original })), binding.sourceRevision);
+  assert.equal(hash(JSON.stringify(catalogBeforeFreePlayBalance({ ...data, specializationSkills: original }))), binding.sourceRevision);
   assert.deepEqual(data.generalSkills.map(node => node.id), issued.issuedGeneralIds);
   assert.equal(issued.lateScreenHybrids.length, 72);
   assert.equal(issued.fullMedicStates.length, 8);
@@ -124,6 +125,6 @@ test('Restorative Practice extends all fifteen exact issued dictionaries', () =>
     const { messages } = JSON.parse(readFileSync(new URL('../locales/' + name + '.json', import.meta.url), 'utf8'));
     for (const key of appended) assert(Object.hasOwn(messages, key), key);
     const older = Object.fromEntries(Object.entries(messages).filter(([key]) => !appended.has(key)));
-    assert.equal(hash(JSON.stringify(older)), original, name);
+    assert.equal(hash(JSON.stringify(messagesBeforeFreePlayBalance(older))), original, name);
   }
 });

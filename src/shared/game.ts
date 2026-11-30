@@ -2262,8 +2262,12 @@ export class Game {
       this.sword.primary(p,this.swordContext(),{damage,reach:Math.min(swordRules.maximumReach,reach*(1+(s.effects.bladeReach??0))),arc:arc*Math.PI/180,ordinaryTargets:swordRules.ordinaryTargets+s.pierce+s.extraShots,talents:this.swordTalents(p)});
       return;
     }
+    const ordinaryCount = w.pellets + clamp(Math.floor(s.effects.extraShots ?? 0), 0, 3);
+    const extraProjectile = count > ordinaryCount;
+    const projectileDamage = extraProjectile ? damage * ordinaryCount / count : damage;
+    const spreadDegrees = extraProjectile && ordinaryCount === 1 ? Math.max(w.spreadDegrees, 9) : w.spreadDegrees;
     if(p.classId==='ranger'){
-      this.ranger.primary(p,this.rangerContext(),{damage,speed:w.projectileSpeed,range:w.projectileSpeed*w.rangeSeconds,pierce:s.pierce,count,spread:w.spreadDegrees*Math.PI/180});
+      this.ranger.primary(p,this.rangerContext(),{damage:projectileDamage,speed:w.projectileSpeed,range:w.projectileSpeed*w.rangeSeconds,pierce:s.pierce,count,spread:spreadDegrees*Math.PI/180});
       return;
     }
     let admittedPrimaryRound=false;
@@ -2274,11 +2278,11 @@ export class Game {
         p.y,
         p.aim +
           (count > 1
-            ? ((n / (count - 1) - 0.5) * w.spreadDegrees * this.modifier('spread') * Math.PI) / 180
-            : ((this.rng.next() - 0.5) * w.spreadDegrees * this.modifier('spread') * Math.PI) /
+            ? ((n / (count - 1) - 0.5) * spreadDegrees * this.modifier('spread') * Math.PI) / 180
+            : ((this.rng.next() - 0.5) * spreadDegrees * this.modifier('spread') * Math.PI) /
               180),
         w.projectileSpeed,
-        damage,
+        projectileDamage,
         4,
         s.pierce + (overdrive ? 2 : 0),
         w.rangeSeconds,

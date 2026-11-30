@@ -1,3 +1,4 @@
+import { messagesBeforeFreePlayBalance } from './helpers/pre-balance-content.ts';
 import restorativeEdition from './fixtures/alchemist-issued106-bindings.json';
 import preparedEdition from './fixtures/alchemist-issued105-bindings.json';
 import reactionEdition from './fixtures/alchemist-issued104-bindings.json';
@@ -41,7 +42,7 @@ const issued = JSON.parse(bytes);
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 
 test('the exact issued Bastion edition restores all 207 local build fixtures', () => {
-  assert.equal(PROTOCOL, 107);
+  assert.equal(PROTOCOL, 108);
   assert.equal(issued.protocol, 79);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);
@@ -107,6 +108,6 @@ test('late-fittings copy preserves all fifteen issued 79 message dictionaries', 
     const locale = JSON.parse(readFileSync(new URL('../locales/' + id + '.json', import.meta.url), 'utf8'));
     for (const key of appended) assert(Object.hasOwn(locale.messages, key), key);
     const original = Object.fromEntries(Object.entries(locale.messages).filter(([key]) => !appended.has(key)));
-    assert.equal(digest(JSON.stringify(original)), sha256, id);
+    assert.equal(digest(JSON.stringify(messagesBeforeFreePlayBalance(original))), sha256, id);
   }
 });

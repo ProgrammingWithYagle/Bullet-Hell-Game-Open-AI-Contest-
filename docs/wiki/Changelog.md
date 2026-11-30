@@ -1,6 +1,17 @@
 # Changelog
 
-Development build **2026.11.24-alchemist-restorative-practice**, protocol 107. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.11.25-free-play-balance**, protocol 108. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-11-25 — Keep weapon and fitting choices meaningful
+
+### Iron Rain
+
+- Each ranged volley shares its damage across one extra projectile. Single-shot weapons spread the volley wider.
+- Sword attacks reach one more ordinary enemy. The weapon damage cost is 5%.
+
+### Alchemist
+
+- Short Wick reaches Binding pools within 230 units. The faster reaction still requires the real Flare and extra chalk.
 
 ## 2026-11-24 — Set down a Mending flask for later care
 

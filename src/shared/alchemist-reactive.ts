@@ -13,7 +13,7 @@ export function reactiveFitting(skills: readonly string[]): ReactiveFitting {
   return 'standard';
 }
 
-export const reactiveRules = { chalk: 1, wickRange: 190, wickFlightTicks: 9 } as const;
+export const reactiveRules = { chalk: 1, wickRange: 230, wickFlightTicks: 9 } as const;
 
 export type AlchemyReactionStatus = {
   fitting: ReactiveFitting;

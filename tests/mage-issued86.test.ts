@@ -1,3 +1,4 @@
+import { catalogBeforeFreePlayBalance, messagesBeforeFreePlayBalance } from './helpers/pre-balance-content.ts';
 import restorativeEdition from './fixtures/alchemist-issued106-bindings.json';
 import preparedEdition from './fixtures/alchemist-issued105-bindings.json';
 import reactionEdition from './fixtures/alchemist-issued104-bindings.json';
@@ -34,7 +35,7 @@ const issued = JSON.parse(raw);
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 
 test('issued 86 restores all 540 local ownership fixtures under the current edition', () => {
-  assert.equal(PROTOCOL, 107);
+  assert.equal(PROTOCOL, 108);
   assert.equal(issued.protocol, 86);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);
@@ -42,7 +43,7 @@ test('issued 86 restores all 540 local ownership fixtures under the current edit
   assert(issued.controlledLocalFixture && !issued.onlineProof && !issued.privateRecordsRead);
   const original = data.specializationSkills.slice(0, 95);
   assert.deepEqual(original.map(node => node.id), issued.issuedSpecializationIds);
-  assert.equal(hash(JSON.stringify({ ...data, specializationSkills: original })), binding.sourceRevision);
+  assert.equal(hash(JSON.stringify(catalogBeforeFreePlayBalance({ ...data, specializationSkills: original }))), binding.sourceRevision);
   assert.deepEqual(data.generalSkills.map(node => node.id), issued.issuedGeneralIds);
   assert.equal(issued.lateScreenHybrids.length, 72);
   assert.equal(issued.fullMedicStates.length, 8);
@@ -107,6 +108,6 @@ test('Binding extends all fifteen exact issued dictionaries', () => {
     const { messages } = JSON.parse(readFileSync(new URL('../locales/' + name + '.json', import.meta.url), 'utf8'));
     for (const key of appended) assert(Object.hasOwn(messages, key), key);
     const older = Object.fromEntries(Object.entries(messages).filter(([key]) => !appended.has(key)));
-    assert.equal(hash(JSON.stringify(older)), original, name);
+    assert.equal(hash(JSON.stringify(messagesBeforeFreePlayBalance(older))), original, name);
   }
 });

@@ -1,3 +1,4 @@
+import { messagesBeforeFreePlayBalance } from './helpers/pre-balance-content.ts';
 import restorativeEdition from './fixtures/alchemist-issued106-bindings.json';
 import preparedEdition from './fixtures/alchemist-issued105-bindings.json';
 import reactionEdition from './fixtures/alchemist-issued104-bindings.json';
@@ -43,7 +44,7 @@ const issued = JSON.parse(bytes);
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 
 test('exact issued 78 restores all 156 local ownership cases without changing the original', () => {
-  assert.equal(PROTOCOL, 107);
+  assert.equal(PROTOCOL, 108);
   assert.equal(issued.protocol, 78);
   assert.equal(issued.contentRevision, binding.sourceRevision);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
@@ -113,6 +114,6 @@ test('all fifteen issued 78 dictionaries retain their exact previous messages', 
     const locale = JSON.parse(readFileSync(new URL('../locales/' + id + '.json', import.meta.url), 'utf8'));
     for (const key of added) assert(Object.hasOwn(locale.messages, key), id + ' ' + key);
     const projected = Object.fromEntries(Object.entries(locale.messages).filter(([key]) => !added.has(key)));
-    assert.equal(sha(JSON.stringify(projected)), hash, id);
+    assert.equal(sha(JSON.stringify(messagesBeforeFreePlayBalance(projected))), hash, id);
   }
 });

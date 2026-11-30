@@ -143,6 +143,14 @@ test('a closed ray rejects the advance and a new wall stops a launched Flask on 
 });
 
 test('Short Wick spends the same throw recovery and trades reach for a nine-tick actual flight', () => {
+  const extension = fixture({ fitting: 'wick' });
+  const { pool: extendedPool } = stageBinding(extension,230);
+  const hit = extension.enemy(extendedPool.x,extendedPool.y);
+  assert.equal(extension.kit().alchemyReaction?.stage,'ready');
+  extension.step({ technique1:true });
+  const extended = extension.cues('alchemy-flask')[0];
+  assert(extended && extended.until-extended.at === 9);
+  extension.wait(() => hit.health < 1000);
   const f = fixture({ fitting: 'wick' });
   const { pool, recovery } = stageBinding(f, 232);
   const eAt = f.owner.eAt;

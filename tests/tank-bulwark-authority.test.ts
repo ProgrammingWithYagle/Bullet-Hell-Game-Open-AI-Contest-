@@ -1,3 +1,4 @@
+import { catalogBeforeFreePlayBalance } from './helpers/pre-balance-content.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +12,7 @@ run('all issued definitions and equipment remain exact in the authored Tank bran
   const bindings=JSON.parse(readFileSync(new URL('./fixtures/tank-issued76-bindings.json',import.meta.url),'utf8'));
   assert.deepEqual(data.specializationSkills.slice(0,69).map(node=>node.id),bindings.issuedTechniqueIds);
   assert.equal(digest(data.specializationSkills.slice(0,69)),bindings.issuedTechniquesSha256);
-  for(const [field,hash]of Object.entries(bindings.fieldHashes))assert.equal(digest((data as unknown as Record<string,unknown>)[field]),hash,field);
+  for(const [field,hash]of Object.entries(bindings.fieldHashes))assert.equal(digest((catalogBeforeFreePlayBalance(data) as unknown as Record<string,unknown>)[field]),hash,field);
   for(const node of [build.definition,build.pivotDefinition,build.portDefinition]){
     assert.equal(node.classId,'tank');assert.equal(node.branchId,'tank-pathways');assert.equal(node.subbranchName,'Mobile Bulwark');
   }

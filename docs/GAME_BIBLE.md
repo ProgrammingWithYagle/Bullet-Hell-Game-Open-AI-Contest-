@@ -1443,7 +1443,7 @@ Each mutation lasts three upcoming encounters. Expire old mutations before offer
 | Steady Hands | Weapon spread -35%; move speed -10%. | None |
 | Deep Pockets | Magazine capacity +40%; reloads take 25% longer. | None |
 | Panic Drill | Dodge cooldown -35%; hostile projectiles 10% faster. | None |
-| Iron Rain | One additional weapon projectile; weapon damage -30%. | None |
+| Iron Rain | Weapon damage falls by 5%. Each ranged primary volley splits its total across one extra projectile. Single-shot weapons spread wider. Sword attacks reach one more ordinary enemy. | None |
 | Salt Circle | Gain 15 percentage points of armor; maximum health -20%. | glass-pact |
 | Grave Interest | Bounty +75%; boss damage +20%. | None |
 | Bitter Medicine | Healing -25%; weapon damage +25%. | None |

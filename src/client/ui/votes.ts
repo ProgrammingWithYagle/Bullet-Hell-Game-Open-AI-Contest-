@@ -38,7 +38,7 @@ export function voteMarkup(view: View) {
                       ? 'fire-rate'
                       : 'damage'
             ];
-          return `<button class="accord-card mutation-card" data-vote="${i}" aria-pressed="false"><span class="card-edition">${e(t('ui.mutationChoice'))}<b>${seal(i)}</b></span><span class="mutation-vignette"><img src="${art}" alt="" aria-hidden="true"></span><strong class="vote-title">${e(t('mutation.' + id + '.name'))}</strong><span class="mutation-effects">${entries.map(([key, value]) => `<span>${e(effectText({ [key]: value }, 'mutation'))}</span>`).join('')}</span><span class="mutation-duration">${icon('bell')}${e(t('ui.durationEncounters', { count: 3 }))}</span>${footer(i)}</button>`;
+          return `<button class="accord-card mutation-card" data-vote="${i}" aria-pressed="false"><span class="card-edition">${e(t('ui.mutationChoice'))}<b>${seal(i)}</b></span><span class="mutation-vignette"><img src="${art}" alt="" aria-hidden="true"></span><strong class="vote-title">${e(t('mutation.' + id + '.name'))}</strong><span class="mutation-effects">${entries.map(([key, value]) => `<span>${e(id === 'iron-rain' && key === 'extraShots' ? t('ui.ironRain.coverage') : effectText({ [key]: value }, 'mutation'))}</span>`).join('')}</span><span class="mutation-duration">${icon('bell')}${e(t('ui.durationEncounters', { count: 3 }))}</span>${footer(i)}</button>`;
         })
         .join('')}</div>`
     );

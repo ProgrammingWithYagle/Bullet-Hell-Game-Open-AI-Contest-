@@ -1,3 +1,4 @@
+import { catalogBeforeFreePlayBalance, messagesBeforeFreePlayBalance } from './helpers/pre-balance-content.ts';
 import restorativeEdition from './fixtures/alchemist-issued106-bindings.json';
 import preparedEdition from './fixtures/alchemist-issued105-bindings.json';
 import reactionEdition from './fixtures/alchemist-issued104-bindings.json';
@@ -39,7 +40,7 @@ const issued=JSON.parse(raw);
 const sha=(text:string)=>createHash('sha256').update(text).digest('hex');
 
 test('the issued Bulwark fittings edition restores its 299 exact local builds',()=>{
-  assert.equal(PROTOCOL, 107);
+  assert.equal(PROTOCOL, 108);
   assert.equal(issued.protocol,81);
   assert.equal(issued.sourceCommit,binding.sourceCommit);
   assert.equal(issued.contentRevision,binding.sourceRevision);
@@ -47,7 +48,7 @@ test('the issued Bulwark fittings edition restores its 299 exact local builds',(
   assert(issued.controlledLocalFixture&&!issued.onlineProof&&!issued.privateRecordsRead);
   const original=data.specializationSkills.slice(0,82);
   assert.deepEqual(original.map(node=>node.id),issued.issuedSpecializationIds);
-  assert.equal(sha(JSON.stringify({...data,specializationSkills:original})),issued.contentRevision);
+  assert.equal(sha(JSON.stringify(catalogBeforeFreePlayBalance({...data,specializationSkills:original}))),issued.contentRevision);
   assert.deepEqual(data.generalSkills.map(node=>node.id),issued.issuedGeneralIds);
   assert.deepEqual(issued.classes.map((row:{classId:string})=>row.classId),implementedClassIds);
   assert.equal(issued.lateBulwarkHybrids.length,48);
@@ -110,6 +111,6 @@ test('the Interceptor fittings extend all fifteen issued 81 dictionaries',()=>{
     const locale=JSON.parse(readFileSync(new URL('../locales/'+id+'.json',import.meta.url),'utf8'));
     for(const key of added)assert(Object.hasOwn(locale.messages,key),key);
     const original=Object.fromEntries(Object.entries(locale.messages).filter(([key])=>!added.has(key)));
-    assert.equal(sha(JSON.stringify(original)),digest,id);
+    assert.equal(sha(JSON.stringify(messagesBeforeFreePlayBalance(original))),digest,id);
   }
 });

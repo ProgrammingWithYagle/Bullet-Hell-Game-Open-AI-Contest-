@@ -45,7 +45,7 @@ An encounter win leads to mutation voting (15 seconds), concealed boss voting (1
 | Steady Hands | Weapon spread -35%; move speed -10%. |
 | Deep Pockets | Magazine capacity +40%; reloads take 25% longer. |
 | Panic Drill | Dodge cooldown -35%; hostile projectiles 10% faster. |
-| Iron Rain | One additional weapon projectile; weapon damage -30%. |
+| Iron Rain | Weapon damage falls by 5%. Each ranged primary volley splits its total across one extra projectile. Single-shot weapons spread wider. Sword attacks reach one more ordinary enemy. |
 | Salt Circle | Gain 15 percentage points of armor; maximum health -20%. |
 | Grave Interest | Bounty +75%; boss damage +20%. |
 | Bitter Medicine | Healing -25%; weapon damage +25%. |

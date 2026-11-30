@@ -1,3 +1,4 @@
+import { catalogBeforeFreePlayBalance, messagesBeforeFreePlayBalance } from './pre-balance-content.ts';
 import restorativeEdition from '../fixtures/alchemist-issued106-bindings.json';
 import preparedEdition from '../fixtures/alchemist-issued105-bindings.json';
 import reactionEdition from '../fixtures/alchemist-issued104-bindings.json';
@@ -38,8 +39,10 @@ const ids = new Set<string>(issued.issuedSpecializationIds),
   newMessages = new Set<string>([...issued.introduced74MessageKeys,...tankEdition.introduced77MessageKeys,...interceptorEdition.introduced78MessageKeys,...bastionEdition.addedLocaleKeys,...lateBastionEdition.addedLocaleKeys,...bulwarkFittings.addedLocaleKeys,...restorativeEdition.addedLocaleKeys, ...preparedEdition.addedLocaleKeys, ...reactionEdition.addedLocaleKeys, ...fieldEdition.addedLocaleKeys, ...trackerEdition.addedLocaleKeys, ...rangerEdition.addedLocaleKeys, ...formationEdition.addedLocaleKeys, ...bondEdition.addedLocaleKeys, ...cohortEdition.addedLocaleKeys, ...pursuitEdition.addedLocaleKeys, ...replyEdition.addedLocaleKeys, ...measuredEdition.addedLocaleKeys, ...entranceEdition.addedLocaleKeys, ...lamentEdition.addedLocaleKeys, ...conductorEdition.addedLocaleKeys, ...hunterEdition.addedLocaleKeys, ...infiltratorEdition.addedLocaleKeys, ...duelistEdition.addedLocaleKeys, ...volatileEdition.addedLocaleKeys, ...spatialEdition.addedLocaleKeys, ...mageEdition.addedLocaleKeys, ...preventiveEdition.addedLocaleKeys, ...responseEdition.addedLocaleKeys,...lateMedicEdition.addedLocaleKeys,...medicEdition.addedLocaleKeys,...interceptorFittings.addedLocaleKeys]);
 export const issuedAtOrBefore73 = (s: { id: string }) => ids.has(s.id);
 export function catalogAt73<
-  T extends { rules: Record<string, unknown>; specializationSkills: readonly { id: string }[] },
->(catalog: T): T {
+  T extends { rules: Record<string, unknown>; specializationSkills: readonly { id: string; description:string }[];
+    mutations: readonly { id:string; description:string; modifiers:object }[] },
+>(current: T): T {
+  const catalog = catalogBeforeFreePlayBalance(current);
   return {
     ...catalog,
     rules: Object.fromEntries(Object.entries(catalog.rules).filter(([k]) => rules.has(k))),
@@ -47,6 +50,6 @@ export function catalogAt73<
   } as T;
 }
 export const messagesAt73 = (messages: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(messages).filter(([key]) => !newMessages.has(key) && key !== 'ui.technique3' &&
+  Object.fromEntries(Object.entries(messagesBeforeFreePlayBalance(messages)).filter(([key]) => !newMessages.has(key) && key !== 'ui.technique3' &&
     !key.startsWith('ui.heavy.reserve') && !key.startsWith('skill.heavy-linework-reserve-1.') &&
     !key.startsWith('ui.heavy.guide') && !key.startsWith('skill.heavy-linework-guide-1.')));
