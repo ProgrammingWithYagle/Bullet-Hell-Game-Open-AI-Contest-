@@ -38,3 +38,9 @@ The record retains role, weapon, mutation and difficulty outcomes for further ba
 ## Focused follow-ups
 
 The Swordsman with Second Line won all three targeted Normal solo runs using the follow-up cut and checking for reachable targets before taking a stance. The earlier driver won none of those three. Hard and Insane remained open in this comparison. In the Bard's 130 staged Practice encounters, Matron supplied the eligible pursuers. The fixed late fixtures began at 27% boss health and let the actual encounter spawn enemies. The Bard study records a reason to widen the route's useful choices while keeping its original ordinary-enemy behavior. [Focused records](../reviews/free-play-balance-2026-11-25/source-receipts.zip).
+
+## Verified protocol 108 previews
+
+Source **59f0ffbbc3fbf0de99babdce2dc383e70047dc00**, build **2026.11.25-free-play-balance**, protocol **108**, catalog **158**. The full local gate and both exact GitHub workflows passed 3,070 tests and seven checks. The testing build at [5460](http://127.0.0.1:5460/) uses backend 2836. Public review at [5461](http://127.0.0.1:5461/) uses backend 2837. Each preview verified 2,239 files and passed seven checks. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46464086473) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46464116429) · [Frozen checks](../reviews/free-play-balance-2026-11-25/frozen-verification.json).
+
+Protocol 107 Restorative Practice is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched the archive. SHA-256 `669c3e493fa25f8c3800355b9f6d8e9cde57afd5edf0a0bc927da08740d9b8ee`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-free-play-balance-2026-11-25/retention-result.json).

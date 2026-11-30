@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 107 Alchemist Restorative Practice review
+## Current exact protocol 108 Free Play balance review
+
+Source **59f0ffbbc3fbf0de99babdce2dc383e70047dc00**, build **2026.11.25-free-play-balance**, protocol **108**, catalog **158**. The full local gate and both exact GitHub workflows passed 3,070 tests and seven checks. The testing build at [5460](http://127.0.0.1:5460/) uses backend 2836. Public review at [5461](http://127.0.0.1:5461/) uses backend 2837. Each preview verified 2,239 files and passed seven checks. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46464086473) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46464116429) · [Frozen checks](../reviews/free-play-balance-2026-11-25/frozen-verification.json).
+
+Protocol 107 Restorative Practice is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched the archive. SHA-256 `669c3e493fa25f8c3800355b9f6d8e9cde57afd5edf0a0bc927da08740d9b8ee`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-free-play-balance-2026-11-25/retention-result.json).
+
+Continue the focused class balance follow-ups, then return to the existing bosses one at a time. [Free Play balance](../docs/FREE_PLAY_BALANCE.md).
+
+## Historical protocol 107 Alchemist Restorative Practice review
 
 Source **e5dc321d64c4370a102e7d4c12862e3f80f7e52d**, build **2026.11.24-alchemist-restorative-practice**, protocol **107**, catalog **158**. The local gate and both exact GitHub workflows passed 3,063 tests and seven checks. Each frozen audience verified 2,239 files and passed seven checks. Testing uses [5458](http://127.0.0.1:5458/) with backend 2834. Public-audience review uses [5459](http://127.0.0.1:5459/) with backend 2835. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/45840189605) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/45840215697) · [Frozen checks](../reviews/alchemist-restorative-2026-11-24/frozen-verification.json).
 
