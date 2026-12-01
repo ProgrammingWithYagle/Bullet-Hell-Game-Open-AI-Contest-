@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 108 Free Play balance review
+## Current exact protocol 109 Bard fan feint review
+
+Source **1367185985663849666dc3ad2db241761f10def3**, build **2026.11.26-bard-fan-feint**, protocol **109**, catalog **158**. The local gate and both exact-source GitHub workflows passed 3,076 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5462](http://127.0.0.1:5462/) with backend 2838. Public review uses [5463](http://127.0.0.1:5463/) with backend 2839. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46549157895) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46549176950) · [Frozen checks](../reviews/bard-fan-feint-2026-11-26/frozen-verification.json).
+
+Protocol 108 Free Play balance is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched archived bytes. SHA-256 `f18fc1203e59fd5492486785e9386665d4bb342300ef86a75568255e08c37664`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-bard-fan-feint-2026-11-26/retention-result.json).
+
+False Entrance now has a paid aimed-fan follow-up. Continue the unresolved class balance findings before the individual Bell Triplets pass. [Bard Misdirection](../docs/BARD_MISDIRECTION.md).
+
+## Historical protocol 108 Free Play balance review
 
 Source **59f0ffbbc3fbf0de99babdce2dc383e70047dc00**, build **2026.11.25-free-play-balance**, protocol **108**, catalog **158**. The full local gate and both exact GitHub workflows passed 3,070 tests and seven checks. The testing build at [5460](http://127.0.0.1:5460/) uses backend 2836. Public review at [5461](http://127.0.0.1:5461/) uses backend 2837. Each preview verified 2,239 files and passed seven checks. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46464086473) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46464116429) · [Frozen checks](../reviews/free-play-balance-2026-11-25/frozen-verification.json).
 

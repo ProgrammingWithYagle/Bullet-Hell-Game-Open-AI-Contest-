@@ -45,3 +45,9 @@ The optimized Solo worker and an ordinary joined Bard each diverted a live Matro
 ## Aimed fan verification
 
 The paid feint redirected 62 of 132 committed marks across 22 of 42 controlled opening samples. The samples use actual Normal and Hard combat, watcher states and original projectiles. Each successful native case earned its own cadence from attacks, paid the opening skill and redirected the volley through ordinary input. The joined cases retained private planning and shared the warning and held marker. All 26,693 issued balance Practice fixtures restored. [Seeded samples](../reviews/bard-fan-feint-2026-11-26/natural.json) · [Native checks](../reviews/bard-fan-feint-2026-11-26/native.json)
+
+## Verified protocol 109 previews
+
+Source **1367185985663849666dc3ad2db241761f10def3**, build **2026.11.26-bard-fan-feint**, protocol **109**, catalog **158**. The local gate and both exact-source GitHub workflows passed 3,076 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5462](http://127.0.0.1:5462/) with backend 2838. Public review uses [5463](http://127.0.0.1:5463/) with backend 2839. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46549157895) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46549176950) · [Frozen checks](../reviews/bard-fan-feint-2026-11-26/frozen-verification.json).
+
+Protocol 108 Free Play balance is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched archived bytes. SHA-256 `f18fc1203e59fd5492486785e9386665d4bb342300ef86a75568255e08c37664`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-bard-fan-feint-2026-11-26/retention-result.json).

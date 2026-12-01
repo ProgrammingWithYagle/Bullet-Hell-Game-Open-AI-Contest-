@@ -160,3 +160,5 @@ Alchemist Restorative Practice is available on both verified previews. The whole
 The whole-Alchemist review covers 192 matched Standard and Long runs, 24 exact replays, 45 Practice continuations and 4 controlled cases. Class balance and Free Play build variety follow. [Alchemist run review](ALCHEMIST_RUN_REVIEW.md).
 
 Free Play balance is available on both verified previews. Iron Rain shares volley damage and Short Wick reaches 230 units. Continue the focused class balance follow-ups, then return to the existing bosses one at a time. [Free Play balance](FREE_PLAY_BALANCE.md).
+
+False Entrance now has a paid aimed-fan follow-up. Continue the unresolved class balance findings before the individual Bell Triplets pass. [Bard Misdirection](BARD_MISDIRECTION.md).
