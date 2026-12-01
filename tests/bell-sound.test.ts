@@ -5,15 +5,18 @@ import {
   isBellSound,
   playBellSound,
 } from "../src/client/bell-sound.ts";
-test("primary toll, responding bell and clapper have distinct bounded metallic synthesis specifications", () => {
+test("all nine bell, Triplet and Widow notes have distinct bounded synthesis specifications", () => {
   assert(isBellSound("bell-toll"));
   assert(isBellSound("bell-answer"));
   assert(isBellSound("bell-clapper"));
+  assert(isBellSound("hourglass-first"));
+  assert(isBellSound("hourglass-return"));
+  assert(isBellSound("hourglass-cross"));
   assert(!isBellSound("warning"));
   assert(!isBellSound("__proto__"));
   assert.equal(
     new Set(Object.values(bellSoundSpecs).map((s) => s.frequency)).size,
-    6,
+    9,
   );
   for (const s of Object.values(bellSoundSpecs)) {
     assert(s.duration > 0 && s.duration <= 1);

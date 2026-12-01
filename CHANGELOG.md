@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.11.30-bell-triplets**, protocol 111. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.11.30-hourglass-widow**, protocol 112. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-11-30 — The Hourglass Widow steps away from her recorded fan
+
+### Hourglass Widow
+
+- Read the solid first fan and the dashed replay from the original position.
+- In advanced forms, the dotted third fan has its own warning. Cover stops the marked bolts.
+- Strike at the double chevron when the Widow takes extra damage after the last fan.
 
 ## 2026-11-30 — The Bell Triplets take turns calling and answering
 

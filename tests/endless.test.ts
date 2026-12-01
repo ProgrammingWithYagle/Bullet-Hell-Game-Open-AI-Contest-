@@ -107,19 +107,22 @@ test('all ten signatures are finite in Normal/Brutal phases for solo and sixteen
 test('Widow fans emit only after warning and replay the exact eleven trajectories once after 2.5 seconds', () => {
   const f = fixture('hourglass-widow');
   f.cast();
-  const fans = of(f, 'endless-state');
-  assert.equal(fans.length, 2);
-  assert.equal(fans[1].at - fans[0].at, 75);
-  f.step(fans[0].at - 1);
+  const first=of(f,'endless-hourglass').find(cue=>cue.style==='fan' && cue.beat==='first');
+  assert(first && first.style==='fan');
+  f.step(first.at - 1);
   assert.equal(f.shots.length, 0);
-  f.step(fans[0].at);
+  f.step(first.at);
   assert.equal(f.shots.length, 11);
-  const first = structuredClone(f.shots);
+  const firstShots = structuredClone(f.shots);
   f.c.targets[0].x = 100;
-  f.step(fans[1].at);
+  f.step(first.at+1);
+  const replay=of(f,'endless-hourglass').find(cue=>cue.style==='fan' && cue.beat==='replay');
+  assert(replay && replay.style==='fan');
+  assert.equal(replay.at-first.at,75);
+  f.step(replay.at);
   assert.equal(f.shots.length, 22);
-  assert.deepEqual(f.shots.slice(11), first);
-  f.step(fans[1].at + 200);
+  assert.deepEqual(f.shots.slice(11), firstShots);
+  f.step(replay.at + 200);
   assert.equal(f.shots.length, 22);
 });
 test('Astronomer has two damaging orbits and one harmless hollow safe orbit around its deployed core', () => {

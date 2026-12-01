@@ -1,4 +1,5 @@
 import { drawFormationCue } from './summoner-formation-presentation.ts';
+import { hourglassFrame } from './hourglass-widow-text.ts';
 import { drawBondCue } from './summoner-bond-presentation.ts';
 import { drawCohortCue } from './summoner-cohort-presentation.ts';
 import { drawPursuit } from './sword-pursuit-presentation.ts';
@@ -1423,6 +1424,7 @@ export class CombatScene extends Phaser.Scene {
       this.reduceMotion,
       this.hitboxes,
       partTint,
+      this.highContrast,
     );
     this.raidArt.draw(
       h,
@@ -1581,7 +1583,8 @@ export class CombatScene extends Phaser.Scene {
           animationTime,
         ) ??
           bossDefeatFrame(view.boss, view.tick, this.reduceMotion, animationTime.tick) ??
-          encounterFrame(view.boss, now, view.bossCues, this.reduceMotion),
+          (view.boss.id==='hourglass-widow'?hourglassFrame(view.bossCues,now,this.reduceMotion):
+            encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,
       );

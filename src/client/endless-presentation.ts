@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import type { EndlessCue } from '../shared/endless-director.ts';
+import { HZ } from '../shared/protocol.ts';
 import { encounterArt } from './encounter-presentation.ts';
+import { number } from './i18n.ts';
 /** Draw the actual signature shapes, including harmless history and route markers. */
 export class EndlessPresentation {
   private images = new Map<number, Phaser.GameObjects.Image>();
@@ -14,6 +16,7 @@ export class EndlessPresentation {
     reduced: boolean,
     hitboxes: boolean,
     variantTint=0xffffff,
+    highContrast=false,
   ) {
     const alive = new Set<number>(),
       texts = new Set<number>();
@@ -77,7 +80,40 @@ export class EndlessPresentation {
       if (now >= c.until) continue;
       const active = now >= c.at,
         color = active ? 0xee9e7b : 0xe5d099;
-      if (c.kind === 'endless-line') {
+      if (c.kind === 'endless-hourglass') {
+        if (c.style==='recovery') {
+          const mark=highContrast?0xffffff:0xfbe4a0;
+          h.lineStyle(2,mark,.9).lineBetween(c.x-16,c.y-26,c.x,c.y-17)
+            .lineBetween(c.x,c.y-17,c.x+16,c.y-26);
+          h.lineBetween(c.x-12,c.y-18,c.x,c.y-9).lineBetween(c.x,c.y-9,c.x+12,c.y-18);
+          label(c.id,number(Math.ceil((c.until-now)/HZ)),c.x,c.y-48);
+          continue;
+        }
+        if (c.style==='stride') {
+          const route=highContrast?0xffffff:0xb9c7b2;
+          h.lineStyle(2,route,.54).lineBetween(c.from.x,c.from.y,c.to.x,c.to.y);
+          h.strokeCircle(c.to.x,c.to.y,12);
+          arrow(c.to.x,c.to.y,Math.atan2(c.to.y-c.from.y,c.to.x-c.from.x),route);
+          continue;
+        }
+        if (now<c.warnAt) continue;
+        const pigment=highContrast?0xffffff:c.beat==='replay'?0x9ed1cc:c.beat==='answer'?0xddb5df:0xe9ce98;
+        h.lineStyle(active?3:2,pigment,active?.74:.63);
+        for (const {from,to} of c.spokes) {
+          const dx=to.x-from.x, dy=to.y-from.y, length=Math.hypot(dx,dy);
+          if (length<1) continue;
+          if (c.beat==='first') h.lineBetween(from.x,from.y,to.x,to.y);
+          else for (let next=0;next<length;next+=c.beat==='answer'?18:29) {
+            const a=next/length, b=Math.min(length,next+(c.beat==='answer'?5:13))/length;
+            h.lineBetween(from.x+dx*a,from.y+dy*a,from.x+dx*b,from.y+dy*b);
+          }
+        }
+        const beadCount=c.beat==='first'?1:c.beat==='replay'?2:3;
+        for (let index=0; index<beadCount; index++) {
+          h.fillStyle(pigment,.94).fillCircle(c.x+(index-(beadCount-1)/2)*12,c.y-19,3);
+        }
+        if (!active) label(c.id,number(Math.ceil((c.at-now)/HZ)),c.x,c.y-46);
+      } else if (c.kind === 'endless-line') {
         const guide = ['replay', 'entry', 'exit', 'fold'].includes(c.style),
           tint = c.style === 'exit' ? 0xa9ccd0 : color;
         if (c.style === 'replay') {

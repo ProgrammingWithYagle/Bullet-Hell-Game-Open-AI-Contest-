@@ -3,6 +3,7 @@ import { clamp, distance, moveBody, segmentCircle, segmentRect, type Rect } from
 import { serviceBeamContact, serviceRingContact, type ServiceAttack } from './service-director.ts';
 import { sectorIntersectsCircle, wrappedAngle } from './warden-signature.ts';
 import type { SignatureContext } from './boss-director.ts';
+import { HourglassWidow, type HourglassCue } from './hourglass-widow.ts';
 export const exclusiveBossIds = [
   'hourglass-widow',
   'unlit-astronomer',
@@ -88,7 +89,7 @@ export type EndlessProp = Life &
     settles: number;
     index: number;
   };
-export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp;
+export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp | HourglassCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
 export function blockPosition(p: EndlessProp, now: number) {
   const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
@@ -143,6 +144,7 @@ export function leaveMovingBlocks(p: Vec, blocks: Rect[], fixed: Rect[], radius 
   return q;
 }
 export class EndlessDirector {
+  readonly hourglass = new HourglassWidow();
   private now = 0;
   private kind = '';
   private shapes: EndlessCue[] = [];
@@ -155,6 +157,7 @@ export class EndlessDirector {
     return finalBossIds.some((x) => x === kind);
   }
   reset(kind: string, encounter = false) {
+    this.hourglass.reset();
     this.shapes = [];
     this.contacts.clear();
     this.reflected.clear();
@@ -164,6 +167,7 @@ export class EndlessDirector {
     this.kind = kind;
   }
   cues() {
+    if (this.kind === 'hourglass-widow') return [...this.shapes,...this.hourglass.cues(this.now)];
     return this.shapes;
   }
   prepare(c: SignatureContext) {
@@ -312,6 +316,11 @@ export class EndlessDirector {
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     const id = String(c.bossId);
     if (!this.handles(id)) return false;
+    if (id==='hourglass-widow') {
+      this.now=c.tick;
+      this.nextSignatureAt=this.hourglass.cast(c,target,this.castIndex++);
+      return true;
+    }
     const n = this.castIndex++,
       now = c.tick,
       b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -328,43 +337,14 @@ export class EndlessDirector {
       at = now + ticks(warning),
       aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
     let cycle =
-      id === 'hourglass-widow'
-        ? 9
-        : id === 'unlit-astronomer' || id === 'memory-taxer'
+      id === 'unlit-astronomer' || id === 'memory-taxer'
           ? 12
           : id === 'last-knocker' || id === 'zero-hour-conductor'
             ? 11
             : id === 'walking-district'
               ? 13
               : 10;
-    if (id === 'hourglass-widow') {
-      for (let pass = 0; pass < 2; pass++) {
-        const fan = this.state(
-          c,
-          'fan',
-          c.boss,
-          at + pass * ticks(2.5),
-          at + pass * ticks(2.5) + 1,
-          pass,
-        );
-        fan.angle = aim;
-        fan.damage = 13;
-        for (let i = 0; i < 11; i++) {
-          const a = aim + (i / 10 - 0.5) * Math.PI * 0.7;
-          this.line(
-            c,
-            'replay',
-            c.boss,
-            { x: c.boss.x + Math.cos(a) * 650, y: c.boss.y + Math.sin(a) * 650 },
-            2,
-            0,
-            fan.at,
-            fan.at + ticks(3),
-            pass,
-          );
-        }
-      }
-    } else if (id === 'unlit-astronomer') {
+    if (id === 'unlit-astronomer') {
       for (let i = 0; i < 3; i++) {
         const orbit = [180, 300, 240][i],
           angle = n * 0.7 + i * Math.PI * 0.65;
@@ -673,6 +653,7 @@ export class EndlessDirector {
   step(c: SignatureContext) {
     const now = c.tick;
     this.now = now;
+    if (this.kind==='hourglass-widow') this.hourglass.step(c);
     for (const s of this.shapes) {
       if (now >= s.until) continue;
       if (s.kind === 'endless-state') {

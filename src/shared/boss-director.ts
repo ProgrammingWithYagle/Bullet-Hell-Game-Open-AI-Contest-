@@ -86,7 +86,8 @@ type Lane = Extract<BossCue, { kind: 'charge' | 'scent' }>;
 type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
-  cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third'): void;
+  cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
+    import('./hourglass-widow.ts').HourglassSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -115,7 +116,7 @@ export type SignatureContext = {
     damage: number,
     maximum: number,
   ): void;
-  emitHostile?(position: Vec, angle: number, speed: number, damage: number, radius: number): void;
+  emitHostile?(position: Vec, angle: number, speed: number, damage: number, radius: number, range?:number): void;
   restore?(id: string, amount: number): void;
   tick: number;
   bossId: BossId;

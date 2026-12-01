@@ -5,20 +5,20 @@ import { tripletGuide, tripletHint } from '../src/client/bell-triplets-text.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeBellTriplets } from './helpers/pre-balance-content.ts';
+import { catalogBeforeBellTriplets, catalogBeforeHourglassWidow } from './helpers/pre-balance-content.ts';
 import binding from './fixtures/bell-triplets-issued110.json';
 
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('only the issued Bell Triplets signature changes in the catalog', () => {
-  assert.equal(PROTOCOL,111);
+  assert.equal(PROTOCOL,112);
   assert.equal(digest(data),CONTENT_REVISION);
   const {level,subtier}=bossThreat('bell-triplets');
   assert.equal(threatCode(level,subtier),binding.grade);
   const restored = catalogBeforeBellTriplets(data);
   assert.equal(digest(restored),binding.revision);
   for (const [id,sha] of Object.entries(binding.allOtherBosses)) {
-    assert.equal(digest(data.bosses.find(boss=>boss.id===id)),sha,id);
+    assert.equal(digest(catalogBeforeHourglassWidow(data).bosses.find(boss=>boss.id===id)),sha,id);
   }
   const encounter=data.bosses.find(boss=>boss.id==='bell-triplets')!;
   assert.equal(encounter.timer,210);
@@ -59,7 +59,7 @@ test('the old local Bell Triplets practice boundary keeps its exact selection wi
     assert.equal(restored.boss.id,'bell-triplets');
     assert.equal(restored.boss.variant,variant);
     assert.equal(restored.arena.id,'crown-crypt');
-    for (const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:111},{contentRevision:'different'}]) {
+    for (const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:112},{contentRevision:'different'}]) {
       assert.throws(()=>Game.restoreOffline({...archived,...changed}),/versionMismatch/);
     }
   }

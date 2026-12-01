@@ -1367,7 +1367,8 @@ export class Game {
       this.variantPressure.step({
         now:this.combatTick, bossId:boss.id, variant:boss.variant, phase:boss.phase,
         bounds:this.arena.bounds, targets:this.aimTargets(), damageScale:this.bossDamageScale(),
-        blocked:this.bossCastBlocked() || this.director.raids.tripletRelayPending(this.combatTick),
+        blocked:this.bossCastBlocked() || this.director.raids.tripletRelayPending(this.combatTick) ||
+          this.director.endless.hourglass.pressuring(this.combatTick),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
           boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
@@ -2191,8 +2192,8 @@ export class Game {
   }
   private emitBossShot(x:number,y:number,angle:number,speed:number,damage:number,radius=5) {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
-    // The Triplets' separately warned keeper replies supply their advanced-form repeats.
-    if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets')
+    // The Triplets and Widow supply their own separately warned advanced-form repeats.
+    if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' && this.boss.id!=='hourglass-widow')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -2624,6 +2625,7 @@ export class Game {
         (p && this.boss.id==='quarantine-clerk' ? this.director.clerk.shelterMultiplier(source!,this.combatTick,this.boss.phase,this.boss.variant) : 1) *
         (this.combatTick < this.boss.vulnerableUntil ? 1.25 : 1) *
         (this.boss.id === 'black-ambulance' && this.director.civic.recovering ? 1.25 : 1) *
+        (this.boss.id === 'hourglass-widow' ? this.director.endless.hourglass.bodyMultiplier(this.combatTick) : 1) *
         (bypassArmor
           ? 1
           : this.director.district.bodyMultiplier(source, this.boss, this.combatTick) *
@@ -3305,8 +3307,9 @@ export class Game {
         const p = this.players.get(id);
         if (p) this.heal(p, p, amount);
       },
-      emitHostile: (point, angle, speed, damage, radius) => {
-        this.emitBossShot(point.x, point.y, angle, speed, damage, radius);
+      emitHostile: (point, angle, speed, damage, radius, range) => {
+        const shot=this.emitBossShot(point.x,point.y,angle,speed,damage,radius);
+        if (shot && range!==undefined) this.shotEffects.set(shot.id,{slowTicks:0,slowMultiplier:1,rangeRemaining:range});
       },
       spawnOrdinary: (point, speed, health, damage, maximum) => {
         if (
@@ -3420,6 +3423,7 @@ export class Game {
     }
     if (now < this.boss.staggerUntil) {
       if (this.boss.id==='bell-triplets') this.director.raids.cancelTripletCast();
+      if (this.boss.id==='hourglass-widow') this.director.endless.hourglass.reset();
       if(this.director.smallWakes.handles(this.boss.id)){this.director.smallWakes.reset(this.boss.id);this.brutalVolley.clear();}
       if(this.boss.id==='courier'){this.director.courier.reset();this.brutalVolley.clear();}
       if(this.boss.id==='ratcatcher'){this.director.ratcatcher.clearCast();this.brutalVolley.clear();}
@@ -3471,6 +3475,8 @@ export class Game {
         (this.boss.id!=='courier' || (!this.director.courier.busy && (index!==0 || now>=this.director.courier.nextRouteAt))) &&
         (this.boss.id !== 'constable' || now >= this.boss.castEndsAt) &&
         (this.boss.id !== 'bell-triplets' || index !== 0 || !this.variantPressure.hasPendingRelease(now)) &&
+        (this.boss.id !== 'hourglass-widow' ||
+          (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'lantern-warden' ||
           this.wardenPatrol.canCastAuxiliary)
       ) {

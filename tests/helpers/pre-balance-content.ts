@@ -45,7 +45,34 @@ const issuedTriplets = {
   }
 };
 
-export function catalogBeforeBellTriplets<T extends Catalog>(catalog: T) {
+const issuedHourglassWidow = {
+  "signature": {
+    "id": "hourglass-widow",
+    "behavior": "Record one slow bullet fan and replay its same path once after a visible countdown; never rewind players or health.",
+    "counterplay": "Remember the dashed replay paths or use the persistent safe flank.",
+    "parameters": {
+      "replayDelaySeconds": 2.5,
+      "replays": 1,
+      "fanBullets": 11,
+      "warningSeconds": 1.5,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "replayDelaySeconds": 2.5,
+    "replays": 1,
+    "fanBullets": 11,
+    "warningSeconds": 1.5,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeHourglassWidow<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='hourglass-widow'?{...boss,...issuedHourglassWidow}:boss)};
+}
+
+export function catalogBeforeBellTriplets<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeHourglassWidow(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='bell-triplets'?{...boss,...issuedTriplets}:boss)};
 }
 

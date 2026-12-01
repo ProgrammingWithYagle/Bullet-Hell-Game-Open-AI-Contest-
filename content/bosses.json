@@ -18986,14 +18986,22 @@
     "artBrief": "A narrow veiled corpse holding one oversized sandglass against a smooth black dress. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "hourglass-widow",
-      "behavior": "Record one slow bullet fan and replay its same path once after a visible countdown; never rewind players or health.",
-      "counterplay": "Remember the dashed replay paths or use the persistent safe flank.",
+      "behavior": "The Widow records a warned fan and replays the same physical trajectories from their original position. Later she can walk away while the replay stays fixed. Brutal adds a separate fan from her new position in the later phases. Crazed can add it from the first phase. Walls shorten every displayed trajectory, and purple pressure starts between the fan sequences.",
+      "counterplay": "Read the solid first fan and dashed replay. The dotted third fan has its own warning after the replay. Use real cover or a clear flank. A double chevron marks the Widow’s recovery after the last fan, when she takes extra damage.",
       "parameters": {
         "replayDelaySeconds": 2.5,
         "replays": 1,
         "fanBullets": 11,
         "warningSeconds": 1.5,
-        "cycleSeconds": 9
+        "cycleSeconds": 9,
+        "laterFanBullets": 13,
+        "thirdFanDelaySeconds": 2,
+        "thirdFanWarningSeconds": 1.35,
+        "guideRangePx": 660,
+        "recoverySeconds": 3.2,
+        "recoveryDamageMultiplier": 1.35,
+        "advancedRecoveryDamageMultiplier": 1.65,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -19009,7 +19017,15 @@
       "replays": 1,
       "fanBullets": 11,
       "warningSeconds": 1.5,
-      "cycleSeconds": 9
+      "cycleSeconds": 9,
+      "laterFanBullets": 13,
+      "thirdFanDelaySeconds": 2,
+      "thirdFanWarningSeconds": 1.35,
+      "guideRangePx": 660,
+      "recoverySeconds": 3.2,
+      "recoveryDamageMultiplier": 1.35,
+      "advancedRecoveryDamageMultiplier": 1.65,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

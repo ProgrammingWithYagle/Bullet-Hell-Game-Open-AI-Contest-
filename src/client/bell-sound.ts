@@ -26,6 +26,15 @@ export const bellSoundSpecs = {
   'triplet-third': {
     frequency: 349.23, duration: .38, ratios:[1,2.11,3.73], levels:[.079,.034,.014],
   },
+  'hourglass-first': {
+    frequency:246.94, duration:.27, ratios:[1,2.61,4.12], levels:[.060,.029,.015],
+  },
+  'hourglass-return': {
+    frequency:185, duration:.34, ratios:[1,2.61,4.12], levels:[.059,.027,.014],
+  },
+  'hourglass-cross': {
+    frequency:311.13, duration:.32, ratios:[1,2.61,4.12], levels:[.063,.031,.014],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);
