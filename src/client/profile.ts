@@ -246,6 +246,7 @@ export function parseProfile(raw: string): ProfileV1 {
     // An older edition cannot contain clears from a discipline not yet in its roster.
     if(typeof old.contentRevision==='string'&&old.contentRevision!==CONTENT_REVISION){
       const recentRosters:Record<string,number>={
+        'ca0424b791ef3363fb5f8b12a000389c6b3a6ba4b44a21bdab402028c3774748':12,
         '21d4da5bbf9f3f7ccd94f7961e1013d70d6d067e83355b19b6449f2d6e395519':12,
         '059702f831d9889b03f5fccd3a15556a25f401aa44216f28ad6d7635fd30b818':12,
         '7f31b74a3575f9cada3e54cbe9184506a30358eff61c6db94fb68890bf81cd63':12,
@@ -317,6 +318,7 @@ export function parseProfile(raw: string): ProfileV1 {
       const roster:readonly string[]=implementedClassIds.slice(0,recentRosters[old.contentRevision]??7);
       if(Array.isArray(old.runs)&&old.runs.some(r=>r&&typeof r==='object'&&typeof r.classId==='string'&&!roster.includes(r.classId)))throw Error('ui.errorProfile');
     }
+    if(old.contentRevision==='ca0424b791ef3363fb5f8b12a000389c6b3a6ba4b44a21bdab402028c3774748'&&old.schemaVersion===1&&old.practiceOnly===true&&old.verified===false)old.contentRevision=CONTENT_REVISION;
     if(old.contentRevision==='21d4da5bbf9f3f7ccd94f7961e1013d70d6d067e83355b19b6449f2d6e395519'&&old.schemaVersion===1&&old.practiceOnly===true&&old.verified===false)old.contentRevision=CONTENT_REVISION;
     if(old.contentRevision==='059702f831d9889b03f5fccd3a15556a25f401aa44216f28ad6d7635fd30b818'&&old.schemaVersion===1&&old.practiceOnly===true&&old.verified===false)old.contentRevision=CONTENT_REVISION;
     if(old.contentRevision==='7f31b74a3575f9cada3e54cbe9184506a30358eff61c6db94fb68890bf81cd63'&&old.schemaVersion===1&&old.practiceOnly===true&&old.verified===false)old.contentRevision=CONTENT_REVISION;

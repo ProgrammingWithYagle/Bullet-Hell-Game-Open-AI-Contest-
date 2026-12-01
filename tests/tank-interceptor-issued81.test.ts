@@ -40,7 +40,7 @@ const issued=JSON.parse(raw);
 const sha=(text:string)=>createHash('sha256').update(text).digest('hex');
 
 test('the issued Bulwark fittings edition restores its 299 exact local builds',()=>{
-  assert.equal(PROTOCOL, 112);
+  assert.equal(PROTOCOL, 113);
   assert.equal(issued.protocol,81);
   assert.equal(issued.sourceCommit,binding.sourceCommit);
   assert.equal(issued.contentRevision,binding.sourceRevision);

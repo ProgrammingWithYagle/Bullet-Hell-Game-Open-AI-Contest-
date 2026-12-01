@@ -40,7 +40,7 @@ import {trackArenaViewport,applyArenaCamera,arenaCamera,arenaCameraForBounds,are
 import { earlyWatchPose, drawEarlyWatch } from "./early-watch-presentation.ts";
 import { EndlessPresentation } from "./endless-presentation.ts";
 import type { EndlessCue } from "../shared/endless-director.ts";
-import { RaidPresentation } from "./raid-presentation.ts";
+import { RaidPresentation, colossusFrame } from "./raid-presentation.ts";
 import type { RaidCue } from "../shared/raid-director.ts";
 import { DistrictPresentation } from "./district-presentation.ts";
 import type { DistrictCue } from "../shared/district-director.ts";
@@ -1584,6 +1584,7 @@ export class CombatScene extends Phaser.Scene {
         ) ??
           bossDefeatFrame(view.boss, view.tick, this.reduceMotion, animationTime.tick) ??
           (view.boss.id==='hourglass-widow'?hourglassFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='chain-colossus'?colossusFrame(view.bossCues.filter((cue):cue is RaidCue=>cue.kind.startsWith('raid-')),now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

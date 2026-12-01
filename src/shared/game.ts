@@ -1368,7 +1368,9 @@ export class Game {
         now:this.combatTick, bossId:boss.id, variant:boss.variant, phase:boss.phase,
         bounds:this.arena.bounds, targets:this.aimTargets(), damageScale:this.bossDamageScale(),
         blocked:this.bossCastBlocked() || this.director.raids.tripletRelayPending(this.combatTick) ||
-          this.director.endless.hourglass.pressuring(this.combatTick),
+          this.director.endless.hourglass.pressuring(this.combatTick) ||
+          (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
+            this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
           boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
@@ -2192,8 +2194,9 @@ export class Game {
   }
   private emitBossShot(x:number,y:number,angle:number,speed:number,damage:number,radius=5) {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
-    // The Triplets and Widow supply their own separately warned advanced-form repeats.
-    if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' && this.boss.id!=='hourglass-widow')
+    // These encounters already supply their own warned advanced-form repeats.
+    if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -3327,6 +3330,7 @@ export class Game {
         });
       },
       boss: this.boss,
+      livingParticipants: this.boss.id==='chain-colossus' ? this.roster().filter(p=>p.status==='active').length : undefined,
       radius: this.bossDefinition().radius,
       bounds: this.arena.bounds,
       obstacles: this.obstacles,
@@ -3424,6 +3428,7 @@ export class Game {
     if (now < this.boss.staggerUntil) {
       if (this.boss.id==='bell-triplets') this.director.raids.cancelTripletCast();
       if (this.boss.id==='hourglass-widow') this.director.endless.hourglass.reset();
+      if (this.boss.id==='chain-colossus') this.director.raids.colossus.reset();
       if(this.director.smallWakes.handles(this.boss.id)){this.director.smallWakes.reset(this.boss.id);this.brutalVolley.clear();}
       if(this.boss.id==='courier'){this.director.courier.reset();this.brutalVolley.clear();}
       if(this.boss.id==='ratcatcher'){this.director.ratcatcher.clearCast();this.brutalVolley.clear();}
@@ -3477,6 +3482,9 @@ export class Game {
         (this.boss.id !== 'bell-triplets' || index !== 0 || !this.variantPressure.hasPendingRelease(now)) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
+        (this.boss.id !== 'chain-colossus' ||
+          (!this.director.raids.colossus.busy(now) && !this.director.raids.colossus.recovering(now) &&
+            (index!==0 || !this.variantPressure.hasPendingRelease(now) && !this.warnings.length))) &&
         (this.boss.id !== 'lantern-warden' ||
           this.wardenPatrol.canCastAuxiliary)
       ) {
@@ -3724,7 +3732,10 @@ export class Game {
   }
   private hitWeak(source: Player | undefined, amount: number, id: number, attackOrigin?: {x:number;y:number}) {
     const transfer = this.director.damageTransfer(id);
+    const recovering = this.boss.id==='chain-colossus' && this.director.raids.colossus.recovering(this.combatTick);
     const actual = this.director.hitWeakPoint(amount, this.combatTick, id);
+    if (this.boss.id==='chain-colossus' && !recovering && this.director.raids.colossus.recovering(this.combatTick))
+      this.events.push({type:'sound',id:'colossus-break',x:this.boss.x,y:this.boss.y});
     if (transfer) this.hitBoss(source, actual * transfer.multiplier, transfer.bypassArmor,attackOrigin);
     else this.creditHit(source, actual);
   }

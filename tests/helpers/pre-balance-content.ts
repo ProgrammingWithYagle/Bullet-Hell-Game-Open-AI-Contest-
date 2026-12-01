@@ -67,7 +67,38 @@ const issuedHourglassWidow = {
   }
 };
 
-export function catalogBeforeHourglassWidow<T extends Catalog>(catalog: T) {
+const issuedChainColossus = {
+  "signature": {
+    "id": "chain-colossus",
+    "behavior": "Anchor to three pylons and pull a marked floor section; breaking one pylon creates a shared damage opening.",
+    "counterplay": "Destroy any pylon or use the unobstructed outer lane; pylon health scales with roster.",
+    "parameters": {
+      "pylons": 3,
+      "pylonHealthHP": 110,
+      "pullSpeedPxPerSecond": 45,
+      "pullSeconds": 3,
+      "openingSeconds": 4,
+      "warningSeconds": 1.6,
+      "cycleSeconds": 12
+    }
+  },
+  "mechanics": {
+    "pylons": 3,
+    "pylonHealthHP": 110,
+    "pullSpeedPxPerSecond": 45,
+    "pullSeconds": 3,
+    "openingSeconds": 4,
+    "warningSeconds": 1.6,
+    "cycleSeconds": 12
+  }
+};
+
+export function catalogBeforeChainColossus<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='chain-colossus'?{...boss,...issuedChainColossus}:boss)};
+}
+
+export function catalogBeforeHourglassWidow<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeChainColossus(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='hourglass-widow'?{...boss,...issuedHourglassWidow}:boss)};
 }
 

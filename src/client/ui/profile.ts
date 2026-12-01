@@ -2,6 +2,7 @@ import {storyEndingsMarkup} from './story.ts';
 import {glassLore} from '../glass-text.ts';
 import {tripletGuide} from '../bell-triplets-text.ts';
 import {hourglassGuide} from '../hourglass-widow-text.ts';
+import {colossusGuide} from '../chain-colossus-text.ts';
 import type { BossId } from '../../shared/protocol.ts';
 import { data } from '../../shared/game.ts';
 import { assets } from '../assets.ts';
@@ -25,8 +26,10 @@ import { insignia } from './insignia.ts';
 import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
-const bossDescription = (id: string) =>
-  id==='bell-triplets' ? tripletGuide(locale) : id==='hourglass-widow' ? hourglassGuide(locale) : t('boss.'+id+'.description');
+const customBossGuides = new Map([
+  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],
+]);
+const bossDescription = (id: string) => customBossGuides.get(id)?.(locale) ?? t('boss.'+id+'.description');
 const hasBackup = () => {
   try {
     return Boolean(localStorage.getItem(PROFILE_BACKUP_KEY));

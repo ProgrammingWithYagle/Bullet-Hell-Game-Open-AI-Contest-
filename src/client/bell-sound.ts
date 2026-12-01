@@ -35,6 +35,15 @@ export const bellSoundSpecs = {
   'hourglass-cross': {
     frequency:311.13, duration:.32, ratios:[1,2.61,4.12], levels:[.063,.031,.014],
   },
+  'colossus-pull': {
+    frequency:138.59, duration:.42, ratios:[1,2.19,3.21], levels:[.073,.039,.015],
+  },
+  'colossus-snap': {
+    frequency:220, duration:.19, ratios:[1,2.64,4.16], levels:[.083,.029,.017],
+  },
+  'colossus-break': {
+    frequency:116.54, duration:.32, ratios:[1,2.48,4.11], levels:[.084,.034,.019],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

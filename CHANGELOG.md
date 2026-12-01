@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.11.30-hourglass-widow**, protocol 112. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-chain-colossus**, protocol 113. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — Chain Colossus anchors its pulls to the floor
+
+### Chain Colossus
+
+- Follow the brackets out of a pull, or break its linked pylon.
+- Each new anchor warns before the pull or ring. A dashed chain marks the later snap.
+- Break the active pylon to open a four-second damage window.
 
 ## 2026-11-30 — The Hourglass Widow steps away from her recorded fan
 

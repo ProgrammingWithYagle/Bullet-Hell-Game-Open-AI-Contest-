@@ -100,13 +100,11 @@ test('Colossus pylons scale for solo and sixteen players, break the pull and ope
           c.kind === 'raid-lane' && c.style === 'pull',
       )!;
     f.step(pull.at);
-    assert.equal(
-      Math.hypot(...Object.values(raidMovement(f.d.cues(), { x: pull.x1, y: 500 }, f.c.tick))),
-      45,
-    );
+    const middle={x:(pull.x1+pull.x2)/2,y:(pull.y1+pull.y2)/2};
+    assert(Math.abs(Math.hypot(...Object.values(raidMovement(f.d.cues(),middle,f.c.tick)))-45)<1e-10);
     assert.deepEqual(raidMovement(f.d.cues(), { x: 80, y: 500 }, f.c.tick), { x: 0, y: 0 });
     f.d.hit(p.id, p.health, f.c.tick);
-    assert.deepEqual(raidMovement(f.d.cues(), { x: pull.x1, y: 500 }, f.c.tick), { x: 0, y: 0 });
+    assert.deepEqual(raidMovement(f.d.cues(),middle,f.c.tick), { x: 0, y: 0 });
     assert.equal(f.d.bodyMultiplier(f.c.tick + 119), 1.5);
     assert.equal(f.d.bodyMultiplier(f.c.tick + 120), 1);
   }
@@ -310,18 +308,20 @@ test('Raid weak hit transfers one 1.5 projectile hit without body double credit'
   assert(Math.abs(p.damageDealt - credit - 15) < 1e-8);
 });
 test('Raid pull prediction and authority agree through a dodge', () => {
-  const g = new Game({ mode: 'raid', maxPlayers: 1 }),
+  const g = new Game({ mode: 'raid', maxPlayers: 1,openingArenaId:'bell-foundry' }),
     p = g.addPlayer('p', 'Pull', 'soldier');
   g.start();
   p.invulnerableUntil = 1e9;
-  advance(g, 115);
-  g.boss.staggerUntil = 1e9;
+  advance(g, 100);
   const lane = g.director
     .cues()
-    .find((c): c is Extract<RaidCue, { kind: 'raid-lane' }> => c.kind === 'raid-lane')!;
+    .find((c): c is Extract<RaidCue, { kind: 'raid-lane' }> => c.kind === 'raid-lane' && c.style==='pull');
   assert(lane);
-  p.x = lane.x1;
+  advance(g,Math.max(0,lane.at-g.combatTick));
+  p.x = (lane.x1 + lane.x2) / 2;
   p.y = (lane.y1 + lane.y2) / 2;
+  const force=raidMovement(g.bossCues(),p,g.combatTick);
+  assert(Math.hypot(force.x,force.y)>44.9);
   const prediction = new Prediction();
   prediction.acknowledge(viewOf(g, p.id), p.id);
   for (let sequence = 1; sequence <= 30; sequence++) {

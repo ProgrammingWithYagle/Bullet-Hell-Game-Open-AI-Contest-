@@ -1,12 +1,27 @@
 import Phaser from 'phaser';
 import type { RaidCue, TripletGap } from '../shared/raid-director.ts';
+import { HZ } from '../shared/protocol.ts';
 import { encounterArt } from './encounter-presentation.ts';
+import { number } from './i18n.ts';
 
 export function keeperFrame(signal: TripletGap | undefined, now: number, reduced: boolean) {
   if (reduced || !signal) return 0;
   if (now>=signal.at) return now<signal.at+7 ? 4 : now<signal.until-7 ? 5 : 6;
   const remaining=signal.at-now;
   return remaining>27 ? 1 : remaining>10 ? 2 : 3;
+}
+
+export function colossusFrame(cues:readonly RaidCue[], now:number, reduced:boolean) {
+  if(reduced) return 0;
+  const current=cues.filter(cue=>now<cue.until);
+  if(current.some(cue=>cue.kind==='raid-colossus' && cue.style==='recovery' && now>=cue.at)) return 6;
+  const release=current.find(cue=>cue.kind==='raid-colossus' && (cue.style==='snap'||cue.style==='ring') &&
+    cue.warnAt<=now && !cue.disabled);
+  if(release) return now>=release.at?4:now>=release.at-12?3:2;
+  const drag=current.find(cue=>cue.kind==='raid-lane' && cue.style==='pull' && !cue.disabled && now>=(cue.warnAt??0));
+  if(drag) return now>=drag.at?5:now>=drag.at-12?3:1;
+  return current.some(cue=>cue.kind==='raid-colossus' && cue.style==='stride' && now>=cue.at)?
+    Math.floor(now/7)%2:0;
 }
 
 /** Geometry and timing are authoritative. These sprites never add collision. */
@@ -55,6 +70,16 @@ export class RaidPresentation {
       h.lineStyle(3, color, 0.95).strokeCircle(x, y, r);
       h.fillStyle(color, fill).fillCircle(x, y, r);
     };
+    const timer=(id:number,x:number,y:number,ticks:number)=>{
+      labelled.add(id);
+      let label=this.labels.get(id);
+      if(!label) {
+        label=this.scene.add.text(x,y,'',{fontFamily:'sans-serif',fontSize:'16px',color:'#fae9ba',
+          backgroundColor:'#18352f',padding:{x:4,y:2}}).setOrigin(.5);
+        this.labels.set(id,label);
+      }
+      label.setPosition(x,y).setText(number(Math.ceil(ticks/HZ))).setAlpha(1).setDepth(8);
+    };
     for (const c of cues) {
       if (now >= c.until || ((c.kind==='raid-lane' || c.kind==='raid-gap') && now<(c.warnAt??0))) continue;
       const active = now >= c.at,
@@ -99,6 +124,12 @@ export class RaidPresentation {
               : 0xc0dfc1;
         if (c.role === 'rib' || c.role === 'keeper' || hitboxes)
           circle(c.x, c.y, c.radius + 4, tint, 0.035);
+        if(c.role==='pylon' && c.active) {
+          const mark=highContrast?0xffffff:0xffd28f, r=c.radius+12;
+          h.lineStyle(3,mark,.9)
+            .lineBetween(c.x-r,c.y,c.x,c.y-r).lineBetween(c.x,c.y-r,c.x+r,c.y)
+            .lineBetween(c.x+r,c.y,c.x,c.y+r).lineBetween(c.x,c.y+r,c.x-r,c.y);
+        }
         if (c.role !== 'keeper') {
           f.fillStyle(0x0e231d, 1).fillRect(c.x - 25, c.y + c.radius + 10, 50, 5);
           f.fillStyle(tint, 1).fillRect(
@@ -121,7 +152,7 @@ export class RaidPresentation {
             .strokePath();
         }
       } else if (c.kind === 'raid-lane') {
-        const tint = c.disabled ? 0xaddfc1 : c.style === 'pull' ? 0xaec5cc : color;
+        const tint = c.disabled ? 0xaddfc1 : c.style === 'pull' ? highContrast?0xffffff:0xaec5cc : color;
         const width = c.disabled ? 2 : c.width,
           alpha = c.disabled ? 0.45 : active ? 0.28 : 0.09;
         h.lineStyle(width, tint, alpha).lineBetween(c.x1, c.y1, c.x2, c.y2);
@@ -132,15 +163,48 @@ export class RaidPresentation {
         }
         h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
         if (c.style === 'pull' && !c.disabled) {
-          const sign = Math.sign(c.forceX) || 1;
+          const direction=Math.atan2(c.forceY,c.forceX);
+          const dx=Math.cos(direction),dy=Math.sin(direction);
           for (let i = 1; i <= 3; i++) {
-            const x = c.x1,
-              y = c.y1 + ((c.y2 - c.y1) * i) / 4;
+            const x=c.x1+(c.x2-c.x1)*i/4, y=c.y1+(c.y2-c.y1)*i/4;
             h.lineStyle(3, tint, 0.9)
-              .lineBetween(x - 20 * sign, y, x + 20 * sign, y)
-              .lineBetween(x + 20 * sign, y, x + 8 * sign, y - 10)
-              .lineBetween(x + 20 * sign, y, x + 8 * sign, y + 10);
+              .lineBetween(x-dx*16,y-dy*16,x+dx*16,y+dy*16)
+              .lineBetween(x+dx*16,y+dy*16,x+dx*6-dy*8,y+dy*6+dx*8)
+              .lineBetween(x+dx*16,y+dy*16,x+dx*6+dy*8,y+dy*6-dx*8);
           }
+          if(c.escape) {
+            const mark=highContrast?0xffffff:0xb9efd1;
+            h.lineStyle(3,mark,.9)
+              .lineBetween(c.escape.x-15,c.escape.y-10,c.escape.x-15,c.escape.y+10)
+              .lineBetween(c.escape.x+15,c.escape.y-10,c.escape.x+15,c.escape.y+10);
+            if(!active) timer(c.id,c.escape.x,c.escape.y-19,c.at-now);
+          }
+        }
+      } else if (c.kind === 'raid-colossus') {
+        if('warnAt' in c && (now<c.warnAt || c.disabled)) continue;
+        const mark=highContrast?0xffffff:0xebbb91;
+        if(c.style==='snap') {
+          const dx=c.x2-c.x1, dy=c.y2-c.y1, length=Math.hypot(dx,dy);
+          h.lineStyle(c.width,mark,active?.24:.08).lineBetween(c.x1,c.y1,c.x2,c.y2);
+          h.lineStyle(3,mark,.9);
+          for(let start=0;start<length;start+=23) {
+            const a=start/length, b=Math.min(start+10,length)/length;
+            h.lineBetween(c.x1+dx*a,c.y1+dy*a,c.x1+dx*b,c.y1+dy*b);
+          }
+          if(!active) timer(c.id,(c.x1+c.x2)/2,(c.y1+c.y2)/2-24,c.at-now);
+        } else if(c.style==='ring') {
+          const radius=60, start=c.gapAngle+c.gap/2, end=start+2*Math.PI-c.gap;
+          h.lineStyle(active?5:3,mark,.9).beginPath().arc(c.x,c.y,radius,start,end).strokePath();
+          for(const angle of [start,end]) h.lineBetween(c.x+Math.cos(angle)*48,c.y+Math.sin(angle)*48,
+            c.x+Math.cos(angle)*78,c.y+Math.sin(angle)*78);
+          if(!active) timer(c.id,c.x,c.y-47,c.at-now);
+        } else if(c.style==='stride') {
+          h.lineStyle(2,mark,.4).lineBetween(c.from.x,c.from.y,c.to.x,c.to.y).strokeCircle(c.to.x,c.to.y,11);
+        } else {
+          const ready=highContrast?0xffffff:0xf6dda1;
+          h.lineStyle(3,ready,.9).lineBetween(c.x-17,c.y-27,c.x,c.y-16).lineBetween(c.x,c.y-16,c.x+17,c.y-27);
+          h.lineBetween(c.x-11,c.y-18,c.x,c.y-10).lineBetween(c.x,c.y-10,c.x+11,c.y-18);
+          timer(c.id,c.x,c.y-50,c.until-now);
         }
       } else if (c.kind === 'raid-gap') {
         const mark=highContrast?0xffffff:c.disabled?0xb5ddc0:0x98e1d9;

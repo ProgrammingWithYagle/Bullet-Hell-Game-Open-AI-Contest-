@@ -1,5 +1,6 @@
 import { tripletHint } from './bell-triplets-text.ts';
 import { hourglassHint } from './hourglass-widow-text.ts';
+import { colossusHint } from './chain-colossus-text.ts';
 import { summonerActions, summonerCohortLabel, summonerBondLabel, summonerFormationLabel } from './summoner-cohort-actions.ts';
 import { swordsmanActions, swordsmanHudLabel } from './sword-measured-actions.ts';
 import { bardActions, bardHudLabel, bardLamentLabel, bardMisdirectionLabel } from './bard-actions.ts';
@@ -714,14 +715,21 @@ function update(view: View) {
   }
   const entryText=t(view.boss.phase?'ui.phaseChanged':'ui.phaseCount',{number:number(view.boss.phase+1),total:number(encounterPhases(view.boss.id,view.boss.variant).length)});
   if(entry.textContent!==entryText)entry.textContent=entryText;
+  const colossusTell=view.boss.id==='chain-colossus' ? view.bossCues.find(cue=>cue.kind==='raid-colossus' &&
+    cue.style!=='stride' && cue.until>view.combatTick) : undefined;
+  const colossusPull=view.boss.id==='chain-colossus' && view.bossCues.some(cue=>
+    cue.kind==='raid-lane' && cue.style==='pull' && cue.until>view.combatTick && !cue.disabled);
   const noteText =
     view.boss.id === 'constable'
       ? constablePhaseHint(bossPatternPhase(view.boss.id,view.boss.variant,view.boss.phase), view.boss.variant, locale)
       : view.boss.id==='hourglass-widow'?hourglassHint(view.boss.phase,view.boss.variant,locale,
           view.bossCues.some(cue=>cue.kind==='endless-hourglass' && cue.style==='recovery' && cue.until>view.combatTick))
+      : view.boss.id==='chain-colossus'?colossusHint(view.boss.phase,view.boss.variant,locale,
+          colossusTell?.kind==='raid-colossus' && colossusTell.style!=='stride'?colossusTell.style:colossusPull?'pull':undefined)
       : view.boss.id==='bell-triplets'?tripletHint(view.boss.phase,view.boss.variant,locale)
       : view.boss.id==='glass-surgeon'?glassPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='stitchwright'?stitchPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='bellringer'?bellPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='alchemist'?moldPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='matron'?matronPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='black-ambulance'?ambulancePhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='gate-widow'?widowPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='chain-marshal'?marshalPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='tollkeeper'?tollkeeperPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='quarantine-clerk'?clerkPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='ratcatcher'?ratcatcherPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='courier'?courierPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='lantern-warden'?wardenPhaseHint(view.boss.phase,view.boss.variant,locale):smallWakesPhaseHint(view.boss.id,view.boss.phase,view.boss.variant,locale);
-  const formHint=view.boss.variant==='crazed' && view.boss.id!=='bell-triplets' && view.boss.id!=='hourglass-widow'?t('ui.crazedHelp'):'';
+  const ownReplies=['bell-triplets','hourglass-widow','chain-colossus'];
+  const formHint=view.boss.variant==='crazed' && !ownReplies.includes(view.boss.id)?t('ui.crazedHelp'):'';
   const completeNote=[noteText,formHint].filter(Boolean).join(' ');
   phaseNote.hidden = !completeNote;
   if (phaseNote.textContent !== completeNote) phaseNote.textContent = completeNote;

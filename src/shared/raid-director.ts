@@ -2,6 +2,7 @@ import { DT, HZ, type Vec } from './protocol.ts';
 import { clamp, distance, moveBody, segmentCircle, type Rect } from './geometry.ts';
 import { serviceBeamContact, type ServiceAttack } from './service-director.ts';
 import type { SignatureContext } from './boss-director.ts';
+import { ChainColossus, type ColossusCue } from './chain-colossus.ts';
 import { placeTriplet, tripletBeamEdges, tripletClear, tripletFloor, tripletPassage, walkTriplet,
   type TripletAxis } from './triplet-floor.ts';
 export const raidBossIds = [
@@ -28,7 +29,7 @@ export type RaidProp = Life &
     oldX: number;
     oldY: number;
   };
-type Lane = Life & {
+export type RaidLane = Life & {
   kind: 'raid-lane';
   style: 'pull' | 'body' | 'beam' | 'hose' | 'bite';
   x1: number;
@@ -43,6 +44,7 @@ type Lane = Life & {
   disabled: boolean;
   index: number;
   warnAt?: number;
+  escape?:Vec;
 };
 type Pad = Life &
   Vec & {
@@ -57,7 +59,7 @@ type State = Life &
   Vec & {
     kind: 'raid-state';
     style:
-      'colossus' | 'leviathan' | 'heart' | 'procession' | 'bite' | 'breath' | 'exhale';
+      'leviathan' | 'heart' | 'procession' | 'bite' | 'breath' | 'exhale';
     progress: number;
     index: number;
     emitted: boolean;
@@ -74,7 +76,7 @@ export type TripletGap = Life & Vec & {
   disabled:boolean;
   answer:number;
 };
-export type RaidCue = RaidProp | Lane | Pad | State | TripletGap;
+export type RaidCue = RaidProp | RaidLane | Pad | State | TripletGap | ColossusCue;
 const ticks = (s: number) => Math.ceil(s * HZ),
   forever = 1e12;
 type Context = SignatureContext & { hurtBoss?(amount: number, sourceId?: string): void };
@@ -91,8 +93,10 @@ export function raidMovement(cues: readonly { kind: string }[], p: Vec, now: num
       !c.disabled &&
       serviceBeamContact(p, p, c, 0)
     ) {
-      x += c.forceX;
-      y += c.forceY;
+      const scale=c.escape ? clamp(((c.x2-p.x)*c.forceX+(c.y2-p.y)*c.forceY)/
+        ((c.forceX*c.forceX+c.forceY*c.forceY)*DT),0,1) : 1;
+      x += c.forceX*scale;
+      y += c.forceY*scale;
     }
     if (c.kind === 'raid-state' && c.style === 'breath') {
       if (
@@ -121,6 +125,8 @@ export function raidMovement(cues: readonly { kind: string }[], p: Vec, now: num
   return { x, y };
 }
 export class RaidDirector {
+  readonly colossus=new ChainColossus();
+  private now=0;
   private kind = '';
   private shapes: RaidCue[] = [];
   private castIndex = 0;
@@ -136,6 +142,7 @@ export class RaidDirector {
     return raidBossIds.some((id) => id === kind);
   }
   reset(kind: string, encounter = false) {
+    this.colossus.reset();
     const keep = kind === this.kind && kind === 'bell-triplets' && !encounter;
     this.shapes = keep
       ? this.shapes.filter((c) => c.kind === 'raid-prop' && c.role === 'keeper')
@@ -153,12 +160,13 @@ export class RaidDirector {
     this.nextSignatureAt = 0;
   }
   cues() {
-    return this.shapes;
+    return this.kind==='chain-colossus' ? this.colossus.cues(this.now) : this.shapes;
   }
   independentBodies() {
     return this.kind === 'bell-triplets';
   }
   weakPoints() {
+    if(this.kind==='chain-colossus') return this.colossus.weakPoints(this.now);
     return this.shapes.filter(
       (c): c is RaidProp =>
         c.kind === 'raid-prop' && c.health > 0 && (c.role !== 'rib' || c.active),
@@ -181,6 +189,7 @@ export class RaidDirector {
     );
   }
   bodyMultiplier(now: number) {
+    if(this.kind==='chain-colossus') return this.colossus.bodyMultiplier(now);
     if (now < this.openingUntil) return 1.5;
     if (this.kind === 'ossuary-leviathan') return 0.55;
     if (this.kind === 'crown-procession') return 0.55;
@@ -210,9 +219,7 @@ export class RaidDirector {
         if ((cue.kind === 'raid-lane' && cue.dependencies.includes(id)) ||
             (cue.kind === 'raid-gap' && cue.caster === id)) cue.disabled = true;
       if (p.role === 'pylon') {
-        this.openingUntil = Math.max(this.openingUntil, now + ticks(4));
-        for (const cue of this.shapes)
-          if (cue.kind === 'raid-lane' && cue.style === 'pull') cue.disabled = true;
+        this.colossus.breakAnchor(p,now);
       }
       if (p.role === 'attendant') this.openingUntil = Math.max(this.openingUntil, now + ticks(5));
       if (p.role === 'wall') {
@@ -286,7 +293,7 @@ export class RaidDirector {
   }
   private lane(
     c: Context,
-    style: Lane['style'],
+    style: RaidLane['style'],
     from: Vec,
     to: Vec,
     width: number,
@@ -296,7 +303,7 @@ export class RaidDirector {
     index = 0,
     dependencies: number[] = [],
   ) {
-    const lane: Lane = {
+    const lane: RaidLane = {
       kind: 'raid-lane',
       id: c.id(),
       style,
@@ -484,6 +491,12 @@ export class RaidDirector {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
     this.prepare(c);
+    this.now=c.tick;
+    if(kind==='chain-colossus') {
+      if(this.kind!==kind) this.reset(kind);
+      this.nextSignatureAt=this.colossus.begin(c,target,this.castIndex++);
+      return true;
+    }
     const n = this.castIndex++,
       now = c.tick,
       b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -515,22 +528,7 @@ export class RaidDirector {
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
     this.originalBoss = { x: c.boss.x, y: c.boss.y };
-    if (kind === 'chain-colossus') {
-      for (let i = 0; i < 3; i++)
-        this.prop(c, 'pylon', point(0.25 + 0.25 * i, 0.56), 110, i, now, at + ticks(3));
-      const pull = this.lane(
-        c,
-        'pull',
-        { x: b.x + (n % 2 ? b.width * 0.65 : b.width * 0.35), y: b.y + 190 },
-        { x: b.x + (n % 2 ? b.width * 0.65 : b.width * 0.35), y: b.y + b.height - 190 },
-        b.width * 0.32,
-        0,
-        at,
-        at + ticks(3),
-      );
-      pull.forceX = n % 2 ? -45 : 45;
-      this.state(c, 'colossus', at, at + ticks(7));
-    } else if (kind === 'ossuary-leviathan') {
+    if (kind === 'ossuary-leviathan') {
       const state = this.state(c, 'leviathan', at, at + ticks(9));
       state.index = n;
       for (let i = 0; i < 3; i++) {
@@ -645,6 +643,11 @@ export class RaidDirector {
     return true;
   }
   step(c: Context) {
+    this.now=c.tick;
+    if(this.kind==='chain-colossus') {
+      this.colossus.step(c);
+      return;
+    }
     this.prepare(c);
     const now = c.tick;
     for (const cue of this.shapes)

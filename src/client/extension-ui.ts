@@ -1,5 +1,6 @@
 import { tripletGuide } from './bell-triplets-text.ts';
 import { hourglassGuide } from './hourglass-widow-text.ts';
+import { colossusGuide } from './chain-colossus-text.ts';
 import {glassHelp} from './glass-text.ts';
 import {stitchHelp} from './stitch-text.ts';
 import {bellHelp} from './bell-text.ts';
@@ -31,6 +32,7 @@ export function extensionText(
 export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='bell-triplets')return tripletGuide(locale);
   if(view.boss.id==='hourglass-widow')return view.phase==='combat'?'':hourglassGuide(locale,view.boss.variant);
+  if(view.boss.id==='chain-colossus')return view.phase==='combat'?'':colossusGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

@@ -12,6 +12,7 @@ import {
   type EndlessProp,
 } from './endless-director.ts';
 import { RaidDirector, type RaidCue } from './raid-director.ts';
+import type { ColossusSound } from './chain-colossus.ts';
 import { DistrictDirector, type DistrictCue, type DistrictProp } from './district-director.ts';
 import { ServiceDirector, type ServiceCue } from './service-director.ts';
 // Authoritative signatures for the Courier, Ratcatcher and Quarantine Clerk.
@@ -87,7 +88,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -108,6 +109,7 @@ export type SignatureContext = {
   removeHostile?(id: number): void;
   relocateBoss?(point: Vec): void;
   bossMaximumHealth?: number;
+  livingParticipants?: number;
   interactors?: string[];
   spawnOrdinary?(
     position: Vec,

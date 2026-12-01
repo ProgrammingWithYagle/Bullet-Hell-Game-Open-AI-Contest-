@@ -4,7 +4,7 @@
 
 Build 2026.10.24-raid uses protocol 11. Seven Raid bosses bring the playable roster to 50. The route supports solo through sixteen players, two unique regulars and one reserved finale, threats 4/7/10, skill budgets 12/20/27, income budgets 600/1400/2400 and a 1.25 health multiplier. Maps rotate through Ossuary Works, Bell Foundry and Crown Crypt.
 
-- **Chain Colossus:** Break any 110-HP anchor pylon to stop the three-second pull and open four seconds of vulnerability. Outer lanes remain clear.
+- **Chain Colossus:** Chain Colossus pulls along a marked strip toward a visible pylon. After the first phase it can walk to a new position before the next pull, then snap the chain down its marked center after a separate warning. Later phases add successive anchors, with up to three in the last advanced phase. On tight ground it warns a ring of bolts with an open arc. Cross the bracketed exit to get out of the pull. Break any linked pylon in the first Normal phase, or the active pylon on later pulls. An active pylon break stops its attacks and gives four seconds to hit the exposed Colossus. Each later anchor has its own warning.
 - **Ossuary Leviathan:** Three ribs expose in sequence for three seconds each, transferring one 1.5x hit. The long body curves through the arena and respects cover.
 - **Bell Triplets:** Three separate keepers share boss health. Deal 95 base damage to the highlighted keeper to interrupt its beam; a 185-pixel gap remains.
 - **Quarantine Heart:** Hold F at a neutral valve for 1.5 seconds to disable its hose, reverse 120 damage and open a four-second vulnerability.

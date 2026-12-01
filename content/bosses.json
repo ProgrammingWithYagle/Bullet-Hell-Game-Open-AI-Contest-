@@ -16338,16 +16338,24 @@
     "artBrief": "A giant corpse assembled around one heavy anchor chain and a square iron rib cage. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "chain-colossus",
-      "behavior": "Anchor to three pylons and pull a marked floor section; breaking one pylon creates a shared damage opening.",
-      "counterplay": "Destroy any pylon or use the unobstructed outer lane; pylon health scales with roster.",
+      "behavior": "Chain Colossus pulls along a marked strip toward a visible pylon. After the first phase it can walk to a new position before the next pull, then snap the chain down its marked center after a separate warning. Later phases add successive anchors, with up to three in the last advanced phase. On tight ground it warns a ring of bolts with an open arc.",
+      "counterplay": "Cross the bracketed exit to get out of the pull. Break any linked pylon in the first Normal phase, or the active pylon on later pulls. An active pylon break stops its attacks and gives four seconds to hit the exposed Colossus. Each later anchor has its own warning.",
       "parameters": {
         "pylons": 3,
         "pylonHealthHP": 110,
         "pullSpeedPxPerSecond": 45,
-        "pullSeconds": 3,
+        "pullSeconds": 2.6,
         "openingSeconds": 4,
-        "warningSeconds": 1.6,
-        "cycleSeconds": 12
+        "warningSeconds": 1.8,
+        "cycleSeconds": 11.8,
+        "replyPullSeconds": 1.65,
+        "replyWarningSeconds": 1.55,
+        "snapWarningSeconds": 1.14,
+        "additionalChainCycleSeconds": 3.2,
+        "breakDamageMultiplier": 1.5,
+        "maximumAdvancedAnchors": 3,
+        "reachableBracketedExit": true,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -16359,10 +16367,18 @@
       "pylons": 3,
       "pylonHealthHP": 110,
       "pullSpeedPxPerSecond": 45,
-      "pullSeconds": 3,
+      "pullSeconds": 2.6,
       "openingSeconds": 4,
-      "warningSeconds": 1.6,
-      "cycleSeconds": 12
+      "warningSeconds": 1.8,
+      "cycleSeconds": 11.8,
+      "replyPullSeconds": 1.65,
+      "replyWarningSeconds": 1.55,
+      "snapWarningSeconds": 1.14,
+      "additionalChainCycleSeconds": 3.2,
+      "breakDamageMultiplier": 1.5,
+      "maximumAdvancedAnchors": 3,
+      "reachableBracketedExit": true,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {
