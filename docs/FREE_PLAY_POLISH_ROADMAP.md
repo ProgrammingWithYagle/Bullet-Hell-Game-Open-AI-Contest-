@@ -168,3 +168,5 @@ Close Stitch now reaches 154 units and keeps its issued Focus cost, repair, lost
 Bell Triplets is the nineteenth implemented original-boss pass. Continue with the lowest-grade remaining original encounter. Forty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bell Triplets](BELL_TRIPLETS.md).
 
 Hourglass Widow is the twentieth implemented original-boss pass. Chain Colossus is next in grade order. Forty original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Hourglass Widow](HOURGLASS_WIDOW.md).
+
+Chain Colossus is the twenty-first implemented original-boss pass. The Anatomist is next in grade order. Thirty-nine original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Chain Colossus](CHAIN_COLOSSUS.md).
