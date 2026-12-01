@@ -1,6 +1,13 @@
 # Changelog
 
-Development build **2026.11.25-free-play-balance**, protocol 108. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.11.26-bard-fan-feint**, protocol 109. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-11-26 — Bait an aimed fan with False Entrance
+
+### Bard Misdirection
+
+- Once the boss shows an eligible aimed fan, walk away from your mark and aim back. Press Action 3 to commit one fresh cadence.
+- One aimed fan can turn toward the mark. Its shots keep their full spread and strength. The mark’s original deadline still applies.
 
 ## 2026-11-25 — Keep weapon and fitting choices meaningful
 

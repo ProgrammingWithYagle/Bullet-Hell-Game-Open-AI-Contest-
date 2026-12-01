@@ -107,6 +107,10 @@ test('The shared HUD keeps the issued Bard abilities and earlier pathways alongs
   check({phase:'idle',ready:true,point},'Mark the false entrance');
   check({phase:'walk',ready:false,point,until:100},'Walk away from the call');
   check({phase:'waiting',ready:false,point,until:100},'Wait for a pursuer');
+  check({phase:'waiting',ready:false,point,until:100,feintAvailable:true},'Earn one cadence to feint',entry,0);
+  check({phase:'waiting',ready:false,point,until:100,feintAvailable:true},'Aim back and press',entry,1);
+  check({phase:'waiting',ready:true,point,until:100,feintAvailable:true},'Aim back and press',entry,1);
+  check({phase:'feint',ready:false,point,until:100},'Feint set. Move clear',entry,1);
   check({phase:'distracting',ready:false,point,target:41,until:100},'Pursuer diverted');
   check({phase:'distracting',ready:true,point,target:41,alternative:{x:227,y:174},until:100},'Turn the false entrance',wrong);
   check({phase:'second',ready:false,point,until:100},'Earn one fresh cadence',second,0);

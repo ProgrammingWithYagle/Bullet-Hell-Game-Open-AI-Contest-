@@ -1,4 +1,5 @@
-import { applyFreePlayBalance, authoredDate as balanceAuthoredDate } from '../content/source/free-play-balance.mjs';
+import { applyBardFanFeint, authoredDate as bardFeintAuthoredDate } from '../content/source/bard-fan-feint.mjs';
+import { applyFreePlayBalance } from '../content/source/free-play-balance.mjs';
 import { applyAlchemistRestorative } from '../content/source/alchemist-restorative.mjs';
 import { applyAlchemistPrepared } from '../content/source/alchemist-prepared.mjs';
 import { applyAlchemistReactive } from '../content/source/alchemist-reactive.mjs';
@@ -362,6 +363,7 @@ applyAlchemistReactive(manifest);
 applyAlchemistPrepared(manifest);
 applyAlchemistRestorative(manifest);
 applyFreePlayBalance(manifest);
+applyBardFanFeint(manifest);
 for(const [key,value] of Object.entries(manifest)) json('content/'+key+'.json',value);
 json('content/catalog.json',manifest);
 write('docs/balance/skills.csv',csv(['id','class','branch','subbranch','name','depth','cost','grade','prerequisite','capstone','effects'],skills.map(s=>[s.id,s.classId,s.branchName,s.subbranchName,s.name,s.depth,s.cost,s.grade,s.prerequisite??'',s.capstone,JSON.stringify(s.effects)])));
@@ -563,5 +565,5 @@ if(!fs.existsSync(path.join(root,'docs/ACCEPTANCE.md')))write('docs/ACCEPTANCE.m
   ['Delivery','Windows + public URL + GitHub release + Wiki + Project + ruleset','Pending'],
 ])+'\n');
 const fingerprint=crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
-json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:balanceAuthoredDate});
+json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:bardFeintAuthoredDate});
 console.log(JSON.stringify({classes:classes.length,skills:skills.length,weapons:weapons.length,bosses:bosses.length,mutations:mutations.length,arenas:arenas.length,locales:locales.length,revision:fingerprint}));

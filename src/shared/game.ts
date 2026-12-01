@@ -359,6 +359,7 @@ export class Game {
   >();
   private shotHits = new Map<number, Set<number>>();
   readonly warnings: Warning[] = [];
+  private sawGenericFan = false;
   readonly fields: Field[] = [];
   readonly mutations: { id: string; remaining: number }[] = [];
   readonly rng: Random;
@@ -985,6 +986,7 @@ export class Game {
     this.pruneExpired();
     this.phase = 'combat';
     this.phaseEnds = 0;
+    this.sawGenericFan = false;
     this.warnings.length = 0;
     this.fields.length = 0;
     this.clearShots();
@@ -3084,6 +3086,7 @@ export class Game {
     return {
       ...this.kitContext(),
       kits: this.classKits,
+      knownFanOrigin: this.sawGenericFan && this.settings.mode !== 'story' && !this.skirmish ? this.boss : undefined,
       terrain: { bounds: this.arena.bounds, lava: this.arena.lavaPits },
       shield: (ally, amount, until) => {
         this.classKits.grantShield(ally.id, amount, until, this.combatTick);
@@ -3560,6 +3563,10 @@ export class Game {
           attack.kind === 'lanes' ||
           attack.kind === 'cross'
         ) {
+          const feint = attack.kind === 'fan' && this.sawGenericFan && this.bard.misdirection.live
+            ? this.bard.misdirection.feintFan(target, this.bardContext()) : undefined;
+          if (attack.kind === 'fan') this.sawGenericFan = true;
+          const destination = feint ?? target;
           const origins = attack.kind === 'lanes' || attack.kind === 'cross' ? [-130, 130] : [0];
           for (const offset of origins)
             this.warnings.push({
@@ -3567,7 +3574,7 @@ export class Game {
               kind: attack.kind === 'ring' || attack.kind === 'pulse' ? 'ring' : 'fan',
               x: this.boss.x + offset,
               y: this.boss.y,
-              aim: Math.atan2(target.y - this.boss.y, target.x - (this.boss.x + offset)),
+              aim: Math.atan2(destination.y - this.boss.y, destination.x - (this.boss.x + offset)),
               count: attack.kind === 'cross' ? Math.ceil(count / 2) : count,
               arc:
                 ((attack.kind === 'ring' || attack.kind === 'pulse'

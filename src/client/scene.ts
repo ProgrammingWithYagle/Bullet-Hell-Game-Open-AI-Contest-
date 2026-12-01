@@ -1291,11 +1291,17 @@ export class CombatScene extends Phaser.Scene {
         continue;
       }
       if (cue.kind === 'bard-false-entrance') {
-        const edge=this.highContrast?0xffffff:0xa2d7c5;
-        h.lineStyle(cue.target===undefined?2:3,edge,cue.armed ? .76 : .43).beginPath()
+        const edge = this.highContrast ? 0xffffff : cue.feint ? 0xf2d990 : 0xa2d7c5;
+        h.lineStyle(cue.feint || cue.target !== undefined ? 3 : 2, edge, cue.armed ? .76 : .43).beginPath()
           .arc(cue.x,cue.y,cue.radius,-.69,Math.PI+.69).strokePath();
         h.lineStyle(1.5,edge,.7).lineBetween(cue.x-cue.radius*.52,cue.y+cue.radius*.56,cue.x+cue.radius*.52,cue.y+cue.radius*.56);
         if(cue.repeats)h.lineBetween(cue.x-cue.radius*.38,cue.y+cue.radius*.81,cue.x+cue.radius*.38,cue.y+cue.radius*.81);
+        if (cue.feint) {
+          const size = cue.radius * .40;
+          h.lineStyle(2.4, edge, .92).beginPath()
+            .moveTo(cue.x - size, cue.y).lineTo(cue.x, cue.y - size)
+            .lineTo(cue.x + size, cue.y).lineTo(cue.x, cue.y + size).closePath().strokePath();
+        }
         continue;
       }
       if (cue.kind === 'bard-response-stage') {

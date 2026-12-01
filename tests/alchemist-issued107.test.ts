@@ -15,7 +15,7 @@ const raw = gunzipSync(zipped), issued = JSON.parse(raw.toString('utf8'));
 const hash = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 
 test('protocol 108 restores 26,693 issued protocol 107 local Practice ownership fixtures', () => {
-  assert.equal(PROTOCOL,108);
+  assert.equal(PROTOCOL, 109);
   assert.equal(issued.protocol,107);
   assert.equal(issued.sourceCommit,binding.sourceCommit);
   assert.equal(issued.contentRevision,binding.sourceRevision);

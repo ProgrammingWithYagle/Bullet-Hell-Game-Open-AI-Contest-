@@ -42,6 +42,7 @@ export type BardCue = {
   y2?: number;
 };
 export type BardContext = KitContext & {
+  knownFanOrigin?: Vec;
   kits: ClassKits;
   shield(ally: Player, amount: number, until: number): void;
   eraseLine(from: Vec, to: Vec, radius: number, maximum: number): number;

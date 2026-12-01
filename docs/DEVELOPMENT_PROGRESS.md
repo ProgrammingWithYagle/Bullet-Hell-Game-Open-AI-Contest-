@@ -1,6 +1,6 @@
 # Development progress
 
-Updated 2026-11-25 for **2026.11.25-free-play-balance**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
+Updated 2026-11-26 for **2026.11.26-bard-fan-feint**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
 
 66 playable identities: 65 ordinary and 1 secret. Three ordinary bosses in every one of fifty subtiers requires 150 ordinary identities, plus secrets; 85 additional ordinary bosses remain.
 
@@ -9,7 +9,7 @@ Updated 2026-11-25 for **2026.11.25-free-play-balance**. These counts track spec
 | New ordinary bosses | 65 / 150 | 85 new identities | 0 unintegrated art-only concepts; Early Watch and Small Wakes integrations are implemented |
 | Existing-boss phase / mobility / Brutal quality passes | 18 / 60 | 42 | Eighteen original encounter quality passes are implemented; 42 remain. Lamplighter has reachable bankable shadows, distinct watches, complete later warnings, swept refuge-union exposure and fifteen-language lore/help. Source grade/health/deadline remain. Whole-boss human acceptance remains0; rendered/device/language and final balance review stay open. |
 | Ability-changing class-upgrade revamps | 12 / 12 | 0 | Three ability-changing upgrades per class (36 total) execute under shared authority. Alchemist adds Split Pour, Settled Batch and Second Extraction with finite stock, real landings and useful-effect refunds. Fifteen-language help is drafted. Rendered/device/native-language/listening/human/final balance review remains open. |
-| Classes with at least three developed specialization routes | 12 / 12 | 0 | All twelve classes have at least three implemented specialization routes. Whole-Alchemist trials exercised Reactive Mixtures, Prepared Compounds and Restorative Practice. The Free Play balance pass adjusted Iron Rain and Short Wick. Human acceptance remains open. |
+| Classes with at least three developed specialization routes | 12 / 12 | 0 | All twelve classes have at least three implemented specialization routes. The balance passes adjusted Iron Rain and Short Wick. False Entrance can divert an eligible aimed fan after a paid follow-up. Human acceptance remains open. |
 | Optional large branching skill-tree view | 1 / 1 | 0 | All twelve issued54-node General maps remain. General now uses a field-manual workbook with a shared-technique subtab, reading view and35%–200%zoom. Engineer has a separate dynamic three-route specialization tree, closer route views and20%–200%zoom. Rendered/human/device/native-language review remains open. |
 | Secondary-map topology revamps | 5 / 5 | 0 | Five distinct secondary layouts installed. Four spacious maps now have compact real geometry; Ossuary/Crown routes retain their size. Difficulty cover/lava, movement and prediction remain shared. Human 5185 feedback motivated the compact pass; its rendered/human/device comparison remains open. |
 | Map ground-art deliveries | 6 / 6 | 0 | Six ground deliveries installed. Limited Normal/Constable readability feedback is positive. |
@@ -111,7 +111,7 @@ Updated 2026-11-25 for **2026.11.25-free-play-balance**. These counts track spec
 
 ## Remaining release work
 
-- Finish cross-class Free Play balance follow-ups and then polish existing bosses one at a time. Finish the remaining Free Play and Armory before starting final Campaign work.
+- Resolve the outstanding class balance findings, then polish Bell Triplets and the remaining original encounters individually. Finish Free Play and the Armory before Campaign.
 - Earlier gallery reviews remain historical comparison evidence under reviews/home-gallery-2026-10-29. The current user instruction authorizes continued expansion and polish. Preserve older exact-source services, Windows packages and art/source history. Matching human/rendered/device/multiplayer balance and coordinated release acceptance remain open; do not infer production deployment or main-merge permission.
 - Review the Mold Alchemist boss’s Crazed distillation columns, route warnings, coolant condensation and final reflux in the next matching frozen preview. The shared General mobility branch is implemented and awaits human/device/balance review.
 - Review shared phase-attack continuity in the next matching frozen preview; software checks are separate from rendered/human/device/final balance acceptance.

@@ -49,7 +49,11 @@ export function bardLamentLabel(player: PlayerView, now: number) {
 export function bardMisdirectionLabel(player: PlayerView, now: number) {
   const ruse=player.kit.misdirecting;
   if(ruse?.phase==='walk')return t('ui.bard.entranceWalk');
-  if(ruse?.phase==='waiting')return t('ui.bard.entranceWait');
+  if (ruse?.phase === 'waiting' && ruse.feintAvailable) {
+    return t((player.kit.cadence ?? 0) < misdirectionRules.feintCost ? 'ui.bard.entranceFeintCadence' : 'ui.bard.entranceAimFeint');
+  }
+  if (ruse?.phase === 'waiting') return t('ui.bard.entranceWait');
+  if(ruse?.phase==='feint')return t('ui.bard.entranceFeintHeld');
   if(ruse?.phase==='distracting')return t(ruse.alternative?'ui.bard.entranceTurn':'ui.bard.entranceTaken');
   if(ruse?.phase==='second')return t(ruse.ready?'ui.bard.entranceRepeat':'ui.bard.entranceFresh');
   if((ruse?.until??0)>now)return t('skill.'+misdirectionIds.entry+'.name');

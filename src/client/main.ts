@@ -785,9 +785,15 @@ function update(view: View) {
     const rangerBlocked=(key==='q'&&machineryActions.qBlocked)||!!machineryActions.extras.find(a=>a.key===key)?.blocked||rangerCommitBlocked(p,key,view.combatTick)||alchemyCommitBlocked(p,key,view.combatTick)||tankCommitBlocked(p,key)||(key==='q'&&!machineryActions.command&&p.skills.includes('engineer-traps-1')&&view.classCues.filter(c=>c.kind==='engineer-charge'&&c.owner===p.id&&c.state!=='spent'&&view.combatTick<c.until).length>=data.rules.engineerPathways.chargeCapacity);
     e.className = at <= view.combatTick && !(key==='sprint'&&p.sprintExhausted) && !rangerBlocked ? 'ability ready' : 'ability';
     e.title = name || label;
-    if((engineerQ&&key==='q')||key==='technique1'||key==='technique2'||key==='technique3')e.lang='en';else e.removeAttribute('lang');
+    const misdirection = key === 'technique3' ? p.kit.misdirecting : undefined;
+    const localizedFeint = misdirection?.phase === 'feint' || (misdirection?.phase === 'waiting' && misdirection.feintAvailable);
+    if (localizedFeint) e.lang = locale;
+    else if ((engineerQ && key === 'q') || key === 'technique1' || key === 'technique2' || key === 'technique3') e.lang = 'en';
+    else e.removeAttribute('lang');
     const touch = document.querySelector<HTMLElement>('.touch-buttons [data-action="' + key + '"]');
     if (touch && touch.textContent !== label) touch.textContent = label;
+    if (localizedFeint && touch) touch.lang = locale;
+    else touch?.removeAttribute('lang');
     const value =
       bindingLabel(inputOptions.bindings[key][0]) +
       ' · ' +
