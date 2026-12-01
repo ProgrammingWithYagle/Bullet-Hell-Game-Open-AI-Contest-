@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 109 Bard fan feint review
+## Current exact protocol 110 Close Stitch review
+
+Source **3b867aa71eb895681e4a7cdea6f2cef4fc2e5422**, build **2026.11.30-summoner-close-stitch**, protocol **110**, catalog **158**. The local gate and exact-source GitHub workflows passed 3,079 tests and seven checks. Both frozen previews verified 2,239 files and passed seven checks. Testing uses [5464](http://127.0.0.1:5464/) with backend 2840. Public review uses [5465](http://127.0.0.1:5465/) with backend 2841. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46661643818) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46661672509) · [Frozen checks](../reviews/summoner-close-stitch-2026-11-30/frozen-verification.json).
+
+Protocol 109 Bard fan feint is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `95bb0a8bd2265622264c09664a6032d18ae57427be3617ffd030203484dd322c`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-summoner-close-stitch-2026-11-30/retention-result.json).
+
+Close Stitch now reaches 154 units and keeps its issued Focus cost, repair, lost slots and beacon-hit requirement. Continue with the Bell Triplets as the first remaining original boss. Final class balance and user acceptance remain open. [Bonded Companion](../docs/SUMMONER_BONDED_COMPANION.md).
+
+## Historical protocol 109 Bard fan feint review
 
 Source **1367185985663849666dc3ad2db241761f10def3**, build **2026.11.26-bard-fan-feint**, protocol **109**, catalog **158**. The local gate and both exact-source GitHub workflows passed 3,076 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5462](http://127.0.0.1:5462/) with backend 2838. Public review uses [5463](http://127.0.0.1:5463/) with backend 2839. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46549157895) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46549176950) · [Frozen checks](../reviews/bard-fan-feint-2026-11-26/frozen-verification.json).
 

@@ -162,3 +162,5 @@ The whole-Alchemist review covers 192 matched Standard and Long runs, 24 exact r
 Free Play balance is available on both verified previews. Iron Rain shares volley damage and Short Wick reaches 230 units. Continue the focused class balance follow-ups, then return to the existing bosses one at a time. [Free Play balance](FREE_PLAY_BALANCE.md).
 
 False Entrance now has a paid aimed-fan follow-up. Continue the unresolved class balance findings before the individual Bell Triplets pass. [Bard Misdirection](BARD_MISDIRECTION.md).
+
+Close Stitch now reaches 154 units and keeps its issued Focus cost, repair, lost slots and beacon-hit requirement. Continue with the Bell Triplets as the first remaining original boss. Final class balance and user acceptance remain open. [Bonded Companion](SUMMONER_BONDED_COMPANION.md).
