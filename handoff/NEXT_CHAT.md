@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 110 Close Stitch review
+## Current exact protocol 111 Bell Triplets review
+
+Source **ed5d3a0751a154afd951f8b673f81da2a63b2c87**, build **2026.11.30-bell-triplets**, protocol **111**, catalog **158**. The local gate and both exact-source GitHub workflows passed 3,090 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5466](http://127.0.0.1:5466/) with backend 2842. Public review uses [5467](http://127.0.0.1:5467/) with backend 2843. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46739542495) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46739574949) · [Frozen checks](../reviews/bell-triplets-2026-11-30/frozen-verification.json).
+
+Protocol 110 Close Stitch is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `3177f4d581966b1a8163782e5d1cf67b22e86ccc7d624fbf584722e0ef5a6a4b`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-bell-triplets-2026-11-30/retention-result.json).
+
+Bell Triplets is the nineteenth implemented original-boss pass. Continue with the lowest-grade remaining original encounter. Forty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bell Triplets](../docs/BELL_TRIPLETS.md).
+
+## Historical protocol 110 Close Stitch review
 
 Source **3b867aa71eb895681e4a7cdea6f2cef4fc2e5422**, build **2026.11.30-summoner-close-stitch**, protocol **110**, catalog **158**. The local gate and exact-source GitHub workflows passed 3,079 tests and seven checks. Both frozen previews verified 2,239 files and passed seven checks. Testing uses [5464](http://127.0.0.1:5464/) with backend 2840. Public review uses [5465](http://127.0.0.1:5465/) with backend 2841. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46661643818) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46661672509) · [Frozen checks](../reviews/summoner-close-stitch-2026-11-30/frozen-verification.json).
 

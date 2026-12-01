@@ -19,3 +19,9 @@ The controlled terrain census covered 12,784 legal sampled positions across six 
 ## Seeded and transport checks
 
 Two sets each used three arenas, three forms and two party sizes with legal equipment and actual inputs. Cleared encounters were normal 6/6 and 6/6, brutal 6/6 and 3/6, crazed 4/6 and 4/6. A Tank with a legal 12-point starter build cleared Crazed Crown Crypt solo in both seed sets. Six transport openings reached the moving keepers with legal shots and matched the announced geometry. All 26,693 issued Practice ownership fixtures restored. [Seeded results](../reviews/bell-triplets-2026-11-30/seeded.json) · [Holdout results](../reviews/bell-triplets-2026-11-30/holdout.json) · [Native checks](../reviews/bell-triplets-2026-11-30/native.json).
+
+## Verified protocol 111 previews
+
+Source **ed5d3a0751a154afd951f8b673f81da2a63b2c87**, build **2026.11.30-bell-triplets**, protocol **111**, catalog **158**. The local gate and both exact-source GitHub workflows passed 3,090 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5466](http://127.0.0.1:5466/) with backend 2842. Public review uses [5467](http://127.0.0.1:5467/) with backend 2843. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46739542495) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46739574949) · [Frozen checks](../reviews/bell-triplets-2026-11-30/frozen-verification.json).
+
+Protocol 110 Close Stitch is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `3177f4d581966b1a8163782e5d1cf67b22e86ccc7d624fbf584722e0ef5a6a4b`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-bell-triplets-2026-11-30/retention-result.json).

@@ -164,3 +164,5 @@ Free Play balance is available on both verified previews. Iron Rain shares volle
 False Entrance now has a paid aimed-fan follow-up. Continue the unresolved class balance findings before the individual Bell Triplets pass. [Bard Misdirection](BARD_MISDIRECTION.md).
 
 Close Stitch now reaches 154 units and keeps its issued Focus cost, repair, lost slots and beacon-hit requirement. Continue with the Bell Triplets as the first remaining original boss. Final class balance and user acceptance remain open. [Bonded Companion](SUMMONER_BONDED_COMPANION.md).
+
+Bell Triplets is the nineteenth implemented original-boss pass. Continue with the lowest-grade remaining original encounter. Forty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bell Triplets](BELL_TRIPLETS.md).
