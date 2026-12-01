@@ -13,7 +13,7 @@ test("primary toll, responding bell and clapper have distinct bounded metallic s
   assert(!isBellSound("__proto__"));
   assert.equal(
     new Set(Object.values(bellSoundSpecs).map((s) => s.frequency)).size,
-    3,
+    6,
   );
   for (const s of Object.values(bellSoundSpecs)) {
     assert(s.duration > 0 && s.duration <= 1);
@@ -22,7 +22,7 @@ test("primary toll, responding bell and clapper have distinct bounded metallic s
   }
 });
 test("each real bell cue schedules exactly three bounded partials and releases its voice once after all nodes disconnect", () => {
-  for (const id of ["bell-toll", "bell-answer", "bell-clapper"] as const) {
+  for (const id of Object.keys(bellSoundSpecs) as (keyof typeof bellSoundSpecs)[]) {
     const tones: {
         onended: () => void;
         stops: number[];

@@ -1,13 +1,13 @@
 # Development progress
 
-Updated 2026-11-26 for **2026.11.30-summoner-close-stitch**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
+Updated 2026-11-30 for **2026.11.30-bell-triplets**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
 
 66 playable identities: 65 ordinary and 1 secret. Three ordinary bosses in every one of fifty subtiers requires 150 ordinary identities, plus secrets; 85 additional ordinary bosses remain.
 
 | Area | Implemented | Work remaining | Review status |
 | --- | --- | --- | --- |
 | New ordinary bosses | 65 / 150 | 85 new identities | 0 unintegrated art-only concepts; Early Watch and Small Wakes integrations are implemented |
-| Existing-boss phase / mobility / Brutal quality passes | 18 / 60 | 42 | Eighteen original encounter quality passes are implemented; 42 remain. Lamplighter has reachable bankable shadows, distinct watches, complete later warnings, swept refuge-union exposure and fifteen-language lore/help. Source grade/health/deadline remain. Whole-boss human acceptance remains0; rendered/device/language and final balance review stay open. |
+| Existing-boss phase / mobility / Brutal quality passes | 19 / 60 | 41 | Nineteen original encounter quality passes are implemented. Bell Triplets adds three separate moving keepers, reachable marked beam gaps, independent interruptions and staggered Brutal and Crazed replies. Forty-one original encounters remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. |
 | Ability-changing class-upgrade revamps | 12 / 12 | 0 | Three ability-changing upgrades per class (36 total) execute under shared authority. Alchemist adds Split Pour, Settled Batch and Second Extraction with finite stock, real landings and useful-effect refunds. Fifteen-language help is drafted. Rendered/device/native-language/listening/human/final balance review remains open. |
 | Classes with at least three developed specialization routes | 12 / 12 | 0 | All twelve classes have at least three implemented specialization routes. The balance passes adjusted Iron Rain and Short Wick. False Entrance can divert an eligible aimed fan after a paid follow-up. Human acceptance remains open. |
 | Optional large branching skill-tree view | 1 / 1 | 0 | All twelve issued54-node General maps remain. General now uses a field-manual workbook with a shared-technique subtab, reading view and35%–200%zoom. Engineer has a separate dynamic three-route specialization tree, closer route views and20%–200%zoom. Rendered/human/device/native-language review remains open. |
@@ -133,6 +133,6 @@ Updated 2026-11-26 for **2026.11.30-summoner-close-stitch**. These counts track 
 
 ## Count definitions
 
-Boss quality counts a completed implementation of the requested phase/mobility/Brutal pass, followed by separate human review. The other 42 existing encounters await assessment or redesign; they are already playable. Class revamps count the newly requested ability-changing upgrade pass, separate from the current 12 class kits and 648 skills. Map layout counts the five requested secondary-map topology revisions; their implementation is complete, while detailed new-layout human acceptance remains pending.
+Boss quality counts a completed implementation of the requested phase/mobility/Brutal pass, followed by separate human review. The other 41 existing encounters await assessment or redesign; they are already playable. Class revamps count the newly requested ability-changing upgrade pass, separate from the current 12 class kits and 648 skills. Map layout counts the five requested secondary-map topology revisions; their implementation is complete, while detailed new-layout human acceptance remains pending.
 
 Ashen Usher, Brass Toad, Ragpicker's Kite, Candle Snail, Cobble Crab and Mourning Kettle have shared-authority encounters, complete selected motion, original themes and fifteen-locale help. Their original art-only issue records remain unchanged. The structured ledger, derived counts, in-game journal summary and this page update together. Progress does not equal final balance, rendered, device, language or release acceptance.

@@ -1360,12 +1360,21 @@ export class Game {
       this.victory();
       return;
     }
-    if(!this.skirmish){
-    this.bossPrevious = { x: this.boss.x, y: this.boss.y };
-    this.stepBoss();
-    this.variantPressure.step({now:this.combatTick,bossId:this.boss.id,variant:this.boss.variant,phase:this.boss.phase,bounds:this.arena.bounds,targets:this.aimTargets(),damageScale:this.bossDamageScale(),blocked:this.bossCastBlocked(),paused:this.boss.id==='lamplighter'||this.boss.id==='stationmaster'||this.boss.id==='sluice-keeper'||this.boss.id==='ash-baker'||this.boss.id==='stitchwright'||this.boss.id==='bellringer'||this.boss.id==='alchemist'||this.combatTick<this.boss.staggerUntil||(this.boss.id==='lantern-warden'&&!this.wardenPatrol.canCastAuxiliary),id:()=>this.id(),damage:(id,amount)=>this.hurtTarget(id,amount)});
-    this.brutalVolley.release(this.combatTick,(point,angle,speed,damage,radius)=>
-      this.emitShot('hostile',point.x,point.y,angle,speed,damage,radius));
+    if (!this.skirmish) {
+      this.bossPrevious = { x: this.boss.x, y: this.boss.y };
+      this.stepBoss();
+      const boss = this.boss;
+      this.variantPressure.step({
+        now:this.combatTick, bossId:boss.id, variant:boss.variant, phase:boss.phase,
+        bounds:this.arena.bounds, targets:this.aimTargets(), damageScale:this.bossDamageScale(),
+        blocked:this.bossCastBlocked() || this.director.raids.tripletRelayPending(this.combatTick),
+        paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' ||
+          this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
+        id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
+      });
+      this.brutalVolley.release(this.combatTick,(point,angle,speed,damage,radius)=>
+        this.emitShot('hostile',point.x,point.y,angle,speed,damage,radius));
     } else this.skirmish.step({now:this.combatTick,bounds:this.arena.bounds,obstacles:this.obstacles,lava:this.arena.lavaPits,targets:this.aimTargets(),actors:this.minions.actors,healthScale:this.difficulty.health,damageScale:this.difficulty.damage,speedScale:this.difficulty.speed,spawn:definition=>this.spawnMinion(definition)});
     const misdirection = this.bard.misdirection;
     const falseEntrance = misdirection.live ? this.bardContext() : undefined;
@@ -2182,7 +2191,8 @@ export class Game {
   }
   private emitBossShot(x:number,y:number,angle:number,speed:number,damage:number,radius=5) {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
-    if(shot && this.boss.variant!=='normal')
+    // The Triplets' separately warned keeper replies supply their advanced-form repeats.
+    if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -3409,6 +3419,7 @@ export class Game {
       } else if (now >= a.until) this.accord = null;
     }
     if (now < this.boss.staggerUntil) {
+      if (this.boss.id==='bell-triplets') this.director.raids.cancelTripletCast();
       if(this.director.smallWakes.handles(this.boss.id)){this.director.smallWakes.reset(this.boss.id);this.brutalVolley.clear();}
       if(this.boss.id==='courier'){this.director.courier.reset();this.brutalVolley.clear();}
       if(this.boss.id==='ratcatcher'){this.director.ratcatcher.clearCast();this.brutalVolley.clear();}
@@ -3459,6 +3470,7 @@ export class Game {
         (this.boss.id!=='ratcatcher' || (!this.director.ratcatcher.busy && (index!==0 || (now>=this.director.ratcatcher.nextSignatureAt && !this.warnings.length)))) &&
         (this.boss.id!=='courier' || (!this.director.courier.busy && (index!==0 || now>=this.director.courier.nextRouteAt))) &&
         (this.boss.id !== 'constable' || now >= this.boss.castEndsAt) &&
+        (this.boss.id !== 'bell-triplets' || index !== 0 || !this.variantPressure.hasPendingRelease(now)) &&
         (this.boss.id !== 'lantern-warden' ||
           this.wardenPatrol.canCastAuxiliary)
       ) {
@@ -3567,14 +3579,15 @@ export class Game {
             ? this.bard.misdirection.feintFan(target, this.bardContext()) : undefined;
           if (attack.kind === 'fan') this.sawGenericFan = true;
           const destination = feint ?? target;
+          const origin = attack.kind==='pulse' ? this.director.raids.pulseKeeper() ?? this.boss : this.boss;
           const origins = attack.kind === 'lanes' || attack.kind === 'cross' ? [-130, 130] : [0];
           for (const offset of origins)
             this.warnings.push({
               id: this.id(),
               kind: attack.kind === 'ring' || attack.kind === 'pulse' ? 'ring' : 'fan',
-              x: this.boss.x + offset,
-              y: this.boss.y,
-              aim: Math.atan2(destination.y - this.boss.y, destination.x - (this.boss.x + offset)),
+              x: origin.x + offset,
+              y: origin.y,
+              aim: Math.atan2(destination.y - origin.y, destination.x - (origin.x + offset)),
               count: attack.kind === 'cross' ? Math.ceil(count / 2) : count,
               arc:
                 ((attack.kind === 'ring' || attack.kind === 'pulse'

@@ -3,6 +3,7 @@ const oldRainDescription = 'One additional weapon projectile; weapon damage -30%
 const oldWickKeys = new Set(['skill.alchemist-short-wick-1.description','pathway.alchemist-short-wick-1.summary']);
 
 type Catalog = {
+  bosses: readonly {id:string}[];
   mutations: readonly {id:string; description:string; modifiers:object}[];
   specializationSkills: readonly {id:string; description:string}[];
 };
@@ -18,7 +19,38 @@ const oldBardCopy: Readonly<Record<string,string>> = {
 };
 const newBardKeys = new Set(["ui.bard.entranceAimFeint","ui.bard.entranceFeintHeld","ui.bard.entranceFeintCadence"]);
 
-export function catalogBeforeCloseStitch<T extends Catalog>(catalog: T) {
+const issuedTriplets = {
+  "signature": {
+    "id": "bell-triplets",
+    "behavior": "Three keepers take turns casting; striking the highlighted keeper interrupts one crossing beam.",
+    "counterplay": "Track the single highlighted caster; a fixed safe gap remains even without an interrupt.",
+    "parameters": {
+      "keepers": 3,
+      "activeCasters": 1,
+      "interruptHealthHP": 95,
+      "beamDelaySeconds": 0.65,
+      "safeGapPx": 185,
+      "warningSeconds": 1.5,
+      "cycleSeconds": 11
+    }
+  },
+  "mechanics": {
+    "keepers": 3,
+    "activeCasters": 1,
+    "interruptHealthHP": 95,
+    "beamDelaySeconds": 0.65,
+    "safeGapPx": 185,
+    "warningSeconds": 1.5,
+    "cycleSeconds": 11
+  }
+};
+
+export function catalogBeforeBellTriplets<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='bell-triplets'?{...boss,...issuedTriplets}:boss)};
+}
+
+export function catalogBeforeCloseStitch<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeBellTriplets(current);
   return {
     ...catalog,
     specializationSkills: catalog.specializationSkills.map(card => card.id === 'summoner-bond-close-stitch-1'

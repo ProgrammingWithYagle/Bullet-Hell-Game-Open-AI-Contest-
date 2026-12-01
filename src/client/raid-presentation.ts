@@ -1,6 +1,13 @@
 import Phaser from 'phaser';
-import type { RaidCue } from '../shared/raid-director.ts';
+import type { RaidCue, TripletGap } from '../shared/raid-director.ts';
 import { encounterArt } from './encounter-presentation.ts';
+
+export function keeperFrame(signal: TripletGap | undefined, now: number, reduced: boolean) {
+  if (reduced || !signal) return 0;
+  if (now>=signal.at) return now<signal.at+7 ? 4 : now<signal.until-7 ? 5 : 6;
+  const remaining=signal.at-now;
+  return remaining>27 ? 1 : remaining>10 ? 2 : 3;
+}
 
 /** Geometry and timing are authoritative. These sprites never add collision. */
 export class RaidPresentation {
@@ -15,6 +22,7 @@ export class RaidPresentation {
     reduced: boolean,
     hitboxes: boolean,
     variantTint=0xffffff,
+    highContrast=false,
   ) {
     const alive = new Set<number>(),
       labelled = new Set<number>();
@@ -41,13 +49,14 @@ export class RaidPresentation {
         .setOrigin(0.5, originY)
         .setDisplaySize(w, height)
         .setDepth(5 + y / 1000);
+      return im;
     };
     const circle = (x: number, y: number, r: number, color: number, fill = 0.02) => {
       h.lineStyle(3, color, 0.95).strokeCircle(x, y, r);
       h.fillStyle(color, fill).fillCircle(x, y, r);
     };
     for (const c of cues) {
-      if (now >= c.until) continue;
+      if (now >= c.until || ((c.kind==='raid-lane' || c.kind==='raid-gap') && now<(c.warnAt??0))) continue;
       const active = now >= c.at,
         color = active ? 0xf0a07d : 0xe4d29c;
       if (c.kind === 'raid-prop') {
@@ -60,17 +69,22 @@ export class RaidPresentation {
               : undefined;
         if (part) {
           const clip = encounterArt.find((e) => e.bossId === part)!;
-          const frame = reduced ? 0 : c.active && c.role === 'keeper' ? 3 : Math.floor(now / 5) % 2;
-          image(
+          const signal=c.role==='keeper' ? cues.find((cue):cue is TripletGap=>cue.kind==='raid-gap' &&
+            cue.caster===c.id && !cue.disabled && cue.warnAt<=now && now<cue.until) : undefined;
+          const frame=c.role==='keeper' ? keeperFrame(signal,now,reduced) : reduced ? 0 : Math.floor(now/5)%2;
+          const moving=c.role==='keeper' && Math.hypot(c.x-c.oldX,c.y-c.oldY)>.35;
+          const bob=moving && !reduced ? 1.8*Math.sin(now/2.8) : 0;
+          const actor=image(
             c.id,
             part + '-action',
             c.x,
-            c.y,
+            c.y+bob,
             clip.displayCell,
             clip.displayCell,
             frame,
             clip.origin[1],
           );
+          if (actor && moving && Math.abs(c.x-c.oldX)>.12) actor.setFlipX(c.x<c.oldX);
         } else {
           const index = ({ pylon: 0, rib: 1, core: 4, wall: 3 } as const)[
             c.role as 'pylon' | 'rib' | 'core' | 'wall'
@@ -85,13 +99,15 @@ export class RaidPresentation {
               : 0xc0dfc1;
         if (c.role === 'rib' || c.role === 'keeper' || hitboxes)
           circle(c.x, c.y, c.radius + 4, tint, 0.035);
-        f.fillStyle(0x0e231d, 1).fillRect(c.x - 25, c.y + c.radius + 10, 50, 5);
-        f.fillStyle(tint, 1).fillRect(
-          c.x - 25,
-          c.y + c.radius + 10,
-          (50 * c.health) / c.maxHealth,
-          5,
-        );
+        if (c.role !== 'keeper') {
+          f.fillStyle(0x0e231d, 1).fillRect(c.x - 25, c.y + c.radius + 10, 50, 5);
+          f.fillStyle(tint, 1).fillRect(
+            c.x - 25,
+            c.y + c.radius + 10,
+            (50 * c.health) / c.maxHealth,
+            5,
+          );
+        }
         if (c.role === 'keeper' && c.active) {
           h.lineStyle(4, 0xf1dba3, 0.95)
             .beginPath()
@@ -125,6 +141,24 @@ export class RaidPresentation {
               .lineBetween(x + 20 * sign, y, x + 8 * sign, y - 10)
               .lineBetween(x + 20 * sign, y, x + 8 * sign, y + 10);
           }
+        }
+      } else if (c.kind === 'raid-gap') {
+        const mark=highContrast?0xffffff:c.disabled?0xb5ddc0:0x98e1d9;
+        const across=c.axis==='east-west';
+        const limits=[-1,1].map(side=>({
+          x:c.x+(across?side*c.radius:0),y:c.y+(across?0:side*c.radius),
+        }));
+        h.lineStyle(active?3:2,mark,c.disabled?.48:.91);
+        for (const edge of limits) {
+          const x=across?0:11, y=across?11:0;
+          h.lineBetween(edge.x-x,edge.y-y,edge.x+x,edge.y+y);
+        }
+        if (!c.disabled) {
+          h.strokeCircle(c.x,c.y,6);
+          if (c.turn && !active) {
+            h.lineStyle(1.4,mark,.43).lineBetween(c.turn.x,c.turn.y,c.x,c.y).strokeCircle(c.turn.x,c.turn.y,4);
+          }
+          for (let bead=0;bead<=c.answer;bead++) h.fillStyle(mark,.9).fillCircle(c.x+(bead-c.answer/2)*9,c.y-17,2);
         }
       } else if (c.kind === 'raid-pad') {
         const tint = c.disabled ? 0x7aab92 : 0xafdcc3;

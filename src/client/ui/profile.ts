@@ -1,5 +1,6 @@
 import {storyEndingsMarkup} from './story.ts';
 import {glassLore} from '../glass-text.ts';
+import {tripletGuide} from '../bell-triplets-text.ts';
 import type { BossId } from '../../shared/protocol.ts';
 import { data } from '../../shared/game.ts';
 import { assets } from '../assets.ts';
@@ -23,6 +24,8 @@ import { insignia } from './insignia.ts';
 import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
+const bossDescription = (id: string) =>
+  id==='bell-triplets' ? tripletGuide(locale) : t('boss.'+id+'.description');
 const hasBackup = () => {
   try {
     return Boolean(localStorage.getItem(PROFILE_BACKUP_KEY));
@@ -121,7 +124,7 @@ export function mountProfile(host: HTMLElement, back: () => void, changed: (appl
           .filter((b) => s.lore.has(b.id as BossId))
           .map(
             (b) =>
-              `<details class="codex-entry"><summary>${assets.encounters[b.id] ? `<span class="codex-art" style="background-image:url('${assets.encounters[b.id]}')" aria-hidden="true"></span>` : icon('bell')}<span>${e(t('boss.' + b.id + '.name'))}</span></summary><p>${e(t('boss.' + b.id + '.description'))}</p><p lang="en" dir="ltr" class="boss-history">${e(b.lore)}</p>${b.id==='glass-surgeon'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(glassLore(locale))}</p>`:''}${b.id==='ash-baker'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.ash-baker.lore'))}</p>`:''}${b.id==='sluice-keeper'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.sluice-keeper.lore'))}</p>`:''}${b.id==='stationmaster'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.stationmaster.lore'))}</p>`:''}${b.id==='lamplighter'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.lamplighter.lore'))}</p>`:''}</details>`,
+              `<details class="codex-entry"><summary>${assets.encounters[b.id] ? `<span class="codex-art" style="background-image:url('${assets.encounters[b.id]}')" aria-hidden="true"></span>` : icon('bell')}<span>${e(t('boss.' + b.id + '.name'))}</span></summary><p>${e(bossDescription(b.id))}</p><p lang="en" dir="ltr" class="boss-history">${e(b.lore)}</p>${b.id==='glass-surgeon'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(glassLore(locale))}</p>`:''}${b.id==='ash-baker'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.ash-baker.lore'))}</p>`:''}${b.id==='sluice-keeper'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.sluice-keeper.lore'))}</p>`:''}${b.id==='stationmaster'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.stationmaster.lore'))}</p>`:''}${b.id==='lamplighter'&&locale!=='en'?`<p lang="${e(locale)}" dir="auto" class="boss-history">${e(t('boss.lamplighter.lore'))}</p>`:''}</details>`,
           )
           .join('') || `<p>${e(p('empty'))}</p>`
       }</div></section>${profile.legacyCampaigns.length ? `<p class="muted">${e(p('legacy', { count: number(profile.legacyCampaigns.length) }))}</p>` : ''}<section class="profile-files"><p>${e(p('importHelp'))}</p><div class="actions"><button data-export-profile>${icon('map')}${e(t('ui.exportProfile'))}</button><label class="file-button">${e(t('ui.importProfile'))}<input data-import-profile type="file" accept="application/json,.json"></label>${hasBackup() ? `<button data-restore-profile>${e(p('restore'))}</button>` : ''}</div></section><p data-profile-status role="status" aria-live="polite"></p></section>`;

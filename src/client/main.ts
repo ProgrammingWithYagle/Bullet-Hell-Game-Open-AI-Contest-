@@ -1,3 +1,4 @@
+import { tripletHint } from './bell-triplets-text.ts';
 import { summonerActions, summonerCohortLabel, summonerBondLabel, summonerFormationLabel } from './summoner-cohort-actions.ts';
 import { swordsmanActions, swordsmanHudLabel } from './sword-measured-actions.ts';
 import { bardActions, bardHudLabel, bardLamentLabel, bardMisdirectionLabel } from './bard-actions.ts';
@@ -715,8 +716,9 @@ function update(view: View) {
   const noteText =
     view.boss.id === 'constable'
       ? constablePhaseHint(bossPatternPhase(view.boss.id,view.boss.variant,view.boss.phase), view.boss.variant, locale)
+      : view.boss.id==='bell-triplets'?tripletHint(view.boss.phase,view.boss.variant,locale)
       : view.boss.id==='glass-surgeon'?glassPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='stitchwright'?stitchPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='bellringer'?bellPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='alchemist'?moldPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='matron'?matronPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='black-ambulance'?ambulancePhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='gate-widow'?widowPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='chain-marshal'?marshalPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='tollkeeper'?tollkeeperPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='quarantine-clerk'?clerkPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='ratcatcher'?ratcatcherPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='courier'?courierPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='lantern-warden'?wardenPhaseHint(view.boss.phase,view.boss.variant,locale):smallWakesPhaseHint(view.boss.id,view.boss.phase,view.boss.variant,locale);
-  const formHint=view.boss.variant==='crazed'?t('ui.crazedHelp'):'';
+  const formHint=view.boss.variant==='crazed' && view.boss.id!=='bell-triplets'?t('ui.crazedHelp'):'';
   const completeNote=[noteText,formHint].filter(Boolean).join(' ');
   phaseNote.hidden = !completeNote;
   if (phaseNote.textContent !== completeNote) phaseNote.textContent = completeNote;

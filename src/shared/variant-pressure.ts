@@ -49,6 +49,9 @@ export class VariantPressure {
   cues(): VariantPressureCue[] {
     return this.shapes.map((c) => ({ ...c }));
   }
+  hasPendingRelease(now: number) {
+    return this.shapes.some((cue) => now < cue.until);
+  }
   step(c: Context) {
     if (c.variant === "normal") {
       this.clear();

@@ -1432,6 +1432,7 @@ export class CombatScene extends Phaser.Scene {
       this.reduceMotion,
       this.hitboxes,
       partTint,
+      this.highContrast,
     );
     this.districtArt.draw(
       h,

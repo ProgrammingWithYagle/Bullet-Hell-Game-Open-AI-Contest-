@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.11.30-summoner-close-stitch**, protocol 110. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.11.30-bell-triplets**, protocol 111. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-11-30 — The Bell Triplets take turns calling and answering
+
+### Bell Triplets
+
+- Track three moving keepers and read the brackets on the beam passage.
+- Stop the current beam by hitting its highlighted keeper. Every reply has a separate warning.
+- Brutal has up to three keepers in a relay. Crazed adds faster pursuit and weaving between relays.
 
 ## 2026-11-30 — Close Stitch can reach from farther back
 

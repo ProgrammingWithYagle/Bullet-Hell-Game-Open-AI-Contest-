@@ -17081,8 +17081,8 @@
     "artBrief": "Three dead bronze bell keepers sharing one broad shoulder yoke. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "bell-triplets",
-      "behavior": "Three keepers take turns casting; striking the highlighted keeper interrupts one crossing beam.",
-      "counterplay": "Track the single highlighted caster; a fixed safe gap remains even without an interrupt.",
+      "behavior": "Three keepers walk separate routes and share one health pool. The first call favors a horizontal beam. Later the axis can turn, and the final Normal phase gives the same keeper a reply through the same passage. Brutal assigns replies to different keepers and calls a third keeper at the last threshold. Crazed keeps those replies and puts faster pursuit and weaving pressure between sets.",
+      "counterplay": "Follow the brackets to a reachable gap in the two beams. Both halves keep the shown angle and release clock. Hit the highlighted keeper to stop the current beam. Each reply gives a fresh interrupt window. A ring of shots begins at a visible keeper with its own warning. When the terrain offers no clear approach, the keepers keep to rings until they can warn a passage.",
       "parameters": {
         "keepers": 3,
         "activeCasters": 1,
@@ -17090,7 +17090,17 @@
         "beamDelaySeconds": 0.65,
         "safeGapPx": 185,
         "warningSeconds": 1.5,
-        "cycleSeconds": 11
+        "cycleSeconds": 11,
+        "keeperRadiusPx": 30,
+        "firstReleaseSeconds": 2.15,
+        "replyWarningSeconds": 1.1,
+        "replySpacingSeconds": 2.2,
+        "beamLiveSeconds": 1,
+        "beamWidthPx": 24,
+        "seamRadiusPx": 38,
+        "separateAdvancedCasters": true,
+        "pressureBetweenRelays": true,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -17105,7 +17115,17 @@
       "beamDelaySeconds": 0.65,
       "safeGapPx": 185,
       "warningSeconds": 1.5,
-      "cycleSeconds": 11
+      "cycleSeconds": 11,
+      "keeperRadiusPx": 30,
+      "firstReleaseSeconds": 2.15,
+      "replyWarningSeconds": 1.1,
+      "replySpacingSeconds": 2.2,
+      "beamLiveSeconds": 1,
+      "beamWidthPx": 24,
+      "seamRadiusPx": 38,
+      "separateAdvancedCasters": true,
+      "pressureBetweenRelays": true,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {
