@@ -7,6 +7,9 @@ type Catalog = {
   specializationSkills: readonly {id:string; description:string}[];
 };
 
+const oldCloseDescription = "Stay within 108 units of the wounded companion and keep it in sight. Your next damaging beacon hit on the bonded mark restores up to 14 companion health. Excludes Homeward Thread.";
+const closeCopyKeys = new Set(['skill.summoner-bond-close-stitch-1.description','pathway.summoner-bond-close-stitch-1.summary']);
+
 const oldBardCopy: Readonly<Record<string,string>> = {
   "ui.bard.entranceManualHelp": "Draw a pursuer off your path by leaving a brief false entrance behind you.",
   "ui.bard.entranceHelp": "Place the cue and walk away from the call to arm it. A nearby ordinary enemy already chasing you can follow the false path for a short time.",
@@ -15,7 +18,20 @@ const oldBardCopy: Readonly<Record<string,string>> = {
 };
 const newBardKeys = new Set(["ui.bard.entranceAimFeint","ui.bard.entranceFeintHeld","ui.bard.entranceFeintCadence"]);
 
-export function catalogBeforeBardFanFeint<T extends Catalog>(catalog: T) {
+export function catalogBeforeCloseStitch<T extends Catalog>(catalog: T) {
+  return {
+    ...catalog,
+    specializationSkills: catalog.specializationSkills.map(card => card.id === 'summoner-bond-close-stitch-1'
+      ? {...card, description:oldCloseDescription} : card),
+  };
+}
+
+export function messagesBeforeCloseStitch<T>(messages: Record<string,T>) {
+  return Object.fromEntries(Object.entries(messages).map(([key,value]) => [key,closeCopyKeys.has(key) ? oldCloseDescription : value]));
+}
+
+export function catalogBeforeBardFanFeint<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeCloseStitch(current);
   return {
     ...catalog,
     specializationSkills: catalog.specializationSkills.map(card => card.id === 'bard-false-entrance-1'
@@ -24,7 +40,7 @@ export function catalogBeforeBardFanFeint<T extends Catalog>(catalog: T) {
 }
 
 export function messagesBeforeBardFanFeint<T>(messages: Record<string,T>) {
-  return Object.fromEntries(Object.entries(messages).filter(([key]) => !newBardKeys.has(key))
+  return Object.fromEntries(Object.entries(messagesBeforeCloseStitch(messages)).filter(([key]) => !newBardKeys.has(key))
     .map(([key,value]) => [key,oldBardCopy[key] ?? value]));
 }
 

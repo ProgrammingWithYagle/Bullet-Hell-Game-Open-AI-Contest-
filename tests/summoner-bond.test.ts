@@ -157,8 +157,10 @@ test('Close Stitch follows the player’s beacon and uses a shorter clear leash'
   f.mark(actor);
   f.wound(hound);
   const start = hound.health;
-  Object.assign(hound, { x: f.joss.x - 140, y: f.joss.y });
+  Object.assign(hound, { x: f.joss.x - bondRules.closeReach - 1, y: f.joss.y });
   assert.equal(f.status().stage, 'companion');
+  Object.assign(hound, { x: f.joss.x - bondRules.closeReach, y: f.joss.y });
+  assert.equal(f.status().stage, 'ready');
   Object.assign(hound, { x: 553, y: 500 });
   assert.equal(f.status().stage, 'ready');
   f.tick({ technique2: true });

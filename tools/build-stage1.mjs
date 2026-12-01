@@ -1,4 +1,4 @@
-import { applyBardFanFeint, authoredDate as bardFeintAuthoredDate } from '../content/source/bard-fan-feint.mjs';
+import { applyBardFanFeint } from '../content/source/bard-fan-feint.mjs';
 import { applyFreePlayBalance } from '../content/source/free-play-balance.mjs';
 import { applyAlchemistRestorative } from '../content/source/alchemist-restorative.mjs';
 import { applyAlchemistPrepared } from '../content/source/alchemist-prepared.mjs';
@@ -565,5 +565,5 @@ if(!fs.existsSync(path.join(root,'docs/ACCEPTANCE.md')))write('docs/ACCEPTANCE.m
   ['Delivery','Windows + public URL + GitHub release + Wiki + Project + ruleset','Pending'],
 ])+'\n');
 const fingerprint=crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
-json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:bardFeintAuthoredDate});
+json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:'2026-11-30'});
 console.log(JSON.stringify({classes:classes.length,skills:skills.length,weapons:weapons.length,bosses:bosses.length,mutations:mutations.length,arenas:arenas.length,locales:locales.length,revision:fingerprint}));

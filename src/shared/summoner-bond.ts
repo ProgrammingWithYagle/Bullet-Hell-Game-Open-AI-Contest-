@@ -14,10 +14,10 @@ export const bondFitting = (skills: readonly string[]): BondFitting | undefined 
   if (skills.includes(bondIds.homeward)) return 'homeward';
 };
 
-export const bondRules = { focus: 2, lostSlots: 2, duration: 120, recovery: 190, arrival: 42 } as const;
+export const bondRules = { focus: 2, lostSlots: 2, duration: 120, recovery: 190, arrival: 42, closeReach: 154 } as const;
 const fittings = {
   entry: { reach: 190, repair: 20 },
-  close: { reach: 108, repair: 14 },
+  close: { reach: bondRules.closeReach, repair: 14 },
   homeward: { reach: 240, repair: 18 },
 } as const;
 

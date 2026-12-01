@@ -5,7 +5,7 @@ const close = 'summoner-bond-close-stitch-1';
 const homeward = 'summoner-bond-homeward-thread-1';
 const techniques = [
   { id: entry, name: 'Mending Bond', description: 'Give up two permanent retinue slots. Keep a wounded permanent companion within 190 units and in sight. Mark an enemy with your beacon, then press Action 2 to spend two Focus on the bond. The companion’s next damaging hit on that mark restores up to 20 health.' },
-  { id: close, name: 'Close Stitch', description: 'Stay within 108 units of the wounded companion and keep it in sight. Your next damaging beacon hit on the bonded mark restores up to 14 companion health. Excludes Homeward Thread.' },
+  { id: close, name: 'Close Stitch', description: 'Stay within 154 units of the wounded companion and keep it in sight. Your next damaging beacon hit on the bonded mark restores up to 14 companion health. Excludes Homeward Thread.' },
   { id: homeward, name: 'Homeward Thread', description: 'Spend two Focus to call the wounded companion back from within 240 units, even without a mark. It stops attacking and travels around cover. Reaching you restores up to 18 health. Wait for any Cohort Drive order to finish. Excludes Close Stitch.' },
 ];
 

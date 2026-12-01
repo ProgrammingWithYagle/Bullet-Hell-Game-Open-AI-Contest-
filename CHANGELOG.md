@@ -1,6 +1,13 @@
 # Changelog
 
-Development build **2026.11.26-bard-fan-feint**, protocol 109. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.11.30-summoner-close-stitch**, protocol 110. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-11-30 — Close Stitch can reach from farther back
+
+### Bonded Companion
+
+- Keep a wounded permanent companion in view and within 154 units to use Close Stitch.
+- Spend two Focus, then land a damaging beacon hit on the same mark for a repair. Bonded Companion still gives up two permanent retinue places.
 
 ## 2026-11-26 — Bait an aimed fan with False Entrance
 
