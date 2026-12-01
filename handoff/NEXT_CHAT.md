@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 111 Bell Triplets review
+## Current exact protocol 112 Hourglass Widow review
+
+Source **a27e58a79347744822bdea1d7cbd50e5b52e54f2**, build **2026.11.30-hourglass-widow**, protocol **112**, catalog **158**. The local gate and both source workflows passed 3,100 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5468](http://127.0.0.1:5468/) with backend 2844. Public review uses [5469](http://127.0.0.1:5469/) with backend 2845. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46755122132) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46755151028) · [Frozen checks](../reviews/hourglass-widow-2026-11-30/frozen-verification.json).
+
+Protocol 111 Bell Triplets is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `631d86a29e46b48a9135e9465c0bf72ca990b6bc350b1eb47751f48210cfec8d`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-hourglass-widow-2026-11-30/retention-result.json).
+
+Hourglass Widow is the twentieth implemented original-boss pass. Chain Colossus is next in grade order. Forty original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Hourglass Widow](../docs/HOURGLASS_WIDOW.md).
+
+## Historical protocol 111 Bell Triplets review
 
 Source **ed5d3a0751a154afd951f8b673f81da2a63b2c87**, build **2026.11.30-bell-triplets**, protocol **111**, catalog **158**. The local gate and both exact-source GitHub workflows passed 3,090 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5466](http://127.0.0.1:5466/) with backend 2842. Public review uses [5467](http://127.0.0.1:5467/) with backend 2843. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46739542495) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46739574949) · [Frozen checks](../reviews/bell-triplets-2026-11-30/frozen-verification.json).
 
