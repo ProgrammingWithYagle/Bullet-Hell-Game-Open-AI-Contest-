@@ -1372,7 +1372,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2196,7 +2196,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -2631,6 +2631,7 @@ export class Game {
         (this.boss.id === 'hourglass-widow' ? this.director.endless.hourglass.bodyMultiplier(this.combatTick) : 1) *
         (this.boss.id === 'anatomist' ? this.director.services.anatomist.multiplier(this.combatTick) : 1) *
         (this.boss.id === 'plague-gardener' ? this.director.services.gardener.multiplier(this.combatTick) : 1) *
+        (this.boss.id === 'folded-man' ? this.director.endless.folded.multiplier(this.combatTick) : 1) *
         (bypassArmor
           ? 1
           : this.director.district.bodyMultiplier(source, this.boss, this.combatTick) *
@@ -3430,6 +3431,7 @@ export class Game {
     if (now < this.boss.staggerUntil) {
       if (this.boss.id==='bell-triplets') this.director.raids.cancelTripletCast();
       if (this.boss.id==='hourglass-widow') this.director.endless.hourglass.reset();
+      if (this.boss.id==='folded-man') this.director.endless.folded.interrupt(now);
       if (this.boss.id==='chain-colossus') this.director.raids.colossus.reset();
       if (this.boss.id==='anatomist') this.director.services.anatomist.reset(false);
       if (this.boss.id==='plague-gardener') this.director.services.gardener.reset(false);
@@ -3487,6 +3489,7 @@ export class Game {
         (this.boss.id !== 'bell-triplets' || index !== 0 || !this.variantPressure.hasPendingRelease(now)) &&
         (this.boss.id !== 'anatomist' || !this.director.services.anatomist.occupied(now)) &&
         (this.boss.id !== 'plague-gardener' || index === 0 && !this.director.services.gardener.occupied(now)) &&
+        (this.boss.id !== 'folded-man' || index === 0 && !this.director.endless.folded.occupied(now)) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3549,6 +3552,7 @@ export class Game {
           this.director.endless.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.endless.nextSignatureAt;
+          if (this.boss.id === 'folded-man') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.raids.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -3678,6 +3682,14 @@ export class Game {
     if (this.boss.id === 'anatomist' || this.boss.id === 'plague-gardener') {
       const owner = this.boss.id === 'anatomist' ? this.director.services.anatomist : this.director.services.gardener;
       const release = owner.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
+    if (this.boss.id === 'folded-man') {
+      const release = this.director.endless.folded.releaseAt;
       if (release > this.boss.castReleaseAt) {
         this.boss.castAt = now;
         this.boss.castReleaseAt = release;
@@ -3879,7 +3891,10 @@ export class Game {
     this.rangerShots.delete(s.id);
     this.alchemyPrimaryShots.delete(s.id);
     this.shotHits.delete(s.id);
-    if (s.owner === 'hostile') this.hostileShots--;
+    if (s.owner === 'hostile') {
+      this.hostileShots--;
+      if (this.boss.id === 'folded-man') this.director.endless.folded.forgetShot(s.id);
+    }
     this.removals.push(s.id);
     this.freeShots.push(s);
   }
@@ -3950,8 +3965,7 @@ export class Game {
       old.y = s.y;
       next.x = s.x + s.vx * DT;
       next.y = s.y + s.vy * DT;
-      if (this.director.endless.reflectShot(s, old, next, this.combatTick))
-        this.spawns.push({ ...s, x: next.x, y: next.y });
+      const fold = this.boss.id === 'folded-man' ? this.director.endless.folded.limitShot(s, old, next) : undefined;
       const effect = this.shotEffects.get(s.id);
       if (effect) {
         const distance = Math.hypot(next.x - old.x, next.y - old.y);
@@ -4088,14 +4102,20 @@ export class Game {
         friendlyHit ||
         safeHit ||
         effect?.rangeRemaining === 0 ||
+        fold?.end ||
         wall < 1 ||
         this.combatTick >= s.expires ||
         next.x < 0 ||
         next.x > 1600 ||
         next.y < 0 ||
         next.y > 1000
-      )
+      ) {
         this.removeShot(s);
+      } else if (fold?.velocity) {
+        s.vx = fold.velocity.x;
+        s.vy = fold.velocity.y;
+        this.spawns.push({ ...s });
+      }
     }
   }
   private revive(p: Player, source?: Player) {

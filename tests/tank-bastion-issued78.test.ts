@@ -44,7 +44,7 @@ const issued = JSON.parse(bytes);
 const sha = (value: string) => createHash('sha256').update(value).digest('hex');
 
 test('exact issued 78 restores all 156 local ownership cases without changing the original', () => {
-  assert.equal(PROTOCOL, 115);
+  assert.equal(PROTOCOL, 116);
   assert.equal(issued.protocol, 78);
   assert.equal(issued.contentRevision, binding.sourceRevision);
   assert.equal(issued.sourceCommit, binding.sourceCommit);

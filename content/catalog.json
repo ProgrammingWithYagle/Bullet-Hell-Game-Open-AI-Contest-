@@ -38049,15 +38049,20 @@
       "artBrief": "An angular corpse folded into one large paper-coat silhouette with a black seam. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "folded-man",
-        "behavior": "Fold a visible line across the floor; bullets cross the line at a mirrored angle after a long warning.",
-        "counterplay": "Use the permanently unreflected side; predicted paths show both entry and exit directions.",
+        "behavior": "The Folded Man walks to a new position and draws the real incoming and reflected paths of its volley. Later phases move the seam to a different angle and send linked volleys. Brutal extends the sequence. Crazed includes a return volley from the opening phase. Tight floors can use a clipped straight volley with a marked sidestep.",
+        "counterplay": "Leave the solid and dashed lanes. Stand in the refuge behind the seam as the shots pass to earn a brief team damage opening at the end of the sequence. Each shot can rebound once, and cover or a blocker can stop it early.",
         "parameters": {
-          "foldLines": 1,
-          "foldLengthPx": 520,
-          "warningSeconds": 1.6,
-          "activeSeconds": 3,
+          "warningSeconds": 1.7,
+          "followupWarningSeconds": 1.4,
           "maximumReflectionsPerBullet": 1,
-          "cycleSeconds": 10
+          "standingRefugeRadiusPx": 27,
+          "refugeHoldSeconds": 0.4,
+          "openingSeconds": 2.7,
+          "openingDamageMultiplier": 1.35,
+          "advancedOpeningDamageMultiplier": 1.53,
+          "minimumCycleSeconds": 6.8,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -38069,12 +38074,17 @@
         "crown-crypt"
       ],
       "mechanics": {
-        "foldLines": 1,
-        "foldLengthPx": 520,
-        "warningSeconds": 1.6,
-        "activeSeconds": 3,
+        "warningSeconds": 1.7,
+        "followupWarningSeconds": 1.4,
         "maximumReflectionsPerBullet": 1,
-        "cycleSeconds": 10
+        "standingRefugeRadiusPx": 27,
+        "refugeHoldSeconds": 0.4,
+        "openingSeconds": 2.7,
+        "openingDamageMultiplier": 1.35,
+        "advancedOpeningDamageMultiplier": 1.53,
+        "minimumCycleSeconds": 6.8,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

@@ -143,7 +143,36 @@ const issuedGardener = {
   }
 };
 
-export function catalogBeforeGardener<T extends Catalog>(catalog: T) {
+const issuedFolded = {
+  "signature": {
+    "id": "folded-man",
+    "behavior": "Fold a visible line across the floor; bullets cross the line at a mirrored angle after a long warning.",
+    "counterplay": "Use the permanently unreflected side; predicted paths show both entry and exit directions.",
+    "parameters": {
+      "foldLines": 1,
+      "foldLengthPx": 520,
+      "warningSeconds": 1.6,
+      "activeSeconds": 3,
+      "maximumReflectionsPerBullet": 1,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "foldLines": 1,
+    "foldLengthPx": 520,
+    "warningSeconds": 1.6,
+    "activeSeconds": 3,
+    "maximumReflectionsPerBullet": 1,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeFolded<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='folded-man'?{...boss,...issuedFolded}:boss)};
+}
+
+export function catalogBeforeGardener<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeFolded(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='plague-gardener'?{...boss,...issuedGardener}:boss)};
 }
 

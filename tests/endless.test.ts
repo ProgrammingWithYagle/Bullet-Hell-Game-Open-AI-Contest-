@@ -18,7 +18,7 @@ import { Random } from '../src/shared/random.ts';
 import type { SignatureContext } from '../src/shared/boss-director.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { finishBossDefeat } from './helpers/boss-defeat.ts';
-import { idleInput, PROTOCOL, type BossId, type Shot } from '../src/shared/protocol.ts';
+import { idleInput, PROTOCOL, type BossId } from '../src/shared/protocol.ts';
 import { Prediction } from '../src/client/prediction.ts';
 import { viewOf, personalView } from '../src/shared/view.ts';
 import { recordPracticeCampaign, practiceRecords } from '../src/client/progress.ts';
@@ -147,40 +147,15 @@ test('Astronomer has two damaging orbits and one harmless hollow safe orbit arou
   assert(f.hurt.length > 0);
   assert.notEqual(danger.x, danger.oldX);
 });
-test('Fold reflects one actual hostile shot at the visible segment and never reflects it twice', () => {
+test('Folded Man walks and warns its physical bank paths through the existing Endless director', () => {
   const f = fixture('folded-man');
-  f.cast();
-  const line = of(f, 'endless-line').find((l) => l.style === 'fold')!;
-  const shot: Shot = {
-    id: 800,
-    owner: 'hostile',
-    x: line.x1 - 50,
-    y: (line.y1 + line.y2) / 2,
-    vx: 3000,
-    vy: 0,
-    radius: 5,
-    damage: 12,
-    expires: 999,
-    pierce: 0,
-  };
-  const old = { x: shot.x, y: shot.y },
-    next = { x: line.x1 + 50, y: shot.y };
-  assert.equal(f.d.reflectShot(shot, old, { ...next }, line.at - 1), false);
-  assert(f.d.reflectShot(shot, old, next, line.at));
-  assert.equal(next.x, line.x1);
-  assert.equal(shot.vx, -3000);
-  assert.equal(f.d.reflectShot(shot, next, old, line.at + 1), false);
-  assert(of(f, 'endless-line').some((l) => l.style === 'exit'));
-  const miss = { ...shot, id: 801, vx: 3000 };
-  assert.equal(
-    f.d.reflectShot(
-      miss,
-      { x: line.x1 - 20, y: line.y2 + 1 },
-      { x: line.x1 + 20, y: line.y2 + 1 },
-      line.at,
-    ),
-    false,
-  );
+  assert(f.cast());
+  f.step(55);
+  const fan = of(f, 'endless-folded').find(cue => cue.style === 'fan');
+  assert(fan && fan.paths.length >= 3);
+  assert(fan.paths.some(path => path.bank) && fan.seam);
+  assert(fan.bornAt > 0 && fan.until > fan.at);
+  assert.deepEqual(fan.origin, f.c.boss);
 });
 test('Red Comet visits three ordered warned waypoints at bounded speed and leaves oldest trails harmless first', () => {
   const f = fixture('red-comet');
@@ -390,42 +365,25 @@ test('new local history validation rejects duplicate cooldown identities, foreig
   bad.endlessHistory.routeBag = ['uncounted'];
   assert.throws(() => Game.restoreOffline(bad));
 });
-test('fold direction changes replicate the same projectile identity instead of creating a duplicate', () => {
-  const g = new Game({ mode: 'endless', maxPlayers: 1, openingBossId: 'folded-man' }),
-    p = g.addPlayer('solo', 'Fold', 'soldier');
-  g.start();
+test('Fold changes one owned projectile velocity in place after a fully warned bank', () => {
+  const g = new Game({ mode: 'endless', maxPlayers: 1, openingBossId: 'folded-man',
+    arenaSelection: 'fixed', openingArenaId: 'gatehouse', seed: 593 }), p = g.addPlayer('solo', 'Fold', 'soldier');
+  assert(g.start());
   p.invulnerableUntil = 1e9;
-  advance(g, 111);
-  g.boss.staggerUntil = 1e9;
-  const fold = g.director.endless
-    .cues()
-    .find(
-      (c): c is Extract<EndlessCue, { kind: 'endless-line' }> =>
-        c.kind === 'endless-line' && c.style === 'fold',
-    )!;
-  assert(fold);
-  const s: Shot = {
-    id: 900001,
-    owner: 'hostile',
-    x: fold.x1 - 10,
-    y: (fold.y1 + fold.y2) / 2,
-    vx: 600,
-    vy: 0,
-    radius: 5,
-    damage: 12,
-    pierce: 0,
-    expires: 10000,
-  };
-  g.shots.set(s.id, s);
-  g.drainEvents();
-  g.step();
-  assert(g.shots.get(s.id));
-  assert.equal(g.shots.get(s.id)!.vx, -600);
-  assert(
-    g
-      .drainEvents()
-      .some((e) => e.type === 'shots' && e.shots.some((x) => x.id === s.id && x.vx === -600)),
-  );
+  const births = new Map<number, { vx: number; vy: number }>();
+  let changed = false;
+  for (let tick = 0; tick < 300 && !changed; tick++) {
+    g.step();
+    for (const event of g.drainEvents()) if (event.type === 'shots') for (const shot of event.shots) {
+      if (shot.owner !== 'hostile') continue;
+      const prior = births.get(shot.id);
+      if (prior && Math.hypot(shot.vx - prior.vx, shot.vy - prior.vy) > 5) {
+        assert(Math.abs(Math.hypot(prior.vx,prior.vy)-Math.hypot(shot.vx,shot.vy)) < .001);
+        changed = true;
+      } else births.set(shot.id, shot);
+    }
+  }
+  assert(changed);
 });
 test('moving-block authority and prediction share analytical positions and clear a newly occupied rectangle', () => {
   const g = new Game({ mode: 'endless', maxPlayers: 1, openingBossId: 'walking-district' }),

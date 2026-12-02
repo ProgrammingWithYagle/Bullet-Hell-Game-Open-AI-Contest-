@@ -1,4 +1,5 @@
-import { DT, HZ, type Vec, type Shot } from './protocol.ts';
+import { FoldedMan, type FoldedCue } from './folded-man.ts';
+import { DT, HZ, type Vec } from './protocol.ts';
 import { clamp, distance, moveBody, segmentCircle, segmentRect, type Rect } from './geometry.ts';
 import { serviceBeamContact, serviceRingContact, type ServiceAttack } from './service-director.ts';
 import { sectorIntersectsCircle, wrappedAngle } from './warden-signature.ts';
@@ -19,7 +20,7 @@ export const finalBossIds = [...exclusiveBossIds, 'uncounted'] as const;
 type Life = { id: number; at: number; until: number };
 type Line = Life & {
   kind: 'endless-line';
-  style: 'replay' | 'fold' | 'entry' | 'exit' | 'trail' | 'beat' | 'echo';
+  style: 'replay' | 'trail' | 'beat' | 'echo';
   x1: number;
   y1: number;
   x2: number;
@@ -89,7 +90,7 @@ export type EndlessProp = Life &
     settles: number;
     index: number;
   };
-export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp | HourglassCue;
+export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp | HourglassCue | FoldedCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
 export function blockPosition(p: EndlessProp, now: number) {
   const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
@@ -150,7 +151,7 @@ export class EndlessDirector {
   private shapes: EndlessCue[] = [];
   private castIndex = 0;
   private contacts = new Map<string, number>();
-  private reflected = new Set<number>();
+  readonly folded = new FoldedMan();
   private openingUntil = 0;
   nextSignatureAt = 0;
   handles(kind: string) {
@@ -160,7 +161,7 @@ export class EndlessDirector {
     this.hourglass.reset();
     this.shapes = [];
     this.contacts.clear();
-    this.reflected.clear();
+    this.folded.reset(encounter || kind !== this.kind);
     this.openingUntil = 0;
     this.nextSignatureAt = 0;
     if (encounter || kind !== this.kind) this.castIndex = 0;
@@ -168,6 +169,7 @@ export class EndlessDirector {
   }
   cues() {
     if (this.kind === 'hourglass-widow') return [...this.shapes,...this.hourglass.cues(this.now)];
+    if (this.kind === 'folded-man') return this.folded.cues();
     return this.shapes;
   }
   prepare(c: SignatureContext) {
@@ -208,24 +210,6 @@ export class EndlessDirector {
       this.shapes.some((c) => c.kind === 'endless-prop' && c.role === 'block' && now < c.settles)
       ? 0.6
       : 1;
-  }
-  reflectShot(s: Shot, a: Vec, b: Vec, now: number) {
-    if (this.kind !== 'folded-man' || s.owner !== 'hostile' || this.reflected.has(s.id))
-      return false;
-    for (const l of this.shapes) {
-      if (l.kind !== 'endless-line' || l.style !== 'fold' || now < l.at || now >= l.until) continue;
-      if ((a.x - l.x1) * (b.x - l.x1) > 0 || Math.abs(b.x - a.x) < 1e-9) continue;
-      const t = (l.x1 - a.x) / (b.x - a.x),
-        y = a.y + (b.y - a.y) * t;
-      if (t < 0 || t > 1 || y < Math.min(l.y1, l.y2) || y > Math.max(l.y1, l.y2)) continue;
-      // End this tick exactly at the fold, then travel away on the next tick.
-      b.x = l.x1;
-      b.y = y;
-      s.vx = -s.vx;
-      this.reflected.add(s.id);
-      return true;
-    }
-    return false;
   }
   private safe(c: SignatureContext, p: Vec, r = 45) {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -316,6 +300,11 @@ export class EndlessDirector {
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     const id = String(c.bossId);
     if (!this.handles(id)) return false;
+    if (id === 'folded-man') {
+      this.folded.cast(c, target);
+      this.nextSignatureAt = this.folded.nextSignatureAt;
+      return true;
+    }
     if (id==='hourglass-widow') {
       this.now=c.tick;
       this.nextSignatureAt=this.hourglass.cast(c,target,this.castIndex++);
@@ -331,9 +320,7 @@ export class EndlessDirector {
           ? 1.8
           : id === 'red-comet'
             ? 1.3
-            : id === 'folded-man'
-              ? 1.6
-              : 1.5,
+            : 1.5,
       at = now + ticks(warning),
       aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
     let cycle =
@@ -369,29 +356,6 @@ export class EndlessDirector {
           at,
           until: at + ticks(8),
         });
-      }
-    } else if (id === 'folded-man') {
-      const x = b.x + b.width * 0.56,
-        y = clamp(target.y, b.y + 280, b.y + b.height - 280);
-      this.line(c, 'fold', { x, y: y - 260 }, { x, y: y + 260 }, 5, 0, at, at + ticks(3));
-      const origin = this.safe(c, { x: x - 270, y });
-      const fan = this.state(c, 'fan', origin, at, at + 1);
-      fan.angle = 0;
-      fan.index = 2;
-      fan.damage = 12;
-      for (const a of [-0.35, 0, 0.35]) {
-        const cross = { x, y: y + Math.tan(a) * 270 };
-        this.line(c, 'entry', origin, cross, 2, 0, at, at + ticks(3));
-        this.line(
-          c,
-          'exit',
-          cross,
-          { x: x - 250, y: cross.y + Math.tan(a) * 250 },
-          2,
-          0,
-          at,
-          at + ticks(3),
-        );
       }
     } else if (id === 'red-comet') {
       let start = { x: c.boss.x, y: c.boss.y },
@@ -653,6 +617,11 @@ export class EndlessDirector {
   step(c: SignatureContext) {
     const now = c.tick;
     this.now = now;
+    if (this.kind === 'folded-man') {
+      this.folded.step(c);
+      this.nextSignatureAt = this.folded.nextSignatureAt;
+      return;
+    }
     if (this.kind==='hourglass-widow') this.hourglass.step(c);
     for (const s of this.shapes) {
       if (now >= s.until) continue;

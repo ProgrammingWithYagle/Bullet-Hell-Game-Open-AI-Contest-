@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-plague-gardener**, protocol 115. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-folded-man**, protocol 116. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — The Folded Man shows the return path
+
+### The Folded Man
+
+- Read the solid approach and dashed rebound before the volley fires.
+- Stand in the marked refuge as the shots pass to open a brief team attack after the sequence.
+- Later phases change the angle, and stronger forms link several warned folds.
 
 ## 2026-12-01 — The Gardener’s roots can be pruned
 

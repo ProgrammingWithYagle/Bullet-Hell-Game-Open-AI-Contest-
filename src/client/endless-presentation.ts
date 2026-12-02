@@ -1,3 +1,4 @@
+import { drawFoldedCue } from './folded-presentation.ts';
 import Phaser from 'phaser';
 import type { EndlessCue } from '../shared/endless-director.ts';
 import { HZ } from '../shared/protocol.ts';
@@ -80,6 +81,7 @@ export class EndlessPresentation {
       if (now >= c.until) continue;
       const active = now >= c.at,
         color = active ? 0xee9e7b : 0xe5d099;
+      if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
       if (c.kind === 'endless-hourglass') {
         if (c.style==='recovery') {
           const mark=highContrast?0xffffff:0xfbe4a0;
@@ -114,8 +116,7 @@ export class EndlessPresentation {
         }
         if (!active) label(c.id,number(Math.ceil((c.at-now)/HZ)),c.x,c.y-46);
       } else if (c.kind === 'endless-line') {
-        const guide = ['replay', 'entry', 'exit', 'fold'].includes(c.style),
-          tint = c.style === 'exit' ? 0xa9ccd0 : color;
+        const tint = color;
         if (c.style === 'replay') {
           const dx = c.x2 - c.x1,
             dy = c.y2 - c.y1,
@@ -129,18 +130,16 @@ export class EndlessPresentation {
           continue;
         }
         h.lineStyle(
-          guide ? 2 : c.width,
+          c.width,
           tint,
-          c.disabled ? 0.12 : guide ? 0.8 : active ? 0.3 : 0.09,
+          c.disabled ? 0.12 : active ? 0.3 : 0.09,
         ).lineBetween(c.x1, c.y1, c.x2, c.y2);
-        if (!guide && !c.disabled) {
+        if (!c.disabled) {
           h.fillStyle(tint, active ? 0.3 : 0.09)
             .fillCircle(c.x1, c.y1, c.width / 2)
             .fillCircle(c.x2, c.y2, c.width / 2);
         }
         h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
-        if (c.style === 'entry' || c.style === 'exit')
-          arrow((c.x1 + c.x2) / 2, (c.y1 + c.y2) / 2, Math.atan2(c.y2 - c.y1, c.x2 - c.x1), tint);
         if (c.style === 'trail') label(c.id, String(c.index + 1), c.x1, c.y1 - 18);
       } else if (c.kind === 'endless-marker') {
         if (c.style === 'moth') {

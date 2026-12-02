@@ -21,6 +21,9 @@ test("each encounter note has a distinct bounded synthesis specification", () =>
   assert(isBellSound("garden-growth"));
   assert(isBellSound("garden-prune"));
   assert(isBellSound("garden-pod"));
+  assert(isBellSound("fold-mark"));
+  assert(isBellSound("fold-return"));
+  assert(isBellSound("fold-open"));
   assert(!isBellSound("warning"));
   assert(!isBellSound("__proto__"));
   assert.equal(

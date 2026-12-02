@@ -1,3 +1,4 @@
+import type { FoldedSound } from './folded-man.ts';
 import type { GardenSound } from './plague-gardener.ts';
 import {motionAt,type MotionWindow}from'./motion-window.ts';
 import {ClerkAppeal,type ClerkCue} from './clerk-appeal.ts';
@@ -90,7 +91,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;

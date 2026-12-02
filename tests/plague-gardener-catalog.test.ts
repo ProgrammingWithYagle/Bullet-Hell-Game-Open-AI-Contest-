@@ -5,18 +5,18 @@ import { Game, data } from '../src/shared/game.ts';
 import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
 import { gardenRules } from '../src/shared/plague-gardener.ts';
-import { catalogBeforeGardener } from './helpers/pre-balance-content.ts';
+import { catalogBeforeGardener, catalogBeforeFolded } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/gardener-issued114.json';
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('The Plague Gardener keeps its grade, timer and phase thresholds while other authored encounters keep their identities', () => {
-  assert.equal(PROTOCOL, 115);
+  assert.equal(PROTOCOL, 116);
   const { level, subtier } = bossThreat('plague-gardener');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeGardener(data)), issued.revision);
-  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforeFolded(data).bosses.find(row => row.id === id)), digest, id);
   const boss = data.bosses.find(row => row.id === 'plague-gardener')!;
   assert.equal(boss.timer, 150);
   assert.equal(boss.arenaIds.length, 6);

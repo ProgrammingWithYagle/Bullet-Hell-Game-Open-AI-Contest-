@@ -1,3 +1,4 @@
+import { foldedGuide } from './folded-text.ts';
 import { gardenGuide } from './garden-text.ts';
 import { anatomistGuide } from './anatomist-text.ts';
 import { tripletGuide } from './bell-triplets-text.ts';
@@ -37,6 +38,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='chain-colossus')return view.phase==='combat'?'':colossusGuide(locale);
   if(view.boss.id==='anatomist')return view.phase==='combat'?'':anatomistGuide(locale);
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
+  if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);
