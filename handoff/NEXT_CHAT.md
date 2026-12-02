@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 116 The Folded Man review
+## Current exact protocol 117 Grave Choir review
+
+Source **1db4de5a4e4eac0c60afd9588ccb6b76fd9f235e**, build **2026.12.01-grave-choir**, protocol **117**, catalog **158**. The local gate and both source workflows passed 3,150 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5478](http://127.0.0.1:5478/) with backend 2854. Public review uses [5479](http://127.0.0.1:5479/) with backend 2855. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46816109409) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46816125576) · [Frozen checks](../reviews/grave-choir-2026-12-01/frozen-verification.json).
+
+Protocol 116 The Folded Man is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `6f8017f67341dc2ad0cd5eaa8507e31e35492a76d4322b8819cac317aade78be`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-grave-choir-2026-12-01/retention-result.json).
+
+Grave Choir is the twenty-fifth implemented original-boss pass. Red Abbess is next in grade order. Thirty-five original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Grave Choir](../docs/GRAVE_CHOIR.md).
+
+## Historical protocol 116 The Folded Man review
 
 Source **7daac890bde13aa63d24c1ad340f71078e414454**, build **2026.12.01-folded-man**, protocol **116**, catalog **158**. The local gate and both source workflows passed 3,140 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5476](http://127.0.0.1:5476/) with backend 2852. Public review uses [5477](http://127.0.0.1:5477/) with backend 2853. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46805969615) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46805986934) · [Frozen checks](../reviews/folded-man-2026-12-01/frozen-verification.json).
 
