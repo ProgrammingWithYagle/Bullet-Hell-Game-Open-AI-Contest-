@@ -174,3 +174,5 @@ Chain Colossus is the twenty-first implemented original-boss pass. The Anatomist
 The Anatomist is the twenty-second implemented original-boss pass. Plague Gardener is next in grade order. Thirty-eight original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [The Anatomist](ANATOMIST.md).
 
 Plague Gardener is the twenty-third implemented original-boss pass. Folded Man is next in grade order. Thirty-seven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Plague Gardener](PLAGUE_GARDENER.md).
+
+The Folded Man is the twenty-fourth implemented original-boss pass. Grave Choir is next in grade order. Thirty-six original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [The Folded Man](FOLDED_MAN.md).
