@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 113 Chain Colossus review
+## Current exact protocol 114 The Anatomist review
+
+Source **f1fec0166747c31745888872c13bf5316a51dc03**, build **2026.12.01-anatomist**, protocol **114**, catalog **158**. The local gate and both source workflows passed 3,120 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5472](http://127.0.0.1:5472/) with backend 2848. Public review uses [5473](http://127.0.0.1:5473/) with backend 2849. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46781796040) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46781816991) · [Frozen checks](../reviews/anatomist-2026-12-01/frozen-verification.json).
+
+Protocol 113 Chain Colossus is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `dfaa7333b9ad92fd3a709acfe48886dcc46cf0d78f3a9f081cb3e828b11fb312`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-anatomist-2026-12-01/retention-result.json).
+
+The Anatomist is the twenty-second implemented original-boss pass. Plague Gardener is next in grade order. Thirty-eight original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [The Anatomist](../docs/ANATOMIST.md).
+
+## Historical protocol 113 Chain Colossus review
 
 Source **cc0baa4adadb3ecffb954b21397677631def7b5a**, build **2026.12.01-chain-colossus**, protocol **113**, catalog **158**. The local gate and both source workflows passed 3,110 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5470](http://127.0.0.1:5470/) with backend 2846. Public review uses [5471](http://127.0.0.1:5471/) with backend 2847. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46769653932) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46769678969) · [Frozen checks](../reviews/chain-colossus-2026-12-01/frozen-verification.json).
 
