@@ -115,7 +115,7 @@ test('each Pilgrimage signature is finite, bounded and executes actual Normal/Br
       assert.equal(f.shots.filter((s) => s.vx === 0 && s.vy === 0).length, 0);
     }
 });
-test('coffin front resistance, rectangular weak collisions and destruction remain distinct from the boss', () => {
+test('coffin front resistance, rectangular weak collisions and a single destructible cover remain distinct from the boss', () => {
   const f = fixture('pallbearer');
   f.cast();
   f.step(1);

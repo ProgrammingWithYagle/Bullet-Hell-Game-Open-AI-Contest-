@@ -1,3 +1,4 @@
+import { drawPallbearerCue } from './pallbearer-presentation.ts';
 import Phaser from 'phaser';
 import type { DistrictCue } from '../shared/district-director.ts';
 import { encounterArt } from './encounter-presentation.ts';
@@ -73,12 +74,17 @@ export class DistrictPresentation {
           y + Math.sin(a) * size - Math.sin(a + d) * 12,
         );
     };
+    const coffinIntact = cues.some(cue => cue.kind === 'district-prop' && cue.role === 'coffin' && cue.health > 0);
+    const coffinRaised = coffinIntact && !cues.some(cue => cue.kind === 'district-coffin-open' && cue.at <= now && now < cue.until);
     for (const cue of cues) {
       if (now >= cue.until) continue;
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-prop') {
+      if (cue.kind === 'district-coffin-walk' || cue.kind === 'district-coffin-turn' ||
+          cue.kind === 'district-coffin-charge' || cue.kind === 'district-coffin-fan' || cue.kind === 'district-coffin-open') {
+        drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
+      } else if (cue.kind === 'district-prop') {
         if (cue.health <= 0) continue;
         const key =
           cue.role === 'core'
@@ -87,7 +93,10 @@ export class DistrictPresentation {
               ({ coffin: 0, ridge: 1, anchor: 2, drone: 3, fragment: 4 } as const)[cue.role];
         const width = cue.width || cue.radius * 2.8,
           height = cue.height || cue.radius * 2.8;
-        this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, width + 16, height + 16);
+        if (cue.role === 'coffin') {
+          this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, width, height, 0, 1, cue.angle);
+          drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
+        } else this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, width + 16, height + 16);
         f.fillStyle(0x071713, 0.9).fillRect(cue.x - 26, cue.y + height / 2 + 7, 52, 5);
         f.fillStyle(cue.role === 'core' ? 0xe9c877 : 0xc3dfb5, 1).fillRect(
           cue.x - 26,
@@ -95,7 +104,7 @@ export class DistrictPresentation {
           (52 * cue.health) / cue.maxHealth,
           5,
         );
-        if (hitboxes) {
+        if (hitboxes && cue.role !== 'coffin') {
           if (cue.width) rect(cue.x, cue.y, cue.width, cue.height, 0xe9d5a0);
           else circle(cue.x, cue.y, cue.radius, 0xe9d5a0);
         }

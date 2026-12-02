@@ -98,6 +98,21 @@ export const bellSoundSpecs = {
   'judge-reprieve': {
     frequency: 231, duration: .43, ratios: [1, 1.62, 2.12], levels: [.065, .037, .015],
   },
+  'pallbearer-call': {
+    frequency: 138, duration: .24, ratios: [1, 1.45, 2.67], levels: [.062, .034, .016],
+  },
+  'pallbearer-charge': {
+    frequency: 90, duration: .29, ratios: [1, 1.78, 2.51], levels: [.073, .039, .017],
+  },
+  'pallbearer-fan': {
+    frequency: 177, duration: .17, ratios: [1, 2.26, 3.27], levels: [.046, .033, .016],
+  },
+  'pallbearer-cover': {
+    frequency: 121, duration: .13, ratios: [1, 2.35, 4.05], levels: [.051, .031, .017],
+  },
+  'pallbearer-open': {
+    frequency: 225, duration: .36, ratios: [1, 1.62, 2.30], levels: [.060, .037, .015],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

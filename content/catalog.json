@@ -18748,7 +18748,20 @@
       "mechanics": {
         "movingCoverHealth": 180,
         "movingCoverSpeed": 75,
-        "coffinFrontResistance": 0.5
+        "coffinFrontResistance": 0.5,
+        "coffinDepthPx": 38,
+        "coffinSpanPx": 92,
+        "chargeWarningSeconds": 1.62,
+        "advancedChargeWarningSeconds": 1.46,
+        "fanWarningSeconds": 1.26,
+        "fanRangePx": 416,
+        "recoverySeconds": 1.55,
+        "earnedRecoverySeconds": 2.38,
+        "recoveryDamageMultiplier": 1.14,
+        "earnedDamageMultiplier": 1.34,
+        "advancedEarnedDamageMultiplier": 1.43,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "secret": false,
       "radius": 58,
@@ -18862,12 +18875,25 @@
       "damageWindowFraction": 1,
       "signature": {
         "id": "pallbearer",
-        "behavior": "Advance behind a resistant coffin front and moving cover, then commit to a long straight charge.",
-        "counterplay": "Flank the coffin, use the moving cover against volleys and attack during the charge recovery.",
+        "behavior": "The Pallbearer marches behind one breakable coffin, commits to marked charges on clear floor, and warns separate short fans. The intact coffin blocks rays that hit it. Crazed follows a later charge with a fresh charge warning.",
+        "counterplay": "Break the coffin to remove its front protection or keep it as cover from the fan. Step sideways from a marked charge before it starts and avoid the impact to earn a longer team opening.",
         "parameters": {
           "movingCoverHealth": 180,
           "movingCoverSpeed": 75,
-          "coffinFrontResistance": 0.5
+          "coffinFrontResistance": 0.5,
+          "coffinDepthPx": 38,
+          "coffinSpanPx": 92,
+          "chargeWarningSeconds": 1.62,
+          "advancedChargeWarningSeconds": 1.46,
+          "fanWarningSeconds": 1.26,
+          "fanRangePx": 416,
+          "recoverySeconds": 1.55,
+          "earnedRecoverySeconds": 2.38,
+          "recoveryDamageMultiplier": 1.14,
+          "earnedDamageMultiplier": 1.34,
+          "advancedEarnedDamageMultiplier": 1.43,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "artBrief": "The coffin is empty. Its bearer keeps making room. One dominant silhouette and one signature prop; quiet matte fabric masses, restrained surface detail.",

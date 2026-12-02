@@ -1,3 +1,5 @@
+import { Pallbearer, type PallbearerCue } from './pallbearer.ts';
+import { coffinContact } from './pallbearer-floor.ts';
 import catalog from '../../content/catalog.json' with { type: 'json' };
 import { DT, HZ, type Vec } from './protocol.ts';
 import { clamp, distance, moveBody, segmentCircle, segmentRect, type Rect } from './geometry.ts';
@@ -41,6 +43,7 @@ export type DistrictProp = Life &
     index: number;
     oldX: number;
     oldY: number;
+    oldAngle?: number;
   };
 export type DistrictLine = Life & {
   kind: 'district-line';
@@ -103,7 +106,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -206,6 +209,7 @@ export function districtMovement(
 }
 
 export class DistrictDirector {
+  readonly pallbearer = new Pallbearer();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -229,10 +233,8 @@ export class DistrictDirector {
   }
   reset(kind: string, encounter = false) {
     // A cancelled phase must remove its stopped shots rather than leaving permanent mines.
-    this.shapes =
-      kind === this.kind && kind === 'pallbearer' && !encounter
-        ? this.shapes.filter((c) => c.kind === 'district-prop' && c.role === 'coffin')
-        : [];
+    this.shapes = [];
+    this.pallbearer.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -244,12 +246,14 @@ export class DistrictDirector {
     this.kind = kind;
   }
   cues() {
-    return this.shapes;
+    return this.kind === 'pallbearer' ? this.pallbearer.cues() : this.shapes;
   }
   weakPoints() {
+    if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
     return this.shapes.filter((c): c is DistrictProp => c.kind === 'district-prop' && c.health > 0);
   }
   weakContact(from: Vec, to: Vec, p: DistrictProp, radius: number) {
+    if (p.role === 'coffin') return coffinContact(from, to, p, radius);
     const a = { x: from.x - p.oldX, y: from.y - p.oldY },
       b = { x: to.x - p.x, y: to.y - p.y };
     if (p.width > 0)
@@ -265,13 +269,14 @@ export class DistrictDirector {
   }
   projectileCover() {
     return this.weakPoints()
-      .filter((p) => p.role === 'coffin' || p.role === 'ridge' || p.role === 'fragment')
+      .filter((p) => p.role === 'ridge' || p.role === 'fragment')
       .map(rect);
   }
   transfersDamage(id: number) {
     return this.weakPoints().some((p) => p.id === id && p.role === 'core');
   }
   hit(id: number, amount: number, now: number) {
+    if (this.kind === 'pallbearer') return this.pallbearer.hit(id, amount);
     const p = this.weakPoints().find((p) => p.id === id);
     if (!p) return 0;
     const actual = Math.min(p.health, Math.max(0, amount));
@@ -301,12 +306,7 @@ export class DistrictDirector {
       )
     )
       return 0.4;
-    const coffin = this.weakPoints().find((p) => p.role === 'coffin');
-    if (this.kind === 'pallbearer' && coffin && source) {
-      const angle = Math.atan2(source.y - boss.y, source.x - boss.x);
-      if (Math.abs(delta(angle, coffin.angle)) < Math.PI / 2) return 0.5;
-    }
-    return 1;
+    return this.kind === 'pallbearer' ? this.pallbearer.bodyMultiplier(source, boss, now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -498,6 +498,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'pallbearer') {
+      this.pallbearer.cast(c, target);
+      this.nextSignatureAt = this.pallbearer.nextSignatureAt;
+      return true;
+    }
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 },
       cx = b.x + b.width / 2,
       cy = b.y + b.height / 2;
@@ -514,16 +519,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'pallbearer') {
-      if (!this.shapes.some((x) => x.kind === 'district-prop' && x.role === 'coffin'))
-        this.prop(c, 'coffin', c.boss, 180, now, forever, 0, 72, 140);
-      const s = this.state(c, 'warp', at, at + ticks(1), c.boss);
-      s.index = -1;
-      const angle = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
-      s.endX = Math.cos(angle) * 330;
-      s.endY = Math.sin(angle) * 330;
-      for (const prop of this.weakPoints()) if (prop.role === 'coffin') prop.angle = angle;
-    } else if (kind === 'cinder-foreman') {
+    if (kind === 'cinder-foreman') {
       let safe = n % 3;
       const zones = Array.from({ length: 3 }, (_, i) => point(0.23 + 0.27 * i, 0.57));
       const last = c.targets.at(-1);
@@ -897,13 +893,14 @@ export class DistrictDirector {
       ).slow = 0.2;
       this.waterShiftAt = c.tick + ticks(12);
     }
-    if (
-      this.kind === 'pallbearer' &&
-      !this.shapes.some((p) => p.kind === 'district-prop' && p.role === 'coffin')
-    )
-      this.prop(c, 'coffin', c.boss, 180, c.tick, forever, 0, 72, 140);
+    if (this.kind === 'pallbearer') this.pallbearer.prepare(c);
   }
   step(c: Context) {
+    if (this.kind === 'pallbearer') {
+      this.pallbearer.step(c);
+      this.nextSignatureAt = this.pallbearer.nextSignatureAt;
+      return;
+    }
     this.prepare(c);
     const now = c.tick;
     // Remove phase-cancelled clock projectiles, including stopped ones.
@@ -947,10 +944,6 @@ export class DistrictDirector {
       if (cue.kind === 'district-prop') {
         cue.oldX = cue.x;
         cue.oldY = cue.y;
-        if (cue.role === 'coffin') {
-          cue.x = c.boss.x + Math.cos(cue.angle) * 85;
-          cue.y = c.boss.y + Math.sin(cue.angle) * 85;
-        }
         if (cue.role === 'core') {
           cue.x = c.boss.x;
           cue.y = c.boss.y + c.radius * 0.8;
@@ -1080,15 +1073,8 @@ export class DistrictDirector {
             this.touch(c, cue, p, cue.damage);
         }
       } else if (cue.kind === 'district-state') {
-        if (cue.style === 'warp' && cue.index === -1 && now >= cue.at && now < cue.until) {
-          const from = { ...c.boss },
-            dest = moveBody(c.boss, { x: cue.endX * DT, y: cue.endY * DT }, c.radius, c.bodyObstacles ?? c.obstacles);
-          c.boss.x = dest.x;
-          c.boss.y = dest.y;
-          for (const p of c.targets)
-            if (segmentCircle(from, dest, p, c.radius + 9) !== null) this.touch(c, cue, p, 22, 2);
-        } else if (
-          ((cue.style === 'warp' && cue.index !== -1) || cue.style === 'dive') &&
+        if (
+          (cue.style === 'warp' || cue.style === 'dive') &&
           now >= cue.until &&
           !this.once.has('warp:' + cue.id)
         ) {
@@ -1125,7 +1111,7 @@ export class DistrictDirector {
       }
     }
     this.shapes = this.shapes.filter(
-      (cue) => now < cue.until || (cue.kind === 'district-prop' && cue.role === 'coffin'),
+      (cue) => now < cue.until,
     );
     this.swarmShots = this.swarmShots.filter((shot) => {
       const live =

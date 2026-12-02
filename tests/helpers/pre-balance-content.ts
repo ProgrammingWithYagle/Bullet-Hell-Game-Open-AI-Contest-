@@ -233,7 +233,30 @@ const issuedJudge = {
   }
 };
 
-export function catalogBeforeJudge<T extends Catalog>(catalog: T) {
+const issuedPallbearer = {
+  "signature": {
+    "id": "pallbearer",
+    "behavior": "Advance behind a resistant coffin front and moving cover, then commit to a long straight charge.",
+    "counterplay": "Flank the coffin, use the moving cover against volleys and attack during the charge recovery.",
+    "parameters": {
+      "movingCoverHealth": 180,
+      "movingCoverSpeed": 75,
+      "coffinFrontResistance": 0.5
+    }
+  },
+  "mechanics": {
+    "movingCoverHealth": 180,
+    "movingCoverSpeed": 75,
+    "coffinFrontResistance": 0.5
+  }
+};
+
+export function catalogBeforePallbearer<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='pallbearer'?{...boss,...issuedPallbearer}:boss)};
+}
+
+export function catalogBeforeJudge<T extends Catalog>(current: T) {
+  const catalog = catalogBeforePallbearer(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='vesper-judge'?{...boss,...issuedJudge}:boss)};
 }
 

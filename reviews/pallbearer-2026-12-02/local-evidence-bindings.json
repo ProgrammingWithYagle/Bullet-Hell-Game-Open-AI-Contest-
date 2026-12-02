@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "protocol": 120,
+  "tests": 3180,
+  "checks": 7,
+  "contentRevision": "c3aa0a63250f9dfb20482d1464af3f785947b5b1355cfcc7c094685886ead00f",
+  "runtimeSourceSha256": "216bca9d988705802db12a427d3e2f0c239de848d21794efb13fa86ff70f5326",
+  "sourceSnapshotSha256": "7e350f6f050eef987dbec87f510efe0ef4c1393fe6e1e68c7e7628eb9a47443b",
+  "priorHead": "fcea869d99455f1f969c59ebd3bc7b1370abdf0d",
+  "native": [
+    {
+      "passed": true,
+      "status": 0,
+      "audience": "testing",
+      "transport": "worker",
+      "arena": "gatehouse",
+      "variant": "normal",
+      "raw": "testing-worker-gatehouse-normal.json",
+      "rawSha256": "8a48f4cd317e738bddcb50fee02456b26de045dd04ec17063610837502d81ace",
+      "log": "testing-worker-gatehouse-normal.log",
+      "logSha256": "0391beeaf735c6395fb0d7bb75149d3b826cf5eb9b2ac3bf322f872dafbdf3a1",
+      "folder": "native-source02",
+      "damage": 322.4704000000047,
+      "bonusDamage": 303.5904000000046,
+      "sidesteps": 3,
+      "windows": 2,
+      "coverContacts": 1,
+      "brokenAt": 702
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "audience": "testing",
+      "transport": "worker",
+      "arena": "sunken-chapel",
+      "variant": "brutal",
+      "raw": "testing-worker-sunken-chapel-brutal.json",
+      "rawSha256": "79075d000f713f136257b45579f0b9dbc16a67b0b4a565097afb2cb6d5567bd1",
+      "log": "testing-worker-sunken-chapel-brutal.log",
+      "logSha256": "176848934a7e49ef0fb81cd727262beaa39b50d4e3a3e00141d783b31bc7a2e7",
+      "folder": "native-source02",
+      "damage": 353.622400000002,
+      "bonusDamage": 296.9824000000044,
+      "sidesteps": 2,
+      "windows": 2,
+      "coverContacts": 1,
+      "brokenAt": 583
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "audience": "testing",
+      "transport": "worker",
+      "arena": "crown-crypt",
+      "variant": "crazed",
+      "raw": "testing-worker-crown-crypt-crazed.json",
+      "rawSha256": "db61950b8e2ba5b3ce60a6e4166012054f7f992a637a4a361afef1ea600a9feb",
+      "log": "testing-worker-crown-crypt-crazed.log",
+      "logSha256": "45cd0958d33a4676dbb38f9a090dd0ec6695d07fb3ce57a321a29ff8373211cc",
+      "folder": "native-source02",
+      "damage": 45.8783999999996,
+      "bonusDamage": 26.9984000000004,
+      "sidesteps": 1,
+      "windows": 1,
+      "coverContacts": 1,
+      "brokenAt": 255
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "audience": "testing",
+      "transport": "peer",
+      "arena": "gatehouse",
+      "variant": "normal",
+      "raw": "testing-peer-gatehouse-normal.json",
+      "rawSha256": "88fb17103b0bc260a819bb9987fa2b840ed52246e0dc867f8024d96e01666df5",
+      "log": "testing-peer-gatehouse-normal.log",
+      "logSha256": "e930072d35cd4c79dcf2349b5b239d322fcc0ad9a8a2cb8705844b965a68e641",
+      "folder": "native-source02",
+      "damage": 351.16796875,
+      "bonusDamage": 215.04296875,
+      "sidesteps": 1,
+      "windows": 1,
+      "coverContacts": 1,
+      "brokenAt": 662
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "audience": "testing",
+      "transport": "peer",
+      "arena": "sunken-chapel",
+      "variant": "brutal",
+      "raw": "testing-peer-sunken-chapel-brutal.json",
+      "rawSha256": "b80096c9e77187e6269a2fd583b15b1727ab5a2a984af830cd6706720000f805",
+      "log": "testing-peer-sunken-chapel-brutal.log",
+      "logSha256": "3ed0ba1eca8d521274a3cdb21dcc54a14bdb7c37631389a0dcbcf084b9b1fa86",
+      "folder": "native-source02",
+      "damage": 506.73828125,
+      "bonusDamage": 107.994140625,
+      "sidesteps": 1,
+      "windows": 1,
+      "coverContacts": 3,
+      "brokenAt": 1111
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "audience": "testing",
+      "transport": "peer",
+      "arena": "crown-crypt",
+      "variant": "crazed",
+      "raw": "testing-peer-crown-crypt-crazed.json",
+      "rawSha256": "48d2cc74344caad6a39e3ee3c078b1d3bb49c2cc9c011c21ad7af65e73640c5f",
+      "log": "testing-peer-crown-crypt-crazed.log",
+      "logSha256": "1f23e54e2ca4a6351735de0db565bf4ceee352b6731a5513794ec9593acb35a4",
+      "folder": "native-source02",
+      "damage": 142.732421875,
+      "bonusDamage": 26.998046875,
+      "sidesteps": 1,
+      "windows": 1,
+      "coverContacts": 1,
+      "brokenAt": 258
+    }
+  ],
+  "issuedPracticeFixtures": 26693,
+  "archivedReceipts": 46,
+  "files": [
+    {
+      "name": "source-verification.json",
+      "sha256": "84397d8e32804e1820d93439e38a61031bf71c9f328d1e70e414ce0edb5f6fe6"
+    },
+    {
+      "name": "phase-study.json",
+      "sha256": "a02d03adc6ebca7a0afbdfb2a9516fedae73c27d8e3789827f50bd80ccb8c635"
+    },
+    {
+      "name": "seeded.json",
+      "sha256": "ee606541efe45a1e47f508171ac6afc133bfa16f6e07a8e849ef4a48bacac161"
+    },
+    {
+      "name": "holdout.json",
+      "sha256": "e309ef08b8965bc1960e3c75a9ae818f019818a382df44c2b34b4df5e43c06d1"
+    },
+    {
+      "name": "hellish-floor-study.json",
+      "sha256": "1561281da9c766f6d806d8dd20e71d369767ef28e5370d270c3842337c678037"
+    },
+    {
+      "name": "native.json",
+      "sha256": "181951d3df76c03bf13d79d67cd1116d31442b67df9d000318635a0bd7f8edae"
+    },
+    {
+      "name": "source-receipts.zip",
+      "sha256": "631765c5462ae79ec264c8e41f26ed2598b8b9210329ba17f227952e955c458a"
+    },
+    {
+      "name": "source-receipt-index.json",
+      "sha256": "a0b2b449c4320ad876a987842a4074e850203f1d1f1b2859e2ed60ed5fe9432a"
+    }
+  ]
+}

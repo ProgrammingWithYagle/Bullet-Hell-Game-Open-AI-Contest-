@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-vesper-judge**, protocol 119. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-pallbearer**, protocol 120. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Break the Pallbearer’s coffin or take cover behind it
+
+### Pallbearer
+
+- A single breakable coffin protects the front and catches part of the warned fan.
+- The Pallbearer marches and commits to a marked charge on clear floor.
+- Step out to the side before the charge to earn a longer recovery for the team.
 
 ## 2026-12-01 — Cross the Vesper Judge’s marked boundary
 

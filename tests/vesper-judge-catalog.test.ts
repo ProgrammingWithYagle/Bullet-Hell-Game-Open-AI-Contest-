@@ -6,18 +6,18 @@ import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
 import { judgeRules } from '../src/shared/vesper-judge.ts';
 import { judgePatch } from '../src/shared/judge-floor.ts';
-import { catalogBeforeJudge } from './helpers/pre-balance-content.ts';
+import { catalogBeforeJudge, catalogBeforePallbearer } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/judge-issued118.json';
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Vesper Judge keeps its route, grade, timer and authored profile while preserving all other encounters', () => {
-  assert.equal(PROTOCOL, 119);
+  assert.equal(PROTOCOL, 120);
   const { level, subtier } = bossThreat('vesper-judge');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeJudge(data)), issued.revision);
-  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforePallbearer(data).bosses.find(row => row.id === id)), digest, id);
   const boss = data.bosses.find(row => row.id === 'vesper-judge')!;
   assert.equal(boss.timer, 180);
   assert.equal(boss.arenaIds.length, 6);

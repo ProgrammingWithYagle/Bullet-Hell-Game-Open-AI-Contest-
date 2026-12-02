@@ -1,3 +1,5 @@
+import type { PallbearerSound } from './pallbearer.ts';
+import { coffinDistance, turnCoffin } from './pallbearer-floor.ts';
 import type { JudgeSound } from './vesper-judge.ts';
 import type { AbbessSound } from './red-abbess.ts';
 import type { ChoirSound } from './grave-choir.ts';
@@ -94,7 +96,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -279,7 +281,9 @@ export class BossDirector {
     }
     if(motion&&weak.kind==='district-prop'){
       const p=weak as DistrictProp,a=motionAt({x:p.oldX,y:p.oldY},p,motion.from),b=motionAt({x:p.oldX,y:p.oldY},p,motion.to);
-      return this.district.weakContact(from,to,{...p,oldX:a.x,oldY:a.y,x:b.x,y:b.y},radius);
+      const angle = p.oldAngle ?? p.angle, turn = turnCoffin(angle, p.angle);
+      return this.district.weakContact(from,to,{...p,oldX:a.x,oldY:a.y,x:b.x,y:b.y,
+        oldAngle:angle+turn*motion.from,angle:angle+turn*motion.to},radius);
     }
     return weak.kind === 'district-prop'
       ? this.district.weakContact(from, to, weak as DistrictProp, radius)
@@ -297,6 +301,7 @@ export class BossDirector {
     }
     if (weak.kind === 'district-prop') {
       const prop = weak as DistrictProp;
+      if (prop.role === 'coffin') return coffinDistance(point, prop) <= radius;
       if (prop.width > 0)
         return (
           Math.hypot(
