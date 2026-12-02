@@ -178,3 +178,5 @@ Plague Gardener is the twenty-third implemented original-boss pass. Folded Man i
 The Folded Man is the twenty-fourth implemented original-boss pass. Grave Choir is next in grade order. Thirty-six original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [The Folded Man](FOLDED_MAN.md).
 
 Grave Choir is the twenty-fifth implemented original-boss pass. Red Abbess is next in grade order. Thirty-five original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Grave Choir](GRAVE_CHOIR.md).
+
+Red Abbess is the twenty-sixth implemented original-boss pass. Vesper Judge is next in grade order. Thirty-four original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Red Abbess](RED_ABBESS.md).
