@@ -1,3 +1,4 @@
+import { GraveChoir, type ChoirCue } from './grave-choir.ts';
 import { PlagueGardener, type GardenCue } from './plague-gardener.ts';
 import { AnatomistCalipers, type AnatomistCue } from './anatomist-calipers.ts';
 import {LamplightWatch,type LamplightCue} from './lamplight-watch.ts';
@@ -37,7 +38,7 @@ type Life = { id: number; at: number; until: number };
 export type ServiceProp = Life &
   Vec & {
     kind: 'service-prop';
-    role: 'nest' | 'needle' | 'root' | 'caster';
+    role: 'nest' | 'needle' | 'root';
     radius: number;
     health: number;
     maxHealth: number;
@@ -58,7 +59,7 @@ type Ring = Life &
   };
 type Beam = Life & {
   kind: 'service-beam';
-  style: 'glass' | 'choir' | 'vine' | 'abbess';
+  style: 'glass' | 'vine' | 'abbess';
   x1: number;
   y1: number;
   x2: number;
@@ -130,7 +131,8 @@ export type ServiceCue =
   | AnatomistCue
   | Verdict
   | Spiral
-  | GardenCue;
+  | GardenCue
+  | ChoirCue;
 export type ServiceAttack = {
   kind: string;
   interval?: number;
@@ -204,6 +206,7 @@ export function serviceBeamContact(
 export class ServiceDirector {
   readonly anatomist = new AnatomistCalipers();
   readonly gardener = new PlagueGardener();
+  readonly choir = new GraveChoir();
   readonly lamplighter=new LamplightWatch();
   readonly stationmaster=new StationSignals();
   readonly sluice=new SluicePressure();
@@ -230,10 +233,8 @@ export class ServiceDirector {
     this.matron.reset(0,encounter||kind!==this.kind);
     this.alchemist.reset(0,encounter||kind!==this.kind);
     this.bellringer.reset(0,encounter||kind!==this.kind);
-    const keepChoir = kind === this.kind && kind === 'choir' && !encounter;
-    this.shapes = keepChoir
-      ? this.shapes.filter((c) => c.kind === 'service-prop' && c.role === 'caster')
-      : [];
+    this.choir.reset(encounter || kind !== this.kind);
+    this.shapes = [];
     if (kind !== this.kind || encounter) {this.castIndex = 0;this.nextSignatureAt=0;}
     this.kind = kind;
     this.opticalQueue=[];
@@ -248,7 +249,7 @@ export class ServiceDirector {
     return {...move,multiplier:Math.min(move.multiplier,moldMovement(this.alchemist.cues(),position,now))};
   }
   cues(): ServiceCue[] {
-    return [...this.anatomist.cues(),...this.gardener.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
+    return [...this.anatomist.cues(),...this.gardener.cues(),...this.choir.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
       if (c.kind === 'service-sanctuary')
         return {
           ...c,
@@ -262,15 +263,16 @@ export class ServiceDirector {
     })];
   }
   weakPoints() {
-    return [...this.gardener.weakPoints(),...this.lamplighter.weakPoints(),...this.stationmaster.weakPoints(),...this.sluice.weakPoints(),...this.baker.weakPoints(),...this.stitchwright.weakPoints(),...this.bellringer.weakPoints(),...this.matron.weakPoints(),...this.shapes.filter(
+    return [...this.choir.weakPoints(),...this.gardener.weakPoints(),...this.lamplighter.weakPoints(),...this.stationmaster.weakPoints(),...this.sluice.weakPoints(),...this.baker.weakPoints(),...this.stitchwright.weakPoints(),...this.bellringer.weakPoints(),...this.matron.weakPoints(),...this.shapes.filter(
       (c): c is ServiceProp | Tether =>
         (c.kind === 'service-prop' || c.kind === 'service-tether') && c.health > 0,
     )];
   }
   transfersDamage(id: number) {
-    return this.shapes.some((c) => c.id === id && c.kind === 'service-prop' && c.role === 'caster');
+    return this.choir.owns(id);
   }
   hit(id: number, damage: number, now: number) {
+    if (this.choir.owns(id)) return this.choir.hit(id, damage, now);
     const root = this.gardener.hit(id, damage, now);
     if (root > 0) return root;
     const lamp=this.lamplighter.hitWick(id,damage,now);if(lamp)return lamp;
@@ -332,7 +334,7 @@ export class ServiceDirector {
     index: number,
     at = c.tick,
   ) {
-    const radius = role === 'nest' ? 32 : role === 'caster' ? 24 : 18;
+    const radius = role === 'nest' ? 32 : 18;
     const p: ServiceProp = {
       kind: 'service-prop',
       id: c.id(),
@@ -393,6 +395,11 @@ export class ServiceDirector {
   }
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     if (!this.handles(c.bossId)) return false;
+    if (c.bossId === 'choir') {
+      this.choir.cast(c, target);
+      this.nextSignatureAt = this.choir.nextSignatureAt;
+      return true;
+    }
     if (c.bossId === 'plague-gardener') {
       this.gardener.cast(c);
       this.nextSignatureAt = this.gardener.nextSignatureAt;
@@ -481,38 +488,6 @@ export class ServiceDirector {
         this.shapes.push({kind:'service-sanctuary',id:c.id(),style:'abbess',...center,pads:starts.map(p=>({...p})),starts,ends,safeRadius,radius:startRadius,oldRadius:startRadius,speed:90,width:40,damage:attack.damage,progress:Array(count).fill(0),neutralized:false,at:now+ticks(1.6),until:now+ticks(1.6+startRadius/90+.1)});
         break;
       }
-      case 'choir': {
-        let casters = this.weakPoints().filter(
-          (p): p is ServiceProp => p.kind === 'service-prop' && p.role === 'caster',
-        );
-        if (!this.shapes.some((p) => p.kind === 'service-prop' && p.role === 'caster'))
-          casters = [-220, 0, 220].map((dx, n) =>
-            this.prop(
-              c,
-              'caster',
-              { x: c.boss.x + dx, y: c.boss.y + (n === 1 ? -30 : 25) },
-              ((c.bossMaximumHealth ?? 1000) * 0.34) / (c.brutal ? 2 : 1),
-              n,
-              now,
-            ),
-          );
-        for (const caster of casters) {
-          const end = this.end(c, caster, target);
-          this.beam(
-            c,
-            caster,
-            end,
-            'choir',
-            at + ticks(caster.index * 0.45),
-            0.6,
-            26,
-            attack.damage,
-            [caster.id],
-            caster.index,
-          );
-        }
-        break;
-      }
       case 'vesper-judge': {
         const side = index % 2;
         this.shapes.push({
@@ -596,22 +571,14 @@ export class ServiceDirector {
     return !beam.disabled && (!beam.cutAt || now < beam.cutAt);
   }
   prepare(c: SignatureContext) {
-    if (
-      c.bossId === 'choir' &&
-      !this.shapes.some((p) => p.kind === 'service-prop' && p.role === 'caster')
-    )
-      [-220, 0, 220].forEach((dx, n) =>
-        this.prop(
-          c,
-          'caster',
-          { x: c.boss.x + dx, y: c.boss.y + (n === 1 ? -30 : 25) },
-          ((c.bossMaximumHealth ?? 1000) * 0.34) / (c.brutal ? 2 : 1),
-          n,
-          c.tick,
-        ),
-      );
+    if (c.bossId === 'choir') this.choir.prepare(c);
   }
   step(c: SignatureContext) {
+    if (c.bossId === 'choir') {
+      this.choir.step(c);
+      this.nextSignatureAt = this.choir.nextSignatureAt;
+      return;
+    }
     if (c.bossId === 'stitchwright') this.stitchwright.step(c, target => {
       this.cast(c, target, {kind:'hook', count:1, speed:0, damage:12, telegraph:1.4});
     });
@@ -760,7 +727,7 @@ export class ServiceDirector {
     }
     this.shapes = this.shapes.filter(
       (cue) =>
-        now < cue.until && (cue.kind !== 'service-prop' || cue.health > 0 || cue.role === 'caster'),
+        now < cue.until && (cue.kind !== 'service-prop' || cue.health > 0),
     );
     const live = new Set(this.shapes.map((c) => String(c.id)));
     for (const key of this.contacts.keys())

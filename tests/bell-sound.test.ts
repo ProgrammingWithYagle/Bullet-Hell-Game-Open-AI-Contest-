@@ -24,6 +24,9 @@ test("each encounter note has a distinct bounded synthesis specification", () =>
   assert(isBellSound("fold-mark"));
   assert(isBellSound("fold-return"));
   assert(isBellSound("fold-open"));
+  assert(isBellSound("choir-move"));
+  assert(isBellSound("choir-cast"));
+  assert(isBellSound("choir-silence"));
   assert(!isBellSound("warning"));
   assert(!isBellSound("__proto__"));
   assert.equal(

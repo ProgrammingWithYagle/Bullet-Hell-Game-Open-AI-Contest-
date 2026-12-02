@@ -229,24 +229,22 @@ test('A Gardener root is removed through the existing service damage path and th
   assert.equal(f.heals.length, 1);
   assert.equal(of(f.director, 'service-garden-vine')[0].cutAt, 1);
 });
-test('Choir casters have separate health and ordered locked beams; one defeated singer cancels only its own release', () => {
+test('Choir preparation creates three independent target bodies and interruption preserves issued ownership', () => {
   const f = fixture('choir');
+  f.director.prepare(f.c);
+  const voices = of(f.director, 'service-choir-voice');
+  assert.equal(voices.length, 3);
+  assert(voices.every(voice => voice.health === 340 && f.director.transfersDamage(voice.id)));
   f.cast();
-  const casters = of(f.director, 'service-prop'),
-    beams = of(f.director, 'service-beam');
-  assert.equal(casters.length, 3);
-  assert(casters.every((c) => c.health === 340));
-  assert.deepEqual(
-    beams.map((b) => b.at),
-    [39, 53, 66],
-  );
-  assert(f.director.transfersDamage(casters[0].id));
-  f.director.hit(casters[0].id, 1000, 1);
-  assert.equal(of(f.director, 'service-beam').filter((b) => !b.disabled).length, 2);
-  const health = casters[1].health;
-  f.director.hit(casters[1].id, 50, 2);
+  for (let t = 1; t <= 55 && !of(f.director, 'service-choir-note').length; t++) f.step(t);
+  const [note] = of(f.director, 'service-choir-note');
+  assert(note && note.at - note.bornAt === 51);
+  assert.equal(f.director.hit(note.voiceId, 42, f.c.tick), 42);
+  assert(of(f.director, 'service-choir-note')[0].cutAt > 0);
+  const singer = voices.find(voice => voice.id === note.voiceId)!;
   f.director.reset('choir');
-  assert.equal(f.director.weakPoints().find((c) => c.id === casters[1].id)!.health, health - 50);
+  assert.equal(f.director.weakPoints().find(voice => voice.id === singer.id)!.health, singer.health - 42);
+  assert.equal(of(f.director, 'service-choir-note').length, 0);
 });
 test('Abbess moves two sanctuaries during the tell and any survivor can neutralize the incoming wave', () => {
   const f = fixture('red-abbess');

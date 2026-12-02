@@ -1,3 +1,4 @@
+import type { ChoirSound } from './grave-choir.ts';
 import type { FoldedSound } from './folded-man.ts';
 import type { GardenSound } from './plague-gardener.ts';
 import {motionAt,type MotionWindow}from'./motion-window.ts';
@@ -91,7 +92,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -256,6 +257,14 @@ export class BossDirector {
     if(weak.kind==='sack'&&this.kind==='ratcatcher')return this.ratcatcher.weakContact(from,to,radius,motion);
     if (weak.kind === 'endless-prop')
       return this.endless.weakContact(from, to, weak as EndlessProp, radius);
+    if (weak.kind === 'service-choir-voice') {
+      const singer = weak as import('./grave-choir.ts').ChoirVoice;
+      const previous = { x: singer.oldX, y: singer.oldY };
+      const a = motion ? motionAt(previous, singer, motion.from) : previous;
+      const b = motion ? motionAt(previous, singer, motion.to) : singer;
+      return segmentCircle({ x: from.x - a.x, y: from.y - a.y }, { x: to.x - b.x, y: to.y - b.y },
+        { x: 0, y: 0 }, singer.radius + radius);
+    }
     if (weak.kind === 'raid-prop') {
       const p = weak as import('./raid-director.ts').RaidProp;
       const a=motion?motionAt({x:p.oldX,y:p.oldY},p,motion.from):{x:p.oldX,y:p.oldY},b=motion?motionAt({x:p.oldX,y:p.oldY},p,motion.to):p;

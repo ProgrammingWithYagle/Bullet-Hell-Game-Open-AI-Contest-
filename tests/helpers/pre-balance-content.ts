@@ -167,7 +167,32 @@ const issuedFolded = {
   }
 };
 
-export function catalogBeforeFolded<T extends Catalog>(catalog: T) {
+const issuedChoir = {
+  "signature": {
+    "id": "choir",
+    "behavior": "Three coordinated casters offset their beam casts, leaving a readable sequence between the individual releases.",
+    "counterplay": "Track the three numbered caster tells and move between locked beam directions; attacks remain visible without sound.",
+    "parameters": {
+      "casterCount": 3,
+      "casterRadius": 24,
+      "casterHealthFraction": 0.34,
+      "beamOffsetSeconds": 0.45
+    }
+  },
+  "mechanics": {
+    "casterCount": 3,
+    "casterRadius": 24,
+    "casterHealthFraction": 0.34,
+    "beamOffsetSeconds": 0.45
+  }
+};
+
+export function catalogBeforeChoir<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='choir'?{...boss,...issuedChoir}:boss)};
+}
+
+export function catalogBeforeFolded<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeChoir(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='folded-man'?{...boss,...issuedFolded}:boss)};
 }
 

@@ -1118,6 +1118,7 @@ export class Game {
     this.pruneExpired();
     this.boss.maxHealth = this.healthForRoster(this.roster().length);
     this.boss.health = this.boss.maxHealth * fraction;
+    if (this.boss.id === 'choir') this.director.services.choir.rescale(this.boss.maxHealth);
   }
   private changePhase(phase: Phase, seconds: number) {
     this.phase = phase;
@@ -1372,7 +1373,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2196,7 +2197,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -2626,7 +2627,7 @@ export class Game {
       this.boss.health,
       amount *
         (p && this.boss.id==='quarantine-clerk' ? this.director.clerk.shelterMultiplier(source!,this.combatTick,this.boss.phase,this.boss.variant) : 1) *
-        (this.combatTick < this.boss.vulnerableUntil ? 1.25 : 1) *
+        (this.boss.id !== 'choir' && this.combatTick < this.boss.vulnerableUntil ? 1.25 : 1) *
         (this.boss.id === 'black-ambulance' && this.director.civic.recovering ? 1.25 : 1) *
         (this.boss.id === 'hourglass-widow' ? this.director.endless.hourglass.bodyMultiplier(this.combatTick) : 1) *
         (this.boss.id === 'anatomist' ? this.director.services.anatomist.multiplier(this.combatTick) : 1) *
@@ -3435,6 +3436,7 @@ export class Game {
       if (this.boss.id==='chain-colossus') this.director.raids.colossus.reset();
       if (this.boss.id==='anatomist') this.director.services.anatomist.reset(false);
       if (this.boss.id==='plague-gardener') this.director.services.gardener.reset(false);
+      if (this.boss.id==='choir') this.director.services.choir.reset(false);
       if(this.director.smallWakes.handles(this.boss.id)){this.director.smallWakes.reset(this.boss.id);this.brutalVolley.clear();}
       if(this.boss.id==='courier'){this.director.courier.reset();this.brutalVolley.clear();}
       if(this.boss.id==='ratcatcher'){this.director.ratcatcher.clearCast();this.brutalVolley.clear();}
@@ -3459,7 +3461,7 @@ export class Game {
     if (this.boss.id === 'lantern-warden') this.stepWarden();
     if (this.director.district.handles(this.boss.id))
       this.attackAt[0] = Math.max(this.attackAt[0] ?? now, this.director.district.nextSignatureAt);
-    if (this.boss.id === 'glass-surgeon' || this.boss.id === 'anatomist' || this.boss.id === 'plague-gardener')
+    if (this.boss.id === 'glass-surgeon' || this.boss.id === 'anatomist' || this.boss.id === 'plague-gardener' || this.boss.id === 'choir')
       this.attackAt[0] = Math.max(this.attackAt[0] ?? now, this.director.services.nextSignatureAt);
     if (this.director.raids.handles(this.boss.id))
       this.attackAt[0] = Math.max(this.attackAt[0] ?? now, this.director.raids.nextSignatureAt);
@@ -3490,6 +3492,7 @@ export class Game {
         (this.boss.id !== 'anatomist' || !this.director.services.anatomist.occupied(now)) &&
         (this.boss.id !== 'plague-gardener' || index === 0 && !this.director.services.gardener.occupied(now)) &&
         (this.boss.id !== 'folded-man' || index === 0 && !this.director.endless.folded.occupied(now)) &&
+        (this.boss.id !== 'choir' || index === 0 && !this.director.services.choir.busy(now)) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3573,6 +3576,7 @@ export class Game {
             this.boss.castReleaseAt = owner.releaseAt;
             this.boss.castEndsAt = owner.releaseAt + ticks(.35);
           }
+          if (this.boss.id === 'choir') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (this.boss.id === 'anatomist') {
           const calipers = this.director.services.anatomist;
           if (calipers.castFan(this.signatureContext(), target, speed)) {
@@ -3696,6 +3700,14 @@ export class Game {
         this.boss.castEndsAt = release + ticks(.35);
       }
     }
+    if (this.boss.id === 'choir') {
+      const release = this.director.services.choir.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
     // Also cover direct scripted placements, independent of movement style.
     const body=bossMovementBounds(this.boss.id,this.arena.bounds,this.bossDefinition().radius);
     if(this.boss.x<body.x||this.boss.x>body.x+body.width||this.boss.y<body.y||this.boss.y>body.y+body.height)
@@ -3771,7 +3783,7 @@ export class Game {
   private hitWeak(source: Player | undefined, amount: number, id: number, attackOrigin?: {x:number;y:number}) {
     const transfer = this.director.damageTransfer(id);
     const recovering = this.boss.id==='chain-colossus' && this.director.raids.colossus.recovering(this.combatTick);
-    const actual = this.director.hitWeakPoint(amount, this.combatTick, id);
+    const actual = this.director.hitWeakPoint(this.boss.id === 'choir' && this.combatTick < this.boss.vulnerableUntil ? amount * 1.25 : amount, this.combatTick, id);
     if (this.boss.id==='chain-colossus' && !recovering && this.director.raids.colossus.recovering(this.combatTick))
       this.events.push({type:'sound',id:'colossus-break',x:this.boss.x,y:this.boss.y});
     if (transfer) this.hitBoss(source, actual * transfer.multiplier, transfer.bypassArmor,attackOrigin);

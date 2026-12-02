@@ -121,11 +121,12 @@ test('every Midnight identity executes all Normal/Brutal phases on actual maps a
     }
 });
 test('Choir projectiles damage a separate caster and transfer exactly once to team boss damage credit', () => {
-  const g = new Game({ openingBossId: 'choir', maxPlayers: 1 }),
+  const g = new Game({ openingBossId: 'choir', maxPlayers: 1,
+    arenaSelection: 'fixed', openingArenaId: 'gatehouse' }),
     p = g.addPlayer('p', 'Mara', 'soldier');
   g.start();
   assert.equal(
-    g.director.weakPoints().filter((c) => c.kind === 'service-prop' && c.role === 'caster').length,
+    g.director.weakPoints().filter((c) => c.kind === 'service-choir-voice').length,
     3,
     'All three visible/targetable singers must exist at deployment',
   );
@@ -134,7 +135,7 @@ test('Choir projectiles damage a separate caster and transfer exactly once to te
   g.boss.staggerUntil = 1e9;
   const caster = g.director
     .weakPoints()
-    .find((c) => c.kind === 'service-prop' && c.role === 'caster' && c.index === 0)!;
+    .find((c) => c.kind === 'service-choir-voice' && c.index === 0)!;
   assert(caster);
   const before = g.boss.health,
     credited = p.damageDealt,

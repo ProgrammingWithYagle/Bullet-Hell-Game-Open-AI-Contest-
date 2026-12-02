@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-folded-man**, protocol 116. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-grave-choir**, protocol 117. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — The Grave Choir takes turns
+
+### Grave Choir
+
+- Three targetable singers move and warn one at a time. The arrow marks the leader of the current verse.
+- Shoot a singer to cut its note. A stopped lead earns bonus damage after the other singers finish.
+- The stronger forms use distinct reply orders and split notes with safe floor outside the beams.
 
 ## 2026-12-01 — The Folded Man shows the return path
 

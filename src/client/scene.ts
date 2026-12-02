@@ -1552,7 +1552,7 @@ export class CombatScene extends Phaser.Scene {
     );
     const variantAppearance = bossVariantAppearance(view.boss.variant, view.boss.health > 0);
     this.bossSprite.setTint(variantAppearance.tint);
-    if (!view.objective && view.phase === 'combat' && variantAppearance.marks) {
+    if (!view.objective && view.phase === 'combat' && view.boss.id !== 'choir' && variantAppearance.marks) {
       f.lineStyle(2, variantAppearance.ring, variantAppearance.ringAlpha);
       for (let n = 0; n < variantAppearance.marks; n++) {
         const angle = (n * Math.PI * 2) / variantAppearance.marks;
@@ -1615,7 +1615,7 @@ export class CombatScene extends Phaser.Scene {
         .setOrigin(clip.origin[0], clip.origin[1])
         .setDisplaySize(clip.displayCell, clip.displayCell);
     }
-    if (view.phase === 'combat' && this.hitboxes)
+    if (view.phase === 'combat' && this.hitboxes && view.boss.id !== 'choir')
       f.lineStyle(2, 0xf2c487, 0.65).strokeCircle(
         view.boss.x,
         view.boss.y,

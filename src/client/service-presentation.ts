@@ -1,3 +1,4 @@
+import { drawChoirCue, choirFrame } from './choir-presentation.ts';
 import { drawGardenCue } from './garden-presentation.ts';
 import { drawAnatomistCue } from './anatomist-presentation.ts';
 import Phaser from 'phaser';
@@ -71,62 +72,20 @@ export class ServicePresentation {
       const active = now >= cue.at && now < cue.until,
         color = active ? 0xf19a77 : 0xe4cf91,
         opacity = active ? 0.85 : 0.6;
-      if (cue.kind === 'service-prop') {
-        const role = cue.role,
-          index = role === 'nest' ? 0 : role === 'needle' ? 1 : role === 'root' ? 3 : -1;
-        if (index >= 0)
-          this.image(
-            cue.id,
-            'midnight-prop-' + index,
-            cue.x,
-            cue.y,
-            role === 'nest' ? 90 : role === 'root' ? 62 : 54,
-          );
-        else {
-          const clip = encounterArt.find((e) => e.bossId === 'choir-voice');
-          if (clip) {
-            const beam = cues.find(
-                (c): c is Extract<ServiceCue, { kind: 'service-beam' }> =>
-                  c.kind === 'service-beam' && c.dependencies.includes(cue.id) && !c.disabled,
-              ),
-              frame =
-                cue.health <= 0
-                  ? 7
-                  : reduceMotion
-                    ? 0
-                    : beam
-                      ? now < beam.at
-                        ? beam.at - now > 15
-                          ? 2
-                          : 3
-                        : now < beam.until
-                          ? 5
-                          : 6
-                      : 0;
-            this.image(
-              cue.id,
-              'choir-voice-action',
-              cue.x,
-              cue.y - 28,
-              clip.displayCell * 0.65,
-              clip.displayCell * 0.65,
-              0,
-              frame,
-              cue.health <= 0 ? 0.4 : 1,
-            );
-          }
-          for (let dot = 0; dot <= cue.index; dot++)
-            h.fillStyle(0xe4cf91, 1).fillCircle(cue.x - 10 + dot * 9, cue.y + 35, 3);
+      if (cue.kind === 'service-choir-voice' || cue.kind === 'service-choir-note' || cue.kind === 'service-choir-silence') {
+        if (cue.kind === 'service-choir-voice') {
+          const clip = encounterArt.find(entry => entry.bossId === 'choir-voice');
+          if (clip) this.image(cue.id, 'choir-voice-action', cue.x, cue.y - 28, clip.displayCell * .65, clip.displayCell * .65,
+            0, choirFrame(cue, cues, now, reduceMotion), cue.health <= 0 ? .4 : 1);
         }
-        if (hitboxes) h.lineStyle(2, 0xeddac0, 0.8).strokeCircle(cue.x, cue.y, cue.radius);
+        drawChoirCue(h, f, cue, cues, now, hitboxes);
+      } else if (cue.kind === 'service-prop') {
+        const { role } = cue, index = role === 'nest' ? 0 : role === 'needle' ? 1 : 3;
+        this.image(cue.id, 'midnight-prop-' + index, cue.x, cue.y, role === 'nest' ? 90 : role === 'root' ? 62 : 54);
+        if (hitboxes) h.lineStyle(2, 0xeddac0, .8).strokeCircle(cue.x, cue.y, cue.radius);
         if (cue.health > 0) {
-          f.fillStyle(0x102822, 0.9).fillRect(cue.x - 28, cue.y - cue.radius - 15, 56, 6);
-          f.fillStyle(0xd9bf87, 1).fillRect(
-            cue.x - 28,
-            cue.y - cue.radius - 15,
-            (56 * cue.health) / cue.maxHealth,
-            6,
-          );
+          f.fillStyle(0x102822, .9).fillRect(cue.x - 28, cue.y - cue.radius - 15, 56, 6);
+          f.fillStyle(0xd9bf87, 1).fillRect(cue.x - 28, cue.y - cue.radius - 15, 56 * cue.health / cue.maxHealth, 6);
         }
       } else if (cue.kind === 'service-pool') {
         h.fillStyle(active ? 0xa6ae67 : 0xbccaa2, active ? 0.17 : 0.05).fillCircle(
