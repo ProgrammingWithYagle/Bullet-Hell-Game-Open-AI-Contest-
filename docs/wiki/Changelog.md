@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-chain-colossus**, protocol 113. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-anatomist**, protocol 114. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — The Anatomist measures the floor
+
+### The Anatomist
+
+- Separate from allies while the chalk tracks you, then use the arrow when your circle locks.
+- Later strikes cut across a previous mark. The stronger forms use additional tracking and separate warnings.
+- A survivor who stays clear through the whole sequence gives the team a brief opening.
 
 ## 2026-12-01 — Chain Colossus anchors its pulls to the floor
 

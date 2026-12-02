@@ -12,6 +12,7 @@ import {
   type EndlessProp,
 } from './endless-director.ts';
 import { RaidDirector, type RaidCue } from './raid-director.ts';
+import type { AnatomistSound } from './anatomist-calipers.ts';
 import type { ColossusSound } from './chain-colossus.ts';
 import { DistrictDirector, type DistrictCue, type DistrictProp } from './district-director.ts';
 import { ServiceDirector, type ServiceCue } from './service-director.ts';
@@ -88,7 +89,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;

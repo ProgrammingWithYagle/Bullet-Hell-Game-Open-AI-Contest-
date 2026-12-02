@@ -1,3 +1,4 @@
+import { anatomistGuide } from '../anatomist-text.ts';
 import {storyEndingsMarkup} from './story.ts';
 import {glassLore} from '../glass-text.ts';
 import {tripletGuide} from '../bell-triplets-text.ts';
@@ -27,7 +28,7 @@ import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
 const customBossGuides = new Map([
-  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],
+  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['anatomist',anatomistGuide],
 ]);
 const bossDescription = (id: string) => customBossGuides.get(id)?.(locale) ?? t('boss.'+id+'.description');
 const hasBackup = () => {

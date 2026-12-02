@@ -44,6 +44,15 @@ export const bellSoundSpecs = {
   'colossus-break': {
     frequency:116.54, duration:.32, ratios:[1,2.48,4.11], levels:[.084,.034,.019],
   },
+  'caliper-mark': {
+    frequency: 286, duration: .24, ratios: [1, 2.38, 4.02], levels: [.057, .037, .014],
+  },
+  'caliper-ruled': {
+    frequency: 392, duration: .19, ratios: [1, 2.02, 3.28], levels: [.068, .036, .012],
+  },
+  'caliper-exposed': {
+    frequency: 165, duration: .33, ratios: [1, 1.50, 2.99], levels: [.074, .033, .016],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

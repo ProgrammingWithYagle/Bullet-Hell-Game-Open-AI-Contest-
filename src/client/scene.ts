@@ -1,3 +1,4 @@
+import { anatomistFrame } from './anatomist-presentation.ts';
 import { drawFormationCue } from './summoner-formation-presentation.ts';
 import { hourglassFrame } from './hourglass-widow-text.ts';
 import { drawBondCue } from './summoner-bond-presentation.ts';
@@ -1585,6 +1586,7 @@ export class CombatScene extends Phaser.Scene {
           bossDefeatFrame(view.boss, view.tick, this.reduceMotion, animationTime.tick) ??
           (view.boss.id==='hourglass-widow'?hourglassFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='chain-colossus'?colossusFrame(view.bossCues.filter((cue):cue is RaidCue=>cue.kind.startsWith('raid-')),now,this.reduceMotion):
+            view.boss.id==='anatomist'?anatomistFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

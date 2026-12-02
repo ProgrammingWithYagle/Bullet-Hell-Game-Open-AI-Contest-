@@ -1,3 +1,4 @@
+import { drawAnatomistCue } from './anatomist-presentation.ts';
 import Phaser from 'phaser';
 import type { ServiceCue } from '../shared/service-director.ts';
 import type { Rect } from '../shared/geometry.ts';
@@ -316,15 +317,8 @@ export class ServicePresentation {
               )
               .strokePath();
         });
-      } else if (cue.kind === 'service-caliper') {
-        h.fillStyle(color, active ? 0.22 : 0.04).fillCircle(cue.x, cue.y, cue.radius);
-        h.lineStyle(active ? 5 : 3, color, 1).strokeCircle(cue.x, cue.y, cue.radius);
-        const locked = now >= cue.lockAt;
-        if (locked)
-          h.lineStyle(3, 0xf1dfac, 1)
-            .lineBetween(cue.x - 12, cue.y - 12, cue.x + 12, cue.y + 12)
-            .lineBetween(cue.x + 12, cue.y - 12, cue.x - 12, cue.y + 12);
-        else h.lineStyle(2, 0xf1dfac, 1).strokeCircle(cue.x, cue.y, 12);
+      } else if (cue.kind === 'service-anatomist') {
+        drawAnatomistCue(h, cue, now, hitboxes);
       } else if (cue.kind === 'service-verdict') {
         h.fillStyle(color, active ? 0.26 : 0.07).fillRect(cue.x, cue.y, cue.width, cue.height);
         h.lineStyle(active ? 6 : 3, color, 0.9).strokeRect(cue.x, cue.y, cue.width, cue.height);

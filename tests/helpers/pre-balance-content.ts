@@ -93,7 +93,36 @@ const issuedChainColossus = {
   }
 };
 
-export function catalogBeforeChainColossus<T extends Catalog>(catalog: T) {
+const issuedAnatomist = {
+  "signature": {
+    "id": "anatomist",
+    "behavior": "Mark two players for a delayed caliper snap, preserving their last marked positions.",
+    "counterplay": "Leave the fixed marked circles; warning icons show the target lock has ended.",
+    "parameters": {
+      "markedPlayersMaximum": 2,
+      "markRadiusPx": 70,
+      "lockSeconds": 0.7,
+      "warningSeconds": 1.6,
+      "snapDamageHP": 16,
+      "cycleSeconds": 8
+    }
+  },
+  "mechanics": {
+    "markedPlayersMaximum": 2,
+    "markRadiusPx": 70,
+    "lockSeconds": 0.7,
+    "warningSeconds": 1.6,
+    "snapDamageHP": 16,
+    "cycleSeconds": 8
+  }
+};
+
+export function catalogBeforeAnatomist<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='anatomist'?{...boss,...issuedAnatomist}:boss)};
+}
+
+export function catalogBeforeChainColossus<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeAnatomist(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='chain-colossus'?{...boss,...issuedChainColossus}:boss)};
 }
 

@@ -194,25 +194,27 @@ test('Lamplighter protects its outlined promised refuges during a pulse and pres
  f.step(pulse.at-1);assert.equal(f.hurt.length,0);f.step(pulse.at);assert.deepEqual(f.hurt.map(h=>h.id),['b']);assert.equal(of(f.director,'service-lamp-shadow').length,3);
 });
 
-test('Anatomist tracks only for 0.7 seconds, then keeps two fixed caliper marks until release', () => {
+test('Anatomist tracks for 0.7 seconds then holds the surveyed circle for a full escape tell', () => {
   const f = fixture('anatomist');
   f.cast();
-  assert.equal(of(f.director, 'service-caliper').length, 2);
+  const marks = () => of(f.director, 'service-anatomist').filter(cue => cue.style === 'mark');
+  assert.equal(marks().length, 2);
+  const original = marks()[0];
   f.c.targets[0].x = 900;
   f.step(20);
-  assert.equal(of(f.director, 'service-caliper')[0].x, 900);
-  f.c.targets[0].x = 1100;
+  assert.equal(marks()[0].x, 900);
+  f.c.targets[0].x = 975;
   f.step(21);
-  assert.equal(of(f.director, 'service-caliper')[0].x, 1100);
-  f.c.targets[0].x = 1500;
+  const locked = marks()[0];
+  assert.equal(locked.id, original.id);
+  assert.equal(locked.x, 975);
+  f.c.targets[0].x = f.c.targets[0].oldX = 1500;
   f.step(22);
-  assert.equal(of(f.director, 'service-caliper')[0].x, 1100);
-  f.c.targets[0].oldX = f.c.targets[0].x;
-  f.step(47);
+  assert.deepEqual(marks()[0], locked);
+  f.step(locked.at - 1);
   assert.equal(f.hurt.length, 0);
-  f.step(48);
-  assert(!f.hurt.some((h) => h.id === 'a'));
-  assert(f.hurt.some((h) => h.id === 'b'));
+  f.step(locked.at);
+  assert.deepEqual(f.hurt, [{ id: 'b', amount: 16 }]);
 });
 test('Gardener roots can be cut early into a restorative strip without canceling the other vines', () => {
   const f = fixture('plague-gardener');

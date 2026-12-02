@@ -41,7 +41,7 @@ const issued = JSON.parse(bytes);
 const digest = (text: string) => createHash('sha256').update(text).digest('hex');
 
 test('the issued Bastion fittings edition restores all 241 exact local builds', () => {
-  assert.equal(PROTOCOL, 113);
+  assert.equal(PROTOCOL, 114);
   assert.equal(issued.protocol, 80);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);

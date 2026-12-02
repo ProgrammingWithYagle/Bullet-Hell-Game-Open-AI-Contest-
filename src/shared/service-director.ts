@@ -1,3 +1,4 @@
+import { AnatomistCalipers, type AnatomistCue } from './anatomist-calipers.ts';
 import {LamplightWatch,type LamplightCue} from './lamplight-watch.ts';
 import {StationSignals,type StationCue} from './station-signals.ts';
 import {SluicePressure,type SluiceCue} from './sluice-pressure.ts';
@@ -99,14 +100,6 @@ type Sanctuary = Life &
     progress: number[];
     neutralized: boolean;
   };
-type Caliper = Life &
-  Vec & {
-    kind: 'service-caliper';
-    targetId: string;
-    lockAt: number;
-    radius: number;
-    damage: number;
-  };
 type Verdict = Life & Rect & { kind: 'service-verdict'; side: number; damage: number };
 type Spiral = Life &
   Vec & {
@@ -133,7 +126,7 @@ export type ServiceCue =
   | StationCue
   | LamplightCue
   | Sanctuary
-  | Caliper
+  | AnatomistCue
   | Verdict
   | Spiral;
 export type ServiceAttack = {
@@ -207,6 +200,7 @@ export function serviceBeamContact(
   );
 }
 export class ServiceDirector {
+  readonly anatomist = new AnatomistCalipers();
   readonly lamplighter=new LamplightWatch();
   readonly stationmaster=new StationSignals();
   readonly sluice=new SluicePressure();
@@ -223,6 +217,7 @@ export class ServiceDirector {
   private contacts = new Map<string, number>();
   private once = new Set<string>();
   reset(kind: string, encounter = false) {
+    this.anatomist.reset(encounter || kind !== this.kind);
     this.lamplighter.reset(0,encounter||kind!==this.kind);
     this.stationmaster.reset(0,encounter||kind!==this.kind);
     this.sluice.reset(0,encounter||kind!==this.kind);
@@ -249,7 +244,7 @@ export class ServiceDirector {
     return {...move,multiplier:Math.min(move.multiplier,moldMovement(this.alchemist.cues(),position,now))};
   }
   cues(): ServiceCue[] {
-    return [...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
+    return [...this.anatomist.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
       if (c.kind === 'service-sanctuary')
         return {
           ...c,
@@ -392,6 +387,11 @@ export class ServiceDirector {
   }
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     if (!this.handles(c.bossId)) return false;
+    if (c.bossId === 'anatomist') {
+      this.anatomist.cast(c);
+      this.nextSignatureAt = this.anatomist.nextSignatureAt;
+      return true;
+    }
     if(c.bossId==='lamplighter'){const handled=this.lamplighter.cast(c);this.nextSignatureAt=this.lamplighter.nextSignatureAt;return handled;}
     if(c.bossId==='stationmaster'){const handled=this.stationmaster.cast(c);this.nextSignatureAt=this.stationmaster.nextSignatureAt;return handled;}
     if(c.bossId==='sluice-keeper'){const handled=this.sluice.cast(c);this.nextSignatureAt=this.sluice.nextSignatureAt;return handled;}
@@ -468,24 +468,6 @@ export class ServiceDirector {
         const starts=ends.map((p,n)=>this.free(c,{x:p.x+(n%2?80:-80),y:p.y-55},safeRadius+10)),startRadius=Math.hypot(b.width,b.height)/2+40;
         this.nextSignatureAt=Math.max(this.nextSignatureAt,now+ticks(1.6+startRadius/90+.7));
         this.shapes.push({kind:'service-sanctuary',id:c.id(),style:'abbess',...center,pads:starts.map(p=>({...p})),starts,ends,safeRadius,radius:startRadius,oldRadius:startRadius,speed:90,width:40,damage:attack.damage,progress:Array(count).fill(0),neutralized:false,at:now+ticks(1.6),until:now+ticks(1.6+startRadius/90+.1)});
-        break;
-      }
-      case 'anatomist': {
-        for (let n = 0; n < Math.min(2, visible.length); n++) {
-          const t = visible[(index + n) % visible.length];
-          this.shapes.push({
-            kind: 'service-caliper',
-            id: c.id(),
-            x: t.x,
-            y: t.y,
-            targetId: t.id,
-            lockAt: now + ticks(0.7),
-            radius: 70,
-            damage: 16,
-            at: now + ticks(1.6),
-            until: now + ticks(1.8),
-          });
-        }
         break;
       }
       case 'plague-gardener': {
@@ -658,6 +640,11 @@ export class ServiceDirector {
     if(c.bossId==='matron'){this.matron.step(c);return;}
     if(c.bossId==='alchemist'){this.alchemist.step(c);return;}
     if(c.bossId==='bellringer'){this.bellringer.step(c);return;}
+    if (c.bossId === 'anatomist') {
+      this.anatomist.step(c);
+      this.nextSignatureAt = this.anatomist.nextSignatureAt;
+      return;
+    }
     this.prepare(c);
     const now = c.tick;
     if(c.bossId==='glass-surgeon'){
@@ -671,13 +658,6 @@ export class ServiceDirector {
       moveGlassSurgeon(c,this.castIndex,this.opticalQueue.length>0||this.shapes.some(q=>q.kind==='service-beam'&&q.style==='glass'&&q.until>now));
     }
     for (const cue of this.shapes) {
-      if (cue.kind === 'service-caliper' && now <= cue.lockAt) {
-        const p = c.targets.find((p) => p.id === cue.targetId);
-        if (p) {
-          cue.x = p.x;
-          cue.y = p.y;
-        }
-      }
       if (cue.kind === 'service-sanctuary' && now < cue.at) {
         const duration = ticks(cue.style === 'lamp' ? 1.5 : 1.6),
           t = clamp(1 - (cue.at - now) / duration, 0, 1);
@@ -774,10 +754,6 @@ export class ServiceDirector {
               )
                 this.touch(c, cue, p, cue.damage);
         }
-      } else if (cue.kind === 'service-caliper') {
-        for (const p of c.targets)
-          if (segmentCircle({ x: p.oldX, y: p.oldY }, p, cue, cue.radius + 9) !== null)
-            this.touch(c, cue, p, cue.damage);
       } else if (cue.kind === 'service-verdict') {
         for (const p of c.targets)
           if (segmentRect({ x: p.oldX, y: p.oldY }, p, cue, 9) !== null)

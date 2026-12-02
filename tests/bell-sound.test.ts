@@ -5,7 +5,7 @@ import {
   isBellSound,
   playBellSound,
 } from "../src/client/bell-sound.ts";
-test("each bell, Triplet, Widow and Colossus note has a distinct bounded synthesis specification", () => {
+test("each encounter note has a distinct bounded synthesis specification", () => {
   assert(isBellSound("bell-toll"));
   assert(isBellSound("bell-answer"));
   assert(isBellSound("bell-clapper"));
@@ -15,11 +15,14 @@ test("each bell, Triplet, Widow and Colossus note has a distinct bounded synthes
   assert(isBellSound("colossus-pull"));
   assert(isBellSound("colossus-snap"));
   assert(isBellSound("colossus-break"));
+  assert(isBellSound("caliper-mark"));
+  assert(isBellSound("caliper-ruled"));
+  assert(isBellSound("caliper-exposed"));
   assert(!isBellSound("warning"));
   assert(!isBellSound("__proto__"));
   assert.equal(
     new Set(Object.values(bellSoundSpecs).map((s) => s.frequency)).size,
-    12,
+    Object.keys(bellSoundSpecs).length,
   );
   for (const s of Object.values(bellSoundSpecs)) {
     assert(s.duration > 0 && s.duration <= 1);
