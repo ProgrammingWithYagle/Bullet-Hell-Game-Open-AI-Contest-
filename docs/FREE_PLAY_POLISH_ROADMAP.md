@@ -172,3 +172,5 @@ Hourglass Widow is the twentieth implemented original-boss pass. Chain Colossus 
 Chain Colossus is the twenty-first implemented original-boss pass. The Anatomist is next in grade order. Thirty-nine original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Chain Colossus](CHAIN_COLOSSUS.md).
 
 The Anatomist is the twenty-second implemented original-boss pass. Plague Gardener is next in grade order. Thirty-eight original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [The Anatomist](ANATOMIST.md).
+
+Plague Gardener is the twenty-third implemented original-boss pass. Folded Man is next in grade order. Thirty-seven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Plague Gardener](PLAGUE_GARDENER.md).

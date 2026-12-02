@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 114 The Anatomist review
+## Current exact protocol 115 Plague Gardener review
+
+Source **d5d903b873b604ba2867850516a6ea82e45c3737**, build **2026.12.01-plague-gardener**, protocol **115**, catalog **158**. The local gate and both source workflows passed 3,130 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5474](http://127.0.0.1:5474/) with backend 2850. Public review uses [5475](http://127.0.0.1:5475/) with backend 2851. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46793023307) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46793043470) · [Frozen checks](../reviews/plague-gardener-2026-12-01/frozen-verification.json).
+
+Protocol 114 The Anatomist is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `d326b0ec1e0cf60b7036a14a18bcddb5b161089c7960a6af71186877422a0853`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-plague-gardener-2026-12-01/retention-result.json).
+
+Plague Gardener is the twenty-third implemented original-boss pass. Folded Man is next in grade order. Thirty-seven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Plague Gardener](../docs/PLAGUE_GARDENER.md).
+
+## Historical protocol 114 The Anatomist review
 
 Source **f1fec0166747c31745888872c13bf5316a51dc03**, build **2026.12.01-anatomist**, protocol **114**, catalog **158**. The local gate and both source workflows passed 3,120 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5472](http://127.0.0.1:5472/) with backend 2848. Public review uses [5473](http://127.0.0.1:5473/) with backend 2849. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46781796040) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46781816991) · [Frozen checks](../reviews/anatomist-2026-12-01/frozen-verification.json).
 
