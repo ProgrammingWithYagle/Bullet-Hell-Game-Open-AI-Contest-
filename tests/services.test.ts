@@ -216,23 +216,18 @@ test('Anatomist tracks for 0.7 seconds then holds the surveyed circle for a full
   f.step(locked.at);
   assert.deepEqual(f.hurt, [{ id: 'b', amount: 16 }]);
 });
-test('Gardener roots can be cut early into a restorative strip without canceling the other vines', () => {
+test('A Gardener root is removed through the existing service damage path and the cut row restores once', () => {
   const f = fixture('plague-gardener');
-  f.cast();
-  const roots = of(f.director, 'service-prop'),
-    root = roots[2],
-    beam = of(f.director, 'service-beam').find((b) => b.dependencies.includes(root.id))!;
-  f.c.targets[0].x = (beam.x1 + beam.x2) / 2;
-  f.c.targets[0].y = (beam.y1 + beam.y2) / 2;
-  f.c.targets[0].oldX = f.c.targets[0].x;
-  f.c.targets[0].oldY = f.c.targets[0].y;
-  f.c.tick = beam.at;
-  assert.equal(f.director.hit(root.id, 999, f.c.tick), 70);
-  f.step(beam.at);
+  assert(f.cast());
+  const [root] = of(f.director, 'service-garden-root'), [row] = of(f.director, 'service-garden-vine');
+  assert.equal(row.rootId, root.id);
+  Object.assign(f.c.targets[0], { x: (row.x1 + row.x2) / 2, y: (row.y1 + row.y2) / 2, oldX: row.escape.x, oldY: row.escape.y });
+  assert.equal(f.director.hit(root.id, 999, 1), 70);
+  f.step(1);
   assert.deepEqual(f.heals, [{ id: 'a', amount: 10 }]);
-  f.step(beam.at + 1);
+  f.step(2);
   assert.equal(f.heals.length, 1);
-  assert.equal(of(f.director, 'service-beam').filter((b) => b.cutAt === 0).length, 2);
+  assert.equal(of(f.director, 'service-garden-vine')[0].cutAt, 1);
 });
 test('Choir casters have separate health and ordered locked beams; one defeated singer cancels only its own release', () => {
   const f = fixture('choir');
@@ -290,7 +285,7 @@ test('Judge damages only its announced half, includes fast crossings and alterna
   assert.equal(of(f.director, 'service-verdict').at(-1)!.side, 1);
 });
 test('timed spiral emitters create a sequence of actual projectiles, not fallback pools', () => {
-  const f = fixture('plague-gardener');
+  const f = fixture('ink-notary');
   assert(
     f.director.supplement(f.c, f.c.targets[0], {
       kind: 'spiral',

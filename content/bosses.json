@@ -8796,16 +8796,36 @@
     "artBrief": "A corpse gardener under a broad wilted leaf cape carrying one pruning hook. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "plague-gardener",
-      "behavior": "Grow vines along four marked radial strips, then cut one strip into a restorative path.",
-      "counterplay": "Use the cut strip; destroying a root shortens the growth phase.",
+      "behavior": "The Gardener walks and sends a warned vine toward a shootable root. Later cycles grow a fork from a surviving root and germinate a separate floor pod. Brutal changes the order of the roots and forks. Crazed brings the pod in early and can grow a return vine. Every row and pod stays on reachable floor.",
+      "counterplay": "Use the arrow to leave the marked strip or prune the root before its vine finishes. Step into a cut row from outside it for one heal per cycle. Entering a row your party pruned earns a shared opening after the sequence. The first row also wilts into a healing strip on its own.",
       "parameters": {
-        "roots": 4,
+        "roots": 2,
         "rootHealthHP": 70,
-        "vineWidthPx": 35,
-        "growthSeconds": 3,
+        "advancedRootHealthMultiplier": 1.55,
+        "vineWidthPx": [
+          20,
+          28,
+          36
+        ],
+        "warningSeconds": 1.6,
+        "branchWarningSeconds": 1.45,
+        "vineSeconds": 0.8,
+        "podWarningSeconds": 1.7,
+        "podRadiusPx": [
+          30,
+          44,
+          58
+        ],
+        "podSeconds": 0.42,
         "cutPathHealHP": 10,
-        "warningSeconds": 1.4,
-        "cycleSeconds": 10
+        "prunedPathSeconds": 3.7,
+        "naturalPathSeconds": 2.4,
+        "openingSeconds": 2.6,
+        "openingDamageMultiplier": 1.35,
+        "normalMinimumCycleSeconds": 7.1,
+        "advancedMinimumCycleSeconds": 8.8,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -8817,13 +8837,33 @@
       "crown-crypt"
     ],
     "mechanics": {
-      "roots": 4,
+      "roots": 2,
       "rootHealthHP": 70,
-      "vineWidthPx": 35,
-      "growthSeconds": 3,
+      "advancedRootHealthMultiplier": 1.55,
+      "vineWidthPx": [
+        20,
+        28,
+        36
+      ],
+      "warningSeconds": 1.6,
+      "branchWarningSeconds": 1.45,
+      "vineSeconds": 0.8,
+      "podWarningSeconds": 1.7,
+      "podRadiusPx": [
+        30,
+        44,
+        58
+      ],
+      "podSeconds": 0.42,
       "cutPathHealHP": 10,
-      "warningSeconds": 1.4,
-      "cycleSeconds": 10
+      "prunedPathSeconds": 3.7,
+      "naturalPathSeconds": 2.4,
+      "openingSeconds": 2.6,
+      "openingDamageMultiplier": 1.35,
+      "normalMinimumCycleSeconds": 7.1,
+      "advancedMinimumCycleSeconds": 8.8,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

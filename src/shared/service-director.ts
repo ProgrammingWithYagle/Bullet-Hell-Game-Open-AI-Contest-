@@ -1,3 +1,4 @@
+import { PlagueGardener, type GardenCue } from './plague-gardener.ts';
 import { AnatomistCalipers, type AnatomistCue } from './anatomist-calipers.ts';
 import {LamplightWatch,type LamplightCue} from './lamplight-watch.ts';
 import {StationSignals,type StationCue} from './station-signals.ts';
@@ -128,7 +129,8 @@ export type ServiceCue =
   | Sanctuary
   | AnatomistCue
   | Verdict
-  | Spiral;
+  | Spiral
+  | GardenCue;
 export type ServiceAttack = {
   kind: string;
   interval?: number;
@@ -201,6 +203,7 @@ export function serviceBeamContact(
 }
 export class ServiceDirector {
   readonly anatomist = new AnatomistCalipers();
+  readonly gardener = new PlagueGardener();
   readonly lamplighter=new LamplightWatch();
   readonly stationmaster=new StationSignals();
   readonly sluice=new SluicePressure();
@@ -218,6 +221,7 @@ export class ServiceDirector {
   private once = new Set<string>();
   reset(kind: string, encounter = false) {
     this.anatomist.reset(encounter || kind !== this.kind);
+    this.gardener.reset(encounter || kind !== this.kind);
     this.lamplighter.reset(0,encounter||kind!==this.kind);
     this.stationmaster.reset(0,encounter||kind!==this.kind);
     this.sluice.reset(0,encounter||kind!==this.kind);
@@ -244,7 +248,7 @@ export class ServiceDirector {
     return {...move,multiplier:Math.min(move.multiplier,moldMovement(this.alchemist.cues(),position,now))};
   }
   cues(): ServiceCue[] {
-    return [...this.anatomist.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
+    return [...this.anatomist.cues(),...this.gardener.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
       if (c.kind === 'service-sanctuary')
         return {
           ...c,
@@ -258,7 +262,7 @@ export class ServiceDirector {
     })];
   }
   weakPoints() {
-    return [...this.lamplighter.weakPoints(),...this.stationmaster.weakPoints(),...this.sluice.weakPoints(),...this.baker.weakPoints(),...this.stitchwright.weakPoints(),...this.bellringer.weakPoints(),...this.matron.weakPoints(),...this.shapes.filter(
+    return [...this.gardener.weakPoints(),...this.lamplighter.weakPoints(),...this.stationmaster.weakPoints(),...this.sluice.weakPoints(),...this.baker.weakPoints(),...this.stitchwright.weakPoints(),...this.bellringer.weakPoints(),...this.matron.weakPoints(),...this.shapes.filter(
       (c): c is ServiceProp | Tether =>
         (c.kind === 'service-prop' || c.kind === 'service-tether') && c.health > 0,
     )];
@@ -267,6 +271,8 @@ export class ServiceDirector {
     return this.shapes.some((c) => c.id === id && c.kind === 'service-prop' && c.role === 'caster');
   }
   hit(id: number, damage: number, now: number) {
+    const root = this.gardener.hit(id, damage, now);
+    if (root > 0) return root;
     const lamp=this.lamplighter.hitWick(id,damage,now);if(lamp)return lamp;
     const station=this.stationmaster.hitSignal(id,damage,now);if(station)return station;
     const sluice=this.sluice.hit(id,damage,now);if(sluice)return sluice;
@@ -387,6 +393,11 @@ export class ServiceDirector {
   }
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     if (!this.handles(c.bossId)) return false;
+    if (c.bossId === 'plague-gardener') {
+      this.gardener.cast(c);
+      this.nextSignatureAt = this.gardener.nextSignatureAt;
+      return true;
+    }
     if (c.bossId === 'anatomist') {
       this.anatomist.cast(c);
       this.nextSignatureAt = this.anatomist.nextSignatureAt;
@@ -468,35 +479,6 @@ export class ServiceDirector {
         const starts=ends.map((p,n)=>this.free(c,{x:p.x+(n%2?80:-80),y:p.y-55},safeRadius+10)),startRadius=Math.hypot(b.width,b.height)/2+40;
         this.nextSignatureAt=Math.max(this.nextSignatureAt,now+ticks(1.6+startRadius/90+.7));
         this.shapes.push({kind:'service-sanctuary',id:c.id(),style:'abbess',...center,pads:starts.map(p=>({...p})),starts,ends,safeRadius,radius:startRadius,oldRadius:startRadius,speed:90,width:40,damage:attack.damage,progress:Array(count).fill(0),neutralized:false,at:now+ticks(1.6),until:now+ticks(1.6+startRadius/90+.1)});
-        break;
-      }
-      case 'plague-gardener': {
-        // Later roots do not erase dependencies of previously warned vines.
-        for (let n = 0; n < 4; n++) {
-          const angle = Math.PI / 4 + (n * Math.PI) / 2,
-            root = this.prop(
-              c,
-              'root',
-              { x: center.x + Math.cos(angle) * 350, y: center.y + Math.sin(angle) * 280 },
-              70,
-              n,
-              at,
-            ),
-            beam = this.beam(
-              c,
-              center,
-              root,
-              'vine',
-              now + ticks(1.4),
-              6,
-              35,
-              attack.damage,
-              [root.id],
-              n,
-            );
-          root.until = beam.until;
-          if (n === index % 4) beam.cutAt = beam.at + ticks(3);
-        }
         break;
       }
       case 'choir': {
@@ -640,6 +622,11 @@ export class ServiceDirector {
     if(c.bossId==='matron'){this.matron.step(c);return;}
     if(c.bossId==='alchemist'){this.alchemist.step(c);return;}
     if(c.bossId==='bellringer'){this.bellringer.step(c);return;}
+    if (c.bossId === 'plague-gardener') {
+      this.gardener.step(c);
+      this.nextSignatureAt = this.gardener.nextSignatureAt;
+      return;
+    }
     if (c.bossId === 'anatomist') {
       this.anatomist.step(c);
       this.nextSignatureAt = this.anatomist.nextSignatureAt;

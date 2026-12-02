@@ -338,8 +338,8 @@ test("common Brutal/Crazed arena pressure keeps its exact warning geometry and l
   }
 });
 
-test("old glass needles and garden roots remain shootable dependencies when the next phase places a fresh set, and expire after their own beams", () => {
-  for (const id of ["glass-surgeon", "plague-gardener"] as const) {
+test("old glass needles remain shootable dependencies when the next phase places a fresh set, and expire after their own beams", () => {
+  for (const id of ["glass-surgeon"] as const) {
     const d = new ServiceDirector();
     d.reset(id, true);
     let serial = 0;
@@ -384,7 +384,7 @@ test("old glass needles and garden roots remain shootable dependencies when the 
     for (const q of oldConnected) {
       const p = d.cues().find((p) => p.id === q.id);
       assert(p && p.kind === "service-beam");
-      assert(p.disabled || p.cutAt > 0);
+      assert(p.disabled);
     }
     assert(d.weakPoints().some((p) => fresh.has(p.id)));
     for (c.tick++; c.tick <= 300; c.tick++) d.step(c);
@@ -394,7 +394,7 @@ test("old glass needles and garden roots remain shootable dependencies when the 
         .some(
           (q) =>
             q.kind === "service-prop" &&
-            (q.role === "needle" || q.role === "root"),
+            q.role === "needle",
         ),
     );
   }

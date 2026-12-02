@@ -117,7 +117,38 @@ const issuedAnatomist = {
   }
 };
 
-export function catalogBeforeAnatomist<T extends Catalog>(catalog: T) {
+const issuedGardener = {
+  "signature": {
+    "id": "plague-gardener",
+    "behavior": "Grow vines along four marked radial strips, then cut one strip into a restorative path.",
+    "counterplay": "Use the cut strip; destroying a root shortens the growth phase.",
+    "parameters": {
+      "roots": 4,
+      "rootHealthHP": 70,
+      "vineWidthPx": 35,
+      "growthSeconds": 3,
+      "cutPathHealHP": 10,
+      "warningSeconds": 1.4,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "roots": 4,
+    "rootHealthHP": 70,
+    "vineWidthPx": 35,
+    "growthSeconds": 3,
+    "cutPathHealHP": 10,
+    "warningSeconds": 1.4,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeGardener<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='plague-gardener'?{...boss,...issuedGardener}:boss)};
+}
+
+export function catalogBeforeAnatomist<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeGardener(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='anatomist'?{...boss,...issuedAnatomist}:boss)};
 }
 

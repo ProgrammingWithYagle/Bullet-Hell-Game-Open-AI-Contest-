@@ -1,3 +1,4 @@
+import { drawGardenCue } from './garden-presentation.ts';
 import { drawAnatomistCue } from './anatomist-presentation.ts';
 import Phaser from 'phaser';
 import type { ServiceCue } from '../shared/service-director.ts';
@@ -317,6 +318,11 @@ export class ServicePresentation {
               )
               .strokePath();
         });
+      } else if (cue.kind === 'service-garden-root') {
+        this.image(cue.id, 'midnight-prop-3', cue.x, cue.y, 62, 62, 0, 0, cue.health ? 1 : .45);
+        drawGardenCue(h, f, cue, now, hitboxes);
+      } else if (cue.kind === 'service-garden-vine' || cue.kind === 'service-garden-spore' || cue.kind === 'service-garden-bloom') {
+        drawGardenCue(h, f, cue, now, hitboxes);
       } else if (cue.kind === 'service-anatomist') {
         drawAnatomistCue(h, cue, now, hitboxes);
       } else if (cue.kind === 'service-verdict') {

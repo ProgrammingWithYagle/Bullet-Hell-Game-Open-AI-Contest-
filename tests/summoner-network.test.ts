@@ -126,7 +126,7 @@ test(
       await wait(() => !p.connected);
       await wait(() => b.view?.retinue?.length === 0);
       assert.equal(room.state.retinue.size, 0);
-      assert.equal(PROTOCOL, 114);
+      assert.equal(PROTOCOL, 115);
     } finally {
       await a.close();
       await b.close();

@@ -53,6 +53,15 @@ export const bellSoundSpecs = {
   'caliper-exposed': {
     frequency: 165, duration: .33, ratios: [1, 1.50, 2.99], levels: [.074, .033, .016],
   },
+  'garden-growth': {
+    frequency: 211, duration: .31, ratios: [1, 1.47, 2.21], levels: [.058, .032, .016],
+  },
+  'garden-prune': {
+    frequency: 326, duration: .20, ratios: [1, 2.82, 4.09], levels: [.064, .027, .015],
+  },
+  'garden-pod': {
+    frequency: 154, duration: .28, ratios: [1, 1.36, 3.52], levels: [.062, .040, .016],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

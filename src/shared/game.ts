@@ -1372,7 +1372,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2196,7 +2196,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -2630,6 +2630,7 @@ export class Game {
         (this.boss.id === 'black-ambulance' && this.director.civic.recovering ? 1.25 : 1) *
         (this.boss.id === 'hourglass-widow' ? this.director.endless.hourglass.bodyMultiplier(this.combatTick) : 1) *
         (this.boss.id === 'anatomist' ? this.director.services.anatomist.multiplier(this.combatTick) : 1) *
+        (this.boss.id === 'plague-gardener' ? this.director.services.gardener.multiplier(this.combatTick) : 1) *
         (bypassArmor
           ? 1
           : this.director.district.bodyMultiplier(source, this.boss, this.combatTick) *
@@ -3431,6 +3432,7 @@ export class Game {
       if (this.boss.id==='hourglass-widow') this.director.endless.hourglass.reset();
       if (this.boss.id==='chain-colossus') this.director.raids.colossus.reset();
       if (this.boss.id==='anatomist') this.director.services.anatomist.reset(false);
+      if (this.boss.id==='plague-gardener') this.director.services.gardener.reset(false);
       if(this.director.smallWakes.handles(this.boss.id)){this.director.smallWakes.reset(this.boss.id);this.brutalVolley.clear();}
       if(this.boss.id==='courier'){this.director.courier.reset();this.brutalVolley.clear();}
       if(this.boss.id==='ratcatcher'){this.director.ratcatcher.clearCast();this.brutalVolley.clear();}
@@ -3455,7 +3457,7 @@ export class Game {
     if (this.boss.id === 'lantern-warden') this.stepWarden();
     if (this.director.district.handles(this.boss.id))
       this.attackAt[0] = Math.max(this.attackAt[0] ?? now, this.director.district.nextSignatureAt);
-    if (this.boss.id === 'glass-surgeon' || this.boss.id === 'anatomist')
+    if (this.boss.id === 'glass-surgeon' || this.boss.id === 'anatomist' || this.boss.id === 'plague-gardener')
       this.attackAt[0] = Math.max(this.attackAt[0] ?? now, this.director.services.nextSignatureAt);
     if (this.director.raids.handles(this.boss.id))
       this.attackAt[0] = Math.max(this.attackAt[0] ?? now, this.director.raids.nextSignatureAt);
@@ -3484,6 +3486,7 @@ export class Game {
         (this.boss.id !== 'constable' || now >= this.boss.castEndsAt) &&
         (this.boss.id !== 'bell-triplets' || index !== 0 || !this.variantPressure.hasPendingRelease(now)) &&
         (this.boss.id !== 'anatomist' || !this.director.services.anatomist.occupied(now)) &&
+        (this.boss.id !== 'plague-gardener' || index === 0 && !this.director.services.gardener.occupied(now)) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3561,9 +3564,10 @@ export class Game {
           this.director.services.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.services.nextSignatureAt;
-          if (this.boss.id === 'anatomist') {
-            this.boss.castReleaseAt = this.director.services.anatomist.releaseAt;
-            this.boss.castEndsAt = this.boss.castReleaseAt + ticks(.35);
+          if (this.boss.id === 'anatomist' || this.boss.id === 'plague-gardener') {
+            const owner = this.boss.id === 'anatomist' ? this.director.services.anatomist : this.director.services.gardener;
+            this.boss.castReleaseAt = owner.releaseAt;
+            this.boss.castEndsAt = owner.releaseAt + ticks(.35);
           }
         } else if (this.boss.id === 'anatomist') {
           const calipers = this.director.services.anatomist;
@@ -3671,8 +3675,9 @@ export class Game {
         this.aimTargets(),
         !!this.accord,
       );
-    if (this.boss.id === 'anatomist') {
-      const release = this.director.services.anatomist.releaseAt;
+    if (this.boss.id === 'anatomist' || this.boss.id === 'plague-gardener') {
+      const owner = this.boss.id === 'anatomist' ? this.director.services.anatomist : this.director.services.gardener;
+      const release = owner.releaseAt;
       if (release > this.boss.castReleaseAt) {
         this.boss.castAt = now;
         this.boss.castReleaseAt = release;

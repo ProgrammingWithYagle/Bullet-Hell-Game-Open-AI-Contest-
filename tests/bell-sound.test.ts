@@ -18,6 +18,9 @@ test("each encounter note has a distinct bounded synthesis specification", () =>
   assert(isBellSound("caliper-mark"));
   assert(isBellSound("caliper-ruled"));
   assert(isBellSound("caliper-exposed"));
+  assert(isBellSound("garden-growth"));
+  assert(isBellSound("garden-prune"));
+  assert(isBellSound("garden-pod"));
   assert(!isBellSound("warning"));
   assert(!isBellSound("__proto__"));
   assert.equal(

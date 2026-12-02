@@ -5,18 +5,18 @@ import { Game, data } from '../src/shared/game.ts';
 import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
 import { caliperRules } from '../src/shared/anatomist-calipers.ts';
-import { catalogBeforeAnatomist } from './helpers/pre-balance-content.ts';
+import { catalogBeforeAnatomist, catalogBeforeGardener } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/anatomist-issued113.json';
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('The Anatomist encounter catalog preserves the original grade, timer, phase thresholds and other encounter definitions', () => {
-  assert.equal(PROTOCOL, 114);
+  assert.equal(PROTOCOL, 115);
   const { level, subtier } = bossThreat('anatomist');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeAnatomist(data)), issued.revision);
-  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforeGardener(data).bosses.find(row => row.id === id)), digest, id);
   const boss = data.bosses.find(row => row.id === 'anatomist')!;
   assert.equal(boss.timer, 150);
   assert.equal(boss.healthFactor, .88);

@@ -12,7 +12,7 @@ import issued from './fixtures/hourglass-widow-issued111.json';
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('the Hourglass Widow pass keeps the exact grades, stages and other bosses from protocol 111', () => {
-  assert.equal(PROTOCOL,114);
+  assert.equal(PROTOCOL,115);
   assert.equal(hash(data),CONTENT_REVISION);
   const {level,subtier}=bossThreat('hourglass-widow');
   assert.equal(threatCode(level,subtier),issued.grade);
@@ -49,7 +49,7 @@ test('issued local Widow selections still restore without accepting forged or se
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['hourglass-widow',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:114},{contentRevision:'forged'}]) {
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:115},{contentRevision:'forged'}]) {
       assert.throws(()=>Game.restoreOffline({...previous,...changed}),/versionMismatch/);
     }
   }

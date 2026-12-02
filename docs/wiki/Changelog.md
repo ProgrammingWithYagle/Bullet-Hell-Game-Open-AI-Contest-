@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-anatomist**, protocol 114. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-plague-gardener**, protocol 115. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — The Gardener’s roots can be pruned
+
+### Plague Gardener
+
+- Use the marked exit or shoot a root to cut its vine.
+- A cut row heals a survivor who steps into it. Prune a row and enter it to earn a team damage window.
+- Stronger forms reseed, branch and germinate pods with separate warnings.
 
 ## 2026-12-01 — The Anatomist measures the floor
 
