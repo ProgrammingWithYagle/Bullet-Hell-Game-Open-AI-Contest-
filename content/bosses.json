@@ -9242,15 +9242,25 @@
     "artBrief": "An undead abbess with one broad red stole and an iron hymn book. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "red-abbess",
-      "behavior": "Move two sanctuaries around the arena before a slow outside-in judgment wave.",
-      "counterplay": "Reach either sanctuary; any survivor can hold its neutralizing pad.",
+      "behavior": "The Abbess walks to the actual wave origin. Two sanctuaries seek open floor, move during the warning and then settle. The wave stops at cover or lava. Later phases change direction and link warned waves. Brutal leads inward and Crazed leads outward.",
+      "counterplay": "Use the single circle for shelter. Give up attacks briefly and use Interact inside the settled double circle to complete a vigil. A surviving attendant earns a shared damage opening after the last wave.",
       "parameters": {
         "sanctuaries": 2,
-        "safeRadiusPx": 100,
-        "padHoldSeconds": 1.2,
-        "warningSeconds": 1.6,
-        "waveSpeedPxPerSecond": 90,
-        "cycleSeconds": 11
+        "mercyRadiusPx": 52,
+        "vigilRadiusPx": 43,
+        "waveWidthPx": 24,
+        "warningSeconds": 1.8,
+        "replyWarningSeconds": 1.5,
+        "waveSeconds": 2.8,
+        "advancedWaveSeconds": 2.45,
+        "vigilSeconds": 0.9,
+        "advancedVigilSeconds": 1.1,
+        "openingSeconds": 3.1,
+        "openingDamageMultiplier": 1.4,
+        "advancedOpeningDamageMultiplier": 1.51,
+        "minimumCycleSeconds": 7.1,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -9263,11 +9273,21 @@
     ],
     "mechanics": {
       "sanctuaries": 2,
-      "safeRadiusPx": 100,
-      "padHoldSeconds": 1.2,
-      "warningSeconds": 1.6,
-      "waveSpeedPxPerSecond": 90,
-      "cycleSeconds": 11
+      "mercyRadiusPx": 52,
+      "vigilRadiusPx": 43,
+      "waveWidthPx": 24,
+      "warningSeconds": 1.8,
+      "replyWarningSeconds": 1.5,
+      "waveSeconds": 2.8,
+      "advancedWaveSeconds": 2.45,
+      "vigilSeconds": 0.9,
+      "advancedVigilSeconds": 1.1,
+      "openingSeconds": 3.1,
+      "openingDamageMultiplier": 1.4,
+      "advancedOpeningDamageMultiplier": 1.51,
+      "minimumCycleSeconds": 7.1,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

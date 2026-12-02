@@ -1,3 +1,4 @@
+import { distance } from '../src/shared/geometry.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -246,19 +247,21 @@ test('Choir preparation creates three independent target bodies and interruption
   assert.equal(f.director.weakPoints().find(voice => voice.id === singer.id)!.health, singer.health - 42);
   assert.equal(of(f.director, 'service-choir-note').length, 0);
 });
-test('Abbess moves two sanctuaries during the tell and any survivor can neutralize the incoming wave', () => {
+test('Abbess marks and moves two separate sanctuaries with explicit vigil interaction', () => {
   const f = fixture('red-abbess');
-  f.cast();
-  let safe = of(f.director, 'service-sanctuary')[0];
-  const initial = safe.pads[0].x;
-  f.step(safe.at - 1);
-  safe = of(f.director, 'service-sanctuary')[0];
-  assert.notEqual(safe.pads[0].x, initial);
-  assert.equal(f.hurt.length, 0);
-  f.c.targets[0].x = safe.ends[0].x;
-  f.c.targets[0].y = safe.ends[0].y;
-  for (let t = safe.at; t < safe.at + 36; t++) f.step(t);
-  assert(of(f.director, 'service-sanctuary')[0].neutralized);
+  assert(f.cast());
+  for (let t = 1; t <= 55 && !of(f.director, 'service-abbess-wave').length; t++) f.step(t);
+  const [wave] = of(f.director, 'service-abbess-wave');
+  const sites = of(f.director, 'service-abbess-refuge');
+  const vigil = sites.find(site => site.role === 'vigil');
+  assert(wave && sites.length === 2 && vigil && distance(vigil.from, vigil.to)>0);
+  f.step(wave.at - 1);
+  assert.equal(f.hurt.length,0);
+  const target=f.c.targets[0];
+  Object.assign(target,{...vigil.to, oldX:vigil.to.x,oldY:vigil.to.y});
+  f.c.interactors=[target.id];
+  for (let t = wave.at; t <= wave.fullAt + 16; t++) f.step(t);
+  assert.equal(of(f.director,'service-abbess-open').length,1);
 });
 test('Judge damages only its announced half, includes fast crossings and alternates the open half next cast', () => {
   const f = fixture('vesper-judge');

@@ -1,3 +1,4 @@
+import { abbessFrame } from './abbess-presentation.ts';
 import { foldedFrame } from './folded-presentation.ts';
 import { gardenFrame } from './garden-presentation.ts';
 import { anatomistFrame } from './anatomist-presentation.ts';
@@ -1448,15 +1449,17 @@ export class CombatScene extends Phaser.Scene {
       this.hitboxes,
       partTint,
     );
+    const serviceFloor = runtimeArena(view.arenaId,view.run.difficulty);
     this.serviceArt.draw(
       h,
       f,
       view.bossCues.filter((c): c is ServiceCue => c.kind.startsWith('service-')),
       now,
-      runtimeArena(view.arenaId,view.run.difficulty).bounds,
+      serviceFloor.bounds,
       this.reduceMotion,
       this.hitboxes,
       partTint,
+      { bounds:serviceFloor.bounds, obstacles:serviceFloor.obstacles, hazardCircles:serviceFloor.lavaPits },
     );
     drawSmallWakes(h, f, view.bossCues, now);
     drawEarlyWatch(h, f, view.bossCues, now);
@@ -1591,6 +1594,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='anatomist'?anatomistFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='red-abbess'?abbessFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

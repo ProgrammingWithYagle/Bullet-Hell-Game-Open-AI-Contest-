@@ -1,3 +1,4 @@
+import { abbessGuide } from './abbess-text.ts';
 import { choirGuide } from './choir-text.ts';
 import { foldedGuide } from './folded-text.ts';
 import { gardenGuide } from './garden-text.ts';
@@ -41,6 +42,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='choir')return view.phase==='combat'?'':choirGuide(locale);
+  if(view.boss.id==='red-abbess')return view.phase==='combat'?'':abbessGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

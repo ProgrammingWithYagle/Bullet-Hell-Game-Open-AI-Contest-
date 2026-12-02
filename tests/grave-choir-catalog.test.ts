@@ -5,18 +5,18 @@ import { Game, data } from '../src/shared/game.ts';
 import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
 import { choirRules } from '../src/shared/grave-choir.ts';
-import { catalogBeforeChoir } from './helpers/pre-balance-content.ts';
+import { catalogBeforeChoir, catalogBeforeAbbess } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/choir-issued116.json';
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Grave Choir keeps its grade, timer, roster role and phase thresholds while preserving other bosses', () => {
-  assert.equal(PROTOCOL, 117);
+  assert.equal(PROTOCOL, 118);
   const { level, subtier } = bossThreat('choir');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeChoir(data)), issued.revision);
-  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforeAbbess(data).bosses.find(row => row.id === id)), digest, id);
   const boss = data.bosses.find(row => row.id === 'choir')!;
   assert.equal(boss.timer, 150);
   assert.equal(boss.arenaIds.length, 6);

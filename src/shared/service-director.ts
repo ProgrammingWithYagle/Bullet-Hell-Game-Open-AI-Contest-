@@ -1,3 +1,4 @@
+import { RedAbbess, type AbbessCue } from './red-abbess.ts';
 import { GraveChoir, type ChoirCue } from './grave-choir.ts';
 import { PlagueGardener, type GardenCue } from './plague-gardener.ts';
 import { AnatomistCalipers, type AnatomistCue } from './anatomist-calipers.ts';
@@ -132,7 +133,8 @@ export type ServiceCue =
   | Verdict
   | Spiral
   | GardenCue
-  | ChoirCue;
+  | ChoirCue
+  | AbbessCue;
 export type ServiceAttack = {
   kind: string;
   interval?: number;
@@ -207,6 +209,7 @@ export class ServiceDirector {
   readonly anatomist = new AnatomistCalipers();
   readonly gardener = new PlagueGardener();
   readonly choir = new GraveChoir();
+  readonly abbess = new RedAbbess();
   readonly lamplighter=new LamplightWatch();
   readonly stationmaster=new StationSignals();
   readonly sluice=new SluicePressure();
@@ -234,6 +237,7 @@ export class ServiceDirector {
     this.alchemist.reset(0,encounter||kind!==this.kind);
     this.bellringer.reset(0,encounter||kind!==this.kind);
     this.choir.reset(encounter || kind !== this.kind);
+    this.abbess.reset(encounter || kind !== this.kind);
     this.shapes = [];
     if (kind !== this.kind || encounter) {this.castIndex = 0;this.nextSignatureAt=0;}
     this.kind = kind;
@@ -249,7 +253,7 @@ export class ServiceDirector {
     return {...move,multiplier:Math.min(move.multiplier,moldMovement(this.alchemist.cues(),position,now))};
   }
   cues(): ServiceCue[] {
-    return [...this.anatomist.cues(),...this.gardener.cues(),...this.choir.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
+    return [...this.anatomist.cues(),...this.gardener.cues(),...this.choir.cues(),...this.abbess.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
       if (c.kind === 'service-sanctuary')
         return {
           ...c,
@@ -395,6 +399,11 @@ export class ServiceDirector {
   }
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     if (!this.handles(c.bossId)) return false;
+    if (c.bossId === 'red-abbess') {
+      this.abbess.cast(c, target);
+      this.nextSignatureAt = this.abbess.nextSignatureAt;
+      return true;
+    }
     if (c.bossId === 'choir') {
       this.choir.cast(c, target);
       this.nextSignatureAt = this.choir.nextSignatureAt;
@@ -478,14 +487,6 @@ export class ServiceDirector {
         }
         for(const lens of lenses)lens.until=last;
         this.nextSignatureAt=Math.max(now+ticks(plan.cycle),last+ticks(1));
-        break;
-      }
-      case 'red-abbess': {
-        const count=2,safeRadius=100;
-        const ends=Array.from({length:count},(_,n)=>this.free(c,{x:b.x+b.width*(n?.72:.28),y:b.y+b.height*(index%2?(n?.57:.77):n?.77:.57)},safeRadius+10));
-        const starts=ends.map((p,n)=>this.free(c,{x:p.x+(n%2?80:-80),y:p.y-55},safeRadius+10)),startRadius=Math.hypot(b.width,b.height)/2+40;
-        this.nextSignatureAt=Math.max(this.nextSignatureAt,now+ticks(1.6+startRadius/90+.7));
-        this.shapes.push({kind:'service-sanctuary',id:c.id(),style:'abbess',...center,pads:starts.map(p=>({...p})),starts,ends,safeRadius,radius:startRadius,oldRadius:startRadius,speed:90,width:40,damage:attack.damage,progress:Array(count).fill(0),neutralized:false,at:now+ticks(1.6),until:now+ticks(1.6+startRadius/90+.1)});
         break;
       }
       case 'vesper-judge': {
@@ -574,6 +575,11 @@ export class ServiceDirector {
     if (c.bossId === 'choir') this.choir.prepare(c);
   }
   step(c: SignatureContext) {
+    if (c.bossId === 'red-abbess') {
+      this.abbess.step(c);
+      this.nextSignatureAt = this.abbess.nextSignatureAt;
+      return;
+    }
     if (c.bossId === 'choir') {
       this.choir.step(c);
       this.nextSignatureAt = this.choir.nextSignatureAt;

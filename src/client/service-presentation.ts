@@ -1,3 +1,5 @@
+import { drawAbbessCue } from './abbess-presentation.ts';
+import type { AbbessFloor } from '../shared/abbess-floor.ts';
 import { drawChoirCue, choirFrame } from './choir-presentation.ts';
 import { drawGardenCue } from './garden-presentation.ts';
 import { drawAnatomistCue } from './anatomist-presentation.ts';
@@ -48,6 +50,7 @@ export class ServicePresentation {
     reduceMotion: boolean,
     hitboxes: boolean,
     variantTint=0xffffff,
+    floor?: AbbessFloor,
   ) {
     this.variantTint=variantTint;
     this.alive.clear();
@@ -72,7 +75,10 @@ export class ServicePresentation {
       const active = now >= cue.at && now < cue.until,
         color = active ? 0xf19a77 : 0xe4cf91,
         opacity = active ? 0.85 : 0.6;
-      if (cue.kind === 'service-choir-voice' || cue.kind === 'service-choir-note' || cue.kind === 'service-choir-silence') {
+      if (cue.kind === 'service-abbess-walk' || cue.kind === 'service-abbess-wave' || cue.kind === 'service-abbess-refuge' || cue.kind === 'service-abbess-open') {
+        if (cue.kind === 'service-abbess-refuge') this.image(cue.id, 'midnight-prop-6', cue.x, cue.y - 28, 46);
+        if (floor) drawAbbessCue(h, f, cue, floor, now, hitboxes);
+      } else if (cue.kind === 'service-choir-voice' || cue.kind === 'service-choir-note' || cue.kind === 'service-choir-silence') {
         if (cue.kind === 'service-choir-voice') {
           const clip = encounterArt.find(entry => entry.bossId === 'choir-voice');
           if (clip) this.image(cue.id, 'choir-voice-action', cue.x, cue.y - 28, clip.displayCell * .65, clip.displayCell * .65,

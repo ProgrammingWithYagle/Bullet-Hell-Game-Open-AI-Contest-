@@ -187,7 +187,36 @@ const issuedChoir = {
   }
 };
 
-export function catalogBeforeChoir<T extends Catalog>(catalog: T) {
+const issuedAbbess = {
+  "signature": {
+    "id": "red-abbess",
+    "behavior": "Move two sanctuaries around the arena before a slow outside-in judgment wave.",
+    "counterplay": "Reach either sanctuary; any survivor can hold its neutralizing pad.",
+    "parameters": {
+      "sanctuaries": 2,
+      "safeRadiusPx": 100,
+      "padHoldSeconds": 1.2,
+      "warningSeconds": 1.6,
+      "waveSpeedPxPerSecond": 90,
+      "cycleSeconds": 11
+    }
+  },
+  "mechanics": {
+    "sanctuaries": 2,
+    "safeRadiusPx": 100,
+    "padHoldSeconds": 1.2,
+    "warningSeconds": 1.6,
+    "waveSpeedPxPerSecond": 90,
+    "cycleSeconds": 11
+  }
+};
+
+export function catalogBeforeAbbess<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='red-abbess'?{...boss,...issuedAbbess}:boss)};
+}
+
+export function catalogBeforeChoir<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeAbbess(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='choir'?{...boss,...issuedChoir}:boss)};
 }
 

@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-grave-choir**, protocol 117. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-red-abbess**, protocol 118. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — The Abbess’s sanctuaries settle on clear floor
+
+### Red Abbess
+
+- The Abbess walks before warning an inward or outward wave that stops at cover and lava.
+- The single circle shelters survivors. The double circle offers an Interact vigil once it settles.
+- Stop attacking during the vigil to earn a brief team damage opening after the waves.
 
 ## 2026-12-01 — The Grave Choir takes turns
 
