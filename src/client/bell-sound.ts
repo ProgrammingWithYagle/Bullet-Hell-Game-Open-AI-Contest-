@@ -89,6 +89,15 @@ export const bellSoundSpecs = {
   'abbess-vigil': {
     frequency: 218, duration: .42, ratios: [1, 1.51, 2.26], levels: [.061, .041, .019],
   },
+  'judge-warning': {
+    frequency: 144, duration: .23, ratios: [1, 1.58, 2.24], levels: [.061, .037, .014],
+  },
+  'judge-strike': {
+    frequency: 106, duration: .29, ratios: [1, 1.44, 2.88], levels: [.071, .043, .021],
+  },
+  'judge-reprieve': {
+    frequency: 231, duration: .43, ratios: [1, 1.62, 2.12], levels: [.065, .037, .015],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

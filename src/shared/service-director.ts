@@ -1,3 +1,4 @@
+import { VesperJudge, type JudgeCue } from './vesper-judge.ts';
 import { RedAbbess, type AbbessCue } from './red-abbess.ts';
 import { GraveChoir, type ChoirCue } from './grave-choir.ts';
 import { PlagueGardener, type GardenCue } from './plague-gardener.ts';
@@ -103,7 +104,6 @@ type Sanctuary = Life &
     progress: number[];
     neutralized: boolean;
   };
-type Verdict = Life & Rect & { kind: 'service-verdict'; side: number; damage: number };
 type Spiral = Life &
   Vec & {
     kind: 'service-spiral';
@@ -130,11 +130,11 @@ export type ServiceCue =
   | LamplightCue
   | Sanctuary
   | AnatomistCue
-  | Verdict
   | Spiral
   | GardenCue
   | ChoirCue
-  | AbbessCue;
+  | AbbessCue
+  | JudgeCue;
 export type ServiceAttack = {
   kind: string;
   interval?: number;
@@ -210,6 +210,7 @@ export class ServiceDirector {
   readonly gardener = new PlagueGardener();
   readonly choir = new GraveChoir();
   readonly abbess = new RedAbbess();
+  readonly judge = new VesperJudge();
   readonly lamplighter=new LamplightWatch();
   readonly stationmaster=new StationSignals();
   readonly sluice=new SluicePressure();
@@ -238,6 +239,7 @@ export class ServiceDirector {
     this.bellringer.reset(0,encounter||kind!==this.kind);
     this.choir.reset(encounter || kind !== this.kind);
     this.abbess.reset(encounter || kind !== this.kind);
+    this.judge.reset(encounter || kind !== this.kind);
     this.shapes = [];
     if (kind !== this.kind || encounter) {this.castIndex = 0;this.nextSignatureAt=0;}
     this.kind = kind;
@@ -253,7 +255,7 @@ export class ServiceDirector {
     return {...move,multiplier:Math.min(move.multiplier,moldMovement(this.alchemist.cues(),position,now))};
   }
   cues(): ServiceCue[] {
-    return [...this.anatomist.cues(),...this.gardener.cues(),...this.choir.cues(),...this.abbess.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
+    return [...this.anatomist.cues(),...this.gardener.cues(),...this.choir.cues(),...this.abbess.cues(),...this.judge.cues(),...this.lamplighter.cues(),...this.stationmaster.cues(),...this.sluice.cues(),...this.baker.cues(),...this.stitchwright.cues(),...this.bellringer.cues(),...this.alchemist.cues(),...this.matron.cues(),...this.shapes.map((c) => {
       if (c.kind === 'service-sanctuary')
         return {
           ...c,
@@ -399,6 +401,11 @@ export class ServiceDirector {
   }
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     if (!this.handles(c.bossId)) return false;
+    if (c.bossId === 'vesper-judge') {
+      this.judge.cast(c, target);
+      this.nextSignatureAt = this.judge.nextSignatureAt;
+      return true;
+    }
     if (c.bossId === 'red-abbess') {
       this.abbess.cast(c, target);
       this.nextSignatureAt = this.abbess.nextSignatureAt;
@@ -489,22 +496,6 @@ export class ServiceDirector {
         this.nextSignatureAt=Math.max(now+ticks(plan.cycle),last+ticks(1));
         break;
       }
-      case 'vesper-judge': {
-        const side = index % 2;
-        this.shapes.push({
-          kind: 'service-verdict',
-          id: c.id(),
-          x: b.x + (side ? b.width / 2 : 0),
-          y: b.y,
-          width: b.width / 2,
-          height: b.height,
-          side,
-          damage: attack.damage,
-          at: now + ticks(1.7),
-          until: now + ticks(2.3),
-        });
-        break;
-      }
     }
     return true;
   }
@@ -575,6 +566,11 @@ export class ServiceDirector {
     if (c.bossId === 'choir') this.choir.prepare(c);
   }
   step(c: SignatureContext) {
+    if (c.bossId === 'vesper-judge') {
+      this.judge.step(c);
+      this.nextSignatureAt = this.judge.nextSignatureAt;
+      return;
+    }
     if (c.bossId === 'red-abbess') {
       this.abbess.step(c);
       this.nextSignatureAt = this.abbess.nextSignatureAt;
@@ -714,10 +710,6 @@ export class ServiceDirector {
               )
                 this.touch(c, cue, p, cue.damage);
         }
-      } else if (cue.kind === 'service-verdict') {
-        for (const p of c.targets)
-          if (segmentRect({ x: p.oldX, y: p.oldY }, p, cue, 9) !== null)
-            this.touch(c, cue, p, cue.damage);
       } else if (cue.kind === 'service-spiral') {
         while (cue.emitted < cue.count && now >= cue.at + cue.emitted * 2) {
           c.emitHostile?.(

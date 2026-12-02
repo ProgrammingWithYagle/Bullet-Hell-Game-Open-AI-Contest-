@@ -211,7 +211,34 @@ const issuedAbbess = {
   }
 };
 
-export function catalogBeforeAbbess<T extends Catalog>(catalog: T) {
+const issuedJudge = {
+  "signature": {
+    "id": "vesper-judge",
+    "behavior": "Present a left or right floor verdict, then strike that half while the other half stays open.",
+    "counterplay": "Move across the central boundary during the long verdict tell; no class-specific interaction is needed.",
+    "parameters": {
+      "verdictHalfWidthPx": 800,
+      "warningSeconds": 1.7,
+      "strikeSeconds": 0.6,
+      "recoverySeconds": 2.8,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "verdictHalfWidthPx": 800,
+    "warningSeconds": 1.7,
+    "strikeSeconds": 0.6,
+    "recoverySeconds": 2.8,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeJudge<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='vesper-judge'?{...boss,...issuedJudge}:boss)};
+}
+
+export function catalogBeforeAbbess<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeJudge(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='red-abbess'?{...boss,...issuedAbbess}:boss)};
 }
 

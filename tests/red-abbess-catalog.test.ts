@@ -5,18 +5,18 @@ import { Game, data } from '../src/shared/game.ts';
 import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
 import { abbessRules } from '../src/shared/red-abbess.ts';
-import { catalogBeforeAbbess } from './helpers/pre-balance-content.ts';
+import { catalogBeforeAbbess, catalogBeforeJudge } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/abbess-issued117.json';
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Red Abbess keeps its route, grade, timer and authored profile while preserving all other encounters', () => {
-  assert.equal(PROTOCOL, 118);
+  assert.equal(PROTOCOL, 119);
   const { level, subtier } = bossThreat('red-abbess');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeAbbess(data)), issued.revision);
-  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforeJudge(data).bosses.find(row => row.id === id)), digest, id);
   const boss = data.bosses.find(row => row.id === 'red-abbess')!;
   assert.equal(boss.timer, 150);
   assert.equal(boss.arenaIds.length, 6);

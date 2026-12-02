@@ -263,27 +263,20 @@ test('Abbess marks and moves two separate sanctuaries with explicit vigil intera
   for (let t = wave.at; t <= wave.fullAt + 16; t++) f.step(t);
   assert.equal(of(f.director,'service-abbess-open').length,1);
 });
-test('Judge damages only its announced half, includes fast crossings and alternates the open half next cast', () => {
+test('Judge strikes its marked side once and gives a crossing survivor a brief recovery to use', () => {
   const f = fixture('vesper-judge');
-  f.cast();
-  const verdict = of(f.director, 'service-verdict')[0];
-  f.c.targets[0].x = 400;
-  f.c.targets[0].oldX = 400;
-  f.c.targets[1].x = 1200;
-  f.c.targets[1].oldX = 1200;
-  f.step(verdict.at - 1);
-  assert.equal(f.hurt.length, 0);
-  f.step(verdict.at);
-  assert.deepEqual(
-    f.hurt.map((h) => h.id),
-    ['a'],
-  );
-  f.step(verdict.at + 1);
-  assert.equal(f.hurt.length, 1);
-  f.step(499);
-  f.c.tick = 500;
-  f.cast();
-  assert.equal(of(f.director, 'service-verdict').at(-1)!.side, 1);
+  assert(f.cast());
+  for (let t = 1; t <= 55 && !of(f.director, 'service-judge-verdict').length; t++) f.step(t);
+  const [mark] = of(f.director,'service-judge-verdict');
+  assert(mark && mark.at - mark.bornAt === 54);
+  const survivor = f.c.targets[0];
+  f.step(mark.at-2);
+  Object.assign(survivor,{...mark.escape.to,oldX:mark.escape.from.x,oldY:mark.escape.from.y});
+  f.step(mark.at-1);
+  survivor.oldX=survivor.x; survivor.oldY=survivor.y;
+  for(let t=mark.at;t<=mark.until+16;t++)f.step(t);
+  assert(!f.hurt.some(row=>row.id===survivor.id));
+  assert.equal(of(f.director,'service-judge-open').length,1);
 });
 test('timed spiral emitters create a sequence of actual projectiles, not fallback pools', () => {
   const f = fixture('ink-notary');

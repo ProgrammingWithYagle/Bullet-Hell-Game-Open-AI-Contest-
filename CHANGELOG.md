@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.01-red-abbess**, protocol 118. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.01-vesper-judge**, protocol 119. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-01 — Cross the Vesper Judge’s marked boundary
+
+### Vesper Judge
+
+- After walking to a new position, the Judge strikes the shaded floor beside a fixed boundary.
+- Cross through the marked arrows before impact and stay clear until the verdict passes.
+- A survivor who makes the crossing earns a brief team damage opening after the sequence.
 
 ## 2026-12-01 — The Abbess’s sanctuaries settle on clear floor
 

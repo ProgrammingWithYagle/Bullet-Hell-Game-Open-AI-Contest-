@@ -1,3 +1,4 @@
+import { judgeHint } from './judge-text.ts';
 import { abbessHint } from './abbess-text.ts';
 import { choirHint } from './choir-text.ts';
 import { foldedHint } from './folded-text.ts';
@@ -736,11 +737,12 @@ function update(view: View) {
       : view.boss.id==='plague-gardener'?gardenHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='folded-man'?foldedHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='choir'?choirHint(locale,view.combatTick,view.bossCues)
+      : view.boss.id==='vesper-judge'?judgeHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='red-abbess'?abbessHint(locale,view.combatTick,view.bossCues,
           bindingLabel(inputOptions.bindings.interact[0])+' / '+profileText(locale,'pad')+' '+inputOptions.gamepad.interact)
       : view.boss.id==='bell-triplets'?tripletHint(view.boss.phase,view.boss.variant,locale)
       : view.boss.id==='glass-surgeon'?glassPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='stitchwright'?stitchPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='bellringer'?bellPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='alchemist'?moldPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='matron'?matronPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='black-ambulance'?ambulancePhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='gate-widow'?widowPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='chain-marshal'?marshalPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='tollkeeper'?tollkeeperPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='quarantine-clerk'?clerkPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='ratcatcher'?ratcatcherPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='courier'?courierPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='lantern-warden'?wardenPhaseHint(view.boss.phase,view.boss.variant,locale):smallWakesPhaseHint(view.boss.id,view.boss.phase,view.boss.variant,locale);
-  const ownReplies=['bell-triplets','hourglass-widow','chain-colossus','anatomist','plague-gardener','folded-man','choir','red-abbess'];
+  const ownReplies=['bell-triplets','hourglass-widow','chain-colossus','anatomist','plague-gardener','folded-man','choir','red-abbess','vesper-judge'];
   const formHint=view.boss.variant==='crazed' && !ownReplies.includes(view.boss.id)?t('ui.crazedHelp'):'';
   const completeNote=[noteText,formHint].filter(Boolean).join(' ');
   phaseNote.hidden = !completeNote;

@@ -1,3 +1,4 @@
+import { drawJudgeCue } from './judge-presentation.ts';
 import { drawAbbessCue } from './abbess-presentation.ts';
 import type { AbbessFloor } from '../shared/abbess-floor.ts';
 import { drawChoirCue, choirFrame } from './choir-presentation.ts';
@@ -75,7 +76,9 @@ export class ServicePresentation {
       const active = now >= cue.at && now < cue.until,
         color = active ? 0xf19a77 : 0xe4cf91,
         opacity = active ? 0.85 : 0.6;
-      if (cue.kind === 'service-abbess-walk' || cue.kind === 'service-abbess-wave' || cue.kind === 'service-abbess-refuge' || cue.kind === 'service-abbess-open') {
+      if (cue.kind === 'service-judge-walk' || cue.kind === 'service-judge-verdict' || cue.kind === 'service-judge-open') {
+        drawJudgeCue(h, f, cue, now, hitboxes);
+      } else if (cue.kind === 'service-abbess-walk' || cue.kind === 'service-abbess-wave' || cue.kind === 'service-abbess-refuge' || cue.kind === 'service-abbess-open') {
         if (cue.kind === 'service-abbess-refuge') this.image(cue.id, 'midnight-prop-6', cue.x, cue.y - 28, 46);
         if (floor) drawAbbessCue(h, f, cue, floor, now, hitboxes);
       } else if (cue.kind === 'service-choir-voice' || cue.kind === 'service-choir-note' || cue.kind === 'service-choir-silence') {
@@ -290,20 +293,6 @@ export class ServicePresentation {
         drawGardenCue(h, f, cue, now, hitboxes);
       } else if (cue.kind === 'service-anatomist') {
         drawAnatomistCue(h, cue, now, hitboxes);
-      } else if (cue.kind === 'service-verdict') {
-        h.fillStyle(color, active ? 0.26 : 0.07).fillRect(cue.x, cue.y, cue.width, cue.height);
-        h.lineStyle(active ? 6 : 3, color, 0.9).strokeRect(cue.x, cue.y, cue.width, cue.height);
-        arrow(
-          cue.side ? cue.x - 45 : cue.x + cue.width + 45,
-          cue.y + cue.height * 0.65,
-          cue.side ? Math.PI : 0,
-          0xa7e0c6,
-          55,
-        );
-        for (let y = cue.y + 120; y < cue.y + cue.height; y += 180)
-          h.lineStyle(3, color, 0.8)
-            .lineBetween(cue.x + cue.width / 2 - 20, y - 20, cue.x + cue.width / 2 + 20, y + 20)
-            .lineBetween(cue.x + cue.width / 2 + 20, y - 20, cue.x + cue.width / 2 - 20, y + 20);
       } else if (cue.kind === 'service-spiral') {
         h.lineStyle(2, 0xe0c396, 0.6).strokeCircle(cue.x, cue.y, 35);
         if (!reduceMotion)

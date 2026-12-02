@@ -1,3 +1,4 @@
+import { applyVesperJudgeWatch } from '../content/source/vesper-judge-watch.mjs';
 import { applyRedAbbessWatch } from '../content/source/red-abbess-watch.mjs';
 import { applyGraveChoirWatch } from '../content/source/grave-choir-watch.mjs';
 import { applyFoldedManWatch } from '../content/source/folded-man-watch.mjs';
@@ -380,6 +381,7 @@ applyPlagueGardenerWatch(manifest);
 applyFoldedManWatch(manifest);
 applyGraveChoirWatch(manifest);
 applyRedAbbessWatch(manifest);
+applyVesperJudgeWatch(manifest);
 for(const [key,value] of Object.entries(manifest)) json('content/'+key+'.json',value);
 json('content/catalog.json',manifest);
 write('docs/balance/skills.csv',csv(['id','class','branch','subbranch','name','depth','cost','grade','prerequisite','capstone','effects'],skills.map(s=>[s.id,s.classId,s.branchName,s.subbranchName,s.name,s.depth,s.cost,s.grade,s.prerequisite??'',s.capstone,JSON.stringify(s.effects)])));

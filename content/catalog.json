@@ -27869,14 +27869,20 @@
       "artBrief": "A dead magistrate with a massive split gavel and simple half-white cloak. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "vesper-judge",
-        "behavior": "Present a left or right floor verdict, then strike that half while the other half stays open.",
-        "counterplay": "Move across the central boundary during the long verdict tell; no class-specific interaction is needed.",
+        "behavior": "The Judge walks to a new position and locks the marked side of a floor verdict with a reachable crossing. Later phases turn the boundary and warn additional verdicts one at a time. Brutal opens with a side verdict and Crazed starts on an angle.",
+        "counterplay": "Leave the marked floor before the strike. Cross the arrowed path from the marked side during the warning and stay across until the strike to earn a team reprieve after the sequence.",
         "parameters": {
-          "verdictHalfWidthPx": 800,
-          "warningSeconds": 1.7,
-          "strikeSeconds": 0.6,
-          "recoverySeconds": 2.8,
-          "cycleSeconds": 9
+          "verdictDepthPx": 176,
+          "verdictLengthPx": 476,
+          "warningSeconds": 1.8,
+          "followupWarningSeconds": 1.5,
+          "strikeSeconds": 0.46,
+          "openingSeconds": 2.8,
+          "openingDamageMultiplier": 1.4,
+          "advancedOpeningDamageMultiplier": 1.52,
+          "minimumCycleSeconds": 6.5,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -27888,11 +27894,17 @@
         "crown-crypt"
       ],
       "mechanics": {
-        "verdictHalfWidthPx": 800,
-        "warningSeconds": 1.7,
-        "strikeSeconds": 0.6,
-        "recoverySeconds": 2.8,
-        "cycleSeconds": 9
+        "verdictDepthPx": 176,
+        "verdictLengthPx": 476,
+        "warningSeconds": 1.8,
+        "followupWarningSeconds": 1.5,
+        "strikeSeconds": 0.46,
+        "openingSeconds": 2.8,
+        "openingDamageMultiplier": 1.4,
+        "advancedOpeningDamageMultiplier": 1.52,
+        "minimumCycleSeconds": 6.5,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {
