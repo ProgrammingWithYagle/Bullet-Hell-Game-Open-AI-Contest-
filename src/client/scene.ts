@@ -1,3 +1,4 @@
+import { foremanFrame } from './foreman-presentation.ts';
 import { pallbearerFrame } from './pallbearer-presentation.ts';
 import { judgeFrame } from './judge-presentation.ts';
 import { abbessFrame } from './abbess-presentation.ts';
@@ -1599,6 +1600,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='red-abbess'?abbessFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='vesper-judge'?judgeFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='pallbearer'?pallbearerFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='cinder-foreman'?foremanFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

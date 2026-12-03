@@ -1373,7 +1373,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2197,7 +2197,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -3442,6 +3442,7 @@ export class Game {
       if (this.boss.id==='red-abbess') this.director.services.abbess.reset(false);
       if (this.boss.id==='vesper-judge') this.director.services.judge.reset(false);
       if (this.boss.id==='pallbearer') this.director.district.pallbearer.reset(false);
+      if (this.boss.id==='cinder-foreman') this.director.district.foreman.reset(false);
       if(this.director.smallWakes.handles(this.boss.id)){this.director.smallWakes.reset(this.boss.id);this.brutalVolley.clear();}
       if(this.boss.id==='courier'){this.director.courier.reset();this.brutalVolley.clear();}
       if(this.boss.id==='ratcatcher'){this.director.ratcatcher.clearCast();this.brutalVolley.clear();}
@@ -3501,6 +3502,7 @@ export class Game {
         (this.boss.id !== 'red-abbess' || index === 0 && !this.director.services.abbess.busy(now)) &&
         (this.boss.id !== 'vesper-judge' || index === 0 && !this.director.services.judge.busy(now)) &&
         (this.boss.id !== 'pallbearer' || index === 0 && !this.director.district.pallbearer.busy(now)) &&
+        (this.boss.id !== 'cinder-foreman' || index === 0 && !this.director.district.foreman.busy()) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3574,7 +3576,7 @@ export class Game {
           this.director.district.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.district.nextSignatureAt;
-          if (this.boss.id === 'pallbearer') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
+          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.services.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -3735,6 +3737,14 @@ export class Game {
     }
     if (this.boss.id === 'pallbearer') {
       const release = this.director.district.pallbearer.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
+    if (this.boss.id === 'cinder-foreman') {
+      const release = this.director.district.foreman.releaseAt;
       if (release > this.boss.castReleaseAt) {
         this.boss.castAt = now;
         this.boss.castReleaseAt = release;

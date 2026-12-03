@@ -6,18 +6,18 @@ import { Game, data } from '../src/shared/game.ts';
 import { coffinShape } from '../src/shared/pallbearer-floor.ts';
 import { pallbearerRules } from '../src/shared/pallbearer.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforePallbearer } from './helpers/pre-balance-content.ts';
+import { catalogBeforePallbearer, catalogBeforeForeman } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/pallbearer-issued119.json';
 
 const hash = (item: unknown) => createHash('sha256').update(JSON.stringify(item)).digest('hex');
 
 test('Pallbearer keeps the long-route identity, grade and arena roster with all other encounters preserved', () => {
-  assert.equal(PROTOCOL, 120);
+  assert.equal(PROTOCOL, 121);
   const { level, subtier } = bossThreat('pallbearer');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforePallbearer(data)), issued.revision);
-  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+  for (const [id, digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforeForeman(data).bosses.find(row => row.id === id)), digest, id);
   const boss = data.bosses.find(row => row.id === 'pallbearer')!;
   assert.equal(boss.timer, 150);
   assert.equal(boss.arenaIds.length, 6);

@@ -10054,15 +10054,24 @@
     "artBrief": "A blocky corpse foreman with a broad coal shovel and one furnace eye. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "cinder-foreman",
-      "behavior": "Assign three marked work zones; the last occupied zone cools while the other two vent.",
-      "counterplay": "Touch the reachable neutral cooling switch or use the naturally safe third sector.",
+      "behavior": "The Foreman walks to a new position and lays out three separate plates on clear floor. A survivor entering a new plate before the gauges lock makes it cold. The other two warn and pulse on their form’s schedule.",
+      "counterplay": "Choose the cold refuge or dodge the warm plates. When the neutral valve opens with the first release, hold Interact within its ring to cut the remaining pulses and expose the Foreman for the team.",
       "parameters": {
         "zones": 3,
-        "ventRadiusPx": 105,
+        "ventRadiusPx": 98,
+        "minimumVentRadiusPx": 60,
+        "valveRadiusPx": 31,
         "coolHoldSeconds": 1.2,
-        "warningSeconds": 1.5,
-        "ventSeconds": 3,
-        "cycleSeconds": 9
+        "warningSeconds": 2.22,
+        "advancedWarningSeconds": 2.03,
+        "gaugesLockTicksBeforeRelease": 9,
+        "pulseSeconds": 0.78,
+        "minimumCycleSeconds": 6.9,
+        "openingSeconds": 2.65,
+        "openingMultiplier": 1.38,
+        "advancedOpeningMultiplier": 1.49,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -10075,11 +10084,20 @@
     ],
     "mechanics": {
       "zones": 3,
-      "ventRadiusPx": 105,
+      "ventRadiusPx": 98,
+      "minimumVentRadiusPx": 60,
+      "valveRadiusPx": 31,
       "coolHoldSeconds": 1.2,
-      "warningSeconds": 1.5,
-      "ventSeconds": 3,
-      "cycleSeconds": 9
+      "warningSeconds": 2.22,
+      "advancedWarningSeconds": 2.03,
+      "gaugesLockTicksBeforeRelease": 9,
+      "pulseSeconds": 0.78,
+      "minimumCycleSeconds": 6.9,
+      "openingSeconds": 2.65,
+      "openingMultiplier": 1.38,
+      "advancedOpeningMultiplier": 1.49,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

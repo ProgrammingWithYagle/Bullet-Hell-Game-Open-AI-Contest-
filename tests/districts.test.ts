@@ -137,25 +137,24 @@ test('coffin front resistance, rectangular weak collisions and a single destruct
     'Destroyed cover must not regenerate every cast',
   );
 });
-test('foreman keeps the last occupied zone cool and a neutral switch can suppress all vents', () => {
+test('foreman locks the selected cold plate until a survivor holds the valve', () => {
   const f = fixture('cinder-foreman');
-  f.cast();
-  const vents = area(f, 'vent'),
-    switcher = area(f, 'valve')[0];
-  f.c.targets[0].x = vents[0].x;
-  f.c.targets[0].y = vents[0].y;
-  f.step(10);
-  f.c.targets[0].x = vents[2].x;
-  f.c.targets[0].y = vents[2].y;
-  f.step(20);
-  assert(vents[2].disabled);
-  assert(!vents[0].disabled);
-  f.c.targets[0].x = switcher.x;
-  f.c.targets[0].y = switcher.y;
-  f.c.interactors = ['p'];
-  f.step(56);
-  assert(vents.every((v) => v.disabled));
-  assert.equal(f.hurt.length, 0);
+  assert(f.cast());
+  for (let tick = 1; tick <= 70 && !f.d.cues().some(c=>c.kind==='district-foreman-beat'); tick++) f.step(tick);
+  const beat = f.d.cues().find(c=>c.kind==='district-foreman-beat'), valve = f.d.cues().find(c=>c.kind==='district-foreman-valve');
+  const plates = f.d.cues().filter(c=>c.kind==='district-foreman-vent');
+  assert(beat && valve && plates.length===3);
+  const chosen = plates.find(c=>!c.cold && Math.hypot(c.x-f.c.targets[0].x,c.y-f.c.targets[0].y)>c.radius)!;
+  Object.assign(f.c.targets[0],{x:chosen.x,y:chosen.y,oldX:chosen.x,oldY:chosen.y});
+  f.step(f.c.tick+1);
+  assert.equal(f.d.cues().find(c=>c.kind==='district-foreman-vent' && c.cold)?.id,chosen.id);
+  Object.assign(f.c.targets[0],{x:valve.x,y:valve.y,oldX:valve.x,oldY:valve.y});
+  f.c.interactors=['p'];
+  f.step(beat.at-1);
+  assert.equal(f.d.cues().find(c=>c.kind==='district-foreman-valve')?.progress,0);
+  f.step(beat.at+35);
+  assert(f.d.cues().some(c=>c.kind==='district-foreman-open' && c.valve===valve.id));
+  assert(f.d.cues().filter(c=>c.kind==='district-foreman-vent').every(c=>c.spent));
 });
 test('diver announces one true puddle, is protected underwater and resurfaces at that fixed place', () => {
   const f = fixture('canal-diver');

@@ -1,3 +1,4 @@
+import { CinderForeman, type ForemanCue } from './cinder-foreman.ts';
 import { Pallbearer, type PallbearerCue } from './pallbearer.ts';
 import { coffinContact } from './pallbearer-floor.ts';
 import catalog from '../../content/catalog.json' with { type: 'json' };
@@ -61,7 +62,7 @@ export type DistrictLine = Life & {
 export type DistrictArea = Life &
   Vec & {
     kind: 'district-area';
-    style: 'vent' | 'puddle' | 'ice' | 'pit' | 'water' | 'cleanse' | 'valve' | 'seal' | 'ghost';
+    style: 'puddle' | 'ice' | 'pit' | 'water' | 'cleanse' | 'valve' | 'seal' | 'ghost';
     width: number;
     height: number;
     radius: number;
@@ -106,7 +107,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -210,6 +211,7 @@ export function districtMovement(
 
 export class DistrictDirector {
   readonly pallbearer = new Pallbearer();
+  readonly foreman = new CinderForeman();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -235,6 +237,7 @@ export class DistrictDirector {
     // A cancelled phase must remove its stopped shots rather than leaving permanent mines.
     this.shapes = [];
     this.pallbearer.reset(encounter || kind !== this.kind);
+    this.foreman.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -246,7 +249,8 @@ export class DistrictDirector {
     this.kind = kind;
   }
   cues() {
-    return this.kind === 'pallbearer' ? this.pallbearer.cues() : this.shapes;
+    if (this.kind === 'pallbearer') return this.pallbearer.cues();
+    return this.kind === 'cinder-foreman' ? this.foreman.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
@@ -306,7 +310,8 @@ export class DistrictDirector {
       )
     )
       return 0.4;
-    return this.kind === 'pallbearer' ? this.pallbearer.bodyMultiplier(source, boss, now) : 1;
+    if (this.kind === 'pallbearer') return this.pallbearer.bodyMultiplier(source, boss, now);
+    return this.kind === 'cinder-foreman' ? this.foreman.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -498,6 +503,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'cinder-foreman') {
+      this.foreman.cast(c, target);
+      this.nextSignatureAt = this.foreman.nextSignatureAt;
+      return true;
+    }
     if (kind === 'pallbearer') {
       this.pallbearer.cast(c, target);
       this.nextSignatureAt = this.pallbearer.nextSignatureAt;
@@ -519,22 +529,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'cinder-foreman') {
-      let safe = n % 3;
-      const zones = Array.from({ length: 3 }, (_, i) => point(0.23 + 0.27 * i, 0.57));
-      const last = c.targets.at(-1);
-      if (last)
-        safe = zones.reduce(
-          (best, q, i) => (distance(q, last) < distance(zones[best], last) ? i : best),
-          0,
-        );
-      zones.forEach((v, i) => {
-        const z = this.area(c, 'vent', v, at, at + ticks(3), 105, 0, 0, i);
-        z.disabled = i === safe;
-        z.damage = 11;
-      });
-      this.area(c, 'valve', point(0.5, 0.78), now, at + ticks(3), 65).targetId = 'cool';
-    } else if (kind === 'canal-diver') {
+    if (kind === 'canal-diver') {
       const spots = [point(0.24, 0.48), point(0.5, 0.69), point(0.76, 0.48)],
         selected = n % 3;
       const emerge = at + ticks(1.8);
@@ -896,6 +891,11 @@ export class DistrictDirector {
     if (this.kind === 'pallbearer') this.pallbearer.prepare(c);
   }
   step(c: Context) {
+    if (this.kind === 'cinder-foreman') {
+      this.foreman.step(c);
+      this.nextSignatureAt = this.foreman.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'pallbearer') {
       this.pallbearer.step(c);
       this.nextSignatureAt = this.pallbearer.nextSignatureAt;
@@ -927,19 +927,6 @@ export class DistrictDirector {
     this.clockShots = this.clockShots.filter(
       (s) => now < s.until && this.shapes.some((c) => c.id === s.cueId),
     );
-    const futureVents = this.shapes.filter(
-      (s): s is DistrictArea => s.kind === 'district-area' && s.style === 'vent' && now < s.at,
-    );
-    if (
-      !this.shapes.some(
-        (s) =>
-          s.kind === 'district-area' && s.style === 'valve' && s.targetId === 'cool' && s.disabled,
-      )
-    ) {
-      const occupied = futureVents.filter((z) => c.targets.some((p) => inside(p, z)));
-      const last = occupied.at(-1);
-      if (last) for (const z of futureVents) z.disabled = z.id === last.id;
-    }
     for (const cue of [...this.shapes]) {
       if (cue.kind === 'district-prop') {
         cue.oldX = cue.x;
@@ -1003,9 +990,6 @@ export class DistrictDirector {
           const duration = cue.targetId === 'salt' ? 2 : 1.2;
           if (cue.progress >= ticks(duration)) {
             cue.disabled = true;
-            if (cue.targetId === 'cool')
-              for (const z of this.shapes)
-                if (z.kind === 'district-area' && z.style === 'vent') z.disabled = true;
             if (cue.targetId === 'pressure')
               for (const z of this.shapes)
                 if (z.kind === 'district-ring' && z.style === 'pressure')

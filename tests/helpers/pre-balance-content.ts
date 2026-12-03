@@ -251,7 +251,36 @@ const issuedPallbearer = {
   }
 };
 
-export function catalogBeforePallbearer<T extends Catalog>(catalog: T) {
+const issuedForeman = {
+  "signature": {
+    "id": "cinder-foreman",
+    "behavior": "Assign three marked work zones; the last occupied zone cools while the other two vent.",
+    "counterplay": "Touch the reachable neutral cooling switch or use the naturally safe third sector.",
+    "parameters": {
+      "zones": 3,
+      "ventRadiusPx": 105,
+      "coolHoldSeconds": 1.2,
+      "warningSeconds": 1.5,
+      "ventSeconds": 3,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "zones": 3,
+    "ventRadiusPx": 105,
+    "coolHoldSeconds": 1.2,
+    "warningSeconds": 1.5,
+    "ventSeconds": 3,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeForeman<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='cinder-foreman'?{...boss,...issuedForeman}:boss)};
+}
+
+export function catalogBeforePallbearer<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeForeman(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='pallbearer'?{...boss,...issuedPallbearer}:boss)};
 }
 

@@ -1,3 +1,4 @@
+import { foremanGuide } from './foreman-text.ts';
 import { pallbearerGuide } from './pallbearer-text.ts';
 import { judgeGuide } from './judge-text.ts';
 import { abbessGuide } from './abbess-text.ts';
@@ -47,6 +48,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='red-abbess')return view.phase==='combat'?'':abbessGuide(locale);
   if(view.boss.id==='vesper-judge')return view.phase==='combat'?'':judgeGuide(locale);
   if(view.boss.id==='pallbearer')return view.phase==='combat'?'':pallbearerGuide(locale);
+  if(view.boss.id==='cinder-foreman')return view.phase==='combat'?'':foremanGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

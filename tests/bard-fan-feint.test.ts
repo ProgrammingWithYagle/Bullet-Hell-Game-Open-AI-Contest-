@@ -11,7 +11,8 @@ const turn = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math
 function setup(withPartner = false) {
   const game = new Game({
     mode: 'standard', difficulty: 'normal', seed: 73, openingArenaId: 'gatehouse',
-    arenaSelection: 'fixed', freePlay: { openingBossId: 'cinder-foreman' }, maxPlayers: withPartner ? 2 : 1,
+    // The Clerk still issues an ordinary aimed fan alongside its signature.
+    arenaSelection: 'fixed', freePlay: { openingBossId: 'quarantine-clerk' }, maxPlayers: withPartner ? 2 : 1,
   });
   const bard = game.addPlayer('bard', 'Iven', 'bard');
   const partner = withPartner ? game.addPlayer('ally', 'Mara', 'soldier') : undefined;

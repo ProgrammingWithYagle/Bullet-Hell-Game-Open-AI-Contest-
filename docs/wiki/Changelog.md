@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-pallbearer**, protocol 120. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-cinder-foreman**, protocol 121. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Choose the Foreman’s cold plate or shut the vents
+
+### Cinder Foreman
+
+- The Foreman walks to a new position and places three separate plates on clear ground.
+- Enter a different plate before the gauges lock to make it the cold refuge.
+- Use the neutral valve after the first burst to stop the remaining steam and open the Foreman to team attacks.
 
 ## 2026-12-02 — Break the Pallbearer’s coffin or take cover behind it
 

@@ -7,7 +7,8 @@ function migrateKnownPracticeBoundary(value: unknown): unknown {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
   const issued = value as Record<string, unknown>;
   const oldPlayer=issued.player as Record<string,unknown>|undefined;
-  if ((issued.protocolVersion === 119 && issued.contentRevision === '9f82c5dd27ba1f3488fa4b9fcf57c424fe5825d4a853e747e67a7a2529b8aa99') ||
+  if ((issued.protocolVersion === 120 && issued.contentRevision === 'c3aa0a63250f9dfb20482d1464af3f785947b5b1355cfcc7c094685886ead00f') ||
+      (issued.protocolVersion === 119 && issued.contentRevision === '9f82c5dd27ba1f3488fa4b9fcf57c424fe5825d4a853e747e67a7a2529b8aa99') ||
       (issued.protocolVersion === 118 && issued.contentRevision === 'f0669d1f3d2296b59223010f9149046cae8c9035ef0666532dad3f4cc0e04492') ||
       (issued.protocolVersion === 117 && issued.contentRevision === '7da1d4c9df1c0cdbb7ee4e9b2a53667f5cded8345719f2f04d591db90db73e85') ||
       (issued.protocolVersion === 116 && issued.contentRevision === '092b131df3ecf1236eafdef683479cde635a84329715e8ba15acbe5122c21eec') ||

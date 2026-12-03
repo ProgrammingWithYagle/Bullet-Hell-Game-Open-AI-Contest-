@@ -1,3 +1,4 @@
+import { drawForemanCue } from './foreman-presentation.ts';
 import { drawPallbearerCue } from './pallbearer-presentation.ts';
 import Phaser from 'phaser';
 import type { DistrictCue } from '../shared/district-director.ts';
@@ -81,7 +82,11 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-coffin-walk' || cue.kind === 'district-coffin-turn' ||
+      if (cue.kind === 'district-foreman-walk' || cue.kind === 'district-foreman-beat' ||
+          cue.kind === 'district-foreman-vent' || cue.kind === 'district-foreman-valve' || cue.kind === 'district-foreman-open') {
+        if (cue.kind === 'district-foreman-valve') this.image(id, 'pilgrimage-prop-signature-7', cue.x, cue.y, 35, 35, 0, cue.spent ? .57 : 1);
+        drawForemanCue(h, f, cue, now);
+      } else if (cue.kind === 'district-coffin-walk' || cue.kind === 'district-coffin-turn' ||
           cue.kind === 'district-coffin-charge' || cue.kind === 'district-coffin-fan' || cue.kind === 'district-coffin-open') {
         drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
       } else if (cue.kind === 'district-prop') {
@@ -199,7 +204,7 @@ export class DistrictPresentation {
         if (cue.style === 'valve') {
           this.image(
             id,
-            'pilgrimage-prop-' + (cue.targetId === 'cool' ? 'signature-7' : 'signature-5'),
+            'pilgrimage-prop-signature-5',
             cue.x,
             cue.y,
             45,
@@ -226,12 +231,6 @@ export class DistrictPresentation {
             cue.x,
             cue.y + 7,
           );
-        } else if (cue.style === 'vent') {
-          if (cue.disabled) {
-            h.lineStyle(4, tint, 1)
-              .lineBetween(cue.x - 15, cue.y, cue.x - 3, cue.y + 12)
-              .lineBetween(cue.x - 3, cue.y + 12, cue.x + 20, cue.y - 15);
-          } else for (const dx of [-24, 0, 24]) arrow(cue.x + dx, cue.y, -Math.PI / 2, tint, 20);
         } else if (cue.style === 'puddle') {
           if (cue.progress === 1)
             for (let i = 0; i < 3; i++)
