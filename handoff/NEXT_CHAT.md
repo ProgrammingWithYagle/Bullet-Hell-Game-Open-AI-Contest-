@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 119 Vesper Judge review
+## Current exact protocol 120 Pallbearer review
+
+Source **809d59c9ae239f180cf80f14e4ade31c4b7b88e9**, build **2026.12.02-pallbearer**, protocol **120**, catalog **158**. The local gate and both source workflows passed 3,180 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5484](http://127.0.0.1:5484/) with backend 2860. Public review uses [5485](http://127.0.0.1:5485/) with backend 2861. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46998262608) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46998281828) · [Frozen checks](../reviews/pallbearer-2026-12-02/frozen-verification.json).
+
+Protocol 119 Vesper Judge is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `d03b44b41e5d7c906a2cecec371e4718df17b766b30646e0549aff6e7c632691`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-pallbearer-2026-12-02/retention-result.json).
+
+Pallbearer is the twenty-eighth implemented original-boss pass. Cinder Foreman is next in grade order. Thirty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Pallbearer](../docs/PALLBEARER.md).
+
+## Historical protocol 119 Vesper Judge review
 
 Source **4bab64215d46992be2e84b2da1b6f6a7184c733c**, build **2026.12.01-vesper-judge**, protocol **119**, catalog **158**. The local gate and both source workflows passed 3,170 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5482](http://127.0.0.1:5482/) with backend 2858. Public review uses [5483](http://127.0.0.1:5483/) with backend 2859. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46916182985) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/46916217194) · [Frozen checks](../reviews/vesper-judge-2026-12-01/frozen-verification.json).
 

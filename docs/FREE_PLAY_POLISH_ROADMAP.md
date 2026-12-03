@@ -182,3 +182,5 @@ Grave Choir is the twenty-fifth implemented original-boss pass. Red Abbess is ne
 Red Abbess is the twenty-sixth implemented original-boss pass. Vesper Judge is next in grade order. Thirty-four original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Red Abbess](RED_ABBESS.md).
 
 Vesper Judge is the twenty-seventh implemented original-boss pass. Pallbearer is next in grade order. Thirty-three original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Vesper Judge](VESPER_JUDGE.md).
+
+Pallbearer is the twenty-eighth implemented original-boss pass. Cinder Foreman is next in grade order. Thirty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Pallbearer](PALLBEARER.md).
