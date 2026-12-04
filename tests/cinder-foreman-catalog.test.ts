@@ -6,18 +6,18 @@ import { foremanRules } from '../src/shared/cinder-foreman.ts';
 import { foremanFloor } from '../src/shared/foreman-floor.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeForeman } from './helpers/pre-balance-content.ts';
+import { catalogBeforeForeman, catalogBeforeDiver } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/foreman-issued120.json';
 
 const hash = (item:unknown) => createHash('sha256').update(JSON.stringify(item)).digest('hex');
 
 test('Cinder Foreman keeps its fixed grade, long route and all other encounter identities', () => {
-  assert.equal(PROTOCOL,121);
+  assert.equal(PROTOCOL,122);
   const grade=bossThreat('cinder-foreman');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeForeman(data)),issued.revision);
-  for(const [id,digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+  for(const [id,digest] of Object.entries(issued.allOtherBosses)) assert.equal(hash(catalogBeforeDiver(data).bosses.find(row=>row.id===id)),digest,id);
   const boss=data.bosses.find(row=>row.id==='cinder-foreman')!;
   assert.equal(boss.timer,150);
   assert.equal(boss.route,'long');
@@ -41,7 +41,7 @@ test('Issued Practice boundaries retain Cinder Foreman selections in all forms a
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['cinder-foreman',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:121},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:122},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

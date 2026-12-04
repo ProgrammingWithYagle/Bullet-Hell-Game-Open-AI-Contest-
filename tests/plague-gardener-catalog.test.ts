@@ -11,7 +11,7 @@ import issued from './fixtures/gardener-issued114.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('The Plague Gardener keeps its grade, timer and phase thresholds while other authored encounters keep their identities', () => {
-  assert.equal(PROTOCOL, 121);
+  assert.equal(PROTOCOL, 122);
   const { level, subtier } = bossThreat('plague-gardener');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);

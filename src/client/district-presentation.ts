@@ -1,3 +1,4 @@
+import { drawCanalCue } from './canal-presentation.ts';
 import { drawForemanCue } from './foreman-presentation.ts';
 import { drawPallbearerCue } from './pallbearer-presentation.ts';
 import Phaser from 'phaser';
@@ -82,7 +83,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-foreman-walk' || cue.kind === 'district-foreman-beat' ||
+      if (cue.kind === 'district-canal-wade' || cue.kind === 'district-canal-dive' || cue.kind === 'district-canal-pool' ||
+          cue.kind === 'district-canal-surface' || cue.kind === 'district-canal-open' || cue.kind === 'district-prop' && cue.role === 'float') {
+        drawCanalCue(h,f,cue,now,reduced);
+      } else if (cue.kind === 'district-foreman-walk' || cue.kind === 'district-foreman-beat' ||
           cue.kind === 'district-foreman-vent' || cue.kind === 'district-foreman-valve' || cue.kind === 'district-foreman-open') {
         if (cue.kind === 'district-foreman-valve') this.image(id, 'pilgrimage-prop-signature-7', cue.x, cue.y, 35, 35, 0, cue.spent ? .57 : 1);
         drawForemanCue(h, f, cue, now);
@@ -95,7 +99,7 @@ export class DistrictPresentation {
           cue.role === 'core'
             ? 'detail-0'
             : 'signature-' +
-              ({ coffin: 0, ridge: 1, anchor: 2, drone: 3, fragment: 4 } as const)[cue.role];
+              ({ coffin: 0, ridge: 1, anchor: 2, drone: 3, fragment: 4, float: 6 } as const)[cue.role];
         const width = cue.width || cue.radius * 2.8,
           height = cue.height || cue.radius * 2.8;
         if (cue.role === 'coffin') {
@@ -231,19 +235,6 @@ export class DistrictPresentation {
             cue.x,
             cue.y + 7,
           );
-        } else if (cue.style === 'puddle') {
-          if (cue.progress === 1)
-            for (let i = 0; i < 3; i++)
-              circle(
-                cue.x + (i - 1) * 17,
-                cue.y - 10 - (reduced ? 0 : (now + i * 7) % 25),
-                3 + i,
-                tint,
-                0.1,
-              );
-          else {
-            h.lineStyle(2, tint, 0.6).strokeCircle(cue.x, cue.y, 18);
-          }
         } else if (cue.style === 'ice') {
           for (let i = -1; i <= 1; i++)
             h.lineStyle(2, tint, 0.6).lineBetween(

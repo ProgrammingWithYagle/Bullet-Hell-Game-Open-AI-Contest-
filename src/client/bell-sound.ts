@@ -125,6 +125,18 @@ export const bellSoundSpecs = {
   'foreman-open': {
     frequency: 259, duration: .39, ratios: [1, 1.51, 2.62], levels: [.056, .033, .015],
   },
+  'canal-dive': {
+    frequency: 114, duration: .26, ratios: [1, 1.61, 3.02], levels: [.057, .037, .017],
+  },
+  'canal-warning': {
+    frequency: 158, duration: .29, ratios: [1, 1.44, 2.39], levels: [.056, .034, .015],
+  },
+  'canal-surface': {
+    frequency: 99, duration: .34, ratios: [1, 2.29, 4.18], levels: [.067, .037, .017],
+  },
+  'canal-cut': {
+    frequency: 194, duration: .23, ratios: [1, 1.57, 2.62], levels: [.055, .037, .018],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

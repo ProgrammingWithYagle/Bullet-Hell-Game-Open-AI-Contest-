@@ -275,7 +275,36 @@ const issuedForeman = {
   }
 };
 
-export function catalogBeforeForeman<T extends Catalog>(catalog: T) {
+const issuedDiver = {
+  "signature": {
+    "id": "canal-diver",
+    "behavior": "Dive into one of three visible puddles and emerge from the one that starts bubbling first.",
+    "counterplay": "Read the expanding ring and move clear; the full resurfacing recovery is attackable.",
+    "parameters": {
+      "puddles": 3,
+      "puddleRadiusPx": 65,
+      "diveSeconds": 1.8,
+      "resurfaceWarningSeconds": 1.5,
+      "recoverySeconds": 4,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "puddles": 3,
+    "puddleRadiusPx": 65,
+    "diveSeconds": 1.8,
+    "resurfaceWarningSeconds": 1.5,
+    "recoverySeconds": 4,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeDiver<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='canal-diver'?{...boss,...issuedDiver}:boss)};
+}
+
+export function catalogBeforeForeman<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeDiver(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='cinder-foreman'?{...boss,...issuedForeman}:boss)};
 }
 

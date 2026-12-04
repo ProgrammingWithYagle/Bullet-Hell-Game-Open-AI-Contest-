@@ -214,7 +214,7 @@ test("Issued fourteen-technique ownership migrates exactly, while protocol51/52/
     bad.player.skills.push(extra);
     assert.throws(() => Game.restoreOffline(bad));
   }
-  assert.equal(PROTOCOL, 121);
+  assert.equal(PROTOCOL, 122);
   assert.equal(save.contentRevision, CONTENT_REVISION);
 });
 

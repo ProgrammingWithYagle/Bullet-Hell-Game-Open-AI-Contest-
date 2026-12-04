@@ -11,7 +11,7 @@ import binding from './fixtures/bell-triplets-issued110.json';
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('only the issued Bell Triplets signature changes in the catalog', () => {
-  assert.equal(PROTOCOL,121);
+  assert.equal(PROTOCOL,122);
   assert.equal(digest(data),CONTENT_REVISION);
   const {level,subtier}=bossThreat('bell-triplets');
   assert.equal(threatCode(level,subtier),binding.grade);
@@ -59,7 +59,7 @@ test('the old local Bell Triplets practice boundary keeps its exact selection wi
     assert.equal(restored.boss.id,'bell-triplets');
     assert.equal(restored.boss.variant,variant);
     assert.equal(restored.arena.id,'crown-crypt');
-    for (const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:121},{contentRevision:'different'}]) {
+    for (const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:122},{contentRevision:'different'}]) {
       assert.throws(()=>Game.restoreOffline({...archived,...changed}),/versionMismatch/);
     }
   }

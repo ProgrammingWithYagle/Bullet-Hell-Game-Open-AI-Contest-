@@ -10461,15 +10461,29 @@
     "artBrief": "A drowned diver in a cracked spherical brass helmet with a short anchor. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "canal-diver",
-      "behavior": "Dive into one of three visible puddles and emerge from the one that starts bubbling first.",
-      "counterplay": "Read the expanding ring and move clear; the full resurfacing recovery is attackable.",
+      "behavior": "The Diver approaches on foot when out of range, then travels under a traced wake to one real pool. It remains protected while submerged. Later advanced phases return through a second pool before the recovery.",
+      "counterplay": "Read the marked rise and step outside the wash to use the normal recovery. Shoot the real float while it is visible to cut the wash, cancel a planned return and extend the team opening.",
       "parameters": {
         "puddles": 3,
-        "puddleRadiusPx": 65,
-        "diveSeconds": 1.8,
-        "resurfaceWarningSeconds": 1.5,
+        "puddleRadiusPx": 74,
+        "minimumPuddleRadiusPx": 58,
+        "decoyRadiusPx": 47,
+        "floatRadiusPx": 18,
+        "floatHealth": 52,
+        "advancedFloatHealth": 70,
+        "diveWarningSeconds": 0.69,
+        "resurfaceWarningSeconds": 1.9,
+        "returnWarningSeconds": 1.64,
+        "swimSpeed": 205,
+        "advancedSwimSpeed": 238,
+        "washSeconds": 0.29,
         "recoverySeconds": 4,
-        "cycleSeconds": 9
+        "cutRecoverySeconds": 4.45,
+        "recoveryDamageMultiplier": 1.13,
+        "cutDamageMultiplier": 1.36,
+        "advancedCutMultiplier": 1.49,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -10482,11 +10496,25 @@
     ],
     "mechanics": {
       "puddles": 3,
-      "puddleRadiusPx": 65,
-      "diveSeconds": 1.8,
-      "resurfaceWarningSeconds": 1.5,
+      "puddleRadiusPx": 74,
+      "minimumPuddleRadiusPx": 58,
+      "decoyRadiusPx": 47,
+      "floatRadiusPx": 18,
+      "floatHealth": 52,
+      "advancedFloatHealth": 70,
+      "diveWarningSeconds": 0.69,
+      "resurfaceWarningSeconds": 1.9,
+      "returnWarningSeconds": 1.64,
+      "swimSpeed": 205,
+      "advancedSwimSpeed": 238,
+      "washSeconds": 0.29,
       "recoverySeconds": 4,
-      "cycleSeconds": 9
+      "cutRecoverySeconds": 4.45,
+      "recoveryDamageMultiplier": 1.13,
+      "cutDamageMultiplier": 1.36,
+      "advancedCutMultiplier": 1.49,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-cinder-foreman**, protocol 121. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-canal-diver**, protocol 122. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Follow the Canal Diver’s wake
+
+### Canal Diver
+
+- The Diver approaches on foot and follows the marked wake to its real pool.
+- Leave the warning ring before the Diver rises to avoid the wash.
+- Break the float before impact to cancel the wash and earn a longer team opening.
 
 ## 2026-12-02 — Choose the Foreman’s cold plate or shut the vents
 

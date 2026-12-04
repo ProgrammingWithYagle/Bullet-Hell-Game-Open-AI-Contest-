@@ -1,3 +1,4 @@
+import { canalFrame } from './canal-presentation.ts';
 import { foremanFrame } from './foreman-presentation.ts';
 import { pallbearerFrame } from './pallbearer-presentation.ts';
 import { judgeFrame } from './judge-presentation.ts';
@@ -1540,7 +1541,7 @@ export class CombatScene extends Phaser.Scene {
         view.boss.id !== 'choir' &&
         view.boss.id !== 'bell-triplets' &&
         !view.bossCues.some(
-          (c) => c.kind === 'district-state' && c.style === 'dive' && now >= c.at && now < c.until,
+          (c) => c.kind === 'district-canal-dive' && now >= c.at && now < c.until,
         )) ||
         (view.boss.defeatedAt > 0 && view.boss.health <= 0),
     );
@@ -1601,6 +1602,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='vesper-judge'?judgeFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='pallbearer'?pallbearerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='cinder-foreman'?foremanFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='canal-diver'?canalFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

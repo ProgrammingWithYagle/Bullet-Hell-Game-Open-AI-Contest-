@@ -156,17 +156,18 @@ test('foreman locks the selected cold plate until a survivor holds the valve', (
   assert(f.d.cues().some(c=>c.kind==='district-foreman-open' && c.valve===valve.id));
   assert(f.d.cues().filter(c=>c.kind==='district-foreman-vent').every(c=>c.spent));
 });
-test('diver announces one true puddle, is protected underwater and resurfaces at that fixed place', () => {
-  const f = fixture('canal-diver');
-  f.cast();
-  const truePuddle = area(f, 'puddle').find((p) => p.progress === 1)!;
-  const state = f.d.cues().find((x) => x.kind === 'district-state' && x.style === 'dive')!;
+test('the diver travels underwater toward one real pool and surfaces where the warning shows', () => {
+  const f=fixture('canal-diver');
+  assert(f.cast());
+  const mark=f.d.cues().find(x=>x.kind==='district-canal-surface'), state=f.d.cues().find(x=>x.kind==='district-canal-dive');
+  const pools=f.d.cues().filter(x=>x.kind==='district-canal-pool');
+  assert(mark && state && pools.length===3 && pools.filter(p=>p.actual).length===1);
   f.step(state.at);
-  assert.equal(f.d.bodyMultiplier(f.c.targets[0], f.c.boss, f.c.tick), 0);
+  assert.equal(f.d.bodyMultiplier(f.c.targets[0],f.c.boss,f.c.tick),0);
+  assert(Math.hypot(f.c.boss.x-state.points[0].x,f.c.boss.y-state.points[0].y)>0);
   f.step(state.until);
-  assert.equal(f.c.boss.x, truePuddle.x);
-  assert.equal(f.c.boss.y, truePuddle.y);
-  assert.equal(f.d.bodyMultiplier(f.c.targets[0], f.c.boss, f.c.tick), 1);
+  assert(Math.hypot(f.c.boss.x-mark.x,f.c.boss.y-mark.y)<.001);
+  assert.equal(f.d.bodyMultiplier(f.c.targets[0],f.c.boss,f.c.tick),1);
 });
 test('clock bullets release only after warning, stop, warn for restart and resume the same vectors', () => {
   const f = fixture('clockmender');
