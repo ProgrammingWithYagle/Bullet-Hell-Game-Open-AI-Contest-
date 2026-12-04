@@ -1,3 +1,4 @@
+import { seamFrame } from './seam-presentation.ts';
 import { clockFrame } from './clock-presentation.ts';
 import { canalFrame } from './canal-presentation.ts';
 import { foremanFrame } from './foreman-presentation.ts';
@@ -1605,6 +1606,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='cinder-foreman'?foremanFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='canal-diver'?canalFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='clockmender'?clockFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='wire-seamstress'?seamFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

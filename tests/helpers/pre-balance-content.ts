@@ -323,7 +323,38 @@ const issuedClock = {
   }
 };
 
-export function catalogBeforeClock<T extends Catalog>(catalog: T) {
+const issuedSeamstress = {
+  "signature": {
+    "id": "wire-seamstress",
+    "behavior": "Sew a visible zigzag fence between three anchors, leaving one 170-pixel doorway.",
+    "counterplay": "Use the stable doorway or break an anchor to remove its adjoining wire.",
+    "parameters": {
+      "anchors": 3,
+      "anchorHealthHP": 80,
+      "wireWidthPx": 14,
+      "doorwayWidthPx": 170,
+      "warningSeconds": 1.5,
+      "activeSeconds": 4,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "anchors": 3,
+    "anchorHealthHP": 80,
+    "wireWidthPx": 14,
+    "doorwayWidthPx": 170,
+    "warningSeconds": 1.5,
+    "activeSeconds": 4,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeSeamstress<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='wire-seamstress'?{...boss,...issuedSeamstress}:boss)};
+}
+
+export function catalogBeforeClock<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeSeamstress(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='clockmender'?{...boss,...issuedClock}:boss)};
 }
 

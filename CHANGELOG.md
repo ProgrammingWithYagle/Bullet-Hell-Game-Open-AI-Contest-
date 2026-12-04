@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-clockmender**, protocol 123. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-wire-seamstress**, protocol 124. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Find a way through the Seamstress’s wires
+
+### Seamstress of Wires
+
+- A moving Seamstress sets out three wires with a clear, marked gap.
+- Leave the arrowed lane before its spool releases a needle.
+- Shoot a spool to cut its attached wires and earn a team opening when the weave falls.
 
 ## 2026-12-02 — Cross Clockmender’s stopped ring
 

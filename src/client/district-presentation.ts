@@ -1,3 +1,4 @@
+import { drawSeamCue } from './seam-presentation.ts';
 import { drawClockCue } from './clock-presentation.ts';
 import { drawCanalCue } from './canal-presentation.ts';
 import { drawForemanCue } from './foreman-presentation.ts';
@@ -84,7 +85,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-clock-walk' || cue.kind === 'district-clock-ring' || cue.kind === 'district-clock-open') {
+      if (cue.kind === 'district-seam-walk' || cue.kind === 'district-seam-score' || cue.kind === 'district-seam-wire' ||
+          cue.kind === 'district-seam-needle' || cue.kind === 'district-seam-open') {
+        drawSeamCue(h,f,cue,now);
+      } else if (cue.kind === 'district-clock-walk' || cue.kind === 'district-clock-ring' || cue.kind === 'district-clock-open') {
         drawClockCue(h,f,cue,now,reduced);
       } else if (cue.kind === 'district-canal-wade' || cue.kind === 'district-canal-dive' || cue.kind === 'district-canal-pool' ||
           cue.kind === 'district-canal-surface' || cue.kind === 'district-canal-open' || cue.kind === 'district-prop' && cue.role === 'float') {

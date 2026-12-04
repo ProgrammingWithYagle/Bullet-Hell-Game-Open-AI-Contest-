@@ -6,17 +6,17 @@ import { clockFloor } from '../src/shared/clock-floor.ts';
 import { clockRules } from '../src/shared/clockmender.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeClock } from './helpers/pre-balance-content.ts';
+import { catalogBeforeClock, catalogBeforeSeamstress } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/clock-issued122.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Clockmender preserves its grade, long route and all other encounter identities',()=>{
-  assert.equal(PROTOCOL,123);
+  assert.equal(PROTOCOL,124);
   const grade=bossThreat('clockmender');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeClock(data)),issued.revision);
-  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(catalogBeforeSeamstress(data).bosses.find(row=>row.id===id)),digest,id);
   const boss=data.bosses.find(row=>row.id==='clockmender')!;
   assert.equal(boss.timer,150);
   assert.equal(boss.healthFactor,.88);
@@ -40,7 +40,7 @@ test('Issued Practice boundaries retain Clockmender selections in every form and
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['clockmender',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:123},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:124},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

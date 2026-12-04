@@ -1,3 +1,4 @@
+import { seamGuide } from './seam-text.ts';
 import { clockGuide } from './clock-text.ts';
 import { canalGuide } from './canal-text.ts';
 import { foremanGuide } from './foreman-text.ts';
@@ -53,6 +54,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='cinder-foreman')return view.phase==='combat'?'':foremanGuide(locale);
   if(view.boss.id==='canal-diver')return view.phase==='combat'?'':canalGuide(locale);
   if(view.boss.id==='clockmender')return view.phase==='combat'?'':clockGuide(locale);
+  if(view.boss.id==='wire-seamstress')return view.phase==='combat'?'':seamGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

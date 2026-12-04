@@ -188,16 +188,20 @@ test('clock bullets release only after warning, stop, warn for restart and resum
   f.step(f.c.tick+1);
   assert.equal(f.shots.length,0);
 });
-test('breaking a wire anchor removes only its own adjacent lines, retaining a stable visible gate', () => {
+test('breaking a wire anchor removes only its attached threads and leaves the same visible gate', () => {
   const f = fixture('wire-seamstress');
   f.cast();
-  const anchors = f.d.weakPoints(),
-    lines = f.d.cues().filter((x) => x.kind === 'district-line');
-  assert.equal(anchors.length, 3);
-  assert.equal(lines.length, 4);
-  f.d.hit(anchors[0].id, 80, 0);
-  assert(lines.filter((x) => x.dependencies.includes(anchors[0].id)).every((x) => x.disabled));
-  assert(lines.filter((x) => !x.dependencies.includes(anchors[0].id)).every((x) => !x.disabled));
+  for (let tick=1; tick<=200&&!f.d.weakPoints().length; tick++) f.step(tick);
+  const anchors=f.d.weakPoints(), before=f.d.cues();
+  const score=before.find(cue=>cue.kind==='district-seam-score');
+  assert(score);
+  assert.equal(anchors.length,3);
+  assert.equal(before.filter(cue=>cue.kind==='district-seam-wire').length,3);
+  f.d.hit(anchors[0].id,80,f.c.tick);
+  const after=f.d.cues(), threads=after.filter(cue=>cue.kind==='district-seam-wire');
+  assert(threads.some(cue=>cue.cut) && threads.some(cue=>!cue.cut));
+  assert(threads.every(cue=>cue.cut===cue.anchors.includes(anchors[0].id)));
+  assert.deepEqual(after.find(cue=>cue.kind==='district-seam-score'),score);
 });
 test('gravedigger cover travels before the delayed pit and can be destroyed early', () => {
   const f = fixture('gravedigger');

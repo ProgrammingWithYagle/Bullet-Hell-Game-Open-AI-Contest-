@@ -1,3 +1,4 @@
+import { WireSeamstress, type SeamCue } from './wire-seamstress.ts';
 import { Clockmender, type ClockCue } from './clockmender.ts';
 import { CanalDiver, type CanalCue } from './canal-diver.ts';
 import { CinderForeman, type ForemanCue } from './cinder-foreman.ts';
@@ -50,7 +51,7 @@ export type DistrictProp = Life &
   };
 export type DistrictLine = Life & {
   kind: 'district-line';
-  style: 'wire' | 'ink' | 'harp' | 'chalk' | 'salt';
+  style: 'ink' | 'harp' | 'chalk' | 'salt';
   x1: number;
   y1: number;
   x2: number;
@@ -109,7 +110,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -216,6 +217,7 @@ export class DistrictDirector {
   readonly foreman = new CinderForeman();
   readonly diver = new CanalDiver();
   readonly clock = new Clockmender();
+  readonly seamstress = new WireSeamstress();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -235,6 +237,7 @@ export class DistrictDirector {
     this.foreman.reset(encounter || kind !== this.kind);
     this.diver.reset(encounter || kind !== this.kind);
     this.clock.reset(encounter || kind !== this.kind);
+    this.seamstress.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -249,11 +252,13 @@ export class DistrictDirector {
     if (this.kind === 'pallbearer') return this.pallbearer.cues();
     if (this.kind === 'cinder-foreman') return this.foreman.cues();
     if (this.kind === 'canal-diver') return this.diver.cues();
-    return this.kind === 'clockmender' ? this.clock.cues() : this.shapes;
+    if (this.kind === 'clockmender') return this.clock.cues();
+    return this.kind === 'wire-seamstress' ? this.seamstress.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
     if (this.kind === 'canal-diver') return this.diver.weakPoints();
+    if (this.kind === 'wire-seamstress') return this.seamstress.weakPoints();
     return this.shapes.filter((c): c is DistrictProp => c.kind === 'district-prop' && c.health > 0);
   }
   weakContact(from: Vec, to: Vec, p: DistrictProp, radius: number) {
@@ -282,6 +287,7 @@ export class DistrictDirector {
   hit(id: number, amount: number, now: number) {
     if (this.kind === 'pallbearer') return this.pallbearer.hit(id, amount);
     if (this.kind === 'canal-diver') return this.diver.hit(id, amount, now);
+    if (this.kind === 'wire-seamstress') return this.seamstress.hit(id, amount, now);
     const p = this.weakPoints().find((p) => p.id === id);
     if (!p) return 0;
     const actual = Math.min(p.health, Math.max(0, amount));
@@ -308,7 +314,8 @@ export class DistrictDirector {
     if (this.kind === 'pallbearer') return this.pallbearer.bodyMultiplier(source, boss, now);
     if (this.kind === 'cinder-foreman') return this.foreman.multiplier(now);
     if (this.kind === 'canal-diver') return this.diver.multiplier(now);
-    return this.kind === 'clockmender' ? this.clock.multiplier(now) : 1;
+    if (this.kind === 'clockmender') return this.clock.multiplier(now);
+    return this.kind === 'wire-seamstress' ? this.seamstress.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -500,6 +507,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'wire-seamstress') {
+      this.seamstress.cast(c, target);
+      this.nextSignatureAt = this.seamstress.nextSignatureAt;
+      return true;
+    }
     if (kind === 'clockmender') {
       this.clock.cast(c, target);
       this.nextSignatureAt = this.clock.nextSignatureAt;
@@ -536,40 +548,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'wire-seamstress') {
-      const positions = [point(0.25, 0.4), point(0.5, 0.67), point(0.75, 0.4)];
-      const props = positions.map((v, i) => this.prop(c, 'anchor', v, 80, now, at + ticks(4), i));
-      for (let i = 0; i < 2; i++) {
-        const a = props[i],
-          d = props[i + 1],
-          length = distance(a, d),
-          t = (length - 170) / (2 * length);
-        this.line(
-          c,
-          'wire',
-          a,
-          { x: a.x + (d.x - a.x) * t, y: a.y + (d.y - a.y) * t },
-          at,
-          at + ticks(4),
-          14,
-          14,
-          i,
-          [a.id, d.id],
-        );
-        this.line(
-          c,
-          'wire',
-          { x: d.x - (d.x - a.x) * t, y: d.y - (d.y - a.y) * t },
-          d,
-          at,
-          at + ticks(4),
-          14,
-          14,
-          i,
-          [a.id, d.id],
-        );
-      }
-    } else if (kind === 'gravedigger') {
+    if (kind === 'gravedigger') {
       const ridge = this.prop(c, 'ridge', point(0.5, 0.38), 150, at, at + ticks(4), 0, 220, 55);
       ridge.speed = 65;
       const pit = this.area(
@@ -872,6 +851,11 @@ export class DistrictDirector {
       return;
     }
     this.clock.cleanup(c);
+    if (this.kind === 'wire-seamstress') {
+      this.seamstress.step(c);
+      this.nextSignatureAt = this.seamstress.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'canal-diver') {
       this.diver.step(c);
       this.nextSignatureAt = this.diver.nextSignatureAt;
