@@ -23,10 +23,15 @@ const point=({x,y}:Vec)=>({x,y}),wrap=(a:number)=>Math.atan2(Math.sin(a),Math.co
 /** Public terrain planning only. No teleports, checkpoint imports, arranged damage or modified game clocks. */
 function plan(view:View,p:Vec,choice:EarlyChoice,offset:boolean){
  const world={...bulwarkTrialWorld(view),playerRadius:data.rules.playerRadius},queue=[{p:point(p),gx:0,gy:0,parent:-1}],seen=new Set(['0:0']);
+ // Allow for quarter-pixel peer coordinates and the final walking tolerance.
+ const margin=2, bounds=world.bounds;
+ const screeningWorld={...world,bounds:{x:bounds.x+margin,y:bounds.y+margin,width:bounds.width-2*margin,height:bounds.height-2*margin},
+  obstacles:world.obstacles.map(wall=>({x:wall.x-margin,y:wall.y-margin,width:wall.width+2*margin,height:wall.height+2*margin})),
+  lavaPits:world.lavaPits.map(pit=>({...pit,radius:pit.radius+margin}))};
  for(let at=0;at<queue.length&&at<640;at++){
   const node=queue[at],threats=[...(view.boss.health>0?[view.boss]:[]),...view.minions.filter(actor=>actor.health>0)];
   const candidates=Array.from({length:16},(_,i)=>wrap(-Math.PI/2+i*Math.PI/8)).flatMap(aim=>{
-   const n={x:Math.cos(aim),y:Math.sin(aim)},sides=choice==='crossing'||offset?[-1,1]:[0];return sides.flatMap(side=>{const m=choice==='standfast'?{x:0,y:0}:choice==='crossing'?{x:-n.y*side,y:n.x*side}:n,to={x:node.p.x+m.x*180,y:node.p.y+m.y*180};const shape=offset?{offset:side*interceptorRules.offsetBrace,halfSpan:interceptorRules.offsetHalfSpan}:undefined;if(!screenPathClear(world,node.p,to,n,shape))return [];const safety=Math.min(...threats.map(threat=>distance(to,threat)),1000);return safety<140?[]:[{aim,side,to,safety}];});
+   const n={x:Math.cos(aim),y:Math.sin(aim)},sides=choice==='crossing'||offset?[-1,1]:[0];return sides.flatMap(side=>{const m=choice==='standfast'?{x:0,y:0}:choice==='crossing'?{x:-n.y*side,y:n.x*side}:n,to={x:node.p.x+m.x*180,y:node.p.y+m.y*180};const shape=offset?{offset:side*interceptorRules.offsetBrace,halfSpan:interceptorRules.offsetHalfSpan}:undefined;if(!screenPathClear(screeningWorld,node.p,to,n,shape))return [];const safety=Math.min(...threats.map(threat=>distance(to,threat)),1000);return safety<140?[]:[{aim,side,to,safety}];});
   }).sort((a,b)=>b.safety-a.safety);
   if(candidates.length){const points:Vec[]=[];for(let n=at;queue[n].parent>=0;n=queue[n].parent)points.unshift(queue[n].p);return {...candidates[0],points,searched:at+1};}
   for(const [dx,dy]of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]]){const gx=node.gx+dx,gy=node.gy+dy,key=gx+':'+gy;if(seen.has(key))continue;seen.add(key);const next={x:p.x+gx*24,y:p.y+gy*24};if(clearTrialWalk(world,node.p,next))queue.push({p:next,gx,gy,parent:at});}
@@ -51,9 +56,24 @@ export async function earnedInterceptionFlow(transport:InterceptionTransport,cho
   const cue=screens()[0];await transport.checkObservers?.({phase,screenId:cue?.id,until:phase==='screen'?cue!.until:player().kit.interceptorExpiresAt!,body:point(player()),tick:frozen.tick});
   transport.pause(false);await restWait(()=>!transport.paused(),'Actual unpause acknowledged');await acknowledge({aim},'Independent neutral frame after unpause');assert.equal(player().eAt,frozen.eAt,'Paused E or Action3 cannot replay');if(phase==='ready')assert.equal(player().kit.interceptorPhase,'ready');return true;
  }
+ async function stageScreen(mode:EarlyChoice,offset:boolean){
+  for(let attempt=0;attempt<4;attempt++){
+   const route=plan(view(),player(),mode,offset);
+   assert(route,'Reachable screening route in public terrain');
+   for(const target of route.points)await walk(target,route.aim);
+   await acknowledge({aim:route.aim},'Captured bearing arrives separately');
+   const kit=player().kit;
+   if(kit.interceptorCanArm&&kit.interceptorHeading!==undefined&&Math.abs(wrap(kit.interceptorHeading-route.aim))<.002)
+    return route;
+  }
+  const {kit,x,y}=player();
+  assert.fail('Authoritative screening footprint never became ready '+JSON.stringify({mode,x,y,boss:view().boss.id,
+   phase:kit.interceptorPhase,heading:kit.interceptorHeading,canArm:kit.interceptorCanArm}));
+ }
  async function screen(mode:EarlyChoice,pause:boolean,fitting?:'returning'|'offset'){
   const cooldownDeadline=Date.now()+200_000;while(view().combatTick<Math.max(player().eAt,player().dashUntil,player().reloadAt)){assert(Date.now()<cooldownDeadline&&view().phase==='combat','Issued recovery finishes in ordinary combat');transport.input({...restRaidInput(view(),player(),[...transport.observed.values()]),e:false,q:false,fire:false});transport.allyPolicy?.();await sleep(25);}
-  transport.stopAlly?.();await acknowledge({},'Stop ordinary policy before staging');const route=plan(view(),player(),mode,fitting==='offset');assert(route,'Reachable screening route in public terrain');for(const target of route.points)await walk(target,route.aim);await acknowledge({aim:route.aim},'Captured bearing arrives separately');
+  transport.stopAlly?.();await acknowledge({},'Stop ordinary policy before staging');
+  const route=await stageScreen(mode,fitting==='offset');
   const recoveryBefore=player().eAt,eventAt=transport.events.length;await acknowledge({technique3:true,aim:route.aim},'Actual prepare command acknowledged');await restWait(()=>['winding','ready'].includes(player().kit.interceptorPhase??''),'Owner receives prepared state');assert.equal(player().eAt,recoveryBefore);assert.equal(screens().length,0);await acknowledge({aim:route.aim},'Prepare trigger released independently');await restWait(()=>player().kit.interceptorPhase==='ready'&&player().kit.interceptorCanLaunch===true,'Original six intervals reach owned launch readiness');observe('ready-'+mode);
   await restWait(()=>['tank-intercept-set','tank-intercept-ready'].every(id=>transport.events.slice(eventAt).some(event=>event.type==='sound'&&event.owner===transport.id&&event.id===id)),'Separate owner preparation sounds arrive');
   if(pause)await pauseAndDiscard('ready',route.aim);
