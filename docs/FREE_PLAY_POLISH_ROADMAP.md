@@ -184,3 +184,5 @@ Red Abbess is the twenty-sixth implemented original-boss pass. Vesper Judge is n
 Vesper Judge is the twenty-seventh implemented original-boss pass. Pallbearer is next in grade order. Thirty-three original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Vesper Judge](VESPER_JUDGE.md).
 
 Pallbearer is the twenty-eighth implemented original-boss pass. Cinder Foreman is next in grade order. Thirty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Pallbearer](PALLBEARER.md).
+
+Cinder Foreman is the twenty-ninth implemented original-boss pass. Canal Diver is next in grade order. Thirty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Cinder Foreman](CINDER_FOREMAN.md).
