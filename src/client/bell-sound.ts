@@ -137,6 +137,21 @@ export const bellSoundSpecs = {
   'canal-cut': {
     frequency: 194, duration: .23, ratios: [1, 1.57, 2.62], levels: [.055, .037, .018],
   },
+  'clockmender-wind': {
+    frequency: 175, duration: .29, ratios: [1, 1.39, 3.05], levels: [.055, .035, .018],
+  },
+  'clockmender-hold': {
+    frequency: 147, duration: .23, ratios: [1, 2.19, 4.15], levels: [.051, .032, .016],
+  },
+  'clockmender-tick': {
+    frequency: 288, duration: .072, ratios: [1, 2.25, 4.91], levels: [.041, .022, .014],
+  },
+  'clockmender-restart': {
+    frequency: 123, duration: .31, ratios: [1, 1.61, 3.50], levels: [.064, .034, .015],
+  },
+  'clockmender-open': {
+    frequency: 252, duration: .39, ratios: [1, 1.57, 2.28], levels: [.059, .034, .017],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

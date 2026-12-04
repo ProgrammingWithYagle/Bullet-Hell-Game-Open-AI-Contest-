@@ -1,3 +1,4 @@
+import { Clockmender, type ClockCue } from './clockmender.ts';
 import { CanalDiver, type CanalCue } from './canal-diver.ts';
 import { CinderForeman, type ForemanCue } from './cinder-foreman.ts';
 import { Pallbearer, type PallbearerCue } from './pallbearer.ts';
@@ -88,7 +89,7 @@ type Ring = Life &
 type State = Life &
   Vec & {
     kind: 'district-state';
-    style: 'armor' | 'warp' | 'clock' | 'salt';
+    style: 'armor' | 'warp' | 'salt';
     progress: number;
     endX: number;
     endY: number;
@@ -108,7 +109,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -214,6 +215,7 @@ export class DistrictDirector {
   readonly pallbearer = new Pallbearer();
   readonly foreman = new CinderForeman();
   readonly diver = new CanalDiver();
+  readonly clock = new Clockmender();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -222,15 +224,6 @@ export class DistrictDirector {
   private waterShiftAt = 0;
   private waterIndex = 0;
   private swarmShots: { id: number; ring: number; drone: number }[] = [];
-  private clockShots: {
-    id: number;
-    cueId: number;
-    vx: number;
-    vy: number;
-    stop: number;
-    restart: number;
-    until: number;
-  }[] = [];
   nextSignatureAt = 0;
   handles(kind: string) {
     return districtBossIds.some((id) => id === kind);
@@ -241,6 +234,7 @@ export class DistrictDirector {
     this.pallbearer.reset(encounter || kind !== this.kind);
     this.foreman.reset(encounter || kind !== this.kind);
     this.diver.reset(encounter || kind !== this.kind);
+    this.clock.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -254,7 +248,8 @@ export class DistrictDirector {
   cues() {
     if (this.kind === 'pallbearer') return this.pallbearer.cues();
     if (this.kind === 'cinder-foreman') return this.foreman.cues();
-    return this.kind === 'canal-diver' ? this.diver.cues() : this.shapes;
+    if (this.kind === 'canal-diver') return this.diver.cues();
+    return this.kind === 'clockmender' ? this.clock.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
@@ -312,7 +307,8 @@ export class DistrictDirector {
       return 0.4;
     if (this.kind === 'pallbearer') return this.pallbearer.bodyMultiplier(source, boss, now);
     if (this.kind === 'cinder-foreman') return this.foreman.multiplier(now);
-    return this.kind === 'canal-diver' ? this.diver.multiplier(now) : 1;
+    if (this.kind === 'canal-diver') return this.diver.multiplier(now);
+    return this.kind === 'clockmender' ? this.clock.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -504,6 +500,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'clockmender') {
+      this.clock.cast(c, target);
+      this.nextSignatureAt = this.clock.nextSignatureAt;
+      return true;
+    }
     if (kind === 'canal-diver') {
       this.diver.cast(c, target);
       this.nextSignatureAt = this.diver.nextSignatureAt;
@@ -535,25 +536,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'clockmender') {
-      const stop = at + ticks(1.4),
-        restart = stop + ticks(2);
-      const clock = this.state(c, 'clock', at, restart + ticks(4));
-      const density=Math.round(24*(c.projectileMultiplier??1));
-      for (let i = 0; i < density; i++) {
-        const angle = (i * Math.PI * 2) / density + n * 0.13;
-        // Emit on the release tick, not while the warning is still visible.
-        this.clockShots.push({
-          id: -1,
-          cueId: clock.id,
-          vx: Math.cos(angle) * 125,
-          vy: Math.sin(angle) * 125,
-          stop,
-          restart,
-          until: restart + ticks(4),
-        });
-      }
-    } else if (kind === 'wire-seamstress') {
+    if (kind === 'wire-seamstress') {
       const positions = [point(0.25, 0.4), point(0.5, 0.67), point(0.75, 0.4)];
       const props = positions.map((v, i) => this.prop(c, 'anchor', v, 80, now, at + ticks(4), i));
       for (let i = 0; i < 2; i++) {
@@ -883,6 +866,12 @@ export class DistrictDirector {
     if (this.kind === 'pallbearer') this.pallbearer.prepare(c);
   }
   step(c: Context) {
+    if (this.kind === 'clockmender') {
+      this.clock.step(c);
+      this.nextSignatureAt = this.clock.nextSignatureAt;
+      return;
+    }
+    this.clock.cleanup(c);
     if (this.kind === 'canal-diver') {
       this.diver.step(c);
       this.nextSignatureAt = this.diver.nextSignatureAt;
@@ -900,30 +889,6 @@ export class DistrictDirector {
     }
     this.prepare(c);
     const now = c.tick;
-    // Remove phase-cancelled clock projectiles, including stopped ones.
-    for (const shot of this.clockShots) {
-      const clock = this.shapes.find(
-        (s) => s.id === shot.cueId && s.kind === 'district-state' && s.style === 'clock',
-      ) as State | undefined;
-      if (!clock || now >= shot.until) {
-        if (shot.id >= 0) c.removeHostile?.(shot.id);
-        continue;
-      }
-      if (shot.id === -1 && now >= clock.at)
-        shot.id =
-          c.emitControlled?.(clock, Math.atan2(shot.vy, shot.vx), 125, 12 * c.damageScale, 5) ?? -2;
-      if (shot.id >= 0)
-        c.controlShot?.(
-          shot.id,
-          now >= shot.stop && now < shot.restart ? 0 : shot.vx,
-          now >= shot.stop && now < shot.restart ? 0 : shot.vy,
-        );
-      if (now >= shot.stop && now < shot.restart)
-        clock.progress = clamp((now - (shot.restart - ticks(1.2))) / ticks(1.2), 0, 1);
-    }
-    this.clockShots = this.clockShots.filter(
-      (s) => now < s.until && this.shapes.some((c) => c.id === s.cueId),
-    );
     for (const cue of [...this.shapes]) {
       if (cue.kind === 'district-prop') {
         cue.oldX = cue.x;

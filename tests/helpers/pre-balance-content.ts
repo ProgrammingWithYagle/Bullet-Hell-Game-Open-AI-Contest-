@@ -299,7 +299,36 @@ const issuedDiver = {
   }
 };
 
-export function catalogBeforeDiver<T extends Catalog>(catalog: T) {
+const issuedClock = {
+  "signature": {
+    "id": "clockmender",
+    "behavior": "Stop a ring of slow bullets visibly, then restart it in the same direction after a counted warning.",
+    "counterplay": "Cross the stationary ring before the three-beat restart cue ends.",
+    "parameters": {
+      "stopAfterSeconds": 1.4,
+      "stationarySeconds": 2,
+      "restartWarningSeconds": 1.2,
+      "ringBullets": 24,
+      "bulletSpeedPxPerSecond": 125,
+      "cycleSeconds": 8
+    }
+  },
+  "mechanics": {
+    "stopAfterSeconds": 1.4,
+    "stationarySeconds": 2,
+    "restartWarningSeconds": 1.2,
+    "ringBullets": 24,
+    "bulletSpeedPxPerSecond": 125,
+    "cycleSeconds": 8
+  }
+};
+
+export function catalogBeforeClock<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='clockmender'?{...boss,...issuedClock}:boss)};
+}
+
+export function catalogBeforeDiver<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeClock(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='canal-diver'?{...boss,...issuedDiver}:boss)};
 }
 

@@ -1,3 +1,4 @@
+import { drawClockCue } from './clock-presentation.ts';
 import { drawCanalCue } from './canal-presentation.ts';
 import { drawForemanCue } from './foreman-presentation.ts';
 import { drawPallbearerCue } from './pallbearer-presentation.ts';
@@ -83,7 +84,9 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-canal-wade' || cue.kind === 'district-canal-dive' || cue.kind === 'district-canal-pool' ||
+      if (cue.kind === 'district-clock-walk' || cue.kind === 'district-clock-ring' || cue.kind === 'district-clock-open') {
+        drawClockCue(h,f,cue,now,reduced);
+      } else if (cue.kind === 'district-canal-wade' || cue.kind === 'district-canal-dive' || cue.kind === 'district-canal-pool' ||
           cue.kind === 'district-canal-surface' || cue.kind === 'district-canal-open' || cue.kind === 'district-prop' && cue.role === 'float') {
         drawCanalCue(h,f,cue,now,reduced);
       } else if (cue.kind === 'district-foreman-walk' || cue.kind === 'district-foreman-beat' ||
@@ -322,16 +325,7 @@ export class DistrictPresentation {
           );
         if (hitboxes) circle(cue.x, cue.y, cue.radius, 0xf1ae88);
       } else if (cue.kind === 'district-state') {
-        if (cue.style === 'clock') {
-          circle(cue.x, cue.y, 38, 0xd6c68e, 0.02);
-          const a = -Math.PI / 2 + (active ? cue.progress : 0) * Math.PI * 2;
-          h.lineStyle(4, 0xf1dca3, 0.9).lineBetween(
-            cue.x,
-            cue.y,
-            cue.x + Math.cos(a) * 29,
-            cue.y + Math.sin(a) * 29,
-          );
-        } else if (cue.style === 'armor') {
+        if (cue.style === 'armor') {
           rect(cue.x, cue.y, 110, 110, active ? 0xaeb7b2 : 0xd8c696, 0.02);
           h.lineStyle(3, 0xc3ccc2, 0.8).strokeRect(cue.x - 9, cue.y - 16, 18, 28);
         } else if (cue.style === 'warp' && cue.index !== -1) {

@@ -29063,15 +29063,24 @@
       "artBrief": "A dead clockmaker with one huge exposed clock face and two winding keys. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "clockmender",
-        "behavior": "Stop a ring of slow bullets visibly, then restart it in the same direction after a counted warning.",
-        "counterplay": "Cross the stationary ring before the three-beat restart cue ends.",
+        "behavior": "Clockmender walks to a clear position and warns a ring of clipped rays with a traversable gap. The actual projectiles stop for two seconds and restart with their original velocities after three ticks. Later Crazed can reply with a new gap.",
+        "counterplay": "Pass through the marked gap while the ring is still. Stay across until the restart to open a team recovery after the shots finish.",
         "parameters": {
-          "stopAfterSeconds": 1.4,
+          "minimumTravelTicks": 21,
+          "maximumTravelTicks": 40,
           "stationarySeconds": 2,
           "restartWarningSeconds": 1.2,
-          "ringBullets": 24,
-          "bulletSpeedPxPerSecond": 125,
-          "cycleSeconds": 8
+          "warningSeconds": 1.45,
+          "replyWarningSeconds": 1.23,
+          "baseProjectileSpeed": 132,
+          "advancedProjectileSpeed": 149,
+          "replyProjectileSpeed": 140,
+          "gateHalfAngle": 0.27,
+          "openingSeconds": 2.9,
+          "openingDamageMultiplier": 1.4,
+          "advancedOpeningMultiplier": 1.52,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -29083,12 +29092,21 @@
         "crown-crypt"
       ],
       "mechanics": {
-        "stopAfterSeconds": 1.4,
+        "minimumTravelTicks": 21,
+        "maximumTravelTicks": 40,
         "stationarySeconds": 2,
         "restartWarningSeconds": 1.2,
-        "ringBullets": 24,
-        "bulletSpeedPxPerSecond": 125,
-        "cycleSeconds": 8
+        "warningSeconds": 1.45,
+        "replyWarningSeconds": 1.23,
+        "baseProjectileSpeed": 132,
+        "advancedProjectileSpeed": 149,
+        "replyProjectileSpeed": 140,
+        "gateHalfAngle": 0.27,
+        "openingSeconds": 2.9,
+        "openingDamageMultiplier": 1.4,
+        "advancedOpeningMultiplier": 1.52,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

@@ -170,24 +170,23 @@ test('the diver travels underwater toward one real pool and surfaces where the w
   assert.equal(f.d.bodyMultiplier(f.c.targets[0],f.c.boss,f.c.tick),1);
 });
 test('clock bullets release only after warning, stop, warn for restart and resume the same vectors', () => {
-  const f = fixture('clockmender');
-  f.cast();
-  const clock = f.d.cues()[0];
-  f.step(clock.at - 1);
-  assert.equal(f.shots.length, 0);
+  const f=fixture('clockmender');
+  assert(f.cast());
+  for (let tick=1;tick<=200&&!f.d.cues().some(c=>c.kind==='district-clock-ring');tick++)f.step(tick);
+  const clock=f.d.cues().find(c=>c.kind==='district-clock-ring');
+  assert(clock);
+  f.step(clock.at-1);
+  assert.equal(f.shots.length,0);
   f.step(clock.at);
-  assert.equal(f.shots.length, 24);
-  const original = f.shots.map((s) => ({ vx: s.vx, vy: s.vy }));
-  f.step(clock.at + 42);
-  assert(f.shots.every((s) => s.vx === 0 && s.vy === 0));
-  f.step(clock.at + 42 + 60);
-  assert.deepEqual(
-    f.shots.map((s) => ({ vx: s.vx, vy: s.vy })),
-    original,
-  );
+  assert.equal(f.shots.length,clock.rays.length);
+  const original=f.shots.map(shot=>({vx:shot.vx,vy:shot.vy}));
+  f.step(clock.stop);
+  assert(f.shots.every(shot=>shot.vx===0&&shot.vy===0));
+  f.step(clock.restart);
+  assert.deepEqual(f.shots.map(shot=>({vx:shot.vx,vy:shot.vy})),original);
   f.d.reset('clockmender');
-  f.step(f.c.tick + 1);
-  assert.equal(f.shots.length, 0);
+  f.step(f.c.tick+1);
+  assert.equal(f.shots.length,0);
 });
 test('breaking a wire anchor removes only its own adjacent lines, retaining a stable visible gate', () => {
   const f = fixture('wire-seamstress');
@@ -434,14 +433,13 @@ test('clock freeze and restart updates overwrite the same projectile identities 
   g.start();
   p.invulnerableUntil = 1e9;
   g.boss.deadline = 1e9;
-  advance(g, 61);
-  const clock = g.director.district
-    .cues()
-    .find(
-      (c): c is Extract<DistrictCue, { kind: 'district-state' }> =>
-        c.kind === 'district-state' && c.style === 'clock',
-    )!;
-  advance(g, clock.at - g.combatTick + 42);
+  let clock: Extract<DistrictCue, {kind:'district-clock-ring'}> | undefined;
+  for(let i=0;i<370&&!clock;i++){
+    g.step();
+    clock=g.director.district.cues().find(c=>c.kind==='district-clock-ring');
+  }
+  assert(clock);
+  advance(g,clock.stop-g.combatTick);
   const frozen = [...g.shots.values()].filter((s) => s.vx === 0 && s.vy === 0);
   assert(frozen.length > 0);
   const id = frozen[0].id;
@@ -452,7 +450,7 @@ test('clock freeze and restart updates overwrite the same projectile identities 
         (e) => e.type === 'shots' && e.shots.some((s) => s.id === id && s.vx === 0 && s.vy === 0),
       ),
   );
-  advance(g, 60);
+  advance(g, clock.restart-g.combatTick);
   assert(g.shots.get(id));
   assert(Math.hypot(g.shots.get(id)!.vx, g.shots.get(id)!.vy) > 120);
   assert(

@@ -39,6 +39,8 @@ test("each encounter note has a distinct bounded synthesis specification", () =>
   assert(isBellSound("foreman-open"));
   assert(isBellSound("canal-surface"));
   assert(isBellSound("canal-cut"));
+  assert(isBellSound("clockmender-tick"));
+  assert(isBellSound("clockmender-open"));
   assert(!isBellSound("warning"));
   assert(!isBellSound("__proto__"));
   assert.equal(

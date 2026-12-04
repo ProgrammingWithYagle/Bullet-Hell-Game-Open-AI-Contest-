@@ -146,61 +146,31 @@ test("Crazed queues at most the finite pending budget and actual echoes never ex
   assert.equal(g.variantPressure.cues().length, 0);
 });
 
-test("controlled Clockmender rings scale actual shots 24/60/180, preserve stop/resume and leave no uncontrolled duplicates", () => {
-  for (const [form, count] of [
-    ["normal", 24],
-    ["brutal", 60],
-    ["crazed", 180],
-  ] as const) {
-    const g = quiet("clockmender", form),
-      c = Reflect.get(g, "signatureContext").call(g);
-    assert(
-      g.director.district.cast(
-        c,
-        { x: 800, y: 700 },
-        { kind: "ring", speed: 100, count: 1, damage: 8, telegraph: 1 },
-      ),
-    );
-    const clock = g.director
-      .cues()
-      .find((c) => c.kind === "district-state" && c.style === "clock");
-    assert(clock && clock.kind === "district-state");
-    const released: any[] = [];
-    while (g.combatTick < clock.at) {
+test("Clockmender releases the warned rays and preserves their complete vectors through the hold", () => {
+  for (const form of forms) {
+    const g = quiet("clockmender", form), c = Reflect.get(g, "signatureContext").call(g);
+    assert(g.director.district.cast(c, g.players.get("solo")!, { kind: "ring", speed: 100, count: 1, damage: 8, telegraph: 1 }));
+    let ring;
+    for(let n=0;n<440&&!ring;n++) {
       g.step();
-      released.push(
-        ...g
-          .drainEvents()
-          .flatMap((e) =>
-            e.type === "shots"
-              ? e.shots.filter((s) => s.owner === "hostile")
-              : [],
-          ),
-      );
+      ring=g.director.cues().find(cue=>cue.kind==="district-clock-ring");
     }
-    assert.equal(new Set(released.map((s) => s.id)).size, count, form);
-    assert.equal(
-      g.brutalVolley.queuedProjectiles,
-      0,
-      "controlled shots must stay in their controller",
-    );
-    const liveIds = new Set(released.map((s) => s.id));
-    while (g.combatTick < clock.at + Math.ceil(1.4 * HZ)) {
-      g.step();
-      g.drainEvents();
-    }
-    const stopped = [...g.shots.values()].filter((s) => liveIds.has(s.id));
-    assert(stopped.length > 0);
-    assert(stopped.every((s) => s.vx === 0 && s.vy === 0));
-    step(g, 2 * HZ);
-    assert(
-      [...g.shots.values()]
-        .filter((s) => liveIds.has(s.id))
-        .every((s) => Math.hypot(s.vx, s.vy) > 0),
-    );
-    g.boss.health = 0;
+    assert(ring);
+    step(g,ring.at-g.combatTick);
+    const released=g.drainEvents().flatMap(event=>event.type==="shots"?event.shots.filter(shot=>shot.owner==="hostile"):[]);
+    assert.equal(new Set(released.map(shot=>shot.id)).size,ring.rays.length,form);
+    assert.equal(g.brutalVolley.queuedProjectiles,0);
+    const directions=new Map(released.map(shot=>[shot.id,{vx:shot.vx,vy:shot.vy}]));
+    step(g,ring.stop-g.combatTick);
+    const frozen=[...g.shots.values()].filter(shot=>directions.has(shot.id));
+    assert(frozen.length>=2 && frozen.every(shot=>shot.vx===0&&shot.vy===0));
+    step(g,ring.restart-g.combatTick);
+    const resumed=[...g.shots.values()].filter(shot=>directions.has(shot.id));
+    assert(resumed.length>=2);
+    for(const shot of resumed)assert.deepEqual({vx:shot.vx,vy:shot.vy},directions.get(shot.id));
+    g.boss.health=0;
     g.step();
-    assert.equal(g.shots.size, 0);
+    assert.equal(g.shots.size,0);
   }
 });
 

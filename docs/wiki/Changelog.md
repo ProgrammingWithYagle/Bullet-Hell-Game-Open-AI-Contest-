@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-canal-diver**, protocol 122. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-clockmender**, protocol 123. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Cross Clockmender’s stopped ring
+
+### Clockmender
+
+- Clockmender walks to a new position and warns a ring of shots that stop short of terrain.
+- The same projectiles pause, show the restart and continue with their original velocities.
+- Cross the marked gap while the ring is still and stay across to earn a team opening.
 
 ## 2026-12-02 — Follow the Canal Diver’s wake
 
