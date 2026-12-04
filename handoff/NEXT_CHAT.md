@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 122 Canal Diver review
+## Current exact protocol 123 Clockmender review
+
+Source **f01f1f38f4c81f49875d6dad99f0b52b9c5aa177**, build **2026.12.02-clockmender**, protocol **123**, catalog **158**. The local gate and both source workflows passed 3,210 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5490](http://127.0.0.1:5490/) with backend 2866. Public review uses [5491](http://127.0.0.1:5491/) with backend 2867. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47389367823) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47389391685) · [Frozen checks](../reviews/clockmender-2026-12-02/frozen-verification.json).
+
+Protocol 122 Canal Diver is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `87ee10aba6eba52c3fc1b74eb37f38d0a40b9878dde791c1fa25a549a51ebf06`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-clockmender-2026-12-02/retention-result.json).
+
+Clockmender is the thirty-first implemented original-boss pass. Wire Seamstress is next in grade order. Twenty-nine original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Clockmender](../docs/CLOCKMENDER.md).
+
+## Historical protocol 122 Canal Diver review
 
 Source **455efd6a08b97ee1a051a10cfd2393e7112cc700**, build **2026.12.02-canal-diver**, protocol **122**, catalog **158**. The local gate and both source workflows passed 3,200 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5488](http://127.0.0.1:5488/) with backend 2864. Public review uses [5489](http://127.0.0.1:5489/) with backend 2865. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47373328200) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47373357133) · [Frozen checks](../reviews/canal-diver-2026-12-02/frozen-verification.json).
 
