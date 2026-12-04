@@ -190,3 +190,5 @@ Cinder Foreman is the twenty-ninth implemented original-boss pass. Canal Diver i
 Canal Diver is the thirtieth implemented original-boss pass. Clockmender is next in grade order. Thirty original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Canal Diver](CANAL_DIVER.md).
 
 Clockmender is the thirty-first implemented original-boss pass. Wire Seamstress is next in grade order. Twenty-nine original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Clockmender](CLOCKMENDER.md).
+
+Wire Seamstress is the thirty-second implemented original-boss pass. Gravedigger is next in grade order. Twenty-eight original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Wire Seamstress](WIRE_SEAMSTRESS.md).

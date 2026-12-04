@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 123 Clockmender review
+## Current exact protocol 124 Wire Seamstress review
+
+Source **27be8ce88318723f4ac0229b840e721e054863f5**, build **2026.12.02-wire-seamstress**, protocol **124**, catalog **158**. The local gate and both source workflows passed 3,221 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5492](http://127.0.0.1:5492/) with backend 2868. Public review uses [5493](http://127.0.0.1:5493/) with backend 2869. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47423625672) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47423645900) · [Frozen checks](../reviews/wire-seamstress-2026-12-02/frozen-verification.json).
+
+Protocol 123 Clockmender is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `adc781a0569784888d1f2425c20aede760d674154c1e03f8b5bbcc784a0ca717`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-wire-seamstress-2026-12-02/retention-result.json).
+
+Wire Seamstress is the thirty-second implemented original-boss pass. Gravedigger is next in grade order. Twenty-eight original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Wire Seamstress](../docs/WIRE_SEAMSTRESS.md).
+
+## Historical protocol 123 Clockmender review
 
 Source **f01f1f38f4c81f49875d6dad99f0b52b9c5aa177**, build **2026.12.02-clockmender**, protocol **123**, catalog **158**. The local gate and both source workflows passed 3,210 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5490](http://127.0.0.1:5490/) with backend 2866. Public review uses [5491](http://127.0.0.1:5491/) with backend 2867. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47389367823) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47389391685) · [Frozen checks](../reviews/clockmender-2026-12-02/frozen-verification.json).
 
