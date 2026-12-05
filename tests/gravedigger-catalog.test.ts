@@ -10,7 +10,7 @@ import issued from './fixtures/digger-issued124.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Gravedigger preserves the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,129);
+  assert.equal(PROTOCOL,130);
   const grade=bossThreat('gravedigger');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -35,7 +35,7 @@ test('Issued Practice boundaries retain all Gravedigger forms and reject forged 
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['gravedigger',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:129},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:130},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

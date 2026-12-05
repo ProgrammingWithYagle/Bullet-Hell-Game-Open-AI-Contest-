@@ -1,3 +1,4 @@
+import { porcelainFrame } from './porcelain-presentation.ts';
 import { ferryFrame } from './ferry-presentation.ts';
 import { freezerFrame } from './ice-presentation.ts';
 import { hiveFrame } from './spore-presentation.ts';
@@ -1617,6 +1618,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='spore-beekeeper'?hiveFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='ice-custodian'?freezerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='bridge-ferryman'?ferryFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='porcelain-mourner'?porcelainFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

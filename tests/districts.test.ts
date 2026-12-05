@@ -279,15 +279,18 @@ test('ferryman always retains both the open bridge and an outer bypass', () => {
     freshTerrain(),{x:1,y:0},false).multiplier,.8);
 });
 test('porcelain cover warns before splitting once into actual projectiles', () => {
-  const f = fixture('porcelain-mourner');
+  const f=fixture('porcelain-mourner');
   f.cast();
-  const shard = prop(f, 'fragment');
-  f.step(shard.until - 1);
-  assert.equal(f.shots.length, 0);
-  f.step(shard.until);
-  assert.equal(f.shots.length, 24);
-  f.step(f.c.tick + 20);
-  assert.equal(f.shots.length, 24);
+  for(let n=1;n<500&&!f.d.cues().some(row=>row.kind==='district-porcelain-set');n++)f.step(n);
+  const volley=f.d.cues().find(row=>row.kind==='district-porcelain-volley');
+  const cracks=f.d.cues().filter(row=>row.kind==='district-porcelain-crack');
+  assert(volley&&cracks.length===4);
+  f.step(volley.at);
+  assert.equal(f.shots.length,volley.rays.length);
+  for(let n=volley.at+1;n<=cracks[0].until;n++)f.step(n);
+  assert.equal(f.shots.length,volley.rays.length+cracks.reduce((total,row)=>total+row.rays.length,0));
+  f.step(cracks[0].until+1);
+  assert.equal(f.shots.length,volley.rays.length+cracks.reduce((total,row)=>total+row.rays.length,0));
 });
 test('boiler neutral valve adds a wide vent opening and retains the original escape wedge', () => {
   const f = fixture('boiler-tender');

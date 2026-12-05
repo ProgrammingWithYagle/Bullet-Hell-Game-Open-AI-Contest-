@@ -471,7 +471,38 @@ const issuedFerry = {
   }
 };
 
-export function catalogBeforeFerry<T extends Catalog>(catalog: T) {
+const issuedPorcelain = {
+  "signature": {
+    "id": "porcelain-mourner",
+    "behavior": "Shed four large mask fragments that act as moving cover; each fragment cracks before becoming a radial hazard.",
+    "counterplay": "Use cover during its intact state and move away from the clearly cracking fragment.",
+    "parameters": {
+      "fragments": 4,
+      "coverHealthHP": 65,
+      "fragmentSpeedPxPerSecond": 55,
+      "crackWarningSeconds": 1.5,
+      "shardsPerFragment": 6,
+      "shardSpeedPxPerSecond": 140,
+      "cycleSeconds": 11
+    }
+  },
+  "mechanics": {
+    "fragments": 4,
+    "coverHealthHP": 65,
+    "fragmentSpeedPxPerSecond": 55,
+    "crackWarningSeconds": 1.5,
+    "shardsPerFragment": 6,
+    "shardSpeedPxPerSecond": 140,
+    "cycleSeconds": 11
+  }
+};
+
+export function catalogBeforePorcelain<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='porcelain-mourner'?{...boss,...issuedPorcelain}:boss)};
+}
+
+export function catalogBeforeFerry<T extends Catalog>(current: T) {
+  const catalog = catalogBeforePorcelain(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='bridge-ferryman'?{...boss,...issuedFerry}:boss)};
 }
 

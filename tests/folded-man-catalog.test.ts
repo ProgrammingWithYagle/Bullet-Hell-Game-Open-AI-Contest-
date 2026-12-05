@@ -11,7 +11,7 @@ import issued from './fixtures/folded-issued115.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('The Folded Man keeps its grade, timer and phase thresholds while other authored encounters retain their identities', () => {
-  assert.equal(PROTOCOL, 129);
+  assert.equal(PROTOCOL, 130);
   const { level, subtier } = bossThreat('folded-man');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);

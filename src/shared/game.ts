@@ -1373,7 +1373,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2197,7 +2197,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger' && this.boss.id!=='ink-notary' && this.boss.id!=='spore-beekeeper' && this.boss.id!=='ice-custodian' && this.boss.id!=='bridge-ferryman')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger' && this.boss.id!=='ink-notary' && this.boss.id!=='spore-beekeeper' && this.boss.id!=='ice-custodian' && this.boss.id!=='bridge-ferryman' && this.boss.id!=='porcelain-mourner')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -3450,6 +3450,7 @@ export class Game {
       if (this.boss.id==='ink-notary') this.director.district.notary.reset(false);
       if (this.boss.id==='ice-custodian') this.director.district.custodian.reset(false);
       if (this.boss.id==='bridge-ferryman') this.director.district.ferryman.reset(false);
+      if (this.boss.id==='porcelain-mourner') this.director.district.mourner.reset(false);
       if (this.boss.id==='spore-beekeeper') {
         this.director.district.beekeeper.reset(false);
         this.director.district.beekeeper.cleanup(this.signatureContext());
@@ -3526,6 +3527,7 @@ export class Game {
         (this.boss.id !== 'spore-beekeeper' || index === 0 && !this.director.district.beekeeper.busy()) &&
         (this.boss.id !== 'ice-custodian' || index === 0 && !this.director.district.custodian.busy()) &&
         (this.boss.id !== 'bridge-ferryman' || index === 0 && !this.director.district.ferryman.busy()) &&
+        (this.boss.id !== 'porcelain-mourner' || index === 0 && !this.director.district.mourner.busy()) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3599,7 +3601,7 @@ export class Game {
           this.director.district.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.district.nextSignatureAt;
-          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger' || this.boss.id === 'ink-notary' || this.boss.id === 'spore-beekeeper' || this.boss.id === 'ice-custodian' || this.boss.id === 'bridge-ferryman') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
+          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger' || this.boss.id === 'ink-notary' || this.boss.id === 'spore-beekeeper' || this.boss.id === 'ice-custodian' || this.boss.id === 'bridge-ferryman' || this.boss.id === 'porcelain-mourner') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.services.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -3838,6 +3840,14 @@ export class Game {
         this.boss.castEndsAt = release + ticks(.35);
       }
     }
+    if (this.boss.id === 'porcelain-mourner') {
+      const release = this.director.district.mourner.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
     // Also cover direct scripted placements, independent of movement style.
     const body=bossMovementBounds(this.boss.id,this.arena.bounds,this.bossDefinition().radius);
     if(this.boss.x<body.x||this.boss.x>body.x+body.width||this.boss.y<body.y||this.boss.y>body.y+body.height)
@@ -3913,7 +3923,8 @@ export class Game {
   private hitWeak(source: Player | undefined, amount: number, id: number, attackOrigin?: {x:number;y:number}) {
     const transfer = this.director.damageTransfer(id);
     const recovering = this.boss.id==='chain-colossus' && this.director.raids.colossus.recovering(this.combatTick);
-    const actual = this.director.hitWeakPoint(this.boss.id === 'choir' && this.combatTick < this.boss.vulnerableUntil ? amount * 1.25 : amount, this.combatTick, id);
+    const actual = this.director.hitWeakPoint(this.boss.id === 'choir' && this.combatTick < this.boss.vulnerableUntil ? amount * 1.25 : amount, this.combatTick, id, this.boss,
+      source?.connected && source.status==='active' ? source.id : undefined);
     if (this.boss.id==='chain-colossus' && !recovering && this.director.raids.colossus.recovering(this.combatTick))
       this.events.push({type:'sound',id:'colossus-break',x:this.boss.x,y:this.boss.y});
     if (this.boss.id==='spore-beekeeper' && this.director.district.beekeeper.hasLostShots())
@@ -4055,6 +4066,7 @@ export class Game {
     const districtCover = this.director.district.projectileCover();
     const pallbearer = this.boss.id === 'pallbearer' ? this.director.district.pallbearer : undefined;
     const digger = this.boss.id === 'gravedigger' ? this.director.district.digger : undefined;
+    const mourner = this.boss.id === 'porcelain-mourner' ? this.director.district.mourner : undefined;
     const constructs = this.classKits.constructs();
     const useConstructGrid = constructs.length >= 8;
     const companions=[...this.retinue.entities.values()];
@@ -4136,6 +4148,9 @@ export class Game {
       const ridgeHit = s.owner === 'hostile' ? digger?.coverContact(old, next, s.radius) : null;
       const ridgeBlocked = ridgeHit != null && ridgeHit < wall;
       if (ridgeBlocked) wall = ridgeHit;
+      const mask = s.owner === 'hostile' ? mourner?.coverContact(old,next,s.radius,this.combatTick) : undefined;
+      const maskBlocked = mask && mask.time<wall;
+      if (maskBlocked) wall=mask.time;
       if(s.owner!=='hostile')for(const cover of this.classKits.tankPortCovers(s.owner,this.combatTick)){const contact=constructHit(old,next,cover,s.radius);if(contact!==null)wall=Math.min(wall,contact); }
       let player: Player | undefined,
         barrier: Field | undefined,
@@ -4247,6 +4262,9 @@ export class Game {
       else if(companion)this.retinue.hit(companion.id,s.damage,this.combatTick);
       else if (coffinBlocked && !safeHit && pallbearer?.coverSound(this.combatTick)) this.events.push({
         type: 'sound', id: 'pallbearer-cover', x: old.x + (next.x - old.x) * hitTime, y: old.y + (next.y - old.y) * hitTime,
+      });
+      else if (maskBlocked && !safeHit && mourner?.block(s.id,mask.piece,this.combatTick,this.boss,this.aimTargets())) this.events.push({
+        type:'sound',id:'porcelain-cover',x:old.x+(next.x-old.x)*hitTime,y:old.y+(next.y-old.y)*hitTime,
       });
       else if (ridgeBlocked && !safeHit && digger?.coverSound(this.combatTick)) this.events.push({
         type: 'sound', id: 'digger-cover', x: old.x + (next.x - old.x) * hitTime, y: old.y + (next.y - old.y) * hitTime,

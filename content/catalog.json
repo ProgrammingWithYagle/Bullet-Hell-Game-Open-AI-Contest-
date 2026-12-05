@@ -31858,16 +31858,24 @@
       "artBrief": "A dead mourner under one large cracked porcelain mask and smooth ivory funeral cloth. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "porcelain-mourner",
-        "behavior": "Shed four large mask fragments that act as moving cover; each fragment cracks before becoming a radial hazard.",
-        "counterplay": "Use cover during its intact state and move away from the clearly cracking fragment.",
+        "behavior": "The Mourner sets four destructible masks on clear ground. They slide to marked stops before a volley. Intact masks stop real projectiles, then flash before their own clipped shard bursts.",
+        "counterplay": "Let the marked mask stop a shot that would hit you for a longer opening. Take the marked exit from behind the intact mask to return fire. Break a mask before the cracks begin to stop its burst and open the Mourner sooner.",
         "parameters": {
           "fragments": 4,
           "coverHealthHP": 65,
-          "fragmentSpeedPxPerSecond": 55,
+          "fragmentSpeedPxPerSecond": 79,
+          "warningSeconds": 1.58,
+          "coverVolleyDelaySeconds": 0.9,
+          "firstCrackSeconds": 2.56,
           "crackWarningSeconds": 1.5,
-          "shardsPerFragment": 6,
-          "shardSpeedPxPerSecond": 140,
-          "cycleSeconds": 11
+          "advancedStaggerTicks": 7,
+          "maximumShardsPerFragment": 6,
+          "coveredOpeningSeconds": 3.1,
+          "brokenOpeningSeconds": 2.2,
+          "openingDamageMultiplier": 1.43,
+          "advancedOpeningMultiplier": 1.55,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -31881,11 +31889,19 @@
       "mechanics": {
         "fragments": 4,
         "coverHealthHP": 65,
-        "fragmentSpeedPxPerSecond": 55,
+        "fragmentSpeedPxPerSecond": 79,
+        "warningSeconds": 1.58,
+        "coverVolleyDelaySeconds": 0.9,
+        "firstCrackSeconds": 2.56,
         "crackWarningSeconds": 1.5,
-        "shardsPerFragment": 6,
-        "shardSpeedPxPerSecond": 140,
-        "cycleSeconds": 11
+        "advancedStaggerTicks": 7,
+        "maximumShardsPerFragment": 6,
+        "coveredOpeningSeconds": 3.1,
+        "brokenOpeningSeconds": 2.2,
+        "openingDamageMultiplier": 1.43,
+        "advancedOpeningMultiplier": 1.55,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

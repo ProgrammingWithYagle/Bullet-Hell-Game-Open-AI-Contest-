@@ -1,3 +1,4 @@
+import { PorcelainMourner, type PorcelainCue } from './porcelain-mourner.ts';
 import { BridgeFerryman, type FerrymanCue } from './bridge-ferryman.ts';
 import { IceCustodian, type FreezerCue } from './ice-custodian.ts';
 import { SporeBeekeeper, type HiveCue } from './spore-beekeeper.ts';
@@ -115,7 +116,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -228,6 +229,7 @@ export class DistrictDirector {
   readonly beekeeper = new SporeBeekeeper();
   readonly custodian = new IceCustodian();
   readonly ferryman = new BridgeFerryman();
+  readonly mourner = new PorcelainMourner();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -252,6 +254,7 @@ export class DistrictDirector {
     this.beekeeper.reset(encounter || kind !== this.kind);
     this.custodian.reset(encounter || kind !== this.kind);
     this.ferryman.reset(encounter || kind !== this.kind);
+    this.mourner.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -272,9 +275,11 @@ export class DistrictDirector {
     if (this.kind === 'ink-notary') return this.notary.cues();
     if (this.kind === 'spore-beekeeper') return this.beekeeper.cues();
     if (this.kind === 'ice-custodian') return this.custodian.cues();
-    return this.kind === 'bridge-ferryman' ? this.ferryman.cues() : this.shapes;
+    if (this.kind === 'bridge-ferryman') return this.ferryman.cues();
+    return this.kind === 'porcelain-mourner' ? this.mourner.cues() : this.shapes;
   }
   weakPoints() {
+    if (this.kind === 'porcelain-mourner') return this.mourner.weakPoints();
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
     if (this.kind === 'canal-diver') return this.diver.weakPoints();
     if (this.kind === 'wire-seamstress') return this.seamstress.weakPoints();
@@ -298,6 +303,7 @@ export class DistrictDirector {
     return segmentCircle(a, b, { x: 0, y: 0 }, p.radius + radius);
   }
   projectileCover() {
+    if (this.kind === 'porcelain-mourner') return []; // The authority sweeps moving porcelain with the incoming shot.
     return this.weakPoints()
       .filter((p) => p.role === 'fragment')
       .map(rect);
@@ -305,7 +311,8 @@ export class DistrictDirector {
   transfersDamage(id: number) {
     return this.weakPoints().some((p) => p.id === id && p.role === 'core');
   }
-  hit(id: number, amount: number, now: number) {
+  hit(id: number, amount: number, now: number, boss?: Vec, actor?: string) {
+    if (this.kind === 'porcelain-mourner') return boss ? this.mourner.hit(id, amount, now, boss, actor) : 0;
     if (this.kind === 'pallbearer') return this.pallbearer.hit(id, amount);
     if (this.kind === 'canal-diver') return this.diver.hit(id, amount, now);
     if (this.kind === 'wire-seamstress') return this.seamstress.hit(id, amount, now);
@@ -338,7 +345,8 @@ export class DistrictDirector {
     if (this.kind === 'ink-notary') return this.notary.multiplier(now);
     if (this.kind === 'spore-beekeeper') return this.beekeeper.multiplier(now);
     if (this.kind === 'ice-custodian') return this.custodian.multiplier(now);
-    return this.kind === 'bridge-ferryman' ? this.ferryman.multiplier(now) : 1;
+    if (this.kind === 'bridge-ferryman') return this.ferryman.multiplier(now);
+    return this.kind === 'porcelain-mourner' ? this.mourner.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -530,6 +538,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'porcelain-mourner') {
+      this.mourner.cast(c, target);
+      this.nextSignatureAt = this.mourner.nextSignatureAt;
+      return true;
+    }
     if (kind === 'bridge-ferryman') {
       this.ferryman.cast(c, target);
       this.nextSignatureAt = this.ferryman.nextSignatureAt;
@@ -596,23 +609,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'porcelain-mourner') {
-      for (let i = 0; i < 4; i++) {
-        const q = this.prop(
-          c,
-          'fragment',
-          point(0.2 + 0.2 * i, 0.5),
-          65,
-          now,
-          at + ticks(3),
-          i,
-          55,
-          75,
-        );
-        q.angle = ((i % 2 ? 1 : -1) * Math.PI) / 2;
-        q.speed = 55;
-      }
-    } else if (kind === 'boiler-tender') {
+    if (kind === 'boiler-tender') {
       const center = point(0.5, 0.5);
       for (let i = 0; i < 3; i++)
         this.area(
@@ -790,6 +787,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'porcelain-mourner') {
+      this.mourner.step(c);
+      this.nextSignatureAt = this.mourner.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'bridge-ferryman') {
       this.ferryman.step(c);
       this.nextSignatureAt = this.ferryman.nextSignatureAt;
@@ -850,21 +852,6 @@ export class DistrictDirector {
             this.once.add('core:' + cue.id);
           }
         }
-        if (cue.health > 0 && now >= cue.at && cue.role === 'fragment') {
-          if (now < cue.until) {
-            const angle = cue.angle;
-            const next = moveBody(
-              cue,
-              { x: Math.cos(angle) * cue.speed * DT, y: Math.sin(angle) * cue.speed * DT },
-              Math.max(cue.width, cue.height) / 2,
-              c.obstacles,
-            );
-            cue.x = next.x;
-            cue.y = next.y;
-          }
-        }
-        if (cue.role === 'fragment' && cue.health > 0 && now === cue.until)
-          for (let i = 0; i < 6; i++) this.emit(c, cue, (i * Math.PI) / 3, 140, 13);
       } else if (cue.kind === 'district-area') {
         if (cue.style === 'seal') {
           const p = c.targets.find((p) => p.id === cue.targetId);

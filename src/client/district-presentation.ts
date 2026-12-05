@@ -1,3 +1,4 @@
+import { drawPorcelainCue } from './porcelain-presentation.ts';
 import { drawFerryCue } from './ferry-presentation.ts';
 import { drawFreezerCue } from './ice-presentation.ts';
 import { drawHiveCue } from './spore-presentation.ts';
@@ -90,7 +91,11 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-ferry-walk' || cue.kind === 'district-ferry-crossing' ||
+      if (cue.kind === 'district-porcelain-walk' || cue.kind === 'district-porcelain-set' || cue.kind === 'district-porcelain-route' ||
+          cue.kind === 'district-porcelain-volley' || cue.kind === 'district-porcelain-crack' || cue.kind === 'district-porcelain-open') {
+        drawPorcelainCue(h,f,cue,now,cue.kind!=='district-porcelain-set'||
+          cues.some(piece=>piece.kind==='district-prop'&&piece.id===cue.cover&&piece.health>0));
+      } else if (cue.kind === 'district-ferry-walk' || cue.kind === 'district-ferry-crossing' ||
           cue.kind === 'district-ferry-current' || cue.kind === 'district-ferry-open') {
         drawFerryCue(h,f,cue,now);
       } else if (cue.kind === 'district-freeze-walk' || cue.kind === 'district-freeze-floor' || cue.kind === 'district-freeze-spray' ||
@@ -121,7 +126,7 @@ export class DistrictPresentation {
           cue.kind === 'district-coffin-charge' || cue.kind === 'district-coffin-fan' || cue.kind === 'district-coffin-open') {
         drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
       } else if (cue.kind === 'district-prop') {
-        if (cue.health <= 0) continue;
+        if (cue.health <= 0 || cue.role==='fragment' && now<cue.at) continue;
         const key =
           cue.role === 'core'
             ? 'detail-0'
@@ -146,19 +151,6 @@ export class DistrictPresentation {
         if (hitboxes && cue.role !== 'coffin') {
           if (cue.width) rect(cue.x, cue.y, cue.width, cue.height, 0xe9d5a0);
           else circle(cue.x, cue.y, cue.radius, 0xe9d5a0);
-        }
-        if (cue.role === 'fragment') {
-          const remaining = cue.until - now;
-          h.lineStyle(3, remaining < 45 ? 0xf1a080 : 0xc7d0b3, 0.9)
-            .beginPath()
-            .arc(
-              cue.x,
-              cue.y,
-              Math.max(width, height) / 2 + 14,
-              -Math.PI / 2,
-              -Math.PI / 2 + Math.PI * 2 * Math.min(1, remaining / 90),
-            )
-            .strokePath();
         }
       } else if (cue.kind === 'district-line') {
         const lineColor = cue.disabled ? 0xaedec3 : color;

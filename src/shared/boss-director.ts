@@ -1,3 +1,4 @@
+import type { PorcelainSound } from './porcelain-mourner.ts';
 import type { FerrymanSound } from './bridge-ferryman.ts';
 import type { IceMovementActor,IceSound } from './ice-custodian.ts';
 import type { HiveSound } from './spore-beekeeper.ts';
@@ -105,7 +106,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -344,14 +345,14 @@ export class BossDirector {
       .weakPoints()
       .some((p) => p.role === 'core' && this.district.weakContact(from, to, p, radius) !== null);
   }
-  hitWeakPoint(amount: number, tick: number, id?: number) {
+  hitWeakPoint(amount: number, tick: number, id?: number, boss?: Vec, actor?: string) {
     if(this.kind==='ratcatcher')return this.ratcatcher.hit(amount,tick,id);
     if (id !== undefined && this.smallWakes.handles(this.kind)) return this.smallWakes.hit(id, amount);
     if (id !== undefined && this.earlyWatch.handles(this.kind)) return this.earlyWatch.hit(id, amount);
     if (id !== undefined && this.endless.handles(this.kind)) return this.endless.hit(id, amount);
     if (id !== undefined && this.raids.handles(this.kind)) return this.raids.hit(id, amount, tick);
     if (id !== undefined && this.district.handles(this.kind))
-      return this.district.hit(id, amount, tick);
+      return this.district.hit(id, amount, tick, boss, actor);
     if (id !== undefined && this.services.handles(this.kind))
       return this.services.hit(id, amount, tick);
     return id!==undefined?this.civic.hit(id,amount):0;

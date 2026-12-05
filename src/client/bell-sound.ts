@@ -245,6 +245,21 @@ export const bellSoundSpecs = {
   'ferry-open': {
     frequency: 287, duration: .34, ratios: [1, 1.47, 2.56], levels: [.055, .029, .015],
   },
+  'porcelain-set': {
+    frequency: 214, duration: .25, ratios: [1, 1.46, 2.79], levels: [.045, .023, .012],
+  },
+  'porcelain-burst': {
+    frequency: 296, duration: .18, ratios: [1, 1.92, 3.11], levels: [.05, .028, .012],
+  },
+  'porcelain-cover': {
+    frequency: 193, duration: .16, ratios: [1, 1.54, 2.28], levels: [.055, .022, .011],
+  },
+  'porcelain-crack': {
+    frequency: 268, duration: .27, ratios: [1, 1.36, 3.54], levels: [.055, .028, .015],
+  },
+  'porcelain-open': {
+    frequency: 301, duration: .34, ratios: [1, 1.51, 2.67], levels: [.055, .029, .016],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

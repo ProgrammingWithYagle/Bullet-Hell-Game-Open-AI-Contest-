@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-bridge-ferryman**, protocol 129. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-porcelain-mourner**, protocol 130. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Use the masks as cover before they crack
+
+### Porcelain Mourner
+
+- Stand at the green mark behind the lead mask. When it stops a shot for you, follow the arrow to a clear firing position.
+- Break a mask before it cracks to earn an earlier opening and stop its own burst.
+- Leave the marked shard paths when the remaining masks crack.
 
 ## 2026-12-03 — Cross the open bridge and tie off the mooring
 
