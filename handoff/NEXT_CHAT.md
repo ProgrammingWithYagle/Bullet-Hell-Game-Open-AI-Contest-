@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 125 Gravedigger review
+## Current exact protocol 126 Ink Notary review
+
+Source **8738945fbff10ae7a352370599f97c0d3ccbebab**, build **2026.12.02-ink-notary**, protocol **126**, catalog **158**. The local gate and both source workflows passed 3,242 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5496](http://127.0.0.1:5496/) with backend 2872. Public review uses [5497](http://127.0.0.1:5497/) with backend 2873. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47464411355) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47464424007) · [Frozen checks](../reviews/ink-notary-2026-12-02/frozen-verification.json).
+
+Protocol 125 Gravedigger is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `7e9d578ec82c419161ca9cb11962731ed01fbb1d47cd85bc75ee11b37bc29300`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-ink-notary-2026-12-02/retention-result.json).
+
+Ink Notary is the thirty-fourth implemented original-boss pass. Spore Beekeeper is next in grade order. Twenty-six original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ink Notary](../docs/INK_NOTARY.md).
+
+## Historical protocol 125 Gravedigger review
 
 Source **450cd4c95d6dd067b7784d6300b36dfbb1512a3b**, build **2026.12.02-gravedigger**, protocol **125**, catalog **158**. The local gate and both source workflows passed 3,231 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5494](http://127.0.0.1:5494/) with backend 2870. Public review uses [5495](http://127.0.0.1:5495/) with backend 2871. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47454313000) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47454329324) · [Frozen checks](../reviews/gravedigger-2026-12-02/frozen-verification.json).
 

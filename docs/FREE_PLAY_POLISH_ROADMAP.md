@@ -194,3 +194,5 @@ Clockmender is the thirty-first implemented original-boss pass. Wire Seamstress 
 Wire Seamstress is the thirty-second implemented original-boss pass. Gravedigger is next in grade order. Twenty-eight original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Wire Seamstress](WIRE_SEAMSTRESS.md).
 
 Gravedigger is the thirty-third implemented original-boss pass. Ink Notary is next in grade order. Twenty-seven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Gravedigger](GRAVEDIGGER.md).
+
+Ink Notary is the thirty-fourth implemented original-boss pass. Spore Beekeeper is next in grade order. Twenty-six original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ink Notary](INK_NOTARY.md).
