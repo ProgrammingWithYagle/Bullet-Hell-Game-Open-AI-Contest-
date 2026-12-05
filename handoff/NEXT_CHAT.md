@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 129 Bridge Ferryman review
+## Current exact protocol 130 Porcelain Mourner review
+
+Source **97b58201a46a7c997085b2a86c8247fbc28f5706**, build **2026.12.03-porcelain-mourner**, protocol **130**, catalog **158**. The local gate and both source workflows passed 3,282 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5504](http://127.0.0.1:5504/) with backend 2880. Public review uses [5505](http://127.0.0.1:5505/) with backend 2881. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47557003478) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47557017797) · [Frozen checks](../reviews/porcelain-mourner-2026-12-03/frozen-verification.json).
+
+Protocol 129 Bridge Ferryman is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `86560903db976f83416a185e97fe3780725440d1dda32c602d68f3cb81059bac`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-porcelain-mourner-2026-12-03/retention-result.json).
+
+Porcelain Mourner is the thirty-eighth implemented original-boss pass. Boiler Tender is next in grade order. Twenty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Porcelain Mourner](../docs/PORCELAIN_MOURNER.md).
+
+## Historical protocol 129 Bridge Ferryman review
 
 Source **43757fce70fc6910cfec906282fead7433642dc9**, build **2026.12.03-bridge-ferryman**, protocol **129**, catalog **158**. The local gate and both source workflows passed 3,272 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5502](http://127.0.0.1:5502/) with backend 2878. Public review uses [5503](http://127.0.0.1:5503/) with backend 2879. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47547743141) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47547757323) · [Frozen checks](../reviews/bridge-ferryman-2026-12-03/frozen-verification.json).
 

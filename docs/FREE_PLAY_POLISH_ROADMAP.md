@@ -202,3 +202,5 @@ Spore Beekeeper is the thirty-fifth implemented original-boss pass. Ice Custodia
 Ice Custodian is the thirty-sixth implemented original-boss pass. Bridge Ferryman is next in grade order. Twenty-four original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ice Custodian](ICE_CUSTODIAN.md).
 
 Bridge Ferryman is the thirty-seventh implemented original-boss pass. Porcelain Mourner is next in grade order. Twenty-three original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bridge Ferryman](BRIDGE_FERRYMAN.md).
+
+Porcelain Mourner is the thirty-eighth implemented original-boss pass. Boiler Tender is next in grade order. Twenty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Porcelain Mourner](PORCELAIN_MOURNER.md).
