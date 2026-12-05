@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 127 Spore Beekeeper review
+## Current exact protocol 128 Ice Custodian review
+
+Source **b840be35fd90d9cc6b9a9e8a5d1ee7c66b2c69fe**, build **2026.12.03-ice-custodian**, protocol **128**, catalog **158**. The local gate and both source workflows passed 3,263 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5500](http://127.0.0.1:5500/) with backend 2876. Public review uses [5501](http://127.0.0.1:5501/) with backend 2877. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47535647859) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47535661480) · [Frozen checks](../reviews/ice-custodian-2026-12-03/frozen-verification.json).
+
+Protocol 127 Spore Beekeeper is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `33d831f4830b2f40fc988275141a86303a84ccf7cc814119aee548221c5c7957`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-ice-custodian-2026-12-03/retention-result.json).
+
+Ice Custodian is the thirty-sixth implemented original-boss pass. Bridge Ferryman is next in grade order. Twenty-four original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ice Custodian](../docs/ICE_CUSTODIAN.md).
+
+## Historical protocol 127 Spore Beekeeper review
 
 Source **40d9c2757f40776bf858c738336a2e67aeebbb3a**, build **2026.12.02-spore-beekeeper**, protocol **127**, catalog **158**. The local gate and both source workflows passed 3,253 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5498](http://127.0.0.1:5498/) with backend 2874. Public review uses [5499](http://127.0.0.1:5499/) with backend 2875. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47475406398) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47475417605) · [Frozen checks](../reviews/spore-beekeeper-2026-12-02/frozen-verification.json).
 
