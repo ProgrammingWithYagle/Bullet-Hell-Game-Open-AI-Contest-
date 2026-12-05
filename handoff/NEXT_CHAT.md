@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 128 Ice Custodian review
+## Current exact protocol 129 Bridge Ferryman review
+
+Source **43757fce70fc6910cfec906282fead7433642dc9**, build **2026.12.03-bridge-ferryman**, protocol **129**, catalog **158**. The local gate and both source workflows passed 3,272 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5502](http://127.0.0.1:5502/) with backend 2878. Public review uses [5503](http://127.0.0.1:5503/) with backend 2879. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47547743141) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47547757323) · [Frozen checks](../reviews/bridge-ferryman-2026-12-03/frozen-verification.json).
+
+Protocol 128 Ice Custodian is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `bb1108c452019bb784c0a27117772b59b3bc5f1c5700c4300e40789ae41e7a5a`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-bridge-ferryman-2026-12-03/retention-result.json).
+
+Bridge Ferryman is the thirty-seventh implemented original-boss pass. Porcelain Mourner is next in grade order. Twenty-three original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bridge Ferryman](../docs/BRIDGE_FERRYMAN.md).
+
+## Historical protocol 128 Ice Custodian review
 
 Source **b840be35fd90d9cc6b9a9e8a5d1ee7c66b2c69fe**, build **2026.12.03-ice-custodian**, protocol **128**, catalog **158**. The local gate and both source workflows passed 3,263 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5500](http://127.0.0.1:5500/) with backend 2876. Public review uses [5501](http://127.0.0.1:5501/) with backend 2877. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47535647859) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47535661480) · [Frozen checks](../reviews/ice-custodian-2026-12-03/frozen-verification.json).
 

@@ -200,3 +200,5 @@ Ink Notary is the thirty-fourth implemented original-boss pass. Spore Beekeeper 
 Spore Beekeeper is the thirty-fifth implemented original-boss pass. Ice Custodian is next in grade order. Twenty-five original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Spore Beekeeper](SPORE_BEEKEEPER.md).
 
 Ice Custodian is the thirty-sixth implemented original-boss pass. Bridge Ferryman is next in grade order. Twenty-four original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ice Custodian](ICE_CUSTODIAN.md).
+
+Bridge Ferryman is the thirty-seventh implemented original-boss pass. Porcelain Mourner is next in grade order. Twenty-three original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bridge Ferryman](BRIDGE_FERRYMAN.md).
