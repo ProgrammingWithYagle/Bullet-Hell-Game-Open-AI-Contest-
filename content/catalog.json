@@ -30288,15 +30288,22 @@
       "artBrief": "A narrow dead notary with a single oversized quill and an ink-black paper cloak. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "ink-notary",
-        "behavior": "Draw an incomplete spiral of ink on the ground, leaving its mouth visibly open before activation.",
-        "counterplay": "Exit through the opening rather than crossing the ink stroke after it hardens.",
+        "behavior": "Ink Notary walks and draws a floor-checked spiral with one marked exit. Its ink sets together and a delayed blot fills the area behind the seal. Later advanced phases can shift the opening in a new drawing.",
+        "counterplay": "Leave by the marked mouth while the ink is wet. To earn a team opening, wait in the seal until it fills, carry it through the mouth without touching the ink and stay outside until the drawing fades.",
         "parameters": {
           "strokeWidthPx": 26,
           "openingDegrees": 65,
-          "drawSeconds": 2,
-          "warningSeconds": 1.4,
-          "inkSeconds": 3,
-          "cycleSeconds": 9
+          "drawSeconds": 1.6,
+          "warningSeconds": 0.95,
+          "activeSeconds": 2.95,
+          "sealHoldSeconds": 0.52,
+          "blotDelaySeconds": 1.24,
+          "sealRadiusPx": 35,
+          "openingSeconds": 2.9,
+          "openingDamageMultiplier": 1.38,
+          "advancedOpeningMultiplier": 1.52,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -30310,10 +30317,17 @@
       "mechanics": {
         "strokeWidthPx": 26,
         "openingDegrees": 65,
-        "drawSeconds": 2,
-        "warningSeconds": 1.4,
-        "inkSeconds": 3,
-        "cycleSeconds": 9
+        "drawSeconds": 1.6,
+        "warningSeconds": 0.95,
+        "activeSeconds": 2.95,
+        "sealHoldSeconds": 0.52,
+        "blotDelaySeconds": 1.24,
+        "sealRadiusPx": 35,
+        "openingSeconds": 2.9,
+        "openingDamageMultiplier": 1.38,
+        "advancedOpeningMultiplier": 1.52,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

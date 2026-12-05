@@ -185,6 +185,21 @@ export const bellSoundSpecs = {
   'digger-open': {
     frequency: 276, duration: .33, ratios: [1, 1.56, 2.95], levels: [.05, .028, .014],
   },
+  'notary-draw': {
+    frequency: 149, duration: .26, ratios: [1, 2.23, 5.08], levels: [.046, .032, .021],
+  },
+  'notary-set': {
+    frequency: 215, duration: .23, ratios: [1, 1.33, 3.09], levels: [.05, .027, .016],
+  },
+  'notary-carry': {
+    frequency: 368, duration: .23, ratios: [1, 1.5, 2.69], levels: [.039, .023, .014],
+  },
+  'notary-blot': {
+    frequency: 108, duration: .3, ratios: [1, 1.61, 3.15], levels: [.052, .03, .014],
+  },
+  'notary-open': {
+    frequency: 277, duration: .36, ratios: [1, 1.57, 2.78], levels: [.051, .026, .015],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

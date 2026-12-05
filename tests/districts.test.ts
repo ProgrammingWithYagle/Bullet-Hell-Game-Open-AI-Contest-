@@ -222,13 +222,20 @@ test('Gravedigger raises real cover before moving it and breaking it cancels the
   assert(!f.d.weakPoints().length);
   assert(!f.d.cues().some(cue=>cue.kind==='district-digger-pit'));
 });
-test('notary draws separate spiral segments progressively and leaves the authored angular opening', () => {
-  const f = fixture('ink-notary');
+test('Ink Notary draws progressively around a fixed traversable mouth', () => {
+  const f=fixture('ink-notary');
   f.cast();
-  const lines = f.d.cues().filter((x) => x.kind === 'district-line');
-  assert(lines.length > 20 && lines.length < 40);
-  assert(new Set(lines.map((x) => x.at)).size > 15);
-  assert(lines.every((x) => x.style === 'ink' && x.width === 26));
+  let diagram:Extract<DistrictCue,{kind:'district-ink-diagram'}>|undefined;
+  for(let tick=1;tick<=220&&!diagram;tick++) {
+    f.step(tick);
+    diagram=f.d.cues().find(cue=>cue.kind==='district-ink-diagram');
+  }
+  assert(diagram&&diagram.strokes.length>=13);
+  assert.equal(diagram.setAt-diagram.drawAt,48);
+  assert(diagram.strokes.every(stroke=>stroke.width===26));
+  assert(new Set(diagram.strokes.map(stroke=>stroke.step)).size===diagram.strokes.length);
+  f.step(diagram.setAt-1);
+  assert.deepEqual(f.d.cues().find(cue=>cue.kind==='district-ink-diagram'),diagram);
 });
 test('destroying one hive drone opens its third of the swarm while retaining the fallback gap', () => {
   const f = fixture('spore-beekeeper');

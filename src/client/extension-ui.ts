@@ -1,3 +1,4 @@
+import { inkGuide } from './ink-text.ts';
 import { gravediggerGuide } from './gravedigger-text.ts';
 import { seamGuide } from './seam-text.ts';
 import { clockGuide } from './clock-text.ts';
@@ -57,6 +58,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='clockmender')return view.phase==='combat'?'':clockGuide(locale);
   if(view.boss.id==='wire-seamstress')return view.phase==='combat'?'':seamGuide(locale);
   if(view.boss.id==='gravedigger')return view.phase==='combat'?'':gravediggerGuide(locale);
+  if(view.boss.id==='ink-notary')return view.phase==='combat'?'':inkGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

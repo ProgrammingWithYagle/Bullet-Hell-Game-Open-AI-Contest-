@@ -373,7 +373,36 @@ const issuedDigger = {
   }
 };
 
-export function catalogBeforeDigger<T extends Catalog>(catalog: T) {
+const issuedNotary = {
+  "signature": {
+    "id": "ink-notary",
+    "behavior": "Draw an incomplete spiral of ink on the ground, leaving its mouth visibly open before activation.",
+    "counterplay": "Exit through the opening rather than crossing the ink stroke after it hardens.",
+    "parameters": {
+      "strokeWidthPx": 26,
+      "openingDegrees": 65,
+      "drawSeconds": 2,
+      "warningSeconds": 1.4,
+      "inkSeconds": 3,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "strokeWidthPx": 26,
+    "openingDegrees": 65,
+    "drawSeconds": 2,
+    "warningSeconds": 1.4,
+    "inkSeconds": 3,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeNotary<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='ink-notary'?{...boss,...issuedNotary}:boss)};
+}
+
+export function catalogBeforeDigger<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeNotary(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='gravedigger'?{...boss,...issuedDigger}:boss)};
 }
 

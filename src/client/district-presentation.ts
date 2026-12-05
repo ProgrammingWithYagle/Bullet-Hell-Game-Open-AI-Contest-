@@ -1,3 +1,4 @@
+import { drawInkCue } from './ink-presentation.ts';
 import { drawGravediggerCue } from './gravedigger-presentation.ts';
 import { drawSeamCue } from './seam-presentation.ts';
 import { drawClockCue } from './clock-presentation.ts';
@@ -86,7 +87,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-digger-walk' || cue.kind === 'district-digger-lift' || cue.kind === 'district-digger-dust' ||
+      if (cue.kind === 'district-ink-walk' || cue.kind === 'district-ink-diagram' || cue.kind === 'district-ink-signature' ||
+          cue.kind === 'district-ink-open') {
+        drawInkCue(h,f,cue,now);
+      } else if (cue.kind === 'district-digger-walk' || cue.kind === 'district-digger-lift' || cue.kind === 'district-digger-dust' ||
           cue.kind === 'district-digger-pit' || cue.kind === 'district-digger-open') {
         drawGravediggerCue(h,f,cue,now);
       } else if (cue.kind === 'district-seam-walk' || cue.kind === 'district-seam-score' || cue.kind === 'district-seam-wire' ||

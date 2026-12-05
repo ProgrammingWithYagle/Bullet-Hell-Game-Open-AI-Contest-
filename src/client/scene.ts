@@ -1,3 +1,4 @@
+import { inkFrame } from './ink-presentation.ts';
 import { gravediggerFrame } from './gravedigger-presentation.ts';
 import { seamFrame } from './seam-presentation.ts';
 import { clockFrame } from './clock-presentation.ts';
@@ -1609,6 +1610,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='clockmender'?clockFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='wire-seamstress'?seamFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='gravedigger'?gravediggerFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='ink-notary'?inkFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

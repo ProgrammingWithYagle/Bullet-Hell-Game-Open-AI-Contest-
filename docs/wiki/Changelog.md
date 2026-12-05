@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-gravedigger**, protocol 125. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-ink-notary**, protocol 126. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Carry the Ink Notary’s seal out through the gap
+
+### Ink Notary
+
+- The Notary walks, then draws a fixed ink spiral on clear floor with one marked escape.
+- Use the exit while the ink is wet, or stay to charge the seal before the blot settles.
+- Carry a charged seal through the gap and stay outside for a team opening.
 
 ## 2026-12-02 — Use or break Gravedigger’s moving ridge
 

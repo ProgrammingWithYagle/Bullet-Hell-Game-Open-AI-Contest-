@@ -1,3 +1,4 @@
+import { InkNotary, type InkCue } from './ink-notary.ts';
 import { Gravedigger, type GravediggerCue } from './gravedigger.ts';
 import { WireSeamstress, type SeamCue } from './wire-seamstress.ts';
 import { Clockmender, type ClockCue } from './clockmender.ts';
@@ -52,7 +53,7 @@ export type DistrictProp = Life &
   };
 export type DistrictLine = Life & {
   kind: 'district-line';
-  style: 'ink' | 'harp' | 'chalk' | 'salt';
+  style: 'harp' | 'chalk' | 'salt';
   x1: number;
   y1: number;
   x2: number;
@@ -111,7 +112,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -220,6 +221,7 @@ export class DistrictDirector {
   readonly clock = new Clockmender();
   readonly seamstress = new WireSeamstress();
   readonly digger = new Gravedigger();
+  readonly notary = new InkNotary();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -241,6 +243,7 @@ export class DistrictDirector {
     this.clock.reset(encounter || kind !== this.kind);
     this.seamstress.reset(encounter || kind !== this.kind);
     this.digger.reset(encounter || kind !== this.kind);
+    this.notary.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -257,7 +260,8 @@ export class DistrictDirector {
     if (this.kind === 'canal-diver') return this.diver.cues();
     if (this.kind === 'clockmender') return this.clock.cues();
     if (this.kind === 'wire-seamstress') return this.seamstress.cues();
-    return this.kind === 'gravedigger' ? this.digger.cues() : this.shapes;
+    if (this.kind === 'gravedigger') return this.digger.cues();
+    return this.kind === 'ink-notary' ? this.notary.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
@@ -321,7 +325,8 @@ export class DistrictDirector {
     if (this.kind === 'canal-diver') return this.diver.multiplier(now);
     if (this.kind === 'clockmender') return this.clock.multiplier(now);
     if (this.kind === 'wire-seamstress') return this.seamstress.multiplier(now);
-    return this.kind === 'gravedigger' ? this.digger.multiplier(now) : 1;
+    if (this.kind === 'gravedigger') return this.digger.multiplier(now);
+    return this.kind === 'ink-notary' ? this.notary.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -513,6 +518,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'ink-notary') {
+      this.notary.cast(c, target);
+      this.nextSignatureAt = this.notary.nextSignatureAt;
+      return true;
+    }
     if (kind === 'gravedigger') {
       this.digger.cast(c, target);
       this.nextSignatureAt = this.digger.nextSignatureAt;
@@ -559,35 +569,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'ink-notary') {
-      // Real open spiral segments, drawn progressively; the missing angular sector remains clear.
-      const center = point(0.5, 0.52),
-        steps = 40,
-        gap = ((n % 4) * Math.PI) / 2;
-      let previous: Vec | undefined;
-      for (let i = 0; i <= steps; i++) {
-        const a = (i / steps) * Math.PI * 3.5 + gap,
-          r = 70 + (i / steps) * 220,
-          v = { x: center.x + Math.cos(a) * r, y: center.y + Math.sin(a) * r };
-        if (
-          previous &&
-          Math.abs(delta(a, gap)) > (65 * Math.PI) / 360 &&
-          Math.abs(delta(a - (Math.PI * 3.5) / steps, gap)) > (65 * Math.PI) / 360
-        )
-          this.line(
-            c,
-            'ink',
-            previous,
-            v,
-            at + ticks((2 * i) / steps),
-            at + ticks(2 + 3),
-            26,
-            13,
-            i,
-          );
-        previous = v;
-      }
-    } else if (kind === 'spore-beekeeper') {
+    if (kind === 'spore-beekeeper') {
       const center = point(0.5, 0.48),
         props = Array.from({ length: 3 }, (_, i) => {
           const a = (i * Math.PI * 2) / 3 + n * 0.2;
@@ -847,6 +829,11 @@ export class DistrictDirector {
       return;
     }
     this.clock.cleanup(c);
+    if (this.kind === 'ink-notary') {
+      this.notary.step(c);
+      this.nextSignatureAt = this.notary.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'gravedigger') {
       this.digger.step(c);
       this.nextSignatureAt = this.digger.nextSignatureAt;

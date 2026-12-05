@@ -1,3 +1,4 @@
+import { inkGuide } from '../ink-text.ts';
 import { gravediggerGuide } from '../gravedigger-text.ts';
 import { seamGuide } from '../seam-text.ts';
 import { clockGuide } from '../clock-text.ts';
@@ -39,7 +40,7 @@ import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
 const customBossGuides = new Map([
-  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],
+  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],['ink-notary',inkGuide],
 ]);
 const bossDescription = (id: string) => customBossGuides.get(id)?.(locale) ?? t('boss.'+id+'.description');
 const hasBackup = () => {
