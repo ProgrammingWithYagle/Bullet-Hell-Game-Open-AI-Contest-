@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-wire-seamstress**, protocol 124. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-gravedigger**, protocol 125. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Use or break Gravedigger’s moving ridge
+
+### Gravedigger
+
+- A raised earth ridge moves along the marked route and blocks the dust fan when a shot hits it.
+- Leave the final patch through a clear side before the marked collapse.
+- Break the ridge to give up its cover, cancel the pit and earn a team opening.
 
 ## 2026-12-02 — Find a way through the Seamstress’s wires
 

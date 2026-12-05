@@ -349,7 +349,36 @@ const issuedSeamstress = {
   }
 };
 
-export function catalogBeforeSeamstress<T extends Catalog>(catalog: T) {
+const issuedDigger = {
+  "signature": {
+    "id": "gravedigger",
+    "behavior": "Lift a moving ridge of earth that blocks hostile bullets and then collapses into marked pits.",
+    "counterplay": "Use the ridge as cover briefly, then step off the outlined collapse path.",
+    "parameters": {
+      "ridgeWidthPx": 220,
+      "ridgeHealthHP": 150,
+      "ridgeSpeedPxPerSecond": 65,
+      "collapseWarningSeconds": 1.5,
+      "pitSeconds": 3,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "ridgeWidthPx": 220,
+    "ridgeHealthHP": 150,
+    "ridgeSpeedPxPerSecond": 65,
+    "collapseWarningSeconds": 1.5,
+    "pitSeconds": 3,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeDigger<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='gravedigger'?{...boss,...issuedDigger}:boss)};
+}
+
+export function catalogBeforeSeamstress<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeDigger(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='wire-seamstress'?{...boss,...issuedSeamstress}:boss)};
 }
 

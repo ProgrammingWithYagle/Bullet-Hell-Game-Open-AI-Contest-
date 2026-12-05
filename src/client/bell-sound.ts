@@ -167,6 +167,24 @@ export const bellSoundSpecs = {
   'seamstress-open': {
     frequency: 247, duration: .34, ratios: [1, 1.57, 3.22], levels: [.052, .029, .014],
   },
+  'digger-raise': {
+    frequency: 101, duration: .34, ratios: [1, 1.46, 2.88], levels: [.067, .032, .013],
+  },
+  'digger-dust': {
+    frequency: 201, duration: .2, ratios: [1, 2.23, 4.35], levels: [.048, .03, .016],
+  },
+  'digger-cover': {
+    frequency: 132, duration: .13, ratios: [1, 1.68, 3.12], levels: [.048, .026, .017],
+  },
+  'digger-crumble': {
+    frequency: 151, duration: .21, ratios: [1, 2.44, 4.35], levels: [.055, .033, .012],
+  },
+  'digger-fall': {
+    frequency: 87, duration: .37, ratios: [1, 1.38, 3.17], levels: [.067, .03, .015],
+  },
+  'digger-open': {
+    frequency: 276, duration: .33, ratios: [1, 1.56, 2.95], levels: [.05, .028, .014],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

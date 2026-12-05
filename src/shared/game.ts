@@ -1373,7 +1373,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2197,7 +2197,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -3445,6 +3445,7 @@ export class Game {
       if (this.boss.id==='cinder-foreman') this.director.district.foreman.reset(false);
       if (this.boss.id==='canal-diver') this.director.district.diver.reset(false);
       if (this.boss.id==='wire-seamstress') this.director.district.seamstress.reset(false);
+      if (this.boss.id==='gravedigger') this.director.district.digger.reset(false);
       if (this.boss.id==='clockmender') {
         this.director.district.clock.reset(false);
         this.director.district.clock.cleanup(this.signatureContext());
@@ -3512,6 +3513,7 @@ export class Game {
         (this.boss.id !== 'canal-diver' || index === 0 && !this.director.district.diver.busy()) &&
         (this.boss.id !== 'clockmender' || index === 0 && !this.director.district.clock.busy()) &&
         (this.boss.id !== 'wire-seamstress' || index === 0 && !this.director.district.seamstress.busy()) &&
+        (this.boss.id !== 'gravedigger' || index === 0 && !this.director.district.digger.busy()) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3585,7 +3587,7 @@ export class Game {
           this.director.district.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.district.nextSignatureAt;
-          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
+          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.services.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -3778,6 +3780,14 @@ export class Game {
     }
     if (this.boss.id === 'wire-seamstress') {
       const release = this.director.district.seamstress.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
+    if (this.boss.id === 'gravedigger') {
+      const release = this.director.district.digger.releaseAt;
       if (release > this.boss.castReleaseAt) {
         this.boss.castAt = now;
         this.boss.castReleaseAt = release;
@@ -3998,6 +4008,7 @@ export class Game {
     const safeZones = this.director.safeZones(this.combatTick);
     const districtCover = this.director.district.projectileCover();
     const pallbearer = this.boss.id === 'pallbearer' ? this.director.district.pallbearer : undefined;
+    const digger = this.boss.id === 'gravedigger' ? this.director.district.digger : undefined;
     const constructs = this.classKits.constructs();
     const useConstructGrid = constructs.length >= 8;
     const companions=[...this.retinue.entities.values()];
@@ -4076,6 +4087,9 @@ export class Game {
       const coffinHit = s.owner === 'hostile' ? pallbearer?.coverContact(old, next, s.radius) : null;
       const coffinBlocked = coffinHit != null && coffinHit < wall;
       if (coffinBlocked) wall = coffinHit;
+      const ridgeHit = s.owner === 'hostile' ? digger?.coverContact(old, next, s.radius) : null;
+      const ridgeBlocked = ridgeHit != null && ridgeHit < wall;
+      if (ridgeBlocked) wall = ridgeHit;
       if(s.owner!=='hostile')for(const cover of this.classKits.tankPortCovers(s.owner,this.combatTick)){const contact=constructHit(old,next,cover,s.radius);if(contact!==null)wall=Math.min(wall,contact); }
       let player: Player | undefined,
         barrier: Field | undefined,
@@ -4187,6 +4201,9 @@ export class Game {
       else if(companion)this.retinue.hit(companion.id,s.damage,this.combatTick);
       else if (coffinBlocked && !safeHit && pallbearer?.coverSound(this.combatTick)) this.events.push({
         type: 'sound', id: 'pallbearer-cover', x: old.x + (next.x - old.x) * hitTime, y: old.y + (next.y - old.y) * hitTime,
+      });
+      else if (ridgeBlocked && !safeHit && digger?.coverSound(this.combatTick)) this.events.push({
+        type: 'sound', id: 'digger-cover', x: old.x + (next.x - old.x) * hitTime, y: old.y + (next.y - old.y) * hitTime,
       });
 
       if (

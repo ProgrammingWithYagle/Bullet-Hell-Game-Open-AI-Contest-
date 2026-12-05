@@ -1,3 +1,4 @@
+import { drawGravediggerCue } from './gravedigger-presentation.ts';
 import { drawSeamCue } from './seam-presentation.ts';
 import { drawClockCue } from './clock-presentation.ts';
 import { drawCanalCue } from './canal-presentation.ts';
@@ -85,7 +86,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-seam-walk' || cue.kind === 'district-seam-score' || cue.kind === 'district-seam-wire' ||
+      if (cue.kind === 'district-digger-walk' || cue.kind === 'district-digger-lift' || cue.kind === 'district-digger-dust' ||
+          cue.kind === 'district-digger-pit' || cue.kind === 'district-digger-open') {
+        drawGravediggerCue(h,f,cue,now);
+      } else if (cue.kind === 'district-seam-walk' || cue.kind === 'district-seam-score' || cue.kind === 'district-seam-wire' ||
           cue.kind === 'district-seam-needle' || cue.kind === 'district-seam-open') {
         drawSeamCue(h,f,cue,now);
       } else if (cue.kind === 'district-clock-walk' || cue.kind === 'district-clock-ring' || cue.kind === 'district-clock-open') {
@@ -112,6 +116,9 @@ export class DistrictPresentation {
         if (cue.role === 'coffin') {
           this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, width, height, 0, 1, cue.angle);
           drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
+        } else if (cue.role === 'ridge') {
+          this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, Math.max(width,height), Math.min(width,height), 0, 1, cue.angle);
+          h.lineStyle(2.4,0xe0bd87,.91).strokeRect(cue.x-width/2,cue.y-height/2,width,height);
         } else this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, width + 16, height + 16);
         f.fillStyle(0x071713, 0.9).fillRect(cue.x - 26, cue.y + height / 2 + 7, 52, 5);
         f.fillStyle(cue.role === 'core' ? 0xe9c877 : 0xc3dfb5, 1).fillRect(

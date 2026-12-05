@@ -1,3 +1,4 @@
+import { Gravedigger, type GravediggerCue } from './gravedigger.ts';
 import { WireSeamstress, type SeamCue } from './wire-seamstress.ts';
 import { Clockmender, type ClockCue } from './clockmender.ts';
 import { CanalDiver, type CanalCue } from './canal-diver.ts';
@@ -110,7 +111,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -218,6 +219,7 @@ export class DistrictDirector {
   readonly diver = new CanalDiver();
   readonly clock = new Clockmender();
   readonly seamstress = new WireSeamstress();
+  readonly digger = new Gravedigger();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -238,6 +240,7 @@ export class DistrictDirector {
     this.diver.reset(encounter || kind !== this.kind);
     this.clock.reset(encounter || kind !== this.kind);
     this.seamstress.reset(encounter || kind !== this.kind);
+    this.digger.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -253,12 +256,14 @@ export class DistrictDirector {
     if (this.kind === 'cinder-foreman') return this.foreman.cues();
     if (this.kind === 'canal-diver') return this.diver.cues();
     if (this.kind === 'clockmender') return this.clock.cues();
-    return this.kind === 'wire-seamstress' ? this.seamstress.cues() : this.shapes;
+    if (this.kind === 'wire-seamstress') return this.seamstress.cues();
+    return this.kind === 'gravedigger' ? this.digger.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
     if (this.kind === 'canal-diver') return this.diver.weakPoints();
     if (this.kind === 'wire-seamstress') return this.seamstress.weakPoints();
+    if (this.kind === 'gravedigger') return this.digger.weakPoints();
     return this.shapes.filter((c): c is DistrictProp => c.kind === 'district-prop' && c.health > 0);
   }
   weakContact(from: Vec, to: Vec, p: DistrictProp, radius: number) {
@@ -278,7 +283,7 @@ export class DistrictDirector {
   }
   projectileCover() {
     return this.weakPoints()
-      .filter((p) => p.role === 'ridge' || p.role === 'fragment')
+      .filter((p) => p.role === 'fragment')
       .map(rect);
   }
   transfersDamage(id: number) {
@@ -288,6 +293,7 @@ export class DistrictDirector {
     if (this.kind === 'pallbearer') return this.pallbearer.hit(id, amount);
     if (this.kind === 'canal-diver') return this.diver.hit(id, amount, now);
     if (this.kind === 'wire-seamstress') return this.seamstress.hit(id, amount, now);
+    if (this.kind === 'gravedigger') return this.digger.hit(id, amount, now);
     const p = this.weakPoints().find((p) => p.id === id);
     if (!p) return 0;
     const actual = Math.min(p.health, Math.max(0, amount));
@@ -299,7 +305,6 @@ export class DistrictDirector {
         for (const cue of this.shapes)
           if (cue.kind === 'district-ring' && cue.style === 'swarm')
             cue.gaps.push({ angle: p.angle, width: (Math.PI * 2) / 3, dependency: id });
-      if (p.role === 'ridge') p.until = now;
     }
     return actual;
   }
@@ -315,7 +320,8 @@ export class DistrictDirector {
     if (this.kind === 'cinder-foreman') return this.foreman.multiplier(now);
     if (this.kind === 'canal-diver') return this.diver.multiplier(now);
     if (this.kind === 'clockmender') return this.clock.multiplier(now);
-    return this.kind === 'wire-seamstress' ? this.seamstress.multiplier(now) : 1;
+    if (this.kind === 'wire-seamstress') return this.seamstress.multiplier(now);
+    return this.kind === 'gravedigger' ? this.digger.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -507,6 +513,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'gravedigger') {
+      this.digger.cast(c, target);
+      this.nextSignatureAt = this.digger.nextSignatureAt;
+      return true;
+    }
     if (kind === 'wire-seamstress') {
       this.seamstress.cast(c, target);
       this.nextSignatureAt = this.seamstress.nextSignatureAt;
@@ -548,22 +559,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'gravedigger') {
-      const ridge = this.prop(c, 'ridge', point(0.5, 0.38), 150, at, at + ticks(4), 0, 220, 55);
-      ridge.speed = 65;
-      const pit = this.area(
-        c,
-        'pit',
-        { x: ridge.x, y: ridge.y + 65 * 4 },
-        at + ticks(4 + 1.5),
-        at + ticks(4 + 1.5 + 3),
-        0,
-        220,
-        100,
-      );
-      pit.damage = 14;
-      pit.targetId = String(ridge.id);
-    } else if (kind === 'ink-notary') {
+    if (kind === 'ink-notary') {
       // Real open spiral segments, drawn progressively; the missing angular sector remains clear.
       const center = point(0.5, 0.52),
         steps = 40,
@@ -851,6 +847,11 @@ export class DistrictDirector {
       return;
     }
     this.clock.cleanup(c);
+    if (this.kind === 'gravedigger') {
+      this.digger.step(c);
+      this.nextSignatureAt = this.digger.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'wire-seamstress') {
       this.seamstress.step(c);
       this.nextSignatureAt = this.seamstress.nextSignatureAt;
@@ -885,9 +886,9 @@ export class DistrictDirector {
             this.once.add('core:' + cue.id);
           }
         }
-        if (cue.health > 0 && now >= cue.at && (cue.role === 'ridge' || cue.role === 'fragment')) {
+        if (cue.health > 0 && now >= cue.at && cue.role === 'fragment') {
           if (now < cue.until) {
-            const angle = cue.role === 'ridge' ? Math.PI / 2 : cue.angle;
+            const angle = cue.angle;
             const next = moveBody(
               cue,
               { x: Math.cos(angle) * cue.speed * DT, y: Math.sin(angle) * cue.speed * DT },
@@ -901,15 +902,6 @@ export class DistrictDirector {
         if (cue.role === 'fragment' && cue.health > 0 && now === cue.until)
           for (let i = 0; i < 6; i++) this.emit(c, cue, (i * Math.PI) / 3, 140, 13);
       } else if (cue.kind === 'district-area') {
-        if (cue.style === 'pit' && now < cue.at - ticks(1.5)) {
-          const ridge = this.shapes.find(
-            (p) => p.id === Number(cue.targetId) && p.kind === 'district-prop',
-          );
-          if (ridge && 'x' in ridge) {
-            cue.x = ridge.x;
-            cue.y = ridge.y;
-          }
-        }
         if (cue.style === 'seal') {
           const p = c.targets.find((p) => p.id === cue.targetId);
           if (p) {

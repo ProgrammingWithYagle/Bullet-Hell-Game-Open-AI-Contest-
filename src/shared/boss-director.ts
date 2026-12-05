@@ -1,3 +1,4 @@
+import type { GravediggerSound } from './gravedigger.ts';
 import type { SeamSound } from './wire-seamstress.ts';
 import type { ClockSound } from './clockmender.ts';
 import type { CanalSound } from './canal-diver.ts';
@@ -100,7 +101,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;

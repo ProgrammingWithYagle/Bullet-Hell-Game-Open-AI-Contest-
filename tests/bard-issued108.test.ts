@@ -16,7 +16,7 @@ const issued = JSON.parse(body.toString('utf8'));
 const hash = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 test('issued protocol 108 local builds keep every owned choice after the Bard update', () => {
-  assert.equal(PROTOCOL,124);
+  assert.equal(PROTOCOL,125);
   assert.equal(issued.protocol,108);
   assert.equal(issued.revision,binding.revision);
   assert.equal(hash(JSON.stringify(catalogBeforeBardFanFeint(data))),issued.revision);
@@ -53,13 +53,13 @@ test('older practice records retain their edition while preserving both layouts 
     assert.deepEqual(current.runs,profile.runs);
     assert.deepEqual(current.runs.map(row=>row.classId),implementedClassIds);
     assert.equal(current.contentRevision,CONTENT_REVISION);
-    const mismatched=profile.legacyCampaigns.map((row: {id:string})=>({...row,id:'wrong-'+row.id,protocol:124}));
+    const mismatched=profile.legacyCampaigns.map((row: {id:string})=>({...row,id:'wrong-'+row.id,protocol:125}));
     assert.deepEqual(practiceRecords({getItem:()=>JSON.stringify([...mismatched,...profile.legacyCampaigns]),setItem:()=>assert.fail()}),
       profile.legacyCampaigns);
   }
   const before=issued.groups.individual.find((row: {name:string}) => row.name==='bard-false-entrance-1').checkpoint;
   assert(Game.restoreOffline(before).players.get('solo')!.skills.includes('bard-false-entrance-1'));
-  for (const overrides of [{protocolVersion:124},{contentRevision:CONTENT_REVISION},{practiceOnly:false},{serverOnly:true},{players:[]},{transactions:[]}]) {
+  for (const overrides of [{protocolVersion:125},{contentRevision:CONTENT_REVISION},{practiceOnly:false},{serverOnly:true},{players:[]},{transactions:[]}]) {
     assert.throws(()=>Game.restoreOffline({...before,...overrides}),/versionMismatch/);
   }
 });

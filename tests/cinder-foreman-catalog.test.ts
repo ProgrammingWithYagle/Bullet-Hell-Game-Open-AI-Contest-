@@ -12,7 +12,7 @@ import issued from './fixtures/foreman-issued120.json';
 const hash = (item:unknown) => createHash('sha256').update(JSON.stringify(item)).digest('hex');
 
 test('Cinder Foreman keeps its fixed grade, long route and all other encounter identities', () => {
-  assert.equal(PROTOCOL,124);
+  assert.equal(PROTOCOL,125);
   const grade=bossThreat('cinder-foreman');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -41,7 +41,7 @@ test('Issued Practice boundaries retain Cinder Foreman selections in all forms a
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['cinder-foreman',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:124},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:125},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

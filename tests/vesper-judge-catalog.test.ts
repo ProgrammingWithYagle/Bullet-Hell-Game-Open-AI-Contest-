@@ -12,7 +12,7 @@ import issued from './fixtures/judge-issued118.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Vesper Judge keeps its route, grade, timer and authored profile while preserving all other encounters', () => {
-  assert.equal(PROTOCOL, 124);
+  assert.equal(PROTOCOL, 125);
   const { level, subtier } = bossThreat('vesper-judge');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);

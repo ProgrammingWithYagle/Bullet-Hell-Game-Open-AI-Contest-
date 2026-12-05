@@ -203,18 +203,24 @@ test('breaking a wire anchor removes only its attached threads and leaves the sa
   assert(threads.every(cue=>cue.cut===cue.anchors.includes(anchors[0].id)));
   assert.deepEqual(after.find(cue=>cue.kind==='district-seam-score'),score);
 });
-test('gravedigger cover travels before the delayed pit and can be destroyed early', () => {
-  const f = fixture('gravedigger');
+test('Gravedigger raises real cover before moving it and breaking it cancels the scheduled pit', () => {
+  const f=fixture('gravedigger');
   f.cast();
-  const ridge = prop(f, 'ridge'),
-    pit = area(f, 'pit')[0];
-  const y = ridge.y;
-  f.step(ridge.at + 30);
-  assert(Math.abs(ridge.y - y - (65 * 31) / 30) < 0.01);
-  assert(f.c.tick < pit.at);
-  assert.equal(f.d.projectileCover().length, 1);
-  f.d.hit(ridge.id, 150, f.c.tick);
-  assert.equal(f.d.projectileCover().length, 0);
+  let lift:Extract<DistrictCue,{kind:'district-digger-lift'}>|undefined;
+  for(let tick=1;tick<=240&&!lift;tick++){
+    f.step(tick);
+    lift=f.d.cues().find(cue=>cue.kind==='district-digger-lift');
+  }
+  assert(lift);
+  f.step(lift.at-1);
+  assert(!f.d.weakPoints().length);
+  f.step(lift.at);
+  const ridge=prop(f,'ridge');
+  f.step(lift.at+8);
+  assert(Math.hypot(ridge.x-lift.from.x,ridge.y-lift.from.y)>12);
+  f.d.hit(ridge.id,ridge.health,f.c.tick);
+  assert(!f.d.weakPoints().length);
+  assert(!f.d.cues().some(cue=>cue.kind==='district-digger-pit'));
 });
 test('notary draws separate spiral segments progressively and leaves the authored angular opening', () => {
   const f = fixture('ink-notary');
