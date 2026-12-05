@@ -421,7 +421,38 @@ const issuedHive = {
   }
 };
 
-export function catalogBeforeHive<T extends Catalog>(catalog: T) {
+const issuedCustodian = {
+  "signature": {
+    "id": "ice-custodian",
+    "behavior": "Freeze three marked floor strips, creating bounded sideways sliding only while players choose to stand there.",
+    "counterplay": "Use the dry strips; dodge remains responsive and never adds uncontrolled momentum.",
+    "parameters": {
+      "strips": 3,
+      "stripWidthPx": 120,
+      "slideAccelerationPxPerSecondSquared": 80,
+      "maximumSlidePxPerSecond": 45,
+      "warningSeconds": 1.5,
+      "frozenSeconds": 4,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "strips": 3,
+    "stripWidthPx": 120,
+    "slideAccelerationPxPerSecondSquared": 80,
+    "maximumSlidePxPerSecond": 45,
+    "warningSeconds": 1.5,
+    "frozenSeconds": 4,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeCustodian<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='ice-custodian'?{...boss,...issuedCustodian}:boss)};
+}
+
+export function catalogBeforeHive<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeCustodian(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='spore-beekeeper'?{...boss,...issuedHive}:boss)};
 }
 

@@ -12865,16 +12865,22 @@
     "artBrief": "A corpse icehouse keeper in a pale square coat carrying a large cold-iron tongs. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "ice-custodian",
-      "behavior": "Freeze three marked floor strips, creating bounded sideways sliding only while players choose to stand there.",
-      "counterplay": "Use the dry strips; dodge remains responsive and never adds uncontrolled momentum.",
+      "behavior": "The Custodian moves to clear ground and freezes three strips. Grounded movement gains a bounded slide on ice and regains normal footing on dry floor or with a dodge. The Custodian warns a fan of shards that leaves the dry lane clear.",
+      "counterplay": "Use the marked dry lane, or run from the round mark down the central ice strip into the square brake while still sliding. A brake earns a team opening when the ice thaws.",
       "parameters": {
         "strips": 3,
-        "stripWidthPx": 120,
         "slideAccelerationPxPerSecondSquared": 80,
         "maximumSlidePxPerSecond": 45,
-        "warningSeconds": 1.5,
-        "frozenSeconds": 4,
-        "cycleSeconds": 9
+        "minimumBrakeSlidePxPerSecond": 25,
+        "warningSeconds": 1.63,
+        "frozenSeconds": 4.2,
+        "shardDelaySeconds": 0.48,
+        "advancedSecondDelaySeconds": 1.02,
+        "openingSeconds": 3.05,
+        "openingDamageMultiplier": 1.4,
+        "advancedOpeningMultiplier": 1.54,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -12887,12 +12893,18 @@
     ],
     "mechanics": {
       "strips": 3,
-      "stripWidthPx": 120,
       "slideAccelerationPxPerSecondSquared": 80,
       "maximumSlidePxPerSecond": 45,
-      "warningSeconds": 1.5,
-      "frozenSeconds": 4,
-      "cycleSeconds": 9
+      "minimumBrakeSlidePxPerSecond": 25,
+      "warningSeconds": 1.63,
+      "frozenSeconds": 4.2,
+      "shardDelaySeconds": 0.48,
+      "advancedSecondDelaySeconds": 1.02,
+      "openingSeconds": 3.05,
+      "openingDamageMultiplier": 1.4,
+      "advancedOpeningMultiplier": 1.54,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

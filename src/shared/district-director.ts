@@ -1,3 +1,4 @@
+import { IceCustodian, type FreezerCue } from './ice-custodian.ts';
 import { SporeBeekeeper, type HiveCue } from './spore-beekeeper.ts';
 import { InkNotary, type InkCue } from './ink-notary.ts';
 import { Gravedigger, type GravediggerCue } from './gravedigger.ts';
@@ -113,7 +114,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -224,6 +225,7 @@ export class DistrictDirector {
   readonly digger = new Gravedigger();
   readonly notary = new InkNotary();
   readonly beekeeper = new SporeBeekeeper();
+  readonly custodian = new IceCustodian();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -246,6 +248,7 @@ export class DistrictDirector {
     this.digger.reset(encounter || kind !== this.kind);
     this.notary.reset(encounter || kind !== this.kind);
     this.beekeeper.reset(encounter || kind !== this.kind);
+    this.custodian.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -264,7 +267,8 @@ export class DistrictDirector {
     if (this.kind === 'wire-seamstress') return this.seamstress.cues();
     if (this.kind === 'gravedigger') return this.digger.cues();
     if (this.kind === 'ink-notary') return this.notary.cues();
-    return this.kind === 'spore-beekeeper' ? this.beekeeper.cues() : this.shapes;
+    if (this.kind === 'spore-beekeeper') return this.beekeeper.cues();
+    return this.kind === 'ice-custodian' ? this.custodian.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
@@ -328,7 +332,8 @@ export class DistrictDirector {
     if (this.kind === 'wire-seamstress') return this.seamstress.multiplier(now);
     if (this.kind === 'gravedigger') return this.digger.multiplier(now);
     if (this.kind === 'ink-notary') return this.notary.multiplier(now);
-    return this.kind === 'spore-beekeeper' ? this.beekeeper.multiplier(now) : 1;
+    if (this.kind === 'spore-beekeeper') return this.beekeeper.multiplier(now);
+    return this.kind === 'ice-custodian' ? this.custodian.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -520,6 +525,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'ice-custodian') {
+      this.custodian.cast(c, target);
+      this.nextSignatureAt = this.custodian.nextSignatureAt;
+      return true;
+    }
     if (kind === 'spore-beekeeper') {
       this.beekeeper.cast(c, target);
       this.nextSignatureAt = this.beekeeper.nextSignatureAt;
@@ -576,20 +586,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'ice-custodian') {
-      for (let i = 0; i < 3; i++)
-        this.area(
-          c,
-          'ice',
-          { x: b.x + (b.width * (i + 1)) / 4, y: cy },
-          at,
-          at + ticks(4),
-          0,
-          120,
-          b.height - 100,
-          i,
-        );
-    } else if (kind === 'bridge-ferryman') {
+    if (kind === 'bridge-ferryman') {
       // Alternate bridge openings plus permanent outer bypass; dry ground never becomes an invisible wall.
       const left = n % 2 === 0,
         y = cy;
@@ -816,6 +813,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'ice-custodian') {
+      this.custodian.step(c);
+      this.nextSignatureAt = this.custodian.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'clockmender') {
       this.clock.step(c);
       this.nextSignatureAt = this.clock.nextSignatureAt;

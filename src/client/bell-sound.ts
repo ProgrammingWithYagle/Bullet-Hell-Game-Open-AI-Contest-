@@ -215,6 +215,21 @@ export const bellSoundSpecs = {
   'hive-open': {
     frequency: 271, duration: .32, ratios: [1, 1.62, 2.81], levels: [.049, .031, .015],
   },
+  'ice-mark': {
+    frequency: 183, duration: .27, ratios: [1, 1.62, 3.78], levels: [.051, .024, .014],
+  },
+  'ice-freeze': {
+    frequency: 208, duration: .28, ratios: [1, 1.33, 4.09], levels: [.049, .027, .015],
+  },
+  'ice-spray': {
+    frequency: 304, duration: .15, ratios: [1, 2.11, 4.83], levels: [.04, .023, .009],
+  },
+  'ice-brake': {
+    frequency: 157, duration: .3, ratios: [1, 1.54, 2.92], levels: [.061, .027, .014],
+  },
+  'ice-open': {
+    frequency: 279, duration: .37, ratios: [1, 1.42, 2.68], levels: [.054, .028, .013],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

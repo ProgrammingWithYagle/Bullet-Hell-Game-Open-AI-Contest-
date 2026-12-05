@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-spore-beekeeper**, protocol 127. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-ice-custodian**, protocol 128. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Ride the Custodian’s ice to release the brake
+
+### Ice Custodian
+
+- Three strips freeze on clear floor. Follow the dry lane to stay away from the marked shard paths.
+- Start at the round mark and run along the frozen strip into the square brake.
+- The brake opens the Custodian to the whole team after the ice thaws.
 
 ## 2026-12-02 — Break one of the Beekeeper’s real drone volleys
 

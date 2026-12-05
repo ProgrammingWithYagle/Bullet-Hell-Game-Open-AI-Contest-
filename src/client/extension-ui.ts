@@ -1,3 +1,4 @@
+import { freezerGuide } from './ice-text.ts';
 import { hiveGuide } from './spore-text.ts';
 import { inkGuide } from './ink-text.ts';
 import { gravediggerGuide } from './gravedigger-text.ts';
@@ -61,6 +62,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='gravedigger')return view.phase==='combat'?'':gravediggerGuide(locale);
   if(view.boss.id==='ink-notary')return view.phase==='combat'?'':inkGuide(locale);
   if(view.boss.id==='spore-beekeeper')return view.phase==='combat'?'':hiveGuide(locale);
+  if(view.boss.id==='ice-custodian')return view.phase==='combat'?'':freezerGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

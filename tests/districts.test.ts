@@ -254,8 +254,9 @@ test('Destroying a drone clears only its own volley and retains the fallback lan
 test('ice drift is bounded, movement follows input, and dodge or dry ground clears it immediately', () => {
   const f = fixture('ice-custodian');
   f.cast();
-  const ice = area(f, 'ice')[0],
-    state = freshTerrain();
+  for(let n=1;n<=400&&!area(f,'ice').length;n++)f.step(n);
+  const ice = area(f, 'ice')[0], state = freshTerrain();
+  assert(ice);
   for (let i = 0; i < 100; i++)
     districtMovement(f.d.cues(), ice, 'p', ice.at + 1, state, { x: 1, y: 1 }, false);
   assert(Math.abs(Math.hypot(state.iceX, state.iceY) - 45) < 1e-7);
@@ -515,8 +516,12 @@ test('ice and seal prediction deep-copy terrain state and match the authority th
       p = g.addPlayer('p', 'Terrain', 'soldier');
     g.start();
     p.invulnerableUntil = 1e9;
-    advance(g, 110);
-    g.boss.staggerUntil = 1e9;
+    if(id==='ice-custodian'){
+      for(let n=0;n<500&&!g.director.district.cues().some(c=>c.kind==='district-area'&&c.style==='ice'&&c.at<=g.combatTick);n++)g.step();
+    }else {
+      advance(g,110);
+      g.boss.staggerUntil=1e9;
+    }
     const cue = g.director
       .cues()
       .find(
