@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-02T15:34:39.852Z",
+  "sourceCommit": "4bab64215d46992be2e84b2da1b6f6a7184c733c",
+  "buildId": "2026.12.01-vesper-judge",
+  "protocol": 119,
+  "contentRevision": "9f82c5dd27ba1f3488fa4b9fcf57c424fe5825d4a853e747e67a7a2529b8aa99",
+  "audience": "testing",
+  "url": "http://127.0.0.1:5482/",
+  "root": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\playtest-vesper-judge-2026-12-01-testing-4bab642",
+  "endpoint": "http://127.0.0.1:2858",
+  "httpChecks": 52,
+  "servedCatalogs": 15,
+  "health": {
+    "status": "ok",
+    "startedAt": "2026-12-02T15:34:29.711Z",
+    "uptimeSeconds": 7.2787729,
+    "prototype": "grave-accord-development",
+    "playable": {
+      "bosses": 66,
+      "classes": 12,
+      "modes": [
+        "short",
+        "standard",
+        "long",
+        "raid",
+        "endless",
+        "story"
+      ]
+    },
+    "protocolVersion": 119,
+    "contentRevision": "9f82c5dd27ba1f3488fa4b9fcf57c424fe5825d4a853e747e67a7a2529b8aa99",
+    "practiceOnly": true,
+    "audience": "testing",
+    "teamRecords": {
+      "available": true,
+      "scope": "server",
+      "persistent": true
+    },
+    "sourceCommit": "4bab64215d46992be2e84b2da1b6f6a7184c733c",
+    "capacity": {
+      "reservedSlots": 0,
+      "instanceLimit": 50,
+      "rooms": 0,
+      "roomLimit": 4,
+      "available": true,
+      "canJoin": true,
+      "canCreate": true,
+      "queued": 0,
+      "offeredSlots": 0
+    }
+  },
+  "cors": {
+    "matchingOriginAllowed": true,
+    "otherOriginHealthHeaderObserved": "http://127.0.0.1:5213",
+    "wrongOriginSocketUpgradeStatus": 403
+  },
+  "backendBundleSha256": "3a2dbfec8934bdb841d63be23978595dcd697ae9a83674c863bee803dfd38c17",
+  "peerSample": {
+    "peers": 2,
+    "phase": "combat",
+    "bossId": "gate-widow",
+    "form": "normal",
+    "difficulty": "baby",
+    "mode": "short",
+    "sameBoss": true,
+    "chosenRehearsalOpenerIgnored": false,
+    "chosenRehearsalOpenerRetained": true,
+    "testingModified": false,
+    "localizedDefaultNamesReplicated": true,
+    "roomChatDelivered": true,
+    "chatServerConfirmed": true,
+    "chatCooldownExplicit": true,
+    "chatRejectedDraftRetained": true,
+    "roomCodeJoined": true,
+    "hostStartRequired": true,
+    "selectedMapRetained": true,
+    "passwordProtected": true,
+    "incorrectPasswordRejected": true,
+    "roomListingLockFlag": true,
+    "noPasswordInListing": true,
+    "hostPasswordRetainedPrivately": true,
+    "guestPasswordNotExposed": true,
+    "hostPauseAuthoritative": true,
+    "guestPauseRejected": true,
+    "pausedClockFrozen": true,
+    "manualContinueWorks": true,
+    "hostLeaveContinues": true,
+    "promotedHostInviteAvailable": true,
+    "hostEndAllExplained": true,
+    "noManufacturedClear": true,
+    "noPersonalClearClaimed": true
+  },
+  "probeRoomsClosed": true,
+  "teamRecords": {
+    "available": true,
+    "persistent": true,
+    "readStatus": 200,
+    "scope": "server",
+    "qualifyingRowsBeforeProbe": 0,
+    "noSyntheticScoresSubmitted": true
+  },
+  "renderedAccepted": false,
+  "humanAccepted": false,
+  "limits": [
+    "Native HTTP/hash/CORS and real owner/observer transport only. No browser, personal clear, human balance, audio, native-language or physical-device acceptance.",
+    "No existing frozen service was stopped or replaced; the smoke room used only this newly created review backend."
+  ]
+}

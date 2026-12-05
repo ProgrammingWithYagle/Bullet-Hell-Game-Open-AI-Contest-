@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-05T02:21:31.000193+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "8738945fbff10ae7a352370599f97c0d3ccbebab",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/ink-notary-2026-12-02",
+  "rollbackScope": "reviews/gravedigger-2026-12-02",
+  "currentSourceCommit": "8738945fbff10ae7a352370599f97c0d3ccbebab",
+  "rollbackSourceCommit": "450cd4c95d6dd067b7784d6300b36dfbb1512a3b",
+  "keep": [
+    {
+      "path": "output/playtest-ink-notary-2026-12-02-testing-8738945",
+      "sourceCommit": "8738945fbff10ae7a352370599f97c0d3ccbebab",
+      "scope": "reviews/ink-notary-2026-12-02",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\ink-notary-2026-12-02-testing-files.json",
+      "manifestSha256": "6b17a88005a42c9d1676d319a403b73fedea521b4f831f43be2bfb56cb1c22b1",
+      "files": 2239,
+      "bytes": 960271199,
+      "treeStatSha256": "315ac8415cdb9eba59637b7e477cbc4170b1b3f8a8ceb78e77d5dd7a32b67c02"
+    },
+    {
+      "path": "output/playtest-ink-notary-2026-12-02-public-8738945",
+      "sourceCommit": "8738945fbff10ae7a352370599f97c0d3ccbebab",
+      "scope": "reviews/ink-notary-2026-12-02",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\ink-notary-2026-12-02-public-files.json",
+      "manifestSha256": "49b6cc87ce390a95f1933207d4cb7726cdc188bbc5031dc7650fb636ee41d8d3",
+      "files": 2239,
+      "bytes": 960265922,
+      "treeStatSha256": "8a1e8f562180f1f3cf92fe23be569864b6cad47438ea7117231877a396bad9b7"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-ink-notary-2026-12-02-8738945.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-gravedigger-2026-12-02-public-450cd4c",
+      "files": 2239,
+      "bytes": 960245642,
+      "treeStatSha256": "34b063817683d17b1ef901f42822bda58868665d861949f39c41b4ede5a4151c",
+      "identity": {
+        "sourceCommit": "450cd4c95d6dd067b7784d6300b36dfbb1512a3b",
+        "buildId": "2026.12.02-gravedigger",
+        "protocol": 125,
+        "contentRevision": "9d1c30adeb8a49ee5589c0b1cd5510ec49830a7231a13fdb886ed6ad3ed45cbe",
+        "audience": "public",
+        "runtimeSourceSha256": "513c0fcd1ea24fd5e3cb5220bfe5603d3c33a51235e17913e433dd17604459ac",
+        "sourceSnapshotSha256": "2aee661658be57870341009c3776214aa1e1ce19c79472b32053f5b7702ea487",
+        "endpoint": "http://127.0.0.1:2871"
+      },
+      "identitySha256": "b0da1a5e15639f611a7b5d668a83805c658ecf5ae1b4bdbe27aa1026f8f72b5d"
+    },
+    {
+      "path": "output/playtest-gravedigger-2026-12-02-testing-450cd4c",
+      "files": 2239,
+      "bytes": 960250919,
+      "treeStatSha256": "5bc87e6f1e2025dfa59cb5db376c6e4966070ab185cc3071ce936b317f887b4e",
+      "identity": {
+        "sourceCommit": "450cd4c95d6dd067b7784d6300b36dfbb1512a3b",
+        "buildId": "2026.12.02-gravedigger",
+        "protocol": 125,
+        "contentRevision": "9d1c30adeb8a49ee5589c0b1cd5510ec49830a7231a13fdb886ed6ad3ed45cbe",
+        "audience": "testing",
+        "runtimeSourceSha256": "513c0fcd1ea24fd5e3cb5220bfe5603d3c33a51235e17913e433dd17604459ac",
+        "sourceSnapshotSha256": "2aee661658be57870341009c3776214aa1e1ce19c79472b32053f5b7702ea487",
+        "endpoint": "http://127.0.0.1:2870"
+      },
+      "identitySha256": "9673b14507faee22c85f0d87aa657ed148873b59ead626961f18309a10ae2328"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-gravedigger-2026-12-02-450cd4c.mjs",
+      "bytes": 4829988,
+      "sha256": "6282baf7d9cdad1fd8673084e976fa1a7aa58430e01cd21b4213faa2174f79c9"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1925326549,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "8728a8de68aed9da17348242a9fa6d9a2512d0cd00bce4b0c79b45db5b9367e2",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}
