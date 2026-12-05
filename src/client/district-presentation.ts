@@ -1,3 +1,4 @@
+import { drawFerryCue } from './ferry-presentation.ts';
 import { drawFreezerCue } from './ice-presentation.ts';
 import { drawHiveCue } from './spore-presentation.ts';
 import { drawInkCue } from './ink-presentation.ts';
@@ -89,7 +90,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-freeze-walk' || cue.kind === 'district-freeze-floor' || cue.kind === 'district-freeze-spray' ||
+      if (cue.kind === 'district-ferry-walk' || cue.kind === 'district-ferry-crossing' ||
+          cue.kind === 'district-ferry-current' || cue.kind === 'district-ferry-open') {
+        drawFerryCue(h,f,cue,now);
+      } else if (cue.kind === 'district-freeze-walk' || cue.kind === 'district-freeze-floor' || cue.kind === 'district-freeze-spray' ||
           cue.kind === 'district-freeze-open') {
         drawFreezerCue(h,f,cue,now);
       } else if (cue.kind === 'district-hive-walk' || cue.kind === 'district-hive-dispatch' || cue.kind === 'district-hive-score' ||

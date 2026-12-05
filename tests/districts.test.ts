@@ -267,23 +267,16 @@ test('ice drift is bounded, movement follows input, and dodge or dry ground clea
   assert.equal(state.iceX, 0);
 });
 test('ferryman always retains both the open bridge and an outer bypass', () => {
-  for (let cast = 0; cast < 2; cast++) {
-    const f = fixture('bridge-ferryman');
-    if (cast) {
-      f.cast();
-      f.c.tick = 400;
-      f.d.reset('bridge-ferryman');
-    }
-    f.cast();
-    const water = area(f, 'water');
-    const at = water[0].at;
-    const status = freshTerrain();
-    for (const x of [100, 1500, cast ? 1088 : 512])
-      assert.equal(
-        districtMovement(water, { x, y: 500 }, 'p', at, status, { x: 1, y: 0 }, false).multiplier,
-        1,
-      );
-  }
+  const f=fixture('bridge-ferryman');
+  f.cast();
+  for(let n=1;n<500&&!area(f,'water').length;n++)f.step(n);
+  const water=area(f,'water'),crossing=f.d.cues().find(row=>row.kind==='district-ferry-crossing');
+  assert(crossing&&water.length===2);
+  const middle=(path:typeof crossing.dry)=>({x:(path.from.x+path.to.x)/2,y:(path.from.y+path.to.y)/2});
+  for(const path of [crossing.dry,crossing.lanes[crossing.open]])
+    assert.equal(districtMovement(water,middle(path),'p',crossing.at,freshTerrain(),{x:1,y:0},false).multiplier,1);
+  assert.equal(districtMovement(water,middle(crossing.lanes[1-crossing.open]),'p',crossing.at,
+    freshTerrain(),{x:1,y:0},false).multiplier,.8);
 });
 test('porcelain cover warns before splitting once into actual projectiles', () => {
   const f = fixture('porcelain-mourner');

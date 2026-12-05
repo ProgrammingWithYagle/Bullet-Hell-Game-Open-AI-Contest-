@@ -1,3 +1,4 @@
+import { BridgeFerryman, type FerrymanCue } from './bridge-ferryman.ts';
 import { IceCustodian, type FreezerCue } from './ice-custodian.ts';
 import { SporeBeekeeper, type HiveCue } from './spore-beekeeper.ts';
 import { InkNotary, type InkCue } from './ink-notary.ts';
@@ -114,7 +115,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -226,6 +227,7 @@ export class DistrictDirector {
   readonly notary = new InkNotary();
   readonly beekeeper = new SporeBeekeeper();
   readonly custodian = new IceCustodian();
+  readonly ferryman = new BridgeFerryman();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -249,6 +251,7 @@ export class DistrictDirector {
     this.notary.reset(encounter || kind !== this.kind);
     this.beekeeper.reset(encounter || kind !== this.kind);
     this.custodian.reset(encounter || kind !== this.kind);
+    this.ferryman.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -268,7 +271,8 @@ export class DistrictDirector {
     if (this.kind === 'gravedigger') return this.digger.cues();
     if (this.kind === 'ink-notary') return this.notary.cues();
     if (this.kind === 'spore-beekeeper') return this.beekeeper.cues();
-    return this.kind === 'ice-custodian' ? this.custodian.cues() : this.shapes;
+    if (this.kind === 'ice-custodian') return this.custodian.cues();
+    return this.kind === 'bridge-ferryman' ? this.ferryman.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
@@ -333,7 +337,8 @@ export class DistrictDirector {
     if (this.kind === 'gravedigger') return this.digger.multiplier(now);
     if (this.kind === 'ink-notary') return this.notary.multiplier(now);
     if (this.kind === 'spore-beekeeper') return this.beekeeper.multiplier(now);
-    return this.kind === 'ice-custodian' ? this.custodian.multiplier(now) : 1;
+    if (this.kind === 'ice-custodian') return this.custodian.multiplier(now);
+    return this.kind === 'bridge-ferryman' ? this.ferryman.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -525,6 +530,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'bridge-ferryman') {
+      this.ferryman.cast(c, target);
+      this.nextSignatureAt = this.ferryman.nextSignatureAt;
+      return true;
+    }
     if (kind === 'ice-custodian') {
       this.custodian.cast(c, target);
       this.nextSignatureAt = this.custodian.nextSignatureAt;
@@ -586,40 +596,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'bridge-ferryman') {
-      // Alternate bridge openings plus permanent outer bypass; dry ground never becomes an invisible wall.
-      const left = n % 2 === 0,
-        y = cy;
-      const cuts = [
-        b.x + 190,
-        b.x + b.width * 0.32 - 90,
-        b.x + b.width * 0.32 + 90,
-        b.x + b.width * 0.68 - 90,
-        b.x + b.width * 0.68 + 90,
-        b.x + b.width - 190,
-      ];
-      const intervals = [
-        [cuts[0], cuts[1]],
-        [cuts[2], cuts[3]],
-        [cuts[4], cuts[5]],
-        left ? [cuts[3], cuts[4]] : [cuts[1], cuts[2]],
-      ];
-      intervals.forEach(([a, z], i) => {
-        if (z <= a) return;
-        const water = this.area(
-          c,
-          'water',
-          { x: (a + z) / 2, y },
-          at,
-          at + ticks(5),
-          0,
-          z - a,
-          190,
-          i,
-        );
-        water.damage = 4;
-      });
-    } else if (kind === 'porcelain-mourner') {
+    if (kind === 'porcelain-mourner') {
       for (let i = 0; i < 4; i++) {
         const q = this.prop(
           c,
@@ -813,6 +790,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'bridge-ferryman') {
+      this.ferryman.step(c);
+      this.nextSignatureAt = this.ferryman.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'ice-custodian') {
       this.custodian.step(c);
       this.nextSignatureAt = this.custodian.nextSignatureAt;

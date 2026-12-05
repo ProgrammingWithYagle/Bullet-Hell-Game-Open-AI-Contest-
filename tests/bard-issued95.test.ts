@@ -26,7 +26,7 @@ const issued = JSON.parse(raw);
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
 
 test('issued 95 restores all 11,508 local ownership fixtures under the current edition', () => {
-  assert.equal(PROTOCOL, 128);
+  assert.equal(PROTOCOL, 129);
   assert.equal(issued.protocol, 95);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);

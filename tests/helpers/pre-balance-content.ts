@@ -447,7 +447,36 @@ const issuedCustodian = {
   }
 };
 
-export function catalogBeforeCustodian<T extends Catalog>(catalog: T) {
+const issuedFerry = {
+  "signature": {
+    "id": "bridge-ferryman",
+    "behavior": "Place two temporary bridges across explicitly marked dangerous water bands, then alternate which bridge remains open.",
+    "counterplay": "Follow the open bridge arrow; all ground stays traversable with a safe outer bypass.",
+    "parameters": {
+      "bridges": 2,
+      "bridgeWidthPx": 180,
+      "outerBypassWidthPx": 190,
+      "waterDamageHPPerSecond": 8,
+      "warningSeconds": 1.6,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "bridges": 2,
+    "bridgeWidthPx": 180,
+    "outerBypassWidthPx": 190,
+    "waterDamageHPPerSecond": 8,
+    "warningSeconds": 1.6,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeFerry<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='bridge-ferryman'?{...boss,...issuedFerry}:boss)};
+}
+
+export function catalogBeforeCustodian<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeFerry(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='ice-custodian'?{...boss,...issuedCustodian}:boss)};
 }
 

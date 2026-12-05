@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-ice-custodian**, protocol 128. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-bridge-ferryman**, protocol 129. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Cross the open bridge and tie off the mooring
+
+### Bridge Ferryman
+
+- The green arrows mark a dry way around the water.
+- Cross the wooden bridge after it lowers, then hold Interact at the mooring.
+- Tying off the bridge opens the Ferryman to the team. Advanced forms send a second wake past the mooring.
 
 ## 2026-12-03 — Ride the Custodian’s ice to release the brake
 

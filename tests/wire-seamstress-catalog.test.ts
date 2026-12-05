@@ -11,7 +11,7 @@ import issued from './fixtures/seamstress-issued123.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Wire Seamstress preserves the issued grade, route and all other bosses',()=>{
-  assert.equal(PROTOCOL,128);
+  assert.equal(PROTOCOL,129);
   const grade=bossThreat('wire-seamstress');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -37,7 +37,7 @@ test('Issued Practice boundaries retain Wire Seamstress selections in all forms 
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['wire-seamstress',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:128},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:129},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });
