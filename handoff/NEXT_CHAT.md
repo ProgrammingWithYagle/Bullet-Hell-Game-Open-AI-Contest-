@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 126 Ink Notary review
+## Current exact protocol 127 Spore Beekeeper review
+
+Source **40d9c2757f40776bf858c738336a2e67aeebbb3a**, build **2026.12.02-spore-beekeeper**, protocol **127**, catalog **158**. The local gate and both source workflows passed 3,253 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5498](http://127.0.0.1:5498/) with backend 2874. Public review uses [5499](http://127.0.0.1:5499/) with backend 2875. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47475406398) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47475417605) · [Frozen checks](../reviews/spore-beekeeper-2026-12-02/frozen-verification.json).
+
+Protocol 126 Ink Notary is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `cdebad7ee7982eab6a91a607a8eea9c0caf0bfdd3e3f1c9ed44904c483acb68e`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-spore-beekeeper-2026-12-02/retention-result.json).
+
+Spore Beekeeper is the thirty-fifth implemented original-boss pass. Ice Custodian is next in grade order. Twenty-five original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Spore Beekeeper](../docs/SPORE_BEEKEEPER.md).
+
+## Historical protocol 126 Ink Notary review
 
 Source **8738945fbff10ae7a352370599f97c0d3ccbebab**, build **2026.12.02-ink-notary**, protocol **126**, catalog **158**. The local gate and both source workflows passed 3,242 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5496](http://127.0.0.1:5496/) with backend 2872. Public review uses [5497](http://127.0.0.1:5497/) with backend 2873. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47464411355) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47464424007) · [Frozen checks](../reviews/ink-notary-2026-12-02/frozen-verification.json).
 
