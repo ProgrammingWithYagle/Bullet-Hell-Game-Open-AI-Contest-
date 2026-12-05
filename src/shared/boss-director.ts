@@ -1,3 +1,4 @@
+import type { HiveSound } from './spore-beekeeper.ts';
 import type { InkSound } from './ink-notary.ts';
 import type { GravediggerSound } from './gravedigger.ts';
 import type { SeamSound } from './wire-seamstress.ts';
@@ -102,7 +103,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -132,7 +133,7 @@ export type SignatureContext = {
     damage: number,
     maximum: number,
   ): void;
-  emitHostile?(position: Vec, angle: number, speed: number, damage: number, radius: number, range?:number): void;
+  emitHostile?(position: Vec, angle: number, speed: number, damage: number, radius: number, range?:number): number | void;
   restore?(id: string, amount: number): void;
   tick: number;
   bossId: BossId;

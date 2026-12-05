@@ -1,3 +1,4 @@
+import { drawHiveCue } from './spore-presentation.ts';
 import { drawInkCue } from './ink-presentation.ts';
 import { drawGravediggerCue } from './gravedigger-presentation.ts';
 import { drawSeamCue } from './seam-presentation.ts';
@@ -87,7 +88,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-ink-walk' || cue.kind === 'district-ink-diagram' || cue.kind === 'district-ink-signature' ||
+      if (cue.kind === 'district-hive-walk' || cue.kind === 'district-hive-dispatch' || cue.kind === 'district-hive-score' ||
+          cue.kind === 'district-hive-volley' || cue.kind === 'district-hive-open') {
+        drawHiveCue(h,f,cue,now);
+      } else if (cue.kind === 'district-ink-walk' || cue.kind === 'district-ink-diagram' || cue.kind === 'district-ink-signature' ||
           cue.kind === 'district-ink-open') {
         drawInkCue(h,f,cue,now);
       } else if (cue.kind === 'district-digger-walk' || cue.kind === 'district-digger-lift' || cue.kind === 'district-digger-dust' ||
@@ -273,18 +277,6 @@ export class DistrictPresentation {
       } else if (cue.kind === 'district-ring') {
         // Draw the same union of safe openings the swept collision tests use.
         const radius = cue.radius;
-        if (cue.style === 'swarm' && active) {
-          h.lineStyle(1, 0xc4d6b2, 0.2).strokeCircle(cue.x, cue.y, cue.radius);
-          for (const gap of cue.gaps)
-            arrow(
-              cue.x + Math.cos(gap.angle) * cue.radius,
-              cue.y + Math.sin(gap.angle) * cue.radius,
-              gap.angle,
-              0xb5e0c7,
-              20,
-            );
-          continue;
-        }
         h.lineStyle(cue.width, color, active ? 0.38 : 0.12);
         const steps = 180;
         for (let i = 0; i < steps; i++) {

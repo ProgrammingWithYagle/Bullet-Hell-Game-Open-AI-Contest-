@@ -174,36 +174,26 @@ test("Clockmender releases the warned rays and preserves their complete vectors 
   }
 });
 
-test("controlled drone swarms retain live source cancellation at the higher projectile densities", () => {
-  for (const form of forms) {
-    const g = quiet("spore-beekeeper", form),
-      c = Reflect.get(g, "signatureContext").call(g);
-    assert(
-      g.director.district.cast(
-        c,
-        { x: 800, y: 700 },
-        { kind: "ring", speed: 100, count: 1, damage: 8, telegraph: 1 },
-      ),
-    );
-    const ring = g.director
-      .cues()
-      .find((c) => c.kind === "district-ring" && c.style === "swarm");
-    assert(ring && ring.kind === "district-ring");
-    while (g.combatTick < ring.at) g.step();
-    const drones = g.director.district
-      .weakPoints()
-      .filter((p) => p.role === "drone");
-    assert(drones.length > 0);
-    const before = g.shots.size;
-    assert(before > 0);
-    for (const drone of drones)
-      g.director.hitWeakPoint(99999, g.combatTick, drone.id);
+test("Drone volleys originate at their live source and disappear as a group when that drone breaks",()=>{
+  for(const form of forms){
+    const g=quiet("spore-beekeeper",form), context=Reflect.get(g,"signatureContext").call(g);
+    assert(g.director.district.cast(context,{x:800,y:700},{kind:"ring",speed:100,count:1,damage:8,telegraph:1}));
+    let hive;
+    for(let n=0;n<480&&!hive;n++){
+      g.step();
+      hive=g.director.district.cues().find(cue=>cue.kind==="district-hive-score");
+    }
+    assert(hive);
+    while(g.combatTick<hive.at+15)g.step();
+    const drones=g.director.district.weakPoints().filter(row=>row.role==="drone");
+    const owner=Reflect.get(g.director.district.beekeeper,"airborne") as Map<number,number[]>;
+    assert(drones.length===3&&g.shots.size>=6);
+    for(const drone of drones){
+      assert(owner.get(drone.id)?.some(id=>g.shots.has(id)));
+      g.director.hitWeakPoint(99999,g.combatTick,drone.id);
+    }
     g.step();
-    assert.equal(
-      g.shots.size,
-      0,
-      form + " source cancellation left controlled swarm shots",
-    );
+    assert.equal(g.shots.size,0);
   }
 });
 

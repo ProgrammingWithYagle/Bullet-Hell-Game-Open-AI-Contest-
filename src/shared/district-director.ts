@@ -1,3 +1,4 @@
+import { SporeBeekeeper, type HiveCue } from './spore-beekeeper.ts';
 import { InkNotary, type InkCue } from './ink-notary.ts';
 import { Gravedigger, type GravediggerCue } from './gravedigger.ts';
 import { WireSeamstress, type SeamCue } from './wire-seamstress.ts';
@@ -81,7 +82,7 @@ export type DistrictArea = Life &
 type Ring = Life &
   Vec & {
     kind: 'district-ring';
-    style: 'swarm' | 'pressure';
+    style: 'pressure';
     radius: number;
     oldRadius: number;
     width: number;
@@ -112,7 +113,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -222,6 +223,7 @@ export class DistrictDirector {
   readonly seamstress = new WireSeamstress();
   readonly digger = new Gravedigger();
   readonly notary = new InkNotary();
+  readonly beekeeper = new SporeBeekeeper();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -229,7 +231,6 @@ export class DistrictDirector {
   private once = new Set<string>();
   private waterShiftAt = 0;
   private waterIndex = 0;
-  private swarmShots: { id: number; ring: number; drone: number }[] = [];
   nextSignatureAt = 0;
   handles(kind: string) {
     return districtBossIds.some((id) => id === kind);
@@ -244,6 +245,7 @@ export class DistrictDirector {
     this.seamstress.reset(encounter || kind !== this.kind);
     this.digger.reset(encounter || kind !== this.kind);
     this.notary.reset(encounter || kind !== this.kind);
+    this.beekeeper.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -261,13 +263,15 @@ export class DistrictDirector {
     if (this.kind === 'clockmender') return this.clock.cues();
     if (this.kind === 'wire-seamstress') return this.seamstress.cues();
     if (this.kind === 'gravedigger') return this.digger.cues();
-    return this.kind === 'ink-notary' ? this.notary.cues() : this.shapes;
+    if (this.kind === 'ink-notary') return this.notary.cues();
+    return this.kind === 'spore-beekeeper' ? this.beekeeper.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
     if (this.kind === 'canal-diver') return this.diver.weakPoints();
     if (this.kind === 'wire-seamstress') return this.seamstress.weakPoints();
     if (this.kind === 'gravedigger') return this.digger.weakPoints();
+    if (this.kind === 'spore-beekeeper') return this.beekeeper.weakPoints();
     return this.shapes.filter((c): c is DistrictProp => c.kind === 'district-prop' && c.health > 0);
   }
   weakContact(from: Vec, to: Vec, p: DistrictProp, radius: number) {
@@ -298,6 +302,7 @@ export class DistrictDirector {
     if (this.kind === 'canal-diver') return this.diver.hit(id, amount, now);
     if (this.kind === 'wire-seamstress') return this.seamstress.hit(id, amount, now);
     if (this.kind === 'gravedigger') return this.digger.hit(id, amount, now);
+    if (this.kind === 'spore-beekeeper') return this.beekeeper.hit(id, amount, now);
     const p = this.weakPoints().find((p) => p.id === id);
     if (!p) return 0;
     const actual = Math.min(p.health, Math.max(0, amount));
@@ -305,10 +310,6 @@ export class DistrictDirector {
     if (p.health <= 0) {
       for (const cue of this.shapes)
         if (cue.kind === 'district-line' && cue.dependencies.includes(id)) cue.disabled = true;
-      if (p.role === 'drone')
-        for (const cue of this.shapes)
-          if (cue.kind === 'district-ring' && cue.style === 'swarm')
-            cue.gaps.push({ angle: p.angle, width: (Math.PI * 2) / 3, dependency: id });
     }
     return actual;
   }
@@ -326,7 +327,8 @@ export class DistrictDirector {
     if (this.kind === 'clockmender') return this.clock.multiplier(now);
     if (this.kind === 'wire-seamstress') return this.seamstress.multiplier(now);
     if (this.kind === 'gravedigger') return this.digger.multiplier(now);
-    return this.kind === 'ink-notary' ? this.notary.multiplier(now) : 1;
+    if (this.kind === 'ink-notary') return this.notary.multiplier(now);
+    return this.kind === 'spore-beekeeper' ? this.beekeeper.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -518,6 +520,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'spore-beekeeper') {
+      this.beekeeper.cast(c, target);
+      this.nextSignatureAt = this.beekeeper.nextSignatureAt;
+      return true;
+    }
     if (kind === 'ink-notary') {
       this.notary.cast(c, target);
       this.nextSignatureAt = this.notary.nextSignatureAt;
@@ -569,27 +576,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'spore-beekeeper') {
-      const center = point(0.5, 0.48),
-        props = Array.from({ length: 3 }, (_, i) => {
-          const a = (i * Math.PI * 2) / 3 + n * 0.2;
-          const q = this.prop(
-            c,
-            'drone',
-            { x: center.x + Math.cos(a) * 150, y: center.y + Math.sin(a) * 150 },
-            55,
-            now,
-            at + ticks(5),
-            i,
-          );
-          q.angle = a;
-          return q;
-        });
-      this.ring(c, 'swarm', center, at, at + ticks(5), 55, 85, 14, [
-        { angle: n * 0.5, width: (45 * Math.PI) / 180, dependency: 0 },
-      ]);
-      void props;
-    } else if (kind === 'ice-custodian') {
+    if (kind === 'ice-custodian') {
       for (let i = 0; i < 3; i++)
         this.area(
           c,
@@ -823,6 +810,12 @@ export class DistrictDirector {
     if (this.kind === 'pallbearer') this.pallbearer.prepare(c);
   }
   step(c: Context) {
+    if (this.kind === 'spore-beekeeper') {
+      this.beekeeper.step(c);
+      this.nextSignatureAt = this.beekeeper.nextSignatureAt;
+      return;
+    }
+    this.beekeeper.cleanup(c);
     if (this.kind === 'clockmender') {
       this.clock.step(c);
       this.nextSignatureAt = this.clock.nextSignatureAt;
@@ -946,36 +939,6 @@ export class DistrictDirector {
       } else if (cue.kind === 'district-ring') {
         cue.oldRadius = cue.radius;
         if (now < cue.at || now >= cue.until) continue;
-        if (cue.style === 'swarm') {
-          if (!this.once.has('swarm:' + cue.id)) {
-            this.once.add('swarm:' + cue.id);
-            const drones = this.shapes.filter(
-              (p): p is DistrictProp => p.kind === 'district-prop' && p.role === 'drone',
-            );
-            const density=Math.round(24*(c.projectileMultiplier??1));
-            for (let i = 0; i < density; i++) {
-              const angle = (i * Math.PI * 2) / density;
-              if (cue.gaps.some((g) => Math.abs(delta(angle, g.angle)) < g.width / 2)) continue;
-              const drone = drones.toSorted(
-                (a, b) => Math.abs(delta(angle, a.angle)) - Math.abs(delta(angle, b.angle)),
-              )[0];
-              if (!drone || drone.health <= 0) continue;
-              const id = c.emitControlled?.(
-                {
-                  x: cue.x + Math.cos(angle) * cue.radius,
-                  y: cue.y + Math.sin(angle) * cue.radius,
-                },
-                angle,
-                cue.speed,
-                cue.damage * c.damageScale,
-                5,
-              );
-              if (id !== undefined) this.swarmShots.push({ id, ring: cue.id, drone: drone.id });
-            }
-          }
-          cue.radius += cue.speed * DT;
-          continue; // Actual shared projectiles own collision, cover and erasure.
-        }
         cue.radius += cue.speed * DT;
         for (const p of c.targets) {
           if (districtRingContact({ x: p.oldX, y: p.oldY }, p, cue))
@@ -1019,13 +982,6 @@ export class DistrictDirector {
     this.shapes = this.shapes.filter(
       (cue) => now < cue.until,
     );
-    this.swarmShots = this.swarmShots.filter((shot) => {
-      const live =
-        this.shapes.some((s) => s.id === shot.ring) &&
-        this.shapes.some((p) => p.id === shot.drone && p.kind === 'district-prop' && p.health > 0);
-      if (!live) c.removeHostile?.(shot.id);
-      return live;
-    });
     // Bounded transient contact records; entries expire with their shapes.
     if (now % HZ === 0) {
       const ids = new Set(this.shapes.map((s) => String(s.id)));

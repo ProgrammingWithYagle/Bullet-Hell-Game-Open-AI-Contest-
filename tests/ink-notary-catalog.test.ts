@@ -6,17 +6,17 @@ import { inkFloor } from '../src/shared/ink-floor.ts';
 import { inkRules } from '../src/shared/ink-notary.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeNotary } from './helpers/pre-balance-content.ts';
+import { catalogBeforeNotary, catalogBeforeHive } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/notary-issued125.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Ink Notary preserves the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,126);
+  assert.equal(PROTOCOL,127);
   const grade=bossThreat('ink-notary');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeNotary(data)),issued.revision);
-  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(catalogBeforeHive(data).bosses.find(row=>row.id===id)),digest,id);
   const boss=data.bosses.find(row=>row.id==='ink-notary')!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.route,boss.arenaIds.length],[120,.88,'long',6]);
   assert.deepEqual(boss.mechanics,boss.signature.parameters);
@@ -36,7 +36,7 @@ test('Issued Practice boundaries retain all Ink Notary forms and reject forged e
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['ink-notary',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:126},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:127},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

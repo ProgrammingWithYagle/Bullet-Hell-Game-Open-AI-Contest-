@@ -397,7 +397,36 @@ const issuedNotary = {
   }
 };
 
-export function catalogBeforeNotary<T extends Catalog>(catalog: T) {
+const issuedHive = {
+  "signature": {
+    "id": "spore-beekeeper",
+    "behavior": "Send three hive drones to fixed posts; destroying a drone opens a whole wedge in the next swarm.",
+    "counterplay": "Focus one outlined drone or use the permanently open fallback wedge.",
+    "parameters": {
+      "drones": 3,
+      "droneHealthHP": 55,
+      "swarmBullets": 24,
+      "fallbackGapDegrees": 45,
+      "warningSeconds": 1.5,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "drones": 3,
+    "droneHealthHP": 55,
+    "swarmBullets": 24,
+    "fallbackGapDegrees": 45,
+    "warningSeconds": 1.5,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeHive<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='spore-beekeeper'?{...boss,...issuedHive}:boss)};
+}
+
+export function catalogBeforeNotary<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeHive(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='ink-notary'?{...boss,...issuedNotary}:boss)};
 }
 

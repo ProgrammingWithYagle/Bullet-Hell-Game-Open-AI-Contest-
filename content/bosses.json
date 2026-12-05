@@ -12462,15 +12462,22 @@
     "artBrief": "A dead beekeeper with one large honeycomb fungus cage and a quiet canvas veil. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "spore-beekeeper",
-      "behavior": "Send three hive drones to fixed posts; destroying a drone opens a whole wedge in the next swarm.",
-      "counterplay": "Focus one outlined drone or use the permanently open fallback wedge.",
+      "behavior": "The Beekeeper walks into range and sends three living drones to marked posts along clear paths. Their separate staggered volleys originate at those posts and leave the marked fallback lane clear. Advanced drones can fire a second volley.",
+      "counterplay": "Follow the marked lane without spending shots, or break one drone to erase its live projectiles, stop its next volley and open the Beekeeper to the whole team after the swarm.",
       "parameters": {
         "drones": 3,
         "droneHealthHP": 55,
-        "swarmBullets": 24,
-        "fallbackGapDegrees": 45,
-        "warningSeconds": 1.5,
-        "cycleSeconds": 10
+        "advancedDroneHealthHP": 71,
+        "flightSeconds": 1.17,
+        "warningSeconds": 1.42,
+        "sporeSpeed": 167,
+        "advancedSporeSpeed": 201,
+        "advancedReplyGapSeconds": 1.19,
+        "openingSeconds": 2.85,
+        "openingDamageMultiplier": 1.41,
+        "advancedOpeningMultiplier": 1.53,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -12484,10 +12491,17 @@
     "mechanics": {
       "drones": 3,
       "droneHealthHP": 55,
-      "swarmBullets": 24,
-      "fallbackGapDegrees": 45,
-      "warningSeconds": 1.5,
-      "cycleSeconds": 10
+      "advancedDroneHealthHP": 71,
+      "flightSeconds": 1.17,
+      "warningSeconds": 1.42,
+      "sporeSpeed": 167,
+      "advancedSporeSpeed": 201,
+      "advancedReplyGapSeconds": 1.19,
+      "openingSeconds": 2.85,
+      "openingDamageMultiplier": 1.41,
+      "advancedOpeningMultiplier": 1.53,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

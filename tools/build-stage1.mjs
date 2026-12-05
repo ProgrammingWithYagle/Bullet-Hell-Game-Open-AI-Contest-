@@ -1,3 +1,4 @@
+import { applySporeBeekeeperWatch } from '../content/source/spore-beekeeper-watch.mjs';
 import { applyInkNotaryWatch } from '../content/source/ink-notary-watch.mjs';
 import { applyGravediggerWatch } from '../content/source/gravedigger-watch.mjs';
 import { applyWireSeamstressWatch } from '../content/source/wire-seamstress-watch.mjs';
@@ -396,6 +397,7 @@ applyClockmenderWatch(manifest);
 applyWireSeamstressWatch(manifest);
 applyGravediggerWatch(manifest);
 applyInkNotaryWatch(manifest);
+applySporeBeekeeperWatch(manifest);
 for(const [key,value] of Object.entries(manifest)) json('content/'+key+'.json',value);
 json('content/catalog.json',manifest);
 write('docs/balance/skills.csv',csv(['id','class','branch','subbranch','name','depth','cost','grade','prerequisite','capstone','effects'],skills.map(s=>[s.id,s.classId,s.branchName,s.subbranchName,s.name,s.depth,s.cost,s.grade,s.prerequisite??'',s.capstone,JSON.stringify(s.effects)])));

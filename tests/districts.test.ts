@@ -41,8 +41,11 @@ function fixture(id: BossId, brutal = false) {
     id: () => serial++,
     damage: (id, amount) => hurt.push({ id, amount }),
     spawnRat: () => {},
-    emitHostile: (_p, a, speed, damage) =>
-      shots.push({ id: serial++, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, damage }),
+    emitHostile: (_p, a, speed, damage) => {
+      const id=serial++;
+      shots.push({id,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,damage});
+      return id;
+    },
     emitControlled: (_p, a, speed, damage) => {
       const id = serial++;
       shots.push({ id, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, damage });
@@ -237,18 +240,16 @@ test('Ink Notary draws progressively around a fixed traversable mouth', () => {
   f.step(diagram.setAt-1);
   assert.deepEqual(f.d.cues().find(cue=>cue.kind==='district-ink-diagram'),diagram);
 });
-test('destroying one hive drone opens its third of the swarm while retaining the fallback gap', () => {
-  const f = fixture('spore-beekeeper');
+test('Destroying a drone clears only its own volley and retains the fallback lane', () => {
+  const f=fixture('spore-beekeeper');
   f.cast();
-  const drone = prop(f, 'drone'),
-    ring = f.d.cues().find((x) => x.kind === 'district-ring')!;
-  assert.equal(ring.gaps.length, 1);
-  f.d.hit(drone.id, 55, 0);
-  assert.equal(ring.gaps.length, 2);
-  assert(Math.abs(ring.gaps[1].width - (Math.PI * 2) / 3) < 1e-9);
-  const danger = { ...ring, radius: 150, oldRadius: 150 };
-  const safe = { x: ring.x + Math.cos(drone.angle) * 150, y: ring.y + Math.sin(drone.angle) * 150 };
-  assert.equal(districtRingContact(safe, safe, danger), false);
+  for(let n=1;n<=300&&!f.d.weakPoints().length;n++)f.step(n);
+  const drone=prop(f,'drone'), hive=f.d.cues().find(cue=>cue.kind==='district-hive-score');
+  assert(hive&&f.d.weakPoints().length===3);
+  f.d.hit(drone.id,55,f.c.tick);
+  const volleys=f.d.cues().filter(cue=>cue.kind==='district-hive-volley');
+  assert(volleys.some(cue=>cue.drone===drone.id&&cue.vacant)&&volleys.some(cue=>cue.drone!==drone.id&&!cue.vacant));
+  assert.deepEqual(f.d.cues().find(cue=>cue.kind==='district-hive-score'),hive);
 });
 test('ice drift is bounded, movement follows input, and dodge or dry ground clears it immediately', () => {
   const f = fixture('ice-custodian');
@@ -635,15 +636,16 @@ test('new health mutations produce consistent live and restorable authoritative 
   assert.equal(restored.players.get(p.id)!.maxHealth, p.maxHealth);
   assert.equal(restored.players.get(p.id)!.health, p.health);
 });
-test('a destroyed hive drone removes its own actual projectiles without erasing the others', () => {
-  const f = fixture('spore-beekeeper');
+test('A destroyed drone removes its airborne shots while the other two still own their projectiles', () => {
+  const f=fixture('spore-beekeeper');
   f.cast();
-  const ring = f.d.cues().find((c) => c.kind === 'district-ring')!;
-  f.step(ring.at);
-  const before = f.shots.length;
-  assert(before > 12 && before < 24);
-  const drone = prop(f, 'drone');
-  f.d.hit(drone.id, 55, f.c.tick);
-  f.step(f.c.tick + 1);
-  assert(f.shots.length < before && f.shots.length > 0);
+  for(let n=1;n<=300&&!f.d.weakPoints().length;n++)f.step(n);
+  const drone=prop(f,'drone'), hive=f.d.cues().find(cue=>cue.kind==='district-hive-score');
+  assert(hive);
+  f.step(hive.at+15);
+  const before=f.shots.length;
+  assert(before>=6&&before<=15);
+  f.d.hit(drone.id,55,f.c.tick);
+  f.step(f.c.tick+1);
+  assert(f.shots.length<before&&f.shots.length>0);
 });

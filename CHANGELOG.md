@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.02-ink-notary**, protocol 126. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.02-spore-beekeeper**, protocol 127. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-02 — Break one of the Beekeeper’s real drone volleys
+
+### Spore Beekeeper
+
+- Three drones move to clear marked posts and each releases its own announced volley.
+- The marked lane stays clear even while all three drones are firing.
+- Break one drone to erase its remaining shots and earn a team opening.
 
 ## 2026-12-02 — Carry the Ink Notary’s seal out through the gap
 
