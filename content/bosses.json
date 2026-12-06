@@ -14025,16 +14025,20 @@
     "artBrief": "A broad dead stoker with one oval pressure tank and a short valve wrench. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "boiler-tender",
-      "behavior": "Charge pressure through three visible valves; turning any valve vents a safe wedge.",
-      "counterplay": "Hold one neutral valve briefly, or take the always-available marked outer gap.",
+      "behavior": "The Tender moves to clear floor and charges three separate steam outlets. Their marked shots stop at terrain. Advanced forms send a second burst from the same outlets.",
+      "counterplay": "Use the marked green bypass, or hold one valve to shut its outlet and stay in the sheltered lane. A vent opens the Tender to the whole team when the boiler releases.",
       "parameters": {
         "valves": 3,
         "valveHoldSeconds": 1.2,
-        "pressureSeconds": 5,
-        "warningSeconds": 1.6,
-        "safeWedgeDegrees": 70,
-        "fallbackGapDegrees": 45,
-        "cycleSeconds": 11
+        "valveReachPx": 25,
+        "warningSeconds": 1.63,
+        "chargeSeconds": 2.22,
+        "advancedSecondBurstSeconds": 1.02,
+        "openingSeconds": 3.12,
+        "openingDamageMultiplier": 1.45,
+        "advancedOpeningMultiplier": 1.57,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -14048,11 +14052,15 @@
     "mechanics": {
       "valves": 3,
       "valveHoldSeconds": 1.2,
-      "pressureSeconds": 5,
-      "warningSeconds": 1.6,
-      "safeWedgeDegrees": 70,
-      "fallbackGapDegrees": 45,
-      "cycleSeconds": 11
+      "valveReachPx": 25,
+      "warningSeconds": 1.63,
+      "chargeSeconds": 2.22,
+      "advancedSecondBurstSeconds": 1.02,
+      "openingSeconds": 3.12,
+      "openingDamageMultiplier": 1.45,
+      "advancedOpeningMultiplier": 1.57,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

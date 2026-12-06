@@ -1,3 +1,4 @@
+import { BoilerTender, type BoilerCue } from './boiler-tender.ts';
 import { PorcelainMourner, type PorcelainCue } from './porcelain-mourner.ts';
 import { BridgeFerryman, type FerrymanCue } from './bridge-ferryman.ts';
 import { IceCustodian, type FreezerCue } from './ice-custodian.ts';
@@ -12,8 +13,8 @@ import { Pallbearer, type PallbearerCue } from './pallbearer.ts';
 import { coffinContact } from './pallbearer-floor.ts';
 import catalog from '../../content/catalog.json' with { type: 'json' };
 import { DT, HZ, type Vec } from './protocol.ts';
-import { clamp, distance, moveBody, segmentCircle, segmentRect, type Rect } from './geometry.ts';
-import { serviceBeamContact, serviceRingContact, type ServiceAttack } from './service-director.ts';
+import { clamp, distance, segmentCircle, segmentRect, type Rect } from './geometry.ts';
+import { serviceBeamContact, type ServiceAttack } from './service-director.ts';
 import type { SignatureContext } from './boss-director.ts';
 
 export const districtBossIds = [
@@ -82,17 +83,6 @@ export type DistrictArea = Life &
     progress: number;
     disabled: boolean;
   };
-type Ring = Life &
-  Vec & {
-    kind: 'district-ring';
-    style: 'pressure';
-    radius: number;
-    oldRadius: number;
-    width: number;
-    speed: number;
-    damage: number;
-    gaps: { angle: number; width: number; dependency: number }[];
-  };
 type State = Life &
   Vec & {
     kind: 'district-state';
@@ -116,7 +106,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | Ring | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -146,29 +136,6 @@ const inside = (p: Vec, area: DistrictArea, body = 0) =>
       p.x <= area.x + area.width / 2 - body &&
       p.y >= area.y - area.height / 2 + body &&
       p.y <= area.y + area.height / 2 - body;
-const delta = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
-
-/** Swept moving ring with several independent removable safe wedges. */
-export function districtRingContact(from: Vec, to: Vec, ring: Ring, body = 9) {
-  const steps = Math.max(
-    1,
-    Math.ceil((distance(from, to) + Math.abs(ring.radius - ring.oldRadius)) / 2),
-  );
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps,
-      x = from.x + (to.x - from.x) * t - ring.x,
-      y = from.y + (to.y - from.y) * t - ring.y;
-    const d = Math.hypot(x, y),
-      r = ring.oldRadius + (ring.radius - ring.oldRadius) * t;
-    if (Math.abs(d - r) > ring.width / 2 + body + 2) continue;
-    const edge = Math.asin(Math.min(1, (body + 2) / Math.max(d, body + 2)));
-    if (ring.gaps.some((g) => Math.abs(delta(Math.atan2(y, x), g.angle)) < g.width / 2 - edge))
-      continue;
-    return true;
-  }
-  return false;
-}
-
 /** Shared terrain integration. Dodge and dry ground clear ice drift immediately. */
 export function districtMovement(
   cues: readonly { kind: string }[],
@@ -230,6 +197,7 @@ export class DistrictDirector {
   readonly custodian = new IceCustodian();
   readonly ferryman = new BridgeFerryman();
   readonly mourner = new PorcelainMourner();
+  readonly boiler = new BoilerTender();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -255,6 +223,7 @@ export class DistrictDirector {
     this.custodian.reset(encounter || kind !== this.kind);
     this.ferryman.reset(encounter || kind !== this.kind);
     this.mourner.reset(encounter || kind !== this.kind);
+    this.boiler.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -276,7 +245,8 @@ export class DistrictDirector {
     if (this.kind === 'spore-beekeeper') return this.beekeeper.cues();
     if (this.kind === 'ice-custodian') return this.custodian.cues();
     if (this.kind === 'bridge-ferryman') return this.ferryman.cues();
-    return this.kind === 'porcelain-mourner' ? this.mourner.cues() : this.shapes;
+    if (this.kind === 'porcelain-mourner') return this.mourner.cues();
+    return this.kind === 'boiler-tender' ? this.boiler.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'porcelain-mourner') return this.mourner.weakPoints();
@@ -346,7 +316,8 @@ export class DistrictDirector {
     if (this.kind === 'spore-beekeeper') return this.beekeeper.multiplier(now);
     if (this.kind === 'ice-custodian') return this.custodian.multiplier(now);
     if (this.kind === 'bridge-ferryman') return this.ferryman.multiplier(now);
-    return this.kind === 'porcelain-mourner' ? this.mourner.multiplier(now) : 1;
+    if (this.kind === 'porcelain-mourner') return this.mourner.multiplier(now);
+    return this.kind === 'boiler-tender' ? this.boiler.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -506,38 +477,14 @@ export class DistrictDirector {
   private emit(c: Context, p: Vec, angle: number, speed: number, damage: number, radius = 5) {
     c.emitHostile?.(p, angle, speed, damage * c.damageScale, radius);
   }
-  private ring(
-    c: Context,
-    style: Ring['style'],
-    p: Vec,
-    at: number,
-    until: number,
-    radius: number,
-    speed: number,
-    damage: number,
-    gaps: Ring['gaps'],
-  ) {
-    const r: Ring = {
-      kind: 'district-ring',
-      id: c.id(),
-      style,
-      x: p.x,
-      y: p.y,
-      at,
-      until,
-      radius,
-      oldRadius: radius,
-      speed,
-      width: 24,
-      damage,
-      gaps,
-    };
-    this.shapes.push(r);
-    return r;
-  }
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'boiler-tender') {
+      this.boiler.cast(c, target);
+      this.nextSignatureAt = this.boiler.nextSignatureAt;
+      return true;
+    }
     if (kind === 'porcelain-mourner') {
       this.mourner.cast(c, target);
       this.nextSignatureAt = this.mourner.nextSignatureAt;
@@ -609,24 +556,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'boiler-tender') {
-      const center = point(0.5, 0.5);
-      for (let i = 0; i < 3; i++)
-        this.area(
-          c,
-          'valve',
-          point(0.25 + 0.25 * i, 0.76),
-          now,
-          at + ticks(5),
-          55,
-          0,
-          0,
-          i,
-        ).targetId = 'pressure';
-      this.ring(c, 'pressure', center, at + ticks(5), at + ticks(9), 40, 135, 18, [
-        { angle: n * Math.PI * 0.7, width: (45 * Math.PI) / 180, dependency: 0 },
-      ]);
-    } else if (kind === 'mirror-undertaker') {
+    if (kind === 'mirror-undertaker') {
       const source: Vec & { id?: string } =
         c.aimTargets?.[n % (c.aimTargets?.length || 1)] ?? c.targets[0] ?? target;
       const ghost = this.area(
@@ -787,6 +717,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'boiler-tender') {
+      this.boiler.step(c);
+      this.nextSignatureAt = this.boiler.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'porcelain-mourner') {
       this.mourner.step(c);
       this.nextSignatureAt = this.mourner.nextSignatureAt;
@@ -879,14 +814,6 @@ export class DistrictDirector {
           const duration = cue.targetId === 'salt' ? 2 : 1.2;
           if (cue.progress >= ticks(duration)) {
             cue.disabled = true;
-            if (cue.targetId === 'pressure')
-              for (const z of this.shapes)
-                if (z.kind === 'district-ring' && z.style === 'pressure')
-                  z.gaps.push({
-                    angle: Math.atan2(cue.y - z.y, cue.x - z.x),
-                    width: (70 * Math.PI) / 180,
-                    dependency: cue.id,
-                  });
             if (cue.targetId === 'salt') {
               for (const line of this.shapes)
                 if (line.kind === 'district-line' && line.style === 'salt' && line.at > now) {
@@ -907,14 +834,6 @@ export class DistrictDirector {
         for (const p of c.targets)
           if (serviceBeamContact({ x: p.oldX, y: p.oldY }, p, cue))
             this.touch(c, cue, p, cue.damage);
-      } else if (cue.kind === 'district-ring') {
-        cue.oldRadius = cue.radius;
-        if (now < cue.at || now >= cue.until) continue;
-        cue.radius += cue.speed * DT;
-        for (const p of c.targets) {
-          if (districtRingContact({ x: p.oldX, y: p.oldY }, p, cue))
-            this.touch(c, cue, p, cue.damage);
-        }
       } else if (cue.kind === 'district-state') {
         if (
           cue.style === 'warp' &&

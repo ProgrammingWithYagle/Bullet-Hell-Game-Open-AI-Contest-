@@ -1,3 +1,4 @@
+import { drawBoilerCue } from './boiler-presentation.ts';
 import { drawPorcelainCue } from './porcelain-presentation.ts';
 import { drawFerryCue } from './ferry-presentation.ts';
 import { drawFreezerCue } from './ice-presentation.ts';
@@ -91,7 +92,11 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-porcelain-walk' || cue.kind === 'district-porcelain-set' || cue.kind === 'district-porcelain-route' ||
+      if (cue.kind === 'district-boiler-walk' || cue.kind === 'district-boiler-charge' ||
+          cue.kind === 'district-boiler-valve' || cue.kind === 'district-boiler-steam' || cue.kind === 'district-boiler-open') {
+        if(cue.kind==='district-boiler-valve')this.image(id,'pilgrimage-prop-signature-7',cue.x,cue.y,34,34,0,cue.vented?.56:1);
+        drawBoilerCue(h,f,cue,now);
+      } else if (cue.kind === 'district-porcelain-walk' || cue.kind === 'district-porcelain-set' || cue.kind === 'district-porcelain-route' ||
           cue.kind === 'district-porcelain-volley' || cue.kind === 'district-porcelain-crack' || cue.kind === 'district-porcelain-open') {
         drawPorcelainCue(h,f,cue,now,cue.kind!=='district-porcelain-set'||
           cues.some(piece=>piece.kind==='district-prop'&&piece.id===cue.cover&&piece.health>0));
@@ -274,37 +279,6 @@ export class DistrictPresentation {
               cue.y + i * 22,
             );
         }
-      } else if (cue.kind === 'district-ring') {
-        // Draw the same union of safe openings the swept collision tests use.
-        const radius = cue.radius;
-        h.lineStyle(cue.width, color, active ? 0.38 : 0.12);
-        const steps = 180;
-        for (let i = 0; i < steps; i++) {
-          const a = (i * Math.PI * 2) / steps,
-            b = ((i + 1) * Math.PI * 2) / steps;
-          const safe = cue.gaps.some(
-            (g) =>
-              Math.abs(
-                Math.atan2(Math.sin((a + b) / 2 - g.angle), Math.cos((a + b) / 2 - g.angle)),
-              ) <
-              g.width / 2,
-          );
-          if (!safe)
-            h.lineBetween(
-              cue.x + Math.cos(a) * radius,
-              cue.y + Math.sin(a) * radius,
-              cue.x + Math.cos(b) * radius,
-              cue.y + Math.sin(b) * radius,
-            );
-        }
-        for (const gap of cue.gaps)
-          arrow(
-            cue.x + Math.cos(gap.angle) * radius,
-            cue.y + Math.sin(gap.angle) * radius,
-            gap.angle,
-            0xb5e0c7,
-            20,
-          );
       } else if (cue.kind === 'district-bird') {
         if (!active) {
           h.lineStyle(1, 0xdccb9e, 0.25).lineBetween(cue.x, cue.y, cue.endX, cue.endY);

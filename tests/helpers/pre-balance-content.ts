@@ -497,7 +497,38 @@ const issuedPorcelain = {
   }
 };
 
-export function catalogBeforePorcelain<T extends Catalog>(catalog: T) {
+const issuedBoiler = {
+  "signature": {
+    "id": "boiler-tender",
+    "behavior": "Charge pressure through three visible valves; turning any valve vents a safe wedge.",
+    "counterplay": "Hold one neutral valve briefly, or take the always-available marked outer gap.",
+    "parameters": {
+      "valves": 3,
+      "valveHoldSeconds": 1.2,
+      "pressureSeconds": 5,
+      "warningSeconds": 1.6,
+      "safeWedgeDegrees": 70,
+      "fallbackGapDegrees": 45,
+      "cycleSeconds": 11
+    }
+  },
+  "mechanics": {
+    "valves": 3,
+    "valveHoldSeconds": 1.2,
+    "pressureSeconds": 5,
+    "warningSeconds": 1.6,
+    "safeWedgeDegrees": 70,
+    "fallbackGapDegrees": 45,
+    "cycleSeconds": 11
+  }
+};
+
+export function catalogBeforeBoiler<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='boiler-tender'?{...boss,...issuedBoiler}:boss)};
+}
+
+export function catalogBeforePorcelain<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeBoiler(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='porcelain-mourner'?{...boss,...issuedPorcelain}:boss)};
 }
 

@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-porcelain-mourner**, protocol 130. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-boiler-tender**, protocol 131. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Vent a valve to open the Tender’s boiler
+
+### Boiler Tender
+
+- Follow the green bypass to avoid all three warned pipes.
+- Hold Interact at one valve to shut its pipe through both bursts.
+- The boiler opens to the whole team when the remaining pipes release.
 
 ## 2026-12-03 — Use the masks as cover before they crack
 

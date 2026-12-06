@@ -1,3 +1,4 @@
+import { boilerGuide } from './boiler-text.ts';
 import { porcelainGuide } from './porcelain-text.ts';
 import { ferryGuide } from './ferry-text.ts';
 import { freezerGuide } from './ice-text.ts';
@@ -67,6 +68,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='ice-custodian')return view.phase==='combat'?'':freezerGuide(locale);
   if(view.boss.id==='bridge-ferryman')return view.phase==='combat'?'':ferryGuide(locale);
   if(view.boss.id==='porcelain-mourner')return view.phase==='combat'?'':porcelainGuide(locale);
+  if(view.boss.id==='boiler-tender')return view.phase==='combat'?'':boilerGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);

@@ -5,7 +5,6 @@ import {
   districtBossIds,
   districtMovement,
   freshTerrain,
-  districtRingContact,
   type DistrictCue,
   type DistrictProp,
   type DistrictArea,
@@ -292,19 +291,25 @@ test('porcelain cover warns before splitting once into actual projectiles', () =
   f.step(cracks[0].until+1);
   assert.equal(f.shots.length,volley.rays.length+cracks.reduce((total,row)=>total+row.rays.length,0));
 });
-test('boiler neutral valve adds a wide vent opening and retains the original escape wedge', () => {
-  const f = fixture('boiler-tender');
+test('boiler neutral valve vents the attached pipes and retains the marked bypass', () => {
+  const f=fixture('boiler-tender');
   f.cast();
-  const valve = area(f, 'valve')[0],
-    ring = f.d.cues().find((x) => x.kind === 'district-ring')!;
-  f.c.targets[0].x = valve.x;
-  f.c.targets[0].y = valve.y;
-  f.c.interactors = ['p'];
-  f.step(36);
-  assert(valve.disabled);
-  assert.equal(ring.gaps.length, 2);
-  assert.equal(ring.gaps[0].width, Math.PI / 4);
-  assert(ring.gaps[1].width > ring.gaps[0].width);
+  for(let n=1;n<480&&!f.d.cues().some(row=>row.kind==='district-boiler-charge');n++)f.step(n);
+  const charge=f.d.cues().find(row=>row.kind==='district-boiler-charge');
+  const valve=f.d.cues().find(row=>row.kind==='district-boiler-valve');
+  assert(charge&&valve);
+  f.c.targets[0].x=valve.x;
+  f.c.targets[0].y=valve.y;
+  f.c.interactors=['p'];
+  for(let n=f.c.tick+1;n<=charge.firstAt;n++)f.step(n);
+  const opening=f.d.cues().find(row=>row.kind==='district-boiler-open');
+  const later=f.d.cues().find(row=>row.kind==='district-boiler-charge');
+  const pipes=f.d.cues().filter(row=>row.kind==='district-boiler-steam');
+  assert(opening?.valve===valve.id&&later);
+  assert.deepEqual(later.dry,charge.dry);
+  assert(pipes.filter(row=>row.valve===valve.id).every(row=>row.vented));
+  assert(pipes.filter(row=>row.valve!==valve.id).every(row=>!row.vented));
+  assert.equal(f.shots.length,pipes.filter(row=>!row.vented).reduce((sum,row)=>sum+row.rays.length,0));
 });
 test('mirror ghost never hurts or steals health and the real warp relocates only once', () => {
   const f = fixture('mirror-undertaker');
