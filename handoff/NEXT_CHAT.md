@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 133 Chalk Magistrate review
+## Current exact protocol 134 Wire Harpist review
+
+Source **d6698317aeea667169f111d1386354c3c9f8f73c**, build **2026.12.03-wire-harpist**, protocol **134**, catalog **158**. The local gate and both source workflows passed 3,319 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5512](http://127.0.0.1:5512/) with backend 2888. Public review uses [5513](http://127.0.0.1:5513/) with backend 2889. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47684573788) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47684587865) · [Frozen checks](../reviews/wire-harpist-2026-12-03/frozen-verification.json).
+
+Protocol 133 Chalk Magistrate is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `936bb26f2af31d53ad2c68e9e8a5cc0c88f4f9f47b9412f2b2d9d0eddbeff7e2`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-wire-harpist-2026-12-03/retention-result.json).
+
+Wire Harpist is the forty-second implemented original-boss pass. Crow Shepherd is next in grade order. Eighteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Wire Harpist](../docs/WIRE_HARPIST.md).
+
+## Historical protocol 133 Chalk Magistrate review
 
 Source **ebc81f1a0c9abfa37ff6c8dbf3a92eac1de49925**, build **2026.12.03-chalk-magistrate**, protocol **133**, catalog **158**. The local gate and both source workflows passed 3,309 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5510](http://127.0.0.1:5510/) with backend 2886. Public review uses [5511](http://127.0.0.1:5511/) with backend 2887. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47672209069) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47672221869) · [Frozen checks](../reviews/chalk-magistrate-2026-12-03/frozen-verification.json).
 
