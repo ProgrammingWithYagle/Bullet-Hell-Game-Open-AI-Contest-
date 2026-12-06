@@ -1,3 +1,4 @@
+import { CrowShepherd, type CrowBird, type CrowCue } from './crow-shepherd.ts';
 import { WireHarpist, type HarpCue } from './wire-harpist.ts';
 import { ChalkMagistrate, type ChalkCue } from './chalk-magistrate.ts';
 import { MirrorUndertaker, type MirrorCue } from './mirror-undertaker.ts';
@@ -46,7 +47,7 @@ type Life = { id: number; at: number; until: number };
 export type DistrictProp = Life &
   Vec & {
     kind: 'district-prop';
-    role: 'coffin' | 'ridge' | 'anchor' | 'drone' | 'fragment' | 'core' | 'float';
+    role: 'coffin' | 'ridge' | 'anchor' | 'drone' | 'fragment' | 'core' | 'float' | 'roost';
     radius: number;
     width: number;
     height: number;
@@ -96,20 +97,7 @@ type State = Life &
     targetId: string;
     index: number;
   };
-type Bird = Life &
-  Vec & {
-    kind: 'district-bird';
-    oldX: number;
-    oldY: number;
-    endX: number;
-    endY: number;
-    angle: number;
-    speed: number;
-    damage: number;
-    radius: number;
-    trailWidth: number;
-  };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | CrowBird | CrowCue | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -204,6 +192,7 @@ export class DistrictDirector {
   readonly mirror = new MirrorUndertaker();
   readonly chalk = new ChalkMagistrate();
   readonly harp = new WireHarpist();
+  readonly crow = new CrowShepherd();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -233,6 +222,7 @@ export class DistrictDirector {
     this.mirror.reset(encounter || kind !== this.kind);
     this.chalk.reset(encounter || kind !== this.kind);
     this.harp.reset(encounter || kind !== this.kind);
+    this.crow.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -258,9 +248,11 @@ export class DistrictDirector {
     if (this.kind === 'boiler-tender') return this.boiler.cues();
     if (this.kind === 'mirror-undertaker') return this.mirror.cues();
     if (this.kind === 'chalk-magistrate') return this.chalk.cues();
-    return this.kind === 'wire-harpist' ? this.harp.cues() : this.shapes;
+    if (this.kind === 'wire-harpist') return this.harp.cues();
+    return this.kind === 'crow-shepherd' ? this.crow.cues() : this.shapes;
   }
   weakPoints() {
+    if (this.kind === 'crow-shepherd') return this.crow.weakPoints();
     if (this.kind === 'porcelain-mourner') return this.mourner.weakPoints();
     if (this.kind === 'pallbearer') return this.pallbearer.weakPoints();
     if (this.kind === 'canal-diver') return this.diver.weakPoints();
@@ -294,6 +286,7 @@ export class DistrictDirector {
     return this.weakPoints().some((p) => p.id === id && p.role === 'core');
   }
   hit(id: number, amount: number, now: number, boss?: Vec, actor?: string) {
+    if (this.kind === 'crow-shepherd') return this.crow.hit(id, amount, now, actor);
     if (this.kind === 'porcelain-mourner') return boss ? this.mourner.hit(id, amount, now, boss, actor) : 0;
     if (this.kind === 'pallbearer') return this.pallbearer.hit(id, amount);
     if (this.kind === 'canal-diver') return this.diver.hit(id, amount, now);
@@ -332,7 +325,8 @@ export class DistrictDirector {
     if (this.kind === 'boiler-tender') return this.boiler.multiplier(now);
     if (this.kind === 'mirror-undertaker') return this.mirror.multiplier(now);
     if (this.kind === 'chalk-magistrate') return this.chalk.multiplier(now);
-    return this.kind === 'wire-harpist' ? this.harp.multiplier(now) : 1;
+    if (this.kind === 'wire-harpist') return this.harp.multiplier(now);
+    return this.kind === 'crow-shepherd' ? this.crow.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -495,6 +489,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'crow-shepherd') {
+      this.crow.cast(c, target);
+      this.nextSignatureAt = this.crow.nextSignatureAt;
+      return true;
+    }
     if (kind === 'wire-harpist') {
       this.harp.cast(c, target);
       this.nextSignatureAt = this.harp.nextSignatureAt;
@@ -586,33 +585,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'crow-shepherd') {
-      const angle = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
-      for (let flock = 0; flock < 3; flock++)
-        for (let i = 0; i < 5; i++) {
-          const a = angle + (i - 2) * 0.11,
-            origin = {
-              x: c.boss.x + Math.cos(angle + Math.PI / 2) * (i - 2) * 24,
-              y: c.boss.y + Math.sin(angle + Math.PI / 2) * (i - 2) * 24,
-            };
-          this.shapes.push({
-            kind: 'district-bird',
-            id: c.id(),
-            ...origin,
-            oldX: origin.x,
-            oldY: origin.y,
-            endX: origin.x + Math.cos(a) * 900,
-            endY: origin.y + Math.sin(a) * 900,
-            angle: a,
-            speed: 150,
-            damage: 12,
-            radius: 8,
-            trailWidth: 40,
-            at: at + ticks(flock * 0.55),
-            until: at + ticks(flock * 0.55 + 6),
-          });
-        }
-    } else if (kind === 'ledger-leech') {
+    if (kind === 'ledger-leech') {
       const targets = c.aimTargets ?? c.targets;
       for (const who of targets.slice(0, 2)) {
         const seal = this.area(c, 'seal', who, at, at + ticks(4), 0);
@@ -697,6 +670,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'crow-shepherd') {
+      this.crow.step(c);
+      this.nextSignatureAt = this.crow.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'wire-harpist') {
       this.harp.step(c);
       this.nextSignatureAt = this.harp.nextSignatureAt;
@@ -838,30 +816,6 @@ export class DistrictDirector {
           this.once.add('warp:' + cue.id);
           c.relocateBoss?.({ x: cue.endX, y: cue.endY });
         }
-      } else if (cue.kind === 'district-bird' && now >= cue.at && now < cue.until) {
-        cue.oldX = cue.x;
-        cue.oldY = cue.y;
-        const next = {
-          x: cue.x + Math.cos(cue.angle) * cue.speed * DT,
-          y: cue.y + Math.sin(cue.angle) * cue.speed * DT,
-        };
-        const wall = c.obstacles.some((o) => segmentRect(cue, next, o) !== null);
-        if (wall) {
-          cue.until = now;
-          continue;
-        }
-        cue.x = next.x;
-        cue.y = next.y;
-        for (const p of c.targets)
-          if (
-            segmentCircle(
-              { x: cue.oldX - p.oldX, y: cue.oldY - p.oldY },
-              { x: cue.x - p.x, y: cue.y - p.y },
-              { x: 0, y: 0 },
-              cue.radius + 9,
-            ) !== null
-          )
-            this.touch(c, cue, p, cue.damage, 10);
       }
     }
     this.shapes = this.shapes.filter(

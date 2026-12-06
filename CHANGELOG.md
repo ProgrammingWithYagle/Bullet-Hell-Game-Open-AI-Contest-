@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-wire-harpist**, protocol 134. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-crow-shepherd**, protocol 135. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Read Crow Shepherd’s distinct flock paths
+
+### Crow Shepherd
+
+- Each flock has five birds and flies only along its announced path.
+- Take the green path, wait for the birds to pass or break the perch before the third flock leaves.
+- Breaking the perch exposes the Shepherd. Crazed keeps its warned reserve flock.
 
 ## 2026-12-03 — Cross Wire Harpist’s strings between notes
 

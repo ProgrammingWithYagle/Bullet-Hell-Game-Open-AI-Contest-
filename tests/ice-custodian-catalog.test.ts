@@ -11,7 +11,7 @@ import issued from './fixtures/custodian-issued127.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Ice Custodian retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,134);
+  assert.equal(PROTOCOL,135);
   const grade=bossThreat('ice-custodian');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -36,7 +36,7 @@ test('Issued Practice boundaries retain Ice Custodian in all forms and reject fo
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['ice-custodian',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:134},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:135},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

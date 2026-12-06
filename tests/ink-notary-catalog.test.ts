@@ -11,7 +11,7 @@ import issued from './fixtures/notary-issued125.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Ink Notary preserves the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,134);
+  assert.equal(PROTOCOL,135);
   const grade=bossThreat('ink-notary');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -36,7 +36,7 @@ test('Issued Practice boundaries retain all Ink Notary forms and reject forged e
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['ink-notary',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:134},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:135},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

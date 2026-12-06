@@ -11,7 +11,7 @@ import issued from './fixtures/boiler-issued130.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Boiler Tender retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,134);
+  assert.equal(PROTOCOL,135);
   const grade=bossThreat('boiler-tender');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -35,7 +35,7 @@ test('Issued Practice boundaries retain Boiler Tender in every form and reject f
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['boiler-tender',variant,'ossuary-works']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:134},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:135},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

@@ -1,6 +1,7 @@
 import { serviceBeamContact } from "../../src/shared/service-director.ts";
 import type { RaidCue } from "../../src/shared/raid-director.ts";
 import { runtimeArena } from "../../src/shared/arena-layouts.ts";
+import { data } from "../../src/shared/game.ts";
 import { moveBody, segmentRect } from "../../src/shared/geometry.ts";
 import { HZ, type Shot, type InputFrame } from "../../src/shared/protocol.ts";
 import type { View, PlayerView } from "../../src/shared/view.ts";
@@ -58,7 +59,7 @@ export function withdrawalRaidInput(
       const point = moveBody(
           p,
           { x: move.x * p.speed * 0.3, y: move.y * p.speed * 0.3 },
-          18,
+          data.rules.playerRadius,
           arena.obstacles,
         ),
         vx = (point.x - p.x) / 0.3,

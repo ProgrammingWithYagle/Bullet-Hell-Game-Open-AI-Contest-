@@ -1,3 +1,4 @@
+import { applyCrowShepherdWatch } from '../content/source/crow-shepherd-watch.mjs';
 import { applyWireHarpistWatch } from '../content/source/wire-harpist-watch.mjs';
 import { applyChalkMagistrateWatch } from '../content/source/chalk-magistrate-watch.mjs';
 import { applyMirrorUndertakerWatch } from '../content/source/mirror-undertaker-watch.mjs';
@@ -412,6 +413,7 @@ applyBoilerTenderWatch(manifest);
 applyMirrorUndertakerWatch(manifest);
 applyChalkMagistrateWatch(manifest);
 applyWireHarpistWatch(manifest);
+applyCrowShepherdWatch(manifest);
 for(const [key,value] of Object.entries(manifest)) json('content/'+key+'.json',value);
 json('content/catalog.json',manifest);
 write('docs/balance/skills.csv',csv(['id','class','branch','subbranch','name','depth','cost','grade','prerequisite','capstone','effects'],skills.map(s=>[s.id,s.classId,s.branchName,s.subbranchName,s.name,s.depth,s.cost,s.grade,s.prerequisite??'',s.capstone,JSON.stringify(s.effects)])));

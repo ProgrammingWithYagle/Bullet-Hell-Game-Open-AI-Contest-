@@ -343,15 +343,15 @@ test('Chalk erases one legal crossing and harp keeps the low–middle–high seq
   const strings=harp.d.cues().flatMap(row=>row.kind==='district-harp-note'?[row]:[]);
   assert.deepEqual(strings.map(row=>row.string),[0,1,2]);
   assert.deepEqual(strings.map(row=>row.at-strings[0].at),[0,34,68]);});
-test('crow flocks contain fifteen discrete delayed bodies and stop at real cover', () => {
+test('Crow flocks announce three distinct, timed groups around a real perch', () => {
   const f = fixture('crow-shepherd');
   f.cast();
-  const birds = f.d.cues().filter((c) => c.kind === 'district-bird');
-  assert.equal(birds.length, 15);
-  assert.equal(new Set(birds.map((b) => b.at)).size, 3);
-  f.c.obstacles = [{ x: 0, y: 252, width: 1600, height: 20 }];
-  f.step(birds[0].at + 20);
-  assert(!f.d.cues().some((c) => c.kind === 'district-bird' && c.at === birds[0].at));
+  for(let n=1;n<=280&&!f.d.cues().some(row=>row.kind==='district-crow-flight');n++)f.step(n);
+  const birds=f.d.cues().flatMap(row=>row.kind==='district-bird'?[row]:[]);
+  assert.equal(birds.length,15);
+  assert.equal(new Set(birds.map(bird=>bird.at)).size,3);
+  assert.equal(new Set(birds.map(bird=>String(bird.from.x)+','+String(bird.from.y))).size,15);
+  assert(f.d.weakPoints().some(prop=>prop.role==='roost'));
 });
 test('ledger seals slow without taking coins and crossing a cleansing circle prevents predicted reapplication', () => {
   const f = fixture('ledger-leech');

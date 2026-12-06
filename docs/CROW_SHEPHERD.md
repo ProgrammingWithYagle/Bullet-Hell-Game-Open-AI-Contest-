@@ -1,0 +1,9 @@
+# Crow Shepherd
+
+The Shepherd moves before showing three flock paths. Each path ends where its birds can fly, and the number of dots identifies the order. You can follow the green path without confronting the birds, or cross a trail after the flock passes.
+
+The marked perch takes ordinary damage until the third flock starts. Break it to scatter that flock and open the Shepherd for 3.12 seconds. The team deals 48% more damage in Normal and 59% more in advanced forms during the opening. Crazed keeps its fourth flock and shows its own trail. The early flocks stay active while you attack the perch.
+
+## Seeded and transport checks
+
+Two sets covered three arenas, three forms, two party sizes and both choices. Taking the outer path cleared normal 3/6 and 3/6, brutal 0/6 and 0/6, crazed 0/6 and 0/6. Attacking the perch cleared normal 3/6 and 3/6, brutal 3/6 and 2/6, crazed 2/6 and 2/6. A stray attack can still hit the perch in the bypass trials. The optimized Solo worker and a non-host survivor used the outer path without damage. They used ordinary weapon hits to break a later perch, scatter the third flock and damage the exposed boss. The Crazed reserve flew as warned. Across six arenas the floor audit checked 572 flight plans and 10130 announced birds. All 26,693 issued Practice ownership fixtures restored. [Seeded results](../reviews/crow-shepherd-2026-12-03/seeded.json) · [Holdout results](../reviews/crow-shepherd-2026-12-03/holdout.json) · [Native checks](../reviews/crow-shepherd-2026-12-03/native.json).

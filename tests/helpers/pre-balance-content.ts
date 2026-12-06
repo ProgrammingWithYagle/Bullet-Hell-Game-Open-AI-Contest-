@@ -609,7 +609,36 @@ const issuedHarp = {
   }
 };
 
-export function catalogBeforeHarp<T extends Catalog>(catalog: T) {
+const issuedCrow = {
+  "signature": {
+    "id": "crow-shepherd",
+    "behavior": "Call three geometric bird flocks along crossing trails; the flocks have discrete silhouettes rather than particle swarms.",
+    "counterplay": "Read the three dashed paths and cross after their leading bird passes.",
+    "parameters": {
+      "flocks": 3,
+      "birdsPerFlock": 5,
+      "flockSpeedPxPerSecond": 150,
+      "trailWidthPx": 40,
+      "warningSeconds": 1.5,
+      "cycleSeconds": 8
+    }
+  },
+  "mechanics": {
+    "flocks": 3,
+    "birdsPerFlock": 5,
+    "flockSpeedPxPerSecond": 150,
+    "trailWidthPx": 40,
+    "warningSeconds": 1.5,
+    "cycleSeconds": 8
+  }
+};
+
+export function catalogBeforeCrow<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='crow-shepherd'?{...boss,...issuedCrow}:boss)};
+}
+
+export function catalogBeforeHarp<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeCrow(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='wire-harpist'?{...boss,...issuedHarp}:boss)};
 }
 

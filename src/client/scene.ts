@@ -1,3 +1,4 @@
+import { crowFrame } from './crow-presentation.ts';
 import { harpFrame } from './harp-presentation.ts';
 import { chalkFrame } from './chalk-presentation.ts';
 import { mirrorFrame } from './mirror-presentation.ts';
@@ -1627,6 +1628,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='mirror-undertaker'?mirrorFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='chalk-magistrate'?chalkFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='wire-harpist'?harpFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='crow-shepherd'?crowFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

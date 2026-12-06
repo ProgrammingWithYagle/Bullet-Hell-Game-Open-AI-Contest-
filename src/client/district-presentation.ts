@@ -1,3 +1,4 @@
+import { drawCrowCue } from './crow-presentation.ts';
 import { drawHarpCue } from './harp-presentation.ts';
 import { drawChalkCue } from './chalk-presentation.ts';
 import { bossTexturePresentation } from './boss-textures.ts';
@@ -98,7 +99,15 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-harp-walk' || cue.kind === 'district-harp-score' ||
+      if (cue.kind === 'district-crow-walk' || cue.kind === 'district-crow-flight' || cue.kind === 'district-crow-open' ||
+          cue.kind === 'district-bird' || cue.kind === 'district-prop' && cue.role === 'roost') {
+        if(cue.kind==='district-bird'&&active){
+          const clip=encounterArt.find(row=>row.bossId==='crow');
+          if(clip)this.image(id,'crow-action',cue.x,cue.y,clip.displayCell,clip.displayCell,
+            reduced?0:Math.floor((now-cue.at)/3)%8,1,cue.angle,[clip.origin[0],clip.origin[1]]);
+        }
+        drawCrowCue(h,f,cue,now,hitboxes);
+      } else if (cue.kind === 'district-harp-walk' || cue.kind === 'district-harp-score' ||
           cue.kind === 'district-harp-note' || cue.kind === 'district-harp-open') {
         drawHarpCue(h,f,cue,now,nextNote?.id);
       } else if (cue.kind === 'district-chalk-walk' || cue.kind === 'district-chalk-court' ||
@@ -153,7 +162,7 @@ export class DistrictPresentation {
           cue.kind === 'district-coffin-charge' || cue.kind === 'district-coffin-fan' || cue.kind === 'district-coffin-open') {
         drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
       } else if (cue.kind === 'district-prop') {
-        if (cue.health <= 0 || cue.role==='fragment' && now<cue.at) continue;
+        if (cue.role==='roost' || cue.health <= 0 || cue.role==='fragment' && now<cue.at) continue;
         const key =
           cue.role === 'core'
             ? 'detail-0'
@@ -296,32 +305,6 @@ export class DistrictPresentation {
               cue.y + i * 22,
             );
         }
-      } else if (cue.kind === 'district-bird') {
-        if (!active) {
-          h.lineStyle(1, 0xdccb9e, 0.25).lineBetween(cue.x, cue.y, cue.endX, cue.endY);
-          arrow(
-            cue.x + Math.cos(cue.angle) * 55,
-            cue.y + Math.sin(cue.angle) * 55,
-            cue.angle,
-            0xe1cea1,
-            17,
-          );
-          continue;
-        }
-        const clip = encounterArt.find((x) => x.bossId === 'crow');
-        if (clip)
-          this.image(
-            id,
-            'crow-action',
-            cue.x,
-            cue.y,
-            clip.displayCell,
-            clip.displayCell,
-            reduced ? 0 : Math.floor((now - cue.at) / 3) % 8,
-            1,
-            cue.angle,
-          );
-        if (hitboxes) circle(cue.x, cue.y, cue.radius, 0xf1ae88);
       } else if (cue.kind === 'district-state') {
         if (cue.style === 'armor') {
           rect(cue.x, cue.y, 110, 110, active ? 0xaeb7b2 : 0xd8c696, 0.02);

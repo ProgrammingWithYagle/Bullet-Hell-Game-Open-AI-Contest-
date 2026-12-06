@@ -11,7 +11,7 @@ import issued from './fixtures/chalk-issued132.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Chalk Magistrate retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,134);
+  assert.equal(PROTOCOL,135);
   const grade=bossThreat('chalk-magistrate');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -35,7 +35,7 @@ test('Issued Practice retains Chalk Magistrate in all forms and rejects forged e
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['chalk-magistrate',variant,'ossuary-works']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:134},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:135},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

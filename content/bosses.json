@@ -15626,15 +15626,26 @@
     "artBrief": "A dead shepherd in a broad black felt cape carrying one curved rook staff. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "crow-shepherd",
-      "behavior": "Call three geometric bird flocks along crossing trails; the flocks have discrete silhouettes rather than particle swarms.",
-      "counterplay": "Read the three dashed paths and cross after their leading bird passes.",
+      "behavior": "Walk to a calling position and show three separate trails with five birds each. Each trail ends at safe terrain. Crazed warns of a fourth flock.",
+      "counterplay": "Take the green path or cross after the birds pass. Break the marked perch before the third flock takes off to scatter it and briefly expose the Shepherd.",
       "parameters": {
         "flocks": 3,
         "birdsPerFlock": 5,
-        "flockSpeedPxPerSecond": 150,
-        "trailWidthPx": 40,
+        "birdRadiusPx": 8,
+        "flockSpeedPxPerSecond": 158,
+        "advancedFlockSpeedPxPerSecond": 178,
         "warningSeconds": 1.5,
-        "cycleSeconds": 8
+        "flockSpacingSeconds": 0.86,
+        "reserveFlockSpacingSeconds": 1.05,
+        "roostRadiusPx": 18,
+        "roostHP": 75,
+        "advancedRoostHP": 92,
+        "openingSeconds": 3.12,
+        "openingDamageMultiplier": 1.48,
+        "advancedOpeningMultiplier": 1.59,
+        "cycleSeconds": 8,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -15648,10 +15659,21 @@
     "mechanics": {
       "flocks": 3,
       "birdsPerFlock": 5,
-      "flockSpeedPxPerSecond": 150,
-      "trailWidthPx": 40,
+      "birdRadiusPx": 8,
+      "flockSpeedPxPerSecond": 158,
+      "advancedFlockSpeedPxPerSecond": 178,
       "warningSeconds": 1.5,
-      "cycleSeconds": 8
+      "flockSpacingSeconds": 0.86,
+      "reserveFlockSpacingSeconds": 1.05,
+      "roostRadiusPx": 18,
+      "roostHP": 75,
+      "advancedRoostHP": 92,
+      "openingSeconds": 3.12,
+      "openingDamageMultiplier": 1.48,
+      "advancedOpeningMultiplier": 1.59,
+      "cycleSeconds": 8,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

@@ -317,6 +317,18 @@ export const bellSoundSpecs = {
   'harp-open': {
     frequency: 349, duration: .32, ratios: [1, 1.5, 1.98], levels: [.044, .023, .015],
   },
+  'crow-warn': {
+    frequency: 173, duration: .22, ratios: [1, 1.22, 1.91], levels: [.037, .023, .012],
+  },
+  'crow-flight': {
+    frequency: 139, duration: .16, ratios: [1, 1.34, 2.47], levels: [.044, .021, .011],
+  },
+  'crow-perch-down': {
+    frequency: 216, duration: .25, ratios: [1, 1.69, 2.21], levels: [.047, .018, .013],
+  },
+  'crow-reserve': {
+    frequency: 128, duration: .21, ratios: [1, 1.34, 2.09], levels: [.043, .025, .012],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

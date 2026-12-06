@@ -1,3 +1,4 @@
+import { crowGuide } from './crow-text.ts';
 import { harpGuide } from './harp-text.ts';
 import { chalkGuide } from './chalk-text.ts';
 import { mirrorGuide } from './mirror-text.ts';
@@ -75,6 +76,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='mirror-undertaker')return view.phase==='combat'?'':mirrorGuide(locale);
   if(view.boss.id==='chalk-magistrate')return view.phase==='combat'?'':chalkGuide(locale);
   if(view.boss.id==='wire-harpist')return view.phase==='combat'?'':harpGuide(locale);
+  if(view.boss.id==='crow-shepherd')return view.phase==='combat'?'':crowGuide(locale);
   if(view.boss.id==='glass-surgeon')return glassHelp(view.boss.variant,locale);
   if(view.boss.id==='stitchwright')return stitchHelp(view.boss.variant,locale);
   if(view.boss.id==='bellringer')return bellHelp(view.boss.variant,locale);
