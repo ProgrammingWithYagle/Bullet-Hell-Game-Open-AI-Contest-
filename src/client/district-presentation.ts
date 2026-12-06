@@ -1,3 +1,4 @@
+import { drawChalkCue } from './chalk-presentation.ts';
 import { bossTexturePresentation } from './boss-textures.ts';
 import { drawMirrorCue } from './mirror-presentation.ts';
 import { drawBoilerCue } from './boiler-presentation.ts';
@@ -95,7 +96,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-mirror-warp' || cue.kind === 'district-mirror-reflection' ||
+      if (cue.kind === 'district-chalk-walk' || cue.kind === 'district-chalk-court' ||
+          cue.kind === 'district-chalk-ruling' || cue.kind === 'district-chalk-open') {
+        drawChalkCue(h,f,cue,now);
+      } else if (cue.kind === 'district-mirror-warp' || cue.kind === 'district-mirror-reflection' ||
           cue.kind === 'district-mirror-volley' || cue.kind === 'district-mirror-open') {
         if(cue.kind==='district-mirror-reflection'){
           const clip=encounterArt.find(row=>row.bossId==='mirror-undertaker');

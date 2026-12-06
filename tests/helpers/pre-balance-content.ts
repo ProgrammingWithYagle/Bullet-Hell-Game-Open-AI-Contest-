@@ -547,7 +547,40 @@ const issuedMirror = {
   }
 };
 
-export function catalogBeforeMirror<T extends Catalog>(catalog: T) {
+const issuedChalk = {
+  "signature": {
+    "id": "chalk-magistrate",
+    "behavior": "Draw a rectangle around a marked region, then erase one wall before the other three flash.",
+    "counterplay": "Cross the erased wall during the long warning; no player is trapped by solid collision.",
+    "parameters": {
+      "walls": 4,
+      "erasedWalls": 1,
+      "wallWidthPx": 22,
+      "rectangleWidthPx": 420,
+      "rectangleHeightPx": 280,
+      "warningSeconds": 1.6,
+      "activeSeconds": 1,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "walls": 4,
+    "erasedWalls": 1,
+    "wallWidthPx": 22,
+    "rectangleWidthPx": 420,
+    "rectangleHeightPx": 280,
+    "warningSeconds": 1.6,
+    "activeSeconds": 1,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeChalk<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='chalk-magistrate'?{...boss,...issuedChalk}:boss)};
+}
+
+export function catalogBeforeMirror<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeChalk(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='mirror-undertaker'?{...boss,...issuedMirror}:boss)};
 }
 

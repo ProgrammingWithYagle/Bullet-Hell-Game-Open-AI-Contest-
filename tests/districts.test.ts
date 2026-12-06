@@ -327,11 +327,16 @@ test('Mirror Undertaker leaves a harmless reflection at its own feet when the re
   assert.deepEqual(f.c.boss,warp.landing);
   assert.equal(f.hurt.length,0);
 });
-test('chalk leaves one erased edge and harp strikes count in a fixed sequence', () => {
+test('Chalk erases one legal crossing and harp strikes stay in a fixed sequence', () => {
   const chalk = fixture('chalk-magistrate');
   chalk.cast();
-  const walls = chalk.d.cues().filter((c) => c.kind === 'district-line');
-  assert.equal(walls.filter((w) => !w.disabled).length, 3);
+  for(let n=1;n<=280&&!chalk.d.cues().some(row=>row.kind==='district-chalk-court');n++)chalk.step(n);
+  const court=chalk.d.cues().find(row=>row.kind==='district-chalk-court');
+  assert(court&&court.edges.length===4&&court.eraseAt>court.at);
+  const walls=chalk.d.cues().filter(row=>row.kind==='district-chalk-ruling'&&row.beat===0);
+  assert.equal(walls.length,3);
+  const erased=court.edges[court.gate.edge];
+  assert(!walls.some(row=>row.kind==='district-chalk-ruling'&&row.x1===erased.x1&&row.y1===erased.y1));
   const harp = fixture('wire-harpist');
   harp.cast();
   const strings = harp.d.cues().filter((c) => c.kind === 'district-line');

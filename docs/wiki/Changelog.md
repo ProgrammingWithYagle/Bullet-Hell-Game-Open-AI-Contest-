@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-mirror-undertaker**, protocol 132. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-chalk-magistrate**, protocol 133. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Cross the erased line or appeal the Magistrate’s ruling
+
+### Chalk Magistrate
+
+- Follow the erased edge and green arrow to leave before the walls flash.
+- Hold Interact at the center as the first three lines flash to cancel the next ruling.
+- Strike during the opening and watch for the separate advanced replies.
 
 ## 2026-12-03 — Read Mirror Undertaker’s real landing
 

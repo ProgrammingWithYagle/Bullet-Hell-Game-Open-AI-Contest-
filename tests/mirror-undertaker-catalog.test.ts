@@ -6,17 +6,17 @@ import { mirrorRules } from '../src/shared/mirror-undertaker.ts';
 import { mirrorFloor } from '../src/shared/mirror-floor.ts';
 import { Game,data } from '../src/shared/game.ts';
 import { CONTENT_REVISION,HZ,PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeMirror } from './helpers/pre-balance-content.ts';
+import { catalogBeforeMirror, catalogBeforeChalk } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/mirror-issued131.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Mirror Undertaker retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,132);
+  assert.equal(PROTOCOL,133);
   const grade=bossThreat('mirror-undertaker');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeMirror(data)),issued.revision);
-  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(catalogBeforeChalk(data).bosses.find(row=>row.id===id)),digest,id);
   const boss=data.bosses.find(row=>row.id==='mirror-undertaker')!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.route,boss.arenaIds.length],[150,.88,'long',6]);
   assert.deepEqual(boss.mechanics,boss.signature.parameters);
@@ -35,7 +35,7 @@ test('Issued Practice data retains Mirror Undertaker in each form and rejects fo
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['mirror-undertaker',variant,'ossuary-works']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:132},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:133},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

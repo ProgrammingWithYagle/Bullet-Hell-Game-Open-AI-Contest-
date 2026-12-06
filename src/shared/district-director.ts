@@ -1,3 +1,4 @@
+import { ChalkMagistrate, type ChalkCue } from './chalk-magistrate.ts';
 import { MirrorUndertaker, type MirrorCue } from './mirror-undertaker.ts';
 import { BoilerTender, type BoilerCue } from './boiler-tender.ts';
 import { PorcelainMourner, type PorcelainCue } from './porcelain-mourner.ts';
@@ -59,7 +60,7 @@ export type DistrictProp = Life &
   };
 export type DistrictLine = Life & {
   kind: 'district-line';
-  style: 'harp' | 'chalk' | 'salt';
+  style: 'harp' | 'salt';
   x1: number;
   y1: number;
   x2: number;
@@ -107,7 +108,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -200,6 +201,7 @@ export class DistrictDirector {
   readonly mourner = new PorcelainMourner();
   readonly boiler = new BoilerTender();
   readonly mirror = new MirrorUndertaker();
+  readonly chalk = new ChalkMagistrate();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -227,6 +229,7 @@ export class DistrictDirector {
     this.mourner.reset(encounter || kind !== this.kind);
     this.boiler.reset(encounter || kind !== this.kind);
     this.mirror.reset(encounter || kind !== this.kind);
+    this.chalk.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -250,7 +253,8 @@ export class DistrictDirector {
     if (this.kind === 'bridge-ferryman') return this.ferryman.cues();
     if (this.kind === 'porcelain-mourner') return this.mourner.cues();
     if (this.kind === 'boiler-tender') return this.boiler.cues();
-    return this.kind === 'mirror-undertaker' ? this.mirror.cues() : this.shapes;
+    if (this.kind === 'mirror-undertaker') return this.mirror.cues();
+    return this.kind === 'chalk-magistrate' ? this.chalk.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'porcelain-mourner') return this.mourner.weakPoints();
@@ -322,7 +326,8 @@ export class DistrictDirector {
     if (this.kind === 'bridge-ferryman') return this.ferryman.multiplier(now);
     if (this.kind === 'porcelain-mourner') return this.mourner.multiplier(now);
     if (this.kind === 'boiler-tender') return this.boiler.multiplier(now);
-    return this.kind === 'mirror-undertaker' ? this.mirror.multiplier(now) : 1;
+    if (this.kind === 'mirror-undertaker') return this.mirror.multiplier(now);
+    return this.kind === 'chalk-magistrate' ? this.chalk.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -485,6 +490,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'chalk-magistrate') {
+      this.chalk.cast(c, target);
+      this.nextSignatureAt = this.chalk.nextSignatureAt;
+      return true;
+    }
     if (kind === 'mirror-undertaker') {
       this.mirror.cast(c, target);
       this.nextSignatureAt = this.mirror.nextSignatureAt;
@@ -566,24 +576,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'chalk-magistrate') {
-      const q = {
-          x: clamp(target.x, b.x + 225, b.x + b.width - 225),
-          y: clamp(target.y, b.y + 155, b.y + b.height - 155),
-        },
-        w = 420,
-        h = 280,
-        points = [
-          { x: q.x - w / 2, y: q.y - h / 2 },
-          { x: q.x + w / 2, y: q.y - h / 2 },
-          { x: q.x + w / 2, y: q.y + h / 2 },
-          { x: q.x - w / 2, y: q.y + h / 2 },
-        ];
-      points.forEach((v, i) => {
-        const line = this.line(c, 'chalk', v, points[(i + 1) % 4], at, at + ticks(1), 22, 16, i);
-        line.disabled = i === n % 4;
-      });
-    } else if (kind === 'wire-harpist') {
+    if (kind === 'wire-harpist') {
       for (let i = 0; i < 3; i++) {
         const x = b.x + (b.width * (i + 1)) / 4;
         this.line(
@@ -709,6 +702,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'chalk-magistrate') {
+      this.chalk.step(c);
+      this.nextSignatureAt = this.chalk.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'mirror-undertaker') {
       this.mirror.step(c);
       this.nextSignatureAt = this.mirror.nextSignatureAt;

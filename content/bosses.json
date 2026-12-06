@@ -14805,17 +14805,27 @@
     "artBrief": "An undead survey judge with a broad black slate and one oversized chalk hand. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "chalk-magistrate",
-      "behavior": "Draw a rectangle around a marked region, then erase one wall before the other three flash.",
-      "counterplay": "Cross the erased wall during the long warning; no player is trapped by solid collision.",
+      "behavior": "Draw a rectangle that fits the playable floor, erase one edge and flash the other three. A warned ruling crosses the center. Brutal adds a later ruling, and Crazed adds a second reply.",
+      "counterplay": "Follow the green exit, or hold Interact on the center seal when the walls flash. A successful appeal cancels the next center ruling and opens the Magistrate to the team. Later rulings still fire.",
       "parameters": {
         "walls": 4,
         "erasedWalls": 1,
-        "wallWidthPx": 22,
-        "rectangleWidthPx": 420,
-        "rectangleHeightPx": 280,
-        "warningSeconds": 1.6,
-        "activeSeconds": 1,
-        "cycleSeconds": 9
+        "wallWidthPx": 19,
+        "centerRulingWidthPx": 22,
+        "erasureSeconds": 0.62,
+        "warningSeconds": 2.96,
+        "wallActiveSeconds": 0.77,
+        "centerRulingDelaySeconds": 1.53,
+        "centerRulingActiveSeconds": 0.56,
+        "appealRadiusPx": 23,
+        "appealHoldSeconds": 0.8,
+        "advancedReplyDelaySeconds": 1.72,
+        "crazedReplySpacingSeconds": 0.62,
+        "openingSeconds": 3.16,
+        "openingDamageMultiplier": 1.44,
+        "advancedOpeningMultiplier": 1.56,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -14829,12 +14839,22 @@
     "mechanics": {
       "walls": 4,
       "erasedWalls": 1,
-      "wallWidthPx": 22,
-      "rectangleWidthPx": 420,
-      "rectangleHeightPx": 280,
-      "warningSeconds": 1.6,
-      "activeSeconds": 1,
-      "cycleSeconds": 9
+      "wallWidthPx": 19,
+      "centerRulingWidthPx": 22,
+      "erasureSeconds": 0.62,
+      "warningSeconds": 2.96,
+      "wallActiveSeconds": 0.77,
+      "centerRulingDelaySeconds": 1.53,
+      "centerRulingActiveSeconds": 0.56,
+      "appealRadiusPx": 23,
+      "appealHoldSeconds": 0.8,
+      "advancedReplyDelaySeconds": 1.72,
+      "crazedReplySpacingSeconds": 0.62,
+      "openingSeconds": 3.16,
+      "openingDamageMultiplier": 1.44,
+      "advancedOpeningMultiplier": 1.56,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

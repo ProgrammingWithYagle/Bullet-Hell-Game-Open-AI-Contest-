@@ -284,6 +284,21 @@ export const bellSoundSpecs = {
   'mirror-open': {
     frequency: 308, duration: .36, ratios: [1, 1.56, 2.48], levels: [.047, .025, .019],
   },
+  'chalk-draw': {
+    frequency: 148, duration: .25, ratios: [1, 1.31, 3.08], levels: [.041, .029, .014],
+  },
+  'chalk-erase': {
+    frequency: 197, duration: .22, ratios: [1, 1.37, 2.63], levels: [.039, .025, .016],
+  },
+  'chalk-ruling': {
+    frequency: 178, duration: .14, ratios: [1, 2.01, 2.96], levels: [.058, .026, .011],
+  },
+  'chalk-appeal': {
+    frequency: 274, duration: .24, ratios: [1, 1.52, 2.33], levels: [.048, .029, .014],
+  },
+  'chalk-open': {
+    frequency: 332, duration: .30, ratios: [1, 1.49, 2.25], levels: [.045, .026, .018],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);
