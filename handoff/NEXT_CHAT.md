@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 131 Boiler Tender review
+## Current exact protocol 132 Mirror Undertaker review
+
+Source **7812f03abab2821691fa4d6f5fcedf7d40cb3f34**, build **2026.12.03-mirror-undertaker**, protocol **132**, catalog **158**. The local gate and both source workflows passed 3,300 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5508](http://127.0.0.1:5508/) with backend 2884. Public review uses [5509](http://127.0.0.1:5509/) with backend 2885. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47599798392) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47599811110) · [Frozen checks](../reviews/mirror-undertaker-2026-12-03/frozen-verification.json).
+
+Protocol 131 Boiler Tender is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `49716212065afcc0d128778421f6454d420bcfeb78922c7bbd50e19fabede999`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-mirror-undertaker-2026-12-03/retention-result.json).
+
+Mirror Undertaker is the fortieth implemented original-boss pass. Chalk Magistrate is next in grade order. Twenty original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Mirror Undertaker](../docs/MIRROR_UNDERTAKER.md).
+
+## Historical protocol 131 Boiler Tender review
 
 Source **159602fc3398f50ed545b7b25b475d6ed7b05bfa**, build **2026.12.03-boiler-tender**, protocol **131**, catalog **158**. The local gate and both source workflows passed 3,291 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5506](http://127.0.0.1:5506/) with backend 2882. Public review uses [5507](http://127.0.0.1:5507/) with backend 2883. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47589553811) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47589564273) · [Frozen checks](../reviews/boiler-tender-2026-12-03/frozen-verification.json).
 

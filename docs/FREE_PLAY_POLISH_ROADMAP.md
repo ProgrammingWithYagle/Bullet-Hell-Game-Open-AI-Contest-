@@ -206,3 +206,5 @@ Bridge Ferryman is the thirty-seventh implemented original-boss pass. Porcelain 
 Porcelain Mourner is the thirty-eighth implemented original-boss pass. Boiler Tender is next in grade order. Twenty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Porcelain Mourner](PORCELAIN_MOURNER.md).
 
 Boiler Tender is the thirty-ninth implemented original-boss pass. Mirror Undertaker is next in grade order. Twenty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Boiler Tender](BOILER_TENDER.md).
+
+Mirror Undertaker is the fortieth implemented original-boss pass. Chalk Magistrate is next in grade order. Twenty original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Mirror Undertaker](MIRROR_UNDERTAKER.md).
