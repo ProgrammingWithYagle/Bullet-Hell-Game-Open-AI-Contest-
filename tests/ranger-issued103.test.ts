@@ -20,7 +20,7 @@ const issued = JSON.parse(raw.toString('utf8'));
 const hash = (text: string | Buffer) => createHash('sha256').update(text).digest('hex');
 
 test('issued 103 restores all 20,330 local ownership fixtures under the current edition', () => {
-  assert.equal(PROTOCOL, 133);
+  assert.equal(PROTOCOL, 134);
   assert.equal(issued.protocol, 103);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);

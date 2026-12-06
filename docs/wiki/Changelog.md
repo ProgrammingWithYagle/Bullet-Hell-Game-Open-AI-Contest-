@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-chalk-magistrate**, protocol 133. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-wire-harpist**, protocol 134. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Cross Wire Harpist’s strings between notes
+
+### Wire Harpist
+
+- The dashed string plays next. Take the green route or cross the marked strings after their notes end.
+- Cross all three in order and hold Interact at the last mark during the rest.
+- A successful hold opens the Harpist and mutes its first advanced return note.
 
 ## 2026-12-03 — Cross the erased line or appeal the Magistrate’s ruling
 

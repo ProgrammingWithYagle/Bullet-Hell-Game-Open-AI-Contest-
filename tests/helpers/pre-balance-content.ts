@@ -575,7 +575,46 @@ const issuedChalk = {
   }
 };
 
-export function catalogBeforeChalk<T extends Catalog>(catalog: T) {
+const issuedHarp = {
+  "signature": {
+    "id": "wire-harpist",
+    "behavior": "Pluck parallel strings in a fixed low-middle-high sequence, showing the next string with a thick dashed outline.",
+    "counterplay": "Move between the numbered lanes; audio has a matching visual countdown.",
+    "parameters": {
+      "strings": 3,
+      "stringWidthPx": 18,
+      "sequence": [
+        0,
+        1,
+        2
+      ],
+      "spacingSeconds": 0.8,
+      "warningSeconds": 1.4,
+      "activeSeconds": 0.45,
+      "cycleSeconds": 8
+    }
+  },
+  "mechanics": {
+    "strings": 3,
+    "stringWidthPx": 18,
+    "sequence": [
+      0,
+      1,
+      2
+    ],
+    "spacingSeconds": 0.8,
+    "warningSeconds": 1.4,
+    "activeSeconds": 0.45,
+    "cycleSeconds": 8
+  }
+};
+
+export function catalogBeforeHarp<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='wire-harpist'?{...boss,...issuedHarp}:boss)};
+}
+
+export function catalogBeforeChalk<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeHarp(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='chalk-magistrate'?{...boss,...issuedChalk}:boss)};
 }
 

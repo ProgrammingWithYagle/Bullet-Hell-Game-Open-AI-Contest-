@@ -33425,20 +33425,30 @@
       "artBrief": "A corpse musician carrying one triangular street-wire harp with wide empty gaps. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "wire-harpist",
-        "behavior": "Pluck parallel strings in a fixed low-middle-high sequence, showing the next string with a thick dashed outline.",
-        "counterplay": "Move between the numbered lanes; audio has a matching visual countdown.",
+        "behavior": "Walk to a playing position and pluck three numbered strings in low, middle and high order. Each string stops at terrain. Advanced forms schedule a return note, and Crazed plays one more.",
+        "counterplay": "Take the green path around the strings or walk across each in order after it sounds. A survivor who crosses all three can hold Interact at the last mark during the rest, opening the Harpist and muting the first return note.",
         "parameters": {
           "strings": 3,
-          "stringWidthPx": 18,
+          "stringWidthPx": 16,
           "sequence": [
             0,
             1,
             2
           ],
-          "spacingSeconds": 0.8,
-          "warningSeconds": 1.4,
-          "activeSeconds": 0.45,
-          "cycleSeconds": 8
+          "warningSeconds": 1.96,
+          "spacingSeconds": 1.12,
+          "activeSeconds": 0.43,
+          "advancedActiveSeconds": 0.53,
+          "restWindowSeconds": 1.78,
+          "restHoldSeconds": 0.53,
+          "restRadiusPx": 20,
+          "advancedReturnSeconds": 2.25,
+          "crazedReturnSpacingSeconds": 0.64,
+          "openingSeconds": 3.12,
+          "openingDamageMultiplier": 1.48,
+          "advancedOpeningMultiplier": 1.59,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -33451,16 +33461,26 @@
       ],
       "mechanics": {
         "strings": 3,
-        "stringWidthPx": 18,
+        "stringWidthPx": 16,
         "sequence": [
           0,
           1,
           2
         ],
-        "spacingSeconds": 0.8,
-        "warningSeconds": 1.4,
-        "activeSeconds": 0.45,
-        "cycleSeconds": 8
+        "warningSeconds": 1.96,
+        "spacingSeconds": 1.12,
+        "activeSeconds": 0.43,
+        "advancedActiveSeconds": 0.53,
+        "restWindowSeconds": 1.78,
+        "restHoldSeconds": 0.53,
+        "restRadiusPx": 20,
+        "advancedReturnSeconds": 2.25,
+        "crazedReturnSpacingSeconds": 0.64,
+        "openingSeconds": 3.12,
+        "openingDamageMultiplier": 1.48,
+        "advancedOpeningMultiplier": 1.59,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

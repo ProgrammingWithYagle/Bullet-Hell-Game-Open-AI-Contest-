@@ -1,3 +1,4 @@
+import { WireHarpist, type HarpCue } from './wire-harpist.ts';
 import { ChalkMagistrate, type ChalkCue } from './chalk-magistrate.ts';
 import { MirrorUndertaker, type MirrorCue } from './mirror-undertaker.ts';
 import { BoilerTender, type BoilerCue } from './boiler-tender.ts';
@@ -60,7 +61,7 @@ export type DistrictProp = Life &
   };
 export type DistrictLine = Life & {
   kind: 'district-line';
-  style: 'harp' | 'salt';
+  style: 'salt';
   x1: number;
   y1: number;
   x2: number;
@@ -108,7 +109,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -202,6 +203,7 @@ export class DistrictDirector {
   readonly boiler = new BoilerTender();
   readonly mirror = new MirrorUndertaker();
   readonly chalk = new ChalkMagistrate();
+  readonly harp = new WireHarpist();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -230,6 +232,7 @@ export class DistrictDirector {
     this.boiler.reset(encounter || kind !== this.kind);
     this.mirror.reset(encounter || kind !== this.kind);
     this.chalk.reset(encounter || kind !== this.kind);
+    this.harp.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -254,7 +257,8 @@ export class DistrictDirector {
     if (this.kind === 'porcelain-mourner') return this.mourner.cues();
     if (this.kind === 'boiler-tender') return this.boiler.cues();
     if (this.kind === 'mirror-undertaker') return this.mirror.cues();
-    return this.kind === 'chalk-magistrate' ? this.chalk.cues() : this.shapes;
+    if (this.kind === 'chalk-magistrate') return this.chalk.cues();
+    return this.kind === 'wire-harpist' ? this.harp.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'porcelain-mourner') return this.mourner.weakPoints();
@@ -327,7 +331,8 @@ export class DistrictDirector {
     if (this.kind === 'porcelain-mourner') return this.mourner.multiplier(now);
     if (this.kind === 'boiler-tender') return this.boiler.multiplier(now);
     if (this.kind === 'mirror-undertaker') return this.mirror.multiplier(now);
-    return this.kind === 'chalk-magistrate' ? this.chalk.multiplier(now) : 1;
+    if (this.kind === 'chalk-magistrate') return this.chalk.multiplier(now);
+    return this.kind === 'wire-harpist' ? this.harp.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -490,6 +495,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'wire-harpist') {
+      this.harp.cast(c, target);
+      this.nextSignatureAt = this.harp.nextSignatureAt;
+      return true;
+    }
     if (kind === 'chalk-magistrate') {
       this.chalk.cast(c, target);
       this.nextSignatureAt = this.chalk.nextSignatureAt;
@@ -576,22 +586,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'wire-harpist') {
-      for (let i = 0; i < 3; i++) {
-        const x = b.x + (b.width * (i + 1)) / 4;
-        this.line(
-          c,
-          'harp',
-          { x, y: b.y + 90 },
-          { x, y: b.y + b.height - 90 },
-          at + ticks(i * 0.8),
-          at + ticks(i * 0.8 + 0.45),
-          18,
-          16,
-          i,
-        );
-      }
-    } else if (kind === 'crow-shepherd') {
+    if (kind === 'crow-shepherd') {
       const angle = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
       for (let flock = 0; flock < 3; flock++)
         for (let i = 0; i < 5; i++) {
@@ -702,6 +697,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'wire-harpist') {
+      this.harp.step(c);
+      this.nextSignatureAt = this.harp.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'chalk-magistrate') {
       this.chalk.step(c);
       this.nextSignatureAt = this.chalk.nextSignatureAt;

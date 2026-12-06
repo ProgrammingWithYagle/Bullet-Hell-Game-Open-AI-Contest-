@@ -1,0 +1,73 @@
+import type { BossCue } from '../shared/boss-director.ts';
+
+const copy={
+  en:['Take the green path around the strings, or cross them one at a time after each note.',
+    'Step across the next string when its note ends.',
+    'All three crossed. Hold Interact at the last mark during the rest.',
+    'The harp is open. Watch for any remaining notes.'],
+  ar:['اسلك الطريق الأخضر حول الأوتار، أو اعبرها واحدًا تلو الآخر بعد كل نغمة.',
+    'اعبر الوتر التالي عندما تنتهي نغمته.',
+    'عبرت الأوتار الثلاثة. اضغط زر التفاعل عند العلامة الأخيرة خلال السكتة.',
+    'العازف مكشوف. انتبه إلى النغمات المتبقية.'],
+  bn:['তারগুলোর পাশ দিয়ে সবুজ পথে যান, অথবা প্রতিটি সুর থামলে একটি করে পার হন।',
+    'পরের তারের সুর থামলে সেটি পার হন।',
+    'তিনটি তারই পার হয়েছেন। বিরতির সময় শেষ চিহ্নে ইন্টার‌্যাক্ট ধরে রাখুন।',
+    'বীণাবাদক অরক্ষিত। বাকি সুরগুলোর দিকে খেয়াল রাখুন।'],
+  de:['Geh auf dem grünen Weg um die Saiten herum oder überquere jede Saite nach ihrem Ton.',
+    'Überquere die nächste Saite, wenn ihr Ton endet.',
+    'Alle drei geschafft. Halte in der Pause an der letzten Marke die Interaktionstaste.',
+    'Der Harfner ist verwundbar. Achte auf die übrigen Töne.'],
+  es:['Rodea las cuerdas por el paso verde o crúzalas una a una al acabar cada nota.',
+    'Cruza la siguiente cuerda cuando termine su nota.',
+    'Has cruzado las tres. Mantén pulsado Interactuar en la última marca durante la pausa.',
+    'El Arpista está expuesto. Vigila las notas que queden.'],
+  fr:['Contourne les cordes par le passage vert ou traverse-les une à une à la fin de chaque note.',
+    'Franchis la prochaine corde quand sa note s’arrête.',
+    'Les trois cordes sont franchies. Maintiens Interagir au dernier repère pendant la pause.',
+    'Le Harpiste est exposé. Surveille les notes restantes.'],
+  hi:['तारों के चारों ओर हरे रास्ते से जाएँ या हर सुर के बाद एक तार पार करें।',
+    'अगले तार का सुर थमने पर उसे पार करें।',
+    'तीनों तार पार हो गए। विराम में आखिरी निशान पर इंटरैक्ट दबाए रखें।',
+    'वीणावादक असुरक्षित है। बाकी सुरों पर ध्यान दें।'],
+  id:['Lewati senar lewat jalur hijau atau seberangi satu per satu setelah setiap nada berakhir.',
+    'Seberangi senar berikutnya ketika nadanya berhenti.',
+    'Ketiga senar sudah dilewati. Tahan Interaksi pada tanda terakhir saat jeda.',
+    'Pemain harpa terbuka. Awasi nada yang tersisa.'],
+  ja:['緑の道から弦を回り込むか、音が止むたびに一本ずつ渡りましょう。',
+    '音が止んだら次の弦を渡りましょう。',
+    '三本とも渡りました。休符の間に最後の印でインタラクトを長押しします。',
+    '竪琴弾きに隙ができました。残りの音に注意してください。'],
+  ko:['초록색 길로 현을 돌아가거나, 음이 끝날 때마다 현을 하나씩 건너세요.',
+    '다음 현의 음이 끝날 때 건너세요.',
+    '세 현을 모두 건넜습니다. 쉬는 동안 마지막 표식에서 상호작용을 길게 누르세요.',
+    '하프 연주자가 무방비입니다. 남은 음을 조심하세요.'],
+  'pt-BR':['Contorne as cordas pela passagem verde ou atravesse uma de cada vez após cada nota.',
+    'Cruze a próxima corda quando a nota terminar.',
+    'As três cordas foram cruzadas. Segure Interagir na última marca durante a pausa.',
+    'O Harpista está exposto. Cuidado com as notas restantes.'],
+  ru:['Обойдите струны по зелёной дорожке или пересекайте по одной после каждой ноты.',
+    'Перейдите через следующую струну, когда её нота стихнет.',
+    'Все три струны пройдены. Во время паузы удерживайте кнопку взаимодействия на последней метке.',
+    'Арфист уязвим. Следите за оставшимися нотами.'],
+  ur:['تاروں کے گرد سبز راستہ لیں یا ہر سُر کے بعد ایک تار پار کریں۔',
+    'اگلی تار کا سُر ختم ہوتے ہی اسے پار کریں۔',
+    'تینوں تار پار ہو گئے۔ وقفے میں آخری نشان پر تعامل دبائے رکھیں۔',
+    'سازندہ بے دفاع ہے۔ باقی سُروں پر نظر رکھیں۔'],
+  'zh-Hans':['沿绿色路径绕过琴弦，或在每个音符结束后依次穿过。',
+    '等下一根弦的音符结束再穿过。',
+    '已穿过三根弦。在休止时到最后一个标记按住互动键。',
+    '琴手露出了破绽。留意剩余的音符。'],
+  'zh-Hant':['沿綠色路徑繞過琴弦，或在每個音符結束後依次穿過。',
+    '等下一根弦的音符結束再穿過。',
+    '已穿過三根弦。在休止時到最後一個標記按住互動鍵。',
+    '琴手露出了破綻。留意剩餘的音符。'],
+} as const;
+const words=(locale:string)=>Object.hasOwn(copy,locale)?copy[locale as keyof typeof copy]:copy.en;
+export function harpGuide(locale:string){const text=words(locale);return text[0]+' '+text[2];}
+export function harpHint(locale:string,now:number,cues:readonly BossCue[],reader?:string){
+  const text=words(locale),score=cues.find(row=>row.kind==='district-harp-score');
+  if(cues.some(row=>row.kind==='district-harp-open'&&now<row.until)||score?.kind==='district-harp-score'&&score.mutedBy)return text[3];
+  if(score?.kind!=='district-harp-score')return text[0];
+  if(now<score.restEnds&&score.crossings.some(row=>row.player===reader&&row.notes===3))return text[2];
+  return now<score.restEnds?text[1]:text[0];
+}

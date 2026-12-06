@@ -327,7 +327,7 @@ test('Mirror Undertaker leaves a harmless reflection at its own feet when the re
   assert.deepEqual(f.c.boss,warp.landing);
   assert.equal(f.hurt.length,0);
 });
-test('Chalk erases one legal crossing and harp strikes stay in a fixed sequence', () => {
+test('Chalk erases one legal crossing and harp keeps the low–middle–high sequence', () => {
   const chalk = fixture('chalk-magistrate');
   chalk.cast();
   for(let n=1;n<=280&&!chalk.d.cues().some(row=>row.kind==='district-chalk-court');n++)chalk.step(n);
@@ -339,13 +339,10 @@ test('Chalk erases one legal crossing and harp strikes stay in a fixed sequence'
   assert(!walls.some(row=>row.kind==='district-chalk-ruling'&&row.x1===erased.x1&&row.y1===erased.y1));
   const harp = fixture('wire-harpist');
   harp.cast();
-  const strings = harp.d.cues().filter((c) => c.kind === 'district-line');
-  assert.deepEqual(
-    strings.map((s) => s.at - strings[0].at),
-    [0, 24, 48],
-  );
-  assert(strings.every((s) => s.until - s.at === 14));
-});
+  for(let n=1;n<=280&&!harp.d.cues().some(row=>row.kind==='district-harp-score');n++)harp.step(n);
+  const strings=harp.d.cues().flatMap(row=>row.kind==='district-harp-note'?[row]:[]);
+  assert.deepEqual(strings.map(row=>row.string),[0,1,2]);
+  assert.deepEqual(strings.map(row=>row.at-strings[0].at),[0,34,68]);});
 test('crow flocks contain fifteen discrete delayed bodies and stop at real cover', () => {
   const f = fixture('crow-shepherd');
   f.cast();

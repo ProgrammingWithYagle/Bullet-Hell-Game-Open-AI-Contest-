@@ -46,7 +46,7 @@ test('issued73 fixture is actual captured64-technique/fourGeneral authority, nev
   assert.equal(issued.privateUserDataIncluded, false);
   assert.equal(issued.proposedCheckpointCreatedOrImported, false);
   assert.equal(issued.all64ActualIssuedTechniqueOwnerships.length, 64);
-  assert.equal(PROTOCOL, 133);
+  assert.equal(PROTOCOL, 134);
 });
 for (const classId of implementedClassIds)
   test(

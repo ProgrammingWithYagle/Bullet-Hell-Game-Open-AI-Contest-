@@ -299,6 +299,24 @@ export const bellSoundSpecs = {
   'chalk-open': {
     frequency: 332, duration: .30, ratios: [1, 1.49, 2.25], levels: [.045, .026, .018],
   },
+  'harp-score': {
+    frequency: 156, duration: .29, ratios: [1, 1.53, 2.1], levels: [.037, .019, .013],
+  },
+  'harp-low': {
+    frequency: 192, duration: .21, ratios: [1, 2.02, 3.04], levels: [.054, .025, .012],
+  },
+  'harp-middle': {
+    frequency: 233, duration: .21, ratios: [1, 2.02, 3.04], levels: [.052, .024, .012],
+  },
+  'harp-high': {
+    frequency: 294, duration: .21, ratios: [1, 2.02, 3.04], levels: [.050, .022, .011],
+  },
+  'harp-muted': {
+    frequency: 243, duration: .14, ratios: [1, 1.21, 2.22], levels: [.045, .029, .014],
+  },
+  'harp-open': {
+    frequency: 349, duration: .32, ratios: [1, 1.5, 1.98], levels: [.044, .023, .015],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

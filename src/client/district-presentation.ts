@@ -1,3 +1,4 @@
+import { drawHarpCue } from './harp-presentation.ts';
 import { drawChalkCue } from './chalk-presentation.ts';
 import { bossTexturePresentation } from './boss-textures.ts';
 import { drawMirrorCue } from './mirror-presentation.ts';
@@ -91,12 +92,16 @@ export class DistrictPresentation {
     };
     const coffinIntact = cues.some(cue => cue.kind === 'district-prop' && cue.role === 'coffin' && cue.health > 0);
     const coffinRaised = coffinIntact && !cues.some(cue => cue.kind === 'district-coffin-open' && cue.at <= now && now < cue.until);
+    const nextNote=cues.find(cue=>cue.kind==='district-harp-note'&&!cue.skipped&&cue.at>now);
     for (const cue of cues) {
       if (now >= cue.until) continue;
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-chalk-walk' || cue.kind === 'district-chalk-court' ||
+      if (cue.kind === 'district-harp-walk' || cue.kind === 'district-harp-score' ||
+          cue.kind === 'district-harp-note' || cue.kind === 'district-harp-open') {
+        drawHarpCue(h,f,cue,now,nextNote?.id);
+      } else if (cue.kind === 'district-chalk-walk' || cue.kind === 'district-chalk-court' ||
           cue.kind === 'district-chalk-ruling' || cue.kind === 'district-chalk-open') {
         drawChalkCue(h,f,cue,now);
       } else if (cue.kind === 'district-mirror-warp' || cue.kind === 'district-mirror-reflection' ||
@@ -187,11 +192,6 @@ export class DistrictPresentation {
           cue.x2,
           cue.y2,
         );
-        if (cue.style === 'harp') {
-          const mid = { x: (cue.x1 + cue.x2) / 2, y: (cue.y1 + cue.y2) / 2 };
-          for (let n = 0; n <= cue.index; n++)
-            circle(mid.x + 14, mid.y + (n - cue.index / 2) * 13, 3, lineColor, 1);
-        }
         if (cue.disabled)
           arrow(
             (cue.x1 + cue.x2) / 2,
