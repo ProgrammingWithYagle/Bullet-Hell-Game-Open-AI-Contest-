@@ -208,3 +208,5 @@ Porcelain Mourner is the thirty-eighth implemented original-boss pass. Boiler Te
 Boiler Tender is the thirty-ninth implemented original-boss pass. Mirror Undertaker is next in grade order. Twenty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Boiler Tender](BOILER_TENDER.md).
 
 Mirror Undertaker is the fortieth implemented original-boss pass. Chalk Magistrate is next in grade order. Twenty original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Mirror Undertaker](MIRROR_UNDERTAKER.md).
+
+Chalk Magistrate is the forty-first implemented original-boss pass. Wire Harpist is next in grade order. Nineteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Chalk Magistrate](CHALK_MAGISTRATE.md).
