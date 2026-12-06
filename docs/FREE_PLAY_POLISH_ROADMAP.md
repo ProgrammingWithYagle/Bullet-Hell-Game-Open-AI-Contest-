@@ -204,3 +204,5 @@ Ice Custodian is the thirty-sixth implemented original-boss pass. Bridge Ferryma
 Bridge Ferryman is the thirty-seventh implemented original-boss pass. Porcelain Mourner is next in grade order. Twenty-three original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Bridge Ferryman](BRIDGE_FERRYMAN.md).
 
 Porcelain Mourner is the thirty-eighth implemented original-boss pass. Boiler Tender is next in grade order. Twenty-two original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Porcelain Mourner](PORCELAIN_MOURNER.md).
+
+Boiler Tender is the thirty-ninth implemented original-boss pass. Mirror Undertaker is next in grade order. Twenty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Boiler Tender](BOILER_TENDER.md).

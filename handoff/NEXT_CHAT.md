@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 130 Porcelain Mourner review
+## Current exact protocol 131 Boiler Tender review
+
+Source **159602fc3398f50ed545b7b25b475d6ed7b05bfa**, build **2026.12.03-boiler-tender**, protocol **131**, catalog **158**. The local gate and both source workflows passed 3,291 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5506](http://127.0.0.1:5506/) with backend 2882. Public review uses [5507](http://127.0.0.1:5507/) with backend 2883. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47589553811) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47589564273) · [Frozen checks](../reviews/boiler-tender-2026-12-03/frozen-verification.json).
+
+Protocol 130 Porcelain Mourner is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `6af8b054ffd6c7ce3d8796ea7a81fddbc11809f576c12b9c47302f5a197e5e1c`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-boiler-tender-2026-12-03/retention-result.json).
+
+Boiler Tender is the thirty-ninth implemented original-boss pass. Mirror Undertaker is next in grade order. Twenty-one original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Boiler Tender](../docs/BOILER_TENDER.md).
+
+## Historical protocol 130 Porcelain Mourner review
 
 Source **97b58201a46a7c997085b2a86c8247fbc28f5706**, build **2026.12.03-porcelain-mourner**, protocol **130**, catalog **158**. The local gate and both source workflows passed 3,282 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5504](http://127.0.0.1:5504/) with backend 2880. Public review uses [5505](http://127.0.0.1:5505/) with backend 2881. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47557003478) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47557017797) · [Frozen checks](../reviews/porcelain-mourner-2026-12-03/frozen-verification.json).
 
