@@ -1,3 +1,4 @@
+import { mirrorFrame } from './mirror-presentation.ts';
 import { boilerFrame } from './boiler-presentation.ts';
 import { porcelainFrame } from './porcelain-presentation.ts';
 import { ferryFrame } from './ferry-presentation.ts';
@@ -1621,6 +1622,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='bridge-ferryman'?ferryFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='porcelain-mourner'?porcelainFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='boiler-tender'?boilerFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='mirror-undertaker'?mirrorFrame(view.bossCues,now,this.reduceMotion):
             encounterFrame(view.boss, now, view.bossCues, this.reduceMotion)),
         this.textures.exists(view.boss.id + '-action'),
         clip,

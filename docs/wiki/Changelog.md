@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-boiler-tender**, protocol 131. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.03-mirror-undertaker**, protocol 132. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-03 — Read Mirror Undertaker’s real landing
+
+### Mirror Undertaker
+
+- Follow the dark marker on the real body and the amber mark at its next landing.
+- The hollow reflection stays in the place the Undertaker just left.
+- Use the green passage or stand on the silver mark to interrupt the first volley.
 
 ## 2026-12-03 — Vent a valve to open the Tender’s boiler
 

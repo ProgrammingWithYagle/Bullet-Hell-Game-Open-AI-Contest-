@@ -1,3 +1,4 @@
+import { applyMirrorUndertakerWatch } from '../content/source/mirror-undertaker-watch.mjs';
 import { applyBoilerTenderWatch } from '../content/source/boiler-tender-watch.mjs';
 import { applyPorcelainMournerWatch } from '../content/source/porcelain-mourner-watch.mjs';
 import { applyBridgeFerrymanWatch } from '../content/source/bridge-ferryman-watch.mjs';
@@ -406,6 +407,7 @@ applyIceCustodianWatch(manifest);
 applyBridgeFerrymanWatch(manifest);
 applyPorcelainMournerWatch(manifest);
 applyBoilerTenderWatch(manifest);
+applyMirrorUndertakerWatch(manifest);
 for(const [key,value] of Object.entries(manifest)) json('content/'+key+'.json',value);
 json('content/catalog.json',manifest);
 write('docs/balance/skills.csv',csv(['id','class','branch','subbranch','name','depth','cost','grade','prerequisite','capstone','effects'],skills.map(s=>[s.id,s.classId,s.branchName,s.subbranchName,s.name,s.depth,s.cost,s.grade,s.prerequisite??'',s.capstone,JSON.stringify(s.effects)])));

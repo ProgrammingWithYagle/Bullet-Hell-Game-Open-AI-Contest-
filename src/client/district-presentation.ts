@@ -1,3 +1,5 @@
+import { bossTexturePresentation } from './boss-textures.ts';
+import { drawMirrorCue } from './mirror-presentation.ts';
 import { drawBoilerCue } from './boiler-presentation.ts';
 import { drawPorcelainCue } from './porcelain-presentation.ts';
 import { drawFerryCue } from './ferry-presentation.ts';
@@ -33,6 +35,7 @@ export class DistrictPresentation {
     frame: number | string = 0,
     alpha = 1,
     angle = 0,
+    origin: readonly number[] = [.5,.5],
   ) {
     if (!this.scene.textures.exists(key)) return;
     this.alive.add(id);
@@ -45,7 +48,7 @@ export class DistrictPresentation {
       .setTexture(key, frame)
       .setTint(this.variantTint)
       .setPosition(x, y)
-      .setOrigin(0.5, 0.5)
+      .setOrigin(origin[0],origin[1])
       .setDisplaySize(w, h)
       .setAlpha(alpha)
       .setRotation(angle)
@@ -92,7 +95,17 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-boiler-walk' || cue.kind === 'district-boiler-charge' ||
+      if (cue.kind === 'district-mirror-warp' || cue.kind === 'district-mirror-reflection' ||
+          cue.kind === 'district-mirror-volley' || cue.kind === 'district-mirror-open') {
+        if(cue.kind==='district-mirror-reflection'){
+          const clip=encounterArt.find(row=>row.bossId==='mirror-undertaker');
+          if(clip){
+            const pose=bossTexturePresentation(clip.bossId,reduced?0:4,this.scene.textures.exists('mirror-undertaker-action'),clip);
+            this.image(id,pose.key,cue.x,cue.y,pose.displayWidth,pose.displayHeight,pose.frame,cue.opacity,0,pose.origin);
+          }
+        }
+        drawMirrorCue(h,f,cue,now);
+      } else if (cue.kind === 'district-boiler-walk' || cue.kind === 'district-boiler-charge' ||
           cue.kind === 'district-boiler-valve' || cue.kind === 'district-boiler-steam' || cue.kind === 'district-boiler-open') {
         if(cue.kind==='district-boiler-valve')this.image(id,'pilgrimage-prop-signature-7',cue.x,cue.y,34,34,0,cue.vented?.56:1);
         drawBoilerCue(h,f,cue,now);

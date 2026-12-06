@@ -272,6 +272,18 @@ export const bellSoundSpecs = {
   'boiler-open': {
     frequency: 281, duration: .35, ratios: [1, 1.52, 2.61], levels: [.054, .031, .015],
   },
+  'mirror-tell': {
+    frequency: 213, duration: .32, ratios: [1, 1.49, 2.04], levels: [.046, .022, .013],
+  },
+  'mirror-landing': {
+    frequency: 159, duration: .29, ratios: [1, 1.77, 2.49], levels: [.056, .027, .013],
+  },
+  'mirror-throw': {
+    frequency: 282, duration: .17, ratios: [1, 1.43, 2.67], levels: [.038, .026, .014],
+  },
+  'mirror-open': {
+    frequency: 308, duration: .36, ratios: [1, 1.56, 2.48], levels: [.047, .025, .019],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

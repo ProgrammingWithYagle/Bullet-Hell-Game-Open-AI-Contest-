@@ -16,7 +16,7 @@ test('the verified protocol 114 Practice profiles and run boundaries survive Pla
   assert(existsSync(fixture) && existsSync(receipt));
   const packed=readFileSync(fixture), raw=gunzipSync(packed);
   const issued=JSON.parse(raw.toString('utf8')), binding=JSON.parse(readFileSync(receipt,'utf8'));
-  assert.equal(PROTOCOL,131);
+  assert.equal(PROTOCOL,132);
   assert.equal(issued.protocol,114);
   assert(binding.passed && /^[0-9a-f]{40}$/.test(issued.source));
   assert.equal(binding.source,issued.source);
@@ -48,7 +48,7 @@ test('the verified protocol 114 Practice profiles and run boundaries survive Pla
     assert.deepEqual(current.controls,profile.controls);
     assert.deepEqual(current.runs,profile.runs);
     assert.deepEqual(current.runs.map(row=>row.classId),implementedClassIds);
-    const invalid=profile.legacyCampaigns.map((row:{id:string})=>({...row,id:'wrong-'+row.id,protocol:131}));
+    const invalid=profile.legacyCampaigns.map((row:{id:string})=>({...row,id:'wrong-'+row.id,protocol:132}));
     assert.deepEqual(practiceRecords({getItem:()=>JSON.stringify([...invalid,...profile.legacyCampaigns]),setItem:()=>assert.fail()}),profile.legacyCampaigns);
   }
   assert.equal(Object.keys(issued.dictionaries).length,15);

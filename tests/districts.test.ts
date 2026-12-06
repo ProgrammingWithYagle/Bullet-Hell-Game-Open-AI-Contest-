@@ -311,18 +311,21 @@ test('boiler neutral valve vents the attached pipes and retains the marked bypas
   assert(pipes.filter(row=>row.valve!==valve.id).every(row=>!row.vented));
   assert.equal(f.shots.length,pipes.filter(row=>!row.vented).reduce((sum,row)=>sum+row.rays.length,0));
 });
-test('mirror ghost never hurts or steals health and the real warp relocates only once', () => {
-  const f = fixture('mirror-undertaker');
-  f.cast();
-  const ghost = area(f, 'ghost')[0],
-    state = f.d.cues().find((c) => c.kind === 'district-state')!;
-  f.step(state.until);
-  assert.equal(f.c.boss.x, state.endX);
-  assert.equal(f.c.boss.y, state.endY);
-  f.c.targets[0].x = ghost.x;
-  f.c.targets[0].y = ghost.y;
-  f.step(f.c.tick + 40);
-  assert.equal(f.hurt.length, 0);
+test('Mirror Undertaker leaves a harmless reflection at its own feet when the real body warps once', () => {
+  const f = fixture('mirror-undertaker'),from={...f.c.boss};
+  assert(f.cast());
+  const warp=f.d.cues().find(row=>row.kind==='district-mirror-warp');
+  assert(warp);
+  f.step(warp.landAt);
+  const reflection=f.d.cues().find(row=>row.kind==='district-mirror-reflection');
+  assert(reflection);
+  assert.deepEqual({x:reflection.x,y:reflection.y},from);
+  assert.deepEqual(f.c.boss,warp.landing);
+  f.c.targets[0].x=reflection.x;
+  f.c.targets[0].y=reflection.y;
+  f.step(warp.until+40);
+  assert.deepEqual(f.c.boss,warp.landing);
+  assert.equal(f.hurt.length,0);
 });
 test('chalk leaves one erased edge and harp strikes count in a fixed sequence', () => {
   const chalk = fixture('chalk-magistrate');

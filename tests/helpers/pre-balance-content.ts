@@ -523,7 +523,36 @@ const issuedBoiler = {
   }
 };
 
-export function catalogBeforeBoiler<T extends Catalog>(catalog: T) {
+const issuedMirror = {
+  "signature": {
+    "id": "mirror-undertaker",
+    "behavior": "Show one non-damaging reflection that copies a previous boss position; the real body retains its black foot marker.",
+    "counterplay": "Use the persistent body marker and distinct hollow reflection outline; no invisible collision or surprise damage.",
+    "parameters": {
+      "reflections": 1,
+      "positionDelaySeconds": 1.5,
+      "reflectionSeconds": 4,
+      "reflectionOpacity": 0.35,
+      "warningSeconds": 1.2,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "reflections": 1,
+    "positionDelaySeconds": 1.5,
+    "reflectionSeconds": 4,
+    "reflectionOpacity": 0.35,
+    "warningSeconds": 1.2,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeMirror<T extends Catalog>(catalog: T) {
+  return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='mirror-undertaker'?{...boss,...issuedMirror}:boss)};
+}
+
+export function catalogBeforeBoiler<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeMirror(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='boiler-tender'?{...boss,...issuedBoiler}:boss)};
 }
 

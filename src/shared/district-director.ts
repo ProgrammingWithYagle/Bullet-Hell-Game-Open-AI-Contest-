@@ -1,3 +1,4 @@
+import { MirrorUndertaker, type MirrorCue } from './mirror-undertaker.ts';
 import { BoilerTender, type BoilerCue } from './boiler-tender.ts';
 import { PorcelainMourner, type PorcelainCue } from './porcelain-mourner.ts';
 import { BridgeFerryman, type FerrymanCue } from './bridge-ferryman.ts';
@@ -106,7 +107,7 @@ type Bird = Life &
     radius: number;
     trailWidth: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | State | Bird | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -198,6 +199,7 @@ export class DistrictDirector {
   readonly ferryman = new BridgeFerryman();
   readonly mourner = new PorcelainMourner();
   readonly boiler = new BoilerTender();
+  readonly mirror = new MirrorUndertaker();
   private kind = '';
   private castIndex = 0;
   private shapes: DistrictCue[] = [];
@@ -224,6 +226,7 @@ export class DistrictDirector {
     this.ferryman.reset(encounter || kind !== this.kind);
     this.mourner.reset(encounter || kind !== this.kind);
     this.boiler.reset(encounter || kind !== this.kind);
+    this.mirror.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (kind !== this.kind || encounter) {
       this.waterShiftAt = 0;
@@ -246,7 +249,8 @@ export class DistrictDirector {
     if (this.kind === 'ice-custodian') return this.custodian.cues();
     if (this.kind === 'bridge-ferryman') return this.ferryman.cues();
     if (this.kind === 'porcelain-mourner') return this.mourner.cues();
-    return this.kind === 'boiler-tender' ? this.boiler.cues() : this.shapes;
+    if (this.kind === 'boiler-tender') return this.boiler.cues();
+    return this.kind === 'mirror-undertaker' ? this.mirror.cues() : this.shapes;
   }
   weakPoints() {
     if (this.kind === 'porcelain-mourner') return this.mourner.weakPoints();
@@ -317,7 +321,8 @@ export class DistrictDirector {
     if (this.kind === 'ice-custodian') return this.custodian.multiplier(now);
     if (this.kind === 'bridge-ferryman') return this.ferryman.multiplier(now);
     if (this.kind === 'porcelain-mourner') return this.mourner.multiplier(now);
-    return this.kind === 'boiler-tender' ? this.boiler.multiplier(now) : 1;
+    if (this.kind === 'boiler-tender') return this.boiler.multiplier(now);
+    return this.kind === 'mirror-undertaker' ? this.mirror.multiplier(now) : 1;
   }
   private safe(c: Context, p: Vec, margin = 40): Vec {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -480,6 +485,11 @@ export class DistrictDirector {
   cast(c: Context, target: Vec, attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
+    if (kind === 'mirror-undertaker') {
+      this.mirror.cast(c, target);
+      this.nextSignatureAt = this.mirror.nextSignatureAt;
+      return true;
+    }
     if (kind === 'boiler-tender') {
       this.boiler.cast(c, target);
       this.nextSignatureAt = this.boiler.nextSignatureAt;
@@ -556,25 +566,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'mirror-undertaker') {
-      const source: Vec & { id?: string } =
-        c.aimTargets?.[n % (c.aimTargets?.length || 1)] ?? c.targets[0] ?? target;
-      const ghost = this.area(
-        c,
-        'ghost',
-        { x: source.x, y: source.y },
-        at + ticks(1.5),
-        at + ticks(1.5 + 4),
-        0,
-        0,
-        0,
-      );
-      ghost.targetId = source.id ?? '';
-      const state = this.state(c, 'warp', at, at + ticks(1.5));
-      const dest = this.safe(c, { x: 2 * cx - c.boss.x, y: 2 * cy - c.boss.y }, c.radius + 20);
-      state.endX = dest.x;
-      state.endY = dest.y;
-    } else if (kind === 'chalk-magistrate') {
+    if (kind === 'chalk-magistrate') {
       const q = {
           x: clamp(target.x, b.x + 225, b.x + b.width - 225),
           y: clamp(target.y, b.y + 155, b.y + b.height - 155),
@@ -717,6 +709,11 @@ export class DistrictDirector {
       return;
     }
     this.beekeeper.cleanup(c);
+    if (this.kind === 'mirror-undertaker') {
+      this.mirror.step(c);
+      this.nextSignatureAt = this.mirror.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'boiler-tender') {
       this.boiler.step(c);
       this.nextSignatureAt = this.boiler.nextSignatureAt;

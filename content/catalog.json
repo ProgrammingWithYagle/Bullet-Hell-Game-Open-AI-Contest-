@@ -32642,15 +32642,22 @@
       "artBrief": "A tall funeral corpse carrying a single oval silvered coffin lid. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "mirror-undertaker",
-        "behavior": "Show one non-damaging reflection that copies a previous boss position; the real body retains its black foot marker.",
-        "counterplay": "Use the persistent body marker and distinct hollow reflection outline; no invisible collision or surprise damage.",
+        "behavior": "Mark the real landing before the Undertaker changes position. One harmless reflection of the Undertaker remains at the old position. Every volley comes from the real body, and shots end at terrain.",
+        "counterplay": "Take the green passage or stand on the silver mark as the Undertaker lands. A survivor who reads the landing cuts off the first volley and opens the boss to the whole team. In advanced forms, a warned reply still fires.",
         "parameters": {
           "reflections": 1,
-          "positionDelaySeconds": 1.5,
           "reflectionSeconds": 4,
           "reflectionOpacity": 0.35,
-          "warningSeconds": 1.2,
-          "cycleSeconds": 9
+          "warningSeconds": 2.96,
+          "silverMarkRadiusPx": 25,
+          "silverMarkHoldSeconds": 0.26666666666666666,
+          "firstVolleyAfterLandingSeconds": 1.03,
+          "advancedReplyDelaySeconds": 1.56,
+          "openingSeconds": 3.15,
+          "openingDamageMultiplier": 1.44,
+          "advancedOpeningMultiplier": 1.55,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -32663,11 +32670,18 @@
       ],
       "mechanics": {
         "reflections": 1,
-        "positionDelaySeconds": 1.5,
         "reflectionSeconds": 4,
         "reflectionOpacity": 0.35,
-        "warningSeconds": 1.2,
-        "cycleSeconds": 9
+        "warningSeconds": 2.96,
+        "silverMarkRadiusPx": 25,
+        "silverMarkHoldSeconds": 0.26666666666666666,
+        "firstVolleyAfterLandingSeconds": 1.03,
+        "advancedReplyDelaySeconds": 1.56,
+        "openingSeconds": 3.15,
+        "openingDamageMultiplier": 1.44,
+        "advancedOpeningMultiplier": 1.55,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {
