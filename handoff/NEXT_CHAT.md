@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 134 Wire Harpist review
+## Current exact protocol 135 Crow Shepherd review
+
+Source **43c58a7c4173b7270567e988ce17f64198453d0a**, build **2026.12.03-crow-shepherd**, protocol **135**, catalog **158**. The local gate and both source workflows passed 3,329 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5514](http://127.0.0.1:5514/) with backend 2890. Public review uses [5515](http://127.0.0.1:5515/) with backend 2891. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47697049790) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47697063544) · [Frozen checks](../reviews/crow-shepherd-2026-12-03/frozen-verification.json).
+
+Protocol 134 Wire Harpist is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. SHA-256 `a467659fbae99e75362e642db86384cdbd739b3e8324b8c2381cdc01ec3c93e3`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-crow-shepherd-2026-12-03/retention-result.json).
+
+Crow Shepherd is the forty-third implemented original-boss pass. Seventeen original passes remain. Consult the current grade and route list before selecting the next encounter. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Crow Shepherd](../docs/CROW_SHEPHERD.md).
+
+## Historical protocol 134 Wire Harpist review
 
 Source **d6698317aeea667169f111d1386354c3c9f8f73c**, build **2026.12.03-wire-harpist**, protocol **134**, catalog **158**. The local gate and both source workflows passed 3,319 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5512](http://127.0.0.1:5512/) with backend 2888. Public review uses [5513](http://127.0.0.1:5513/) with backend 2889. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47684573788) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47684587865) · [Frozen checks](../reviews/wire-harpist-2026-12-03/frozen-verification.json).
 

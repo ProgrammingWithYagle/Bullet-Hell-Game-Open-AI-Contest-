@@ -212,3 +212,5 @@ Mirror Undertaker is the fortieth implemented original-boss pass. Chalk Magistra
 Chalk Magistrate is the forty-first implemented original-boss pass. Wire Harpist is next in grade order. Nineteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Chalk Magistrate](CHALK_MAGISTRATE.md).
 
 Wire Harpist is the forty-second implemented original-boss pass. Crow Shepherd is next in grade order. Eighteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Wire Harpist](WIRE_HARPIST.md).
+
+Crow Shepherd is the forty-third implemented original-boss pass. Seventeen original passes remain. Consult the current grade and route list before selecting the next encounter. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Crow Shepherd](CROW_SHEPHERD.md).
