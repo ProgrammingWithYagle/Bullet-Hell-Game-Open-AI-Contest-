@@ -137,7 +137,7 @@ test(
         2,
       );
       assert.equal(room.state.players.size, 3);
-      assert.equal(PROTOCOL, 135);
+      assert.equal(PROTOCOL, 136);
       await a.close();
       await wait(
         () =>

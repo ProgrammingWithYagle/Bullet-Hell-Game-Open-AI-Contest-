@@ -1,6 +1,7 @@
+import { RedComet, type CometCue } from './red-comet.ts';
 import { FoldedMan, type FoldedCue } from './folded-man.ts';
 import { DT, HZ, type Vec } from './protocol.ts';
-import { clamp, distance, moveBody, segmentCircle, segmentRect, type Rect } from './geometry.ts';
+import { clamp, distance, segmentCircle, segmentRect, type Rect } from './geometry.ts';
 import { serviceBeamContact, serviceRingContact, type ServiceAttack } from './service-director.ts';
 import { sectorIntersectsCircle, wrappedAngle } from './warden-signature.ts';
 import type { SignatureContext } from './boss-director.ts';
@@ -20,7 +21,7 @@ export const finalBossIds = [...exclusiveBossIds, 'uncounted'] as const;
 type Life = { id: number; at: number; until: number };
 type Line = Life & {
   kind: 'endless-line';
-  style: 'replay' | 'trail' | 'beat' | 'echo';
+  style: 'replay' | 'beat' | 'echo';
   x1: number;
   y1: number;
   x2: number;
@@ -33,7 +34,7 @@ type Line = Life & {
 type State = Life &
   Vec & {
     kind: 'endless-state';
-    style: 'fan' | 'dash' | 'memory' | 'beat' | 'knock' | 'warp' | 'summon';
+    style: 'fan' | 'memory' | 'beat' | 'knock' | 'warp' | 'summon';
     index: number;
     progress: number;
     emitted: boolean;
@@ -90,7 +91,7 @@ export type EndlessProp = Life &
     settles: number;
     index: number;
   };
-export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp | HourglassCue | FoldedCue;
+export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
 export function blockPosition(p: EndlessProp, now: number) {
   const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
@@ -146,6 +147,7 @@ export function leaveMovingBlocks(p: Vec, blocks: Rect[], fixed: Rect[], radius 
 }
 export class EndlessDirector {
   readonly hourglass = new HourglassWidow();
+  readonly comet = new RedComet();
   private now = 0;
   private kind = '';
   private shapes: EndlessCue[] = [];
@@ -159,6 +161,7 @@ export class EndlessDirector {
   }
   reset(kind: string, encounter = false) {
     this.hourglass.reset();
+    this.comet.reset(encounter || kind !== this.kind);
     this.shapes = [];
     this.contacts.clear();
     this.folded.reset(encounter || kind !== this.kind);
@@ -170,9 +173,11 @@ export class EndlessDirector {
   cues() {
     if (this.kind === 'hourglass-widow') return [...this.shapes,...this.hourglass.cues(this.now)];
     if (this.kind === 'folded-man') return this.folded.cues();
+    if (this.kind === 'red-comet') return this.comet.cues(this.now);
     return this.shapes;
   }
   prepare(c: SignatureContext) {
+    if (this.kind === 'red-comet') this.comet.prepare(c);
     if (this.kind === 'unlit-astronomer') {
       const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
       c.relocateBoss?.(this.safe(c, { x: b.x + b.width / 2, y: b.y + b.height / 2 }, 65));
@@ -300,6 +305,12 @@ export class EndlessDirector {
   cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
     const id = String(c.bossId);
     if (!this.handles(id)) return false;
+    if (id === 'red-comet') {
+      this.now = c.tick;
+      this.comet.cast(c, target);
+      this.nextSignatureAt = this.comet.nextSignatureAt;
+      return true;
+    }
     if (id === 'folded-man') {
       this.folded.cast(c, target);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -318,9 +329,7 @@ export class EndlessDirector {
     const warning =
         id === 'last-knocker' || id === 'zero-hour-conductor' || id === 'walking-district'
           ? 1.8
-          : id === 'red-comet'
-            ? 1.3
-            : 1.5,
+          : 1.5,
       at = now + ticks(warning),
       aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
     let cycle =
@@ -357,44 +366,6 @@ export class EndlessDirector {
           until: at + ticks(8),
         });
       }
-    } else if (id === 'red-comet') {
-      let start = { x: c.boss.x, y: c.boss.y },
-        release = at;
-      const points = [
-        point(n % 2 ? 0.25 : 0.75, 0.35),
-        point(n % 2 ? 0.72 : 0.28, 0.62),
-        point(0.5, 0.78),
-      ];
-      points.forEach((desired, i) => {
-        let fraction = 1;
-        for (const o of c.obstacles) {
-          const hit = segmentRect(start, desired, o, 58);
-          if (hit) fraction = Math.min(fraction, Math.max(0, hit.t - 0.001));
-        }
-        const end = {
-          x: start.x + (desired.x - start.x) * fraction,
-          y: start.y + (desired.y - start.y) * fraction,
-        };
-        const time = Math.max(1, ticks(distance(start, end) / 360)),
-          s = this.state(c, 'dash', start, release, release + time + 1, i);
-        s.endX = end.x;
-        s.endY = end.y;
-        const trail = this.line(
-          c,
-          'trail',
-          start,
-          end,
-          30,
-          13,
-          release,
-          release + time + ticks(2.5),
-          i,
-        );
-        trail.disabled = true;
-        start = end;
-        release += time + ticks(0.35);
-      });
-      cycle = Math.max(cycle, (release - now) / HZ + 3);
     } else if (id === 'memory-taxer') {
       const s = this.state(c, 'memory', point(0.5, 0.45), now, now + ticks(4) + 1);
       s.history = [n % 3, (n + 1) % 3, (n + 2) % 3];
@@ -617,6 +588,11 @@ export class EndlessDirector {
   step(c: SignatureContext) {
     const now = c.tick;
     this.now = now;
+    if (this.kind === 'red-comet') {
+      this.comet.step(c);
+      this.nextSignatureAt = this.comet.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'folded-man') {
       this.folded.step(c);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -638,28 +614,6 @@ export class EndlessDirector {
               s.damage * c.damageScale,
               5,
             );
-        }
-        if (s.style === 'dash' && now >= s.at) {
-          const t = clamp((now - s.at) / Math.max(1, s.until - s.at - 1), 0, 1),
-            desired = { x: s.x + (s.endX - s.x) * t, y: s.y + (s.endY - s.y) * t },
-            next = moveBody(
-              c.boss,
-              { x: desired.x - c.boss.x, y: desired.y - c.boss.y },
-              58,
-              c.bodyObstacles ?? c.obstacles,
-            );
-          c.boss.x = next.x;
-          c.boss.y = next.y;
-          const trail = this.shapes.find(
-            (p): p is Line =>
-              p.kind === 'endless-line' && p.style === 'trail' && p.index === s.index,
-          );
-          if (trail) {
-            trail.disabled = false;
-            trail.x2 = next.x;
-            trail.y2 = next.y;
-          }
-          // Dash body and laid trail use the same swept capsule.
         }
         if (s.style === 'memory') {
           s.progress = now < s.endX ? Math.min(2, Math.floor((now - s.at) / (ticks(2) / 3))) : 3;

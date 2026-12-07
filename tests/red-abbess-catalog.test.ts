@@ -11,7 +11,7 @@ import issued from './fixtures/abbess-issued117.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Red Abbess keeps its route, grade, timer and authored profile while preserving all other encounters', () => {
-  assert.equal(PROTOCOL, 135);
+  assert.equal(PROTOCOL, 136);
   const { level, subtier } = bossThreat('red-abbess');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);

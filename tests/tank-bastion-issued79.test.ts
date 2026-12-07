@@ -42,7 +42,7 @@ const issued = JSON.parse(bytes);
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 
 test('the exact issued Bastion edition restores all 207 local build fixtures', () => {
-  assert.equal(PROTOCOL, 135);
+  assert.equal(PROTOCOL, 136);
   assert.equal(issued.protocol, 79);
   assert.equal(issued.sourceCommit, binding.sourceCommit);
   assert.equal(issued.contentRevision, binding.sourceRevision);

@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.03-crow-shepherd**, protocol 135. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.07-red-comet**, protocol 136. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-07 — Read Red Comet’s numbered trail
+
+### Red Comet
+
+- Three numbered dashes follow terrain-clear routes and cool in order.
+- Use the chevron-marked refuge or hold Interact in the cooled dispatch ring to earn a team opening.
+- Brutal warns a separate return. Crazed keeps its marked reserve after an earned opening.
 
 ## 2026-12-03 — Read Crow Shepherd’s distinct flock paths
 

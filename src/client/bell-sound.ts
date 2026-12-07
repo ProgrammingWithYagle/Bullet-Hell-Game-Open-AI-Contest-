@@ -329,6 +329,21 @@ export const bellSoundSpecs = {
   'crow-reserve': {
     frequency: 128, duration: .21, ratios: [1, 1.34, 2.09], levels: [.043, .025, .012],
   },
+  'comet-route': {
+    frequency: 205, duration: .33, ratios: [1, 1.48, 2.21], levels: [.042, .026, .013],
+  },
+  'comet-dash': {
+    frequency: 150, duration: .14, ratios: [1, 1.63, 2.46], levels: [.047, .021, .013],
+  },
+  'comet-cool': {
+    frequency: 226, duration: .24, ratios: [1, 1.33, 1.88], levels: [.040, .024, .010],
+  },
+  'comet-open': {
+    frequency: 256, duration: .32, ratios: [1, 1.51, 2.03], levels: [.043, .026, .012],
+  },
+  'comet-return': {
+    frequency: 118, duration: .32, ratios: [1, 1.94, 2.67], levels: [.049, .025, .012],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

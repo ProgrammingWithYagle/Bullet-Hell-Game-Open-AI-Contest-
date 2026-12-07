@@ -1,3 +1,4 @@
+import { cometGuide } from './red-comet-text.ts';
 import { crowGuide } from './crow-text.ts';
 import { harpGuide } from './harp-text.ts';
 import { chalkGuide } from './chalk-text.ts';
@@ -58,6 +59,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='anatomist')return view.phase==='combat'?'':anatomistGuide(locale);
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
+  if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
   if(view.boss.id==='choir')return view.phase==='combat'?'':choirGuide(locale);
   if(view.boss.id==='red-abbess')return view.phase==='combat'?'':abbessGuide(locale);
   if(view.boss.id==='vesper-judge')return view.phase==='combat'?'':judgeGuide(locale);

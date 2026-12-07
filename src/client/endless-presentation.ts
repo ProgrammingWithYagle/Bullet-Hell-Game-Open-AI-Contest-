@@ -1,3 +1,4 @@
+import { drawCometCue } from './red-comet-presentation.ts';
 import { drawFoldedCue } from './folded-presentation.ts';
 import Phaser from 'phaser';
 import type { EndlessCue } from '../shared/endless-director.ts';
@@ -82,6 +83,7 @@ export class EndlessPresentation {
       const active = now >= c.at,
         color = active ? 0xee9e7b : 0xe5d099;
       if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
+      if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
       if (c.kind === 'endless-hourglass') {
         if (c.style==='recovery') {
           const mark=highContrast?0xffffff:0xfbe4a0;
@@ -140,7 +142,6 @@ export class EndlessPresentation {
             .fillCircle(c.x2, c.y2, c.width / 2);
         }
         h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
-        if (c.style === 'trail') label(c.id, String(c.index + 1), c.x1, c.y1 - 18);
       } else if (c.kind === 'endless-marker') {
         if (c.style === 'moth') {
           if (!active) {
@@ -264,9 +265,6 @@ export class EndlessPresentation {
               c.x,
               c.y - 45,
             );
-        } else if (c.style === 'dash' && !active) {
-          circle(c.endX, c.endY, 37, 0xdacb9c);
-          label(c.id, String(c.index + 1), c.endX, c.endY);
         } else if (c.style === 'beat') {
           const safe = c.history[0];
           label(c.id, String(c.index + 1) + ' / 4', c.x, c.y - 65);

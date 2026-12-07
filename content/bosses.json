@@ -20572,16 +20572,28 @@
     "artBrief": "A dead meteor courier wrapped in one broad red scarf and a long tapered brass shell. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "red-comet",
-      "behavior": "Dash through three fixed waypoints, leaving trails that go harmless in the order they were created.",
-      "counterplay": "Follow the numbered path and cross the oldest faded trail.",
+      "behavior": "Run along three numbered, terrain-clear legs. The body lays a hot trail as it moves. Later phases turn differently and recover between legs sooner. Brutal adds a separately warned return, and Crazed adds a final reserve dash.",
+      "counterplay": "Move to the marked refuge. Once the first trail cools, hold Interact at the dispatch ring to briefly expose Red Comet to the team. This cancels the first advanced return. Crazed keeps its marked reserve dash.",
       "parameters": {
         "waypoints": 3,
-        "dashSpeedPxPerSecond": 360,
+        "approachSpeedPxPerSecond": 208,
+        "dashSpeedPxPerSecond": 354,
+        "dashSpeedPerPhasePxPerSecond": 18,
+        "dashWidthPx": 116,
         "trailWidthPx": 30,
-        "trailSeconds": 2.5,
-        "waypointWarningSeconds": 1.3,
-        "recoverySeconds": 3,
-        "cycleSeconds": 10
+        "trailSeconds": 2.15,
+        "waypointWarningSeconds": 1.5,
+        "laterWarningSeconds": 1.35,
+        "returnWarningSeconds": 1.35,
+        "reserveWarningSeconds": 1.6,
+        "dispatchRadiusPx": 23,
+        "dispatchSeconds": 2.5,
+        "dispatchHoldSeconds": 0.5,
+        "openingSeconds": 2.9,
+        "openingDamageMultiplier": 1.42,
+        "advancedOpeningMultiplier": 1.55,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -20594,12 +20606,24 @@
     ],
     "mechanics": {
       "waypoints": 3,
-      "dashSpeedPxPerSecond": 360,
+      "approachSpeedPxPerSecond": 208,
+      "dashSpeedPxPerSecond": 354,
+      "dashSpeedPerPhasePxPerSecond": 18,
+      "dashWidthPx": 116,
       "trailWidthPx": 30,
-      "trailSeconds": 2.5,
-      "waypointWarningSeconds": 1.3,
-      "recoverySeconds": 3,
-      "cycleSeconds": 10
+      "trailSeconds": 2.15,
+      "waypointWarningSeconds": 1.5,
+      "laterWarningSeconds": 1.35,
+      "returnWarningSeconds": 1.35,
+      "reserveWarningSeconds": 1.6,
+      "dispatchRadiusPx": 23,
+      "dispatchSeconds": 2.5,
+      "dispatchHoldSeconds": 0.5,
+      "openingSeconds": 2.9,
+      "openingDamageMultiplier": 1.42,
+      "advancedOpeningMultiplier": 1.55,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

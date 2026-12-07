@@ -1,3 +1,4 @@
+import { cometHint } from './red-comet-text.ts';
 import { crowHint } from './crow-text.ts';
 import { harpHint } from './harp-text.ts';
 import { chalkHint } from './chalk-text.ts';
@@ -752,6 +753,7 @@ function update(view: View) {
           view.bossCues.filter(cue=>cue.kind==='service-anatomist'))
       : view.boss.id==='plague-gardener'?gardenHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='folded-man'?foldedHint(locale,view.combatTick,view.bossCues)
+      : view.boss.id==='red-comet'?cometHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='choir'?choirHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='crow-shepherd'?crowHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='wire-harpist'?harpHint(locale,view.combatTick,view.bossCues,session?.id)

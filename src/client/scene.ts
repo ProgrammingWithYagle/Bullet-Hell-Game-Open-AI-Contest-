@@ -1,3 +1,4 @@
+import { cometFrame } from './red-comet-presentation.ts';
 import { crowFrame } from './crow-presentation.ts';
 import { harpFrame } from './harp-presentation.ts';
 import { chalkFrame } from './chalk-presentation.ts';
@@ -1611,6 +1612,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='anatomist'?anatomistFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-abbess'?abbessFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='vesper-judge'?judgeFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='pallbearer'?pallbearerFrame(view.bossCues,now,this.reduceMotion):

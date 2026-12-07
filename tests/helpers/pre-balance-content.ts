@@ -633,7 +633,38 @@ const issuedCrow = {
   }
 };
 
-export function catalogBeforeCrow<T extends Catalog>(catalog: T) {
+const issuedComet = {
+  "signature": {
+    "id": "red-comet",
+    "behavior": "Dash through three fixed waypoints, leaving trails that go harmless in the order they were created.",
+    "counterplay": "Follow the numbered path and cross the oldest faded trail.",
+    "parameters": {
+      "waypoints": 3,
+      "dashSpeedPxPerSecond": 360,
+      "trailWidthPx": 30,
+      "trailSeconds": 2.5,
+      "waypointWarningSeconds": 1.3,
+      "recoverySeconds": 3,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "waypoints": 3,
+    "dashSpeedPxPerSecond": 360,
+    "trailWidthPx": 30,
+    "trailSeconds": 2.5,
+    "waypointWarningSeconds": 1.3,
+    "recoverySeconds": 3,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeComet<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'red-comet' ? { ...boss, ...issuedComet } : boss) };
+}
+
+export function catalogBeforeCrow<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeComet(current);
   return {...catalog,bosses:catalog.bosses.map(boss=>boss.id==='crow-shepherd'?{...boss,...issuedCrow}:boss)};
 }
 

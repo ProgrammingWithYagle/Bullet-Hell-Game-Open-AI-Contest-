@@ -6,17 +6,17 @@ import { crowRules } from '../src/shared/crow-shepherd.ts';
 import { crowFloor } from '../src/shared/crow-floor.ts';
 import { Game,data } from '../src/shared/game.ts';
 import { CONTENT_REVISION,PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeCrow } from './helpers/pre-balance-content.ts';
+import { catalogBeforeCrow, catalogBeforeComet } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/crow-issued134.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Crow Shepherd keeps the issued grade, home route, timing and other boss rows',()=>{
-  assert.equal(PROTOCOL,135);
+  assert.equal(PROTOCOL,136);
   const grade=bossThreat('crow-shepherd');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeCrow(data)),issued.revision);
-  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(catalogBeforeComet(data).bosses.find(row=>row.id===id)),digest,id);
   const boss=data.bosses.find(row=>row.id==='crow-shepherd')!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.route,boss.arenaIds.length],[120,.88,'long',6]);
   assert.deepEqual(boss.mechanics,boss.signature.parameters);
@@ -36,7 +36,7 @@ test('Practice restores the same Crow Shepherd forms, arena and inventory withou
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['crow-shepherd',variant,'ossuary-works']);
-    for(const altered of [{practiceOnly:false},{serverOnly:true},{protocolVersion:135},{contentRevision:'forged'}])
+    for(const altered of [{practiceOnly:false},{serverOnly:true},{protocolVersion:136},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...altered}),/versionMismatch/);
   }
 });

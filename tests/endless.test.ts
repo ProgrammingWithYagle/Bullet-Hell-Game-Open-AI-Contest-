@@ -157,25 +157,6 @@ test('Folded Man walks and warns its physical bank paths through the existing En
   assert(fan.bornAt > 0 && fan.until > fan.at);
   assert.deepEqual(fan.origin, f.c.boss);
 });
-test('Red Comet visits three ordered warned waypoints at bounded speed and leaves oldest trails harmless first', () => {
-  const f = fixture('red-comet');
-  f.c.obstacles = [{ x: 950, y: 300, width: 100, height: 200 }];
-  f.cast();
-  const paths = of(f, 'endless-state').filter((s) => s.style === 'dash'),
-    trails = of(f, 'endless-line');
-  assert.equal(paths.length, 3);
-  assert(paths[1].at > paths[0].until);
-  assert(trails.every((t) => t.disabled));
-  let before = { ...f.c.boss };
-  for (let n = 1; n < paths[2].until; n++) {
-    f.step(n);
-    assert(distance(before, f.c.boss) <= 360 / 30 + 1e-6);
-    before = { ...f.c.boss };
-  }
-  assert(trails[0].until < trails[1].until && trails[1].until < trails[2].until);
-  f.step(trails[0].until);
-  assert(!f.d.cues().some((c) => c.id === trails[0].id));
-});
 function distance(a: { x: number; y: number }, b: { x: number; y: number }) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }

@@ -11,7 +11,7 @@ import issued from './fixtures/choir-issued116.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Grave Choir keeps its grade, timer, roster role and phase thresholds while preserving other bosses', () => {
-  assert.equal(PROTOCOL, 135);
+  assert.equal(PROTOCOL, 136);
   const { level, subtier } = bossThreat('choir');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
