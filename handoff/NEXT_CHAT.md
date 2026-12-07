@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 135 Crow Shepherd review
+## Current exact protocol 136 Red Comet review
+
+Source **91c71f39e12d5bb8e9975c700f4bb3ed36d5e766**, build **2026.12.07-red-comet**, protocol **136**, catalog **158**. The full local gate and both exact-source workflows passed 3,339 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5516](http://127.0.0.1:5516/) with backend 2892. Public review uses [5517](http://127.0.0.1:5517/) with backend 2893. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47726303697) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47726317187) · [Frozen checks](../reviews/red-comet-2026-12-07/frozen-verification.json).
+
+Protocol 135 Crow Shepherd is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `370af7459a58b3d95cf9b2ca9aade1e8df5c55f7df65c0d088b6176d13cdcf98`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-red-comet-2026-12-07/retention-result.json).
+
+Red Comet is the forty-fourth implemented original-boss pass. Continue with Ossuary Leviathan. Sixteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Red Comet](../docs/RED_COMET.md).
+
+## Historical protocol 135 Crow Shepherd review
 
 Source **43c58a7c4173b7270567e988ce17f64198453d0a**, build **2026.12.03-crow-shepherd**, protocol **135**, catalog **158**. The local gate and both source workflows passed 3,329 tests and seven checks. Each frozen preview verified 2,239 files and passed seven checks. Testing uses [5514](http://127.0.0.1:5514/) with backend 2890. Public review uses [5515](http://127.0.0.1:5515/) with backend 2891. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47697049790) · [Draft-PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47697063544) · [Frozen checks](../reviews/crow-shepherd-2026-12-03/frozen-verification.json).
 
