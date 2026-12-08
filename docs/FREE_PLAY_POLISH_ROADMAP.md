@@ -216,3 +216,5 @@ Wire Harpist is the forty-second implemented original-boss pass. Crow Shepherd i
 Crow Shepherd is the forty-third implemented original-boss pass. Seventeen original passes remain. Consult the current grade and route list before selecting the next encounter. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Crow Shepherd](CROW_SHEPHERD.md).
 
 Red Comet is the forty-fourth implemented original-boss pass. Continue with Ossuary Leviathan. Sixteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Red Comet](RED_COMET.md).
+
+Ossuary Leviathan is the forty-fifth implemented original-boss pass. Continue with Memory Taxer. Fifteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ossuary Leviathan](OSSUARY_LEVIATHAN.md).

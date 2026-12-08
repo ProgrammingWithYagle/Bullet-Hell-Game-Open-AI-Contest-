@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 136 Red Comet review
+## Current exact protocol 137 Ossuary Leviathan review
+
+Source **eaab133a92220945e2407b70e9f298bbc7d8a010**, build **2026.12.07-ossuary-leviathan**, protocol **137**, catalog **158**. The full local gate and both exact-source workflows passed 3,350 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5518](http://127.0.0.1:5518/) with backend 2894. Public review uses [5519](http://127.0.0.1:5519/) with backend 2895. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47956626449) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47956649057) · [Frozen checks](../reviews/ossuary-leviathan-2026-12-07/frozen-verification.json).
+
+Protocol 136 Red Comet is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `078021bd809e32aa82901e5ddba692e075a7f78956218b7c98f55c6d43d3ca5b`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-ossuary-leviathan-2026-12-07/retention-result.json).
+
+Ossuary Leviathan is the forty-fifth implemented original-boss pass. Continue with Memory Taxer. Fifteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ossuary Leviathan](../docs/OSSUARY_LEVIATHAN.md).
+
+## Historical protocol 136 Red Comet review
 
 Source **91c71f39e12d5bb8e9975c700f4bb3ed36d5e766**, build **2026.12.07-red-comet**, protocol **136**, catalog **158**. The full local gate and both exact-source workflows passed 3,339 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5516](http://127.0.0.1:5516/) with backend 2892. Public review uses [5517](http://127.0.0.1:5517/) with backend 2893. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47726303697) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47726317187) · [Frozen checks](../reviews/red-comet-2026-12-07/frozen-verification.json).
 
