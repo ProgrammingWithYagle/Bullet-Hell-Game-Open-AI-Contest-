@@ -1,3 +1,4 @@
+import { leviathanPose } from './leviathan-presentation.ts';
 import { cometFrame } from './red-comet-presentation.ts';
 import { crowFrame } from './crow-presentation.ts';
 import { harpFrame } from './harp-presentation.ts';
@@ -1550,6 +1551,8 @@ export class CombatScene extends Phaser.Scene {
     drawSkirmishWarnings(h,view.objective,view.phase,now);
     drawWardPatient(h,view,this.localId);
     const warden = view.boss.id === 'lantern-warden';
+    const leviathan = view.boss.id === 'ossuary-leviathan' ? leviathanPose(view.bossCues, now, this.reduceMotion) : undefined;
+    this.bossSprite.setFlipX(leviathan?.flip ?? false);
     this.bossSprite.setVisible(
       (!view.objective && view.phase === 'combat' &&
         view.boss.id !== 'choir' &&
@@ -1606,7 +1609,7 @@ export class CombatScene extends Phaser.Scene {
           this.reduceMotion,
           animationTime,
         ) ??
-          bossDefeatFrame(view.boss, view.tick, this.reduceMotion, animationTime.tick) ??
+          bossDefeatFrame(view.boss, view.tick, this.reduceMotion, animationTime.tick) ?? leviathan?.frame ??
           (view.boss.id==='hourglass-widow'?hourglassFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='chain-colossus'?colossusFrame(view.bossCues.filter((cue):cue is RaidCue=>cue.kind.startsWith('raid-')),now,this.reduceMotion):
             view.boss.id==='anatomist'?anatomistFrame(view.bossCues,now,this.reduceMotion):

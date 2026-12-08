@@ -10,7 +10,7 @@ import issued from './fixtures/chain-colossus-issued112.json';
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('only the Colossus signature and counterplay change in the protocol 113 encounter catalog', () => {
-  assert.equal(PROTOCOL,136);
+  assert.equal(PROTOCOL,137);
   const {level,subtier}=bossThreat('chain-colossus');
   assert.equal(threatCode(level,subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -38,7 +38,7 @@ test('issued local Colossus openings restore their exact selection and exclude f
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['chain-colossus',variant,'ossuary-works']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:136},{contentRevision:'forged'}]) {
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}]) {
       assert.throws(()=>Game.restoreOffline({...previous,...changed}),/versionMismatch/);
     }
   }

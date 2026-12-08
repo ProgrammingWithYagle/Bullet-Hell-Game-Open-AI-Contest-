@@ -659,7 +659,38 @@ const issuedComet = {
   }
 };
 
-export function catalogBeforeComet<T extends Catalog>(catalog: T) {
+const issuedLeviathan = {
+  "signature": {
+    "id": "ossuary-leviathan",
+    "behavior": "Expose three rib weak points sequentially while the body moves along a predictable wide curve.",
+    "counterplay": "Attack the numbered exposed rib and stay outside the thick body outline.",
+    "parameters": {
+      "ribs": 3,
+      "weakPointRadiusPx": 28,
+      "weakPointDamageMultiplier": 1.5,
+      "exposureSeconds": 3,
+      "bodySpeedPxPerSecond": 70,
+      "warningSeconds": 1.6,
+      "cycleSeconds": 12
+    }
+  },
+  "mechanics": {
+    "ribs": 3,
+    "weakPointRadiusPx": 28,
+    "weakPointDamageMultiplier": 1.5,
+    "exposureSeconds": 3,
+    "bodySpeedPxPerSecond": 70,
+    "warningSeconds": 1.6,
+    "cycleSeconds": 12
+  }
+};
+
+export function catalogBeforeLeviathan<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'ossuary-leviathan' ? { ...boss, ...issuedLeviathan } : boss) };
+}
+
+export function catalogBeforeComet<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeLeviathan(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'red-comet' ? { ...boss, ...issuedComet } : boss) };
 }
 

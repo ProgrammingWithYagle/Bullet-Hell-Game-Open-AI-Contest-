@@ -6,19 +6,19 @@ import { Game, data } from '../src/shared/game.ts';
 import { CONTENT_REVISION, HZ, PROTOCOL } from '../src/shared/protocol.ts';
 import { cometFloor } from '../src/shared/red-comet-floor.ts';
 import { cometRules } from '../src/shared/red-comet.ts';
-import { catalogBeforeComet } from './helpers/pre-balance-content.ts';
+import { catalogBeforeComet, catalogBeforeLeviathan } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/comet-issued135.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 
 test('Red Comet keeps its issued grade, route, timer, phases and all other boss rows', () => {
-  assert.equal(PROTOCOL, 136);
+  assert.equal(PROTOCOL, 137);
   const grade = bossThreat('red-comet');
   assert.equal(threatCode(grade.level, grade.subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeComet(data)), issued.revision);
   for (const [id, digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find(row => row.id === id)), digest, id);
+    assert.equal(hash(catalogBeforeLeviathan(data).bosses.find(row => row.id === id)), digest, id);
   }
   const boss = data.bosses.find(row => row.id === 'red-comet')!;
   assert.deepEqual([boss.timer, boss.healthFactor, boss.route, boss.arenaIds.length], [120, .748, 'endless', 6]);
@@ -43,7 +43,7 @@ test('Issued Practice preserves each Red Comet selection, arena and inventory an
     assert.deepEqual(restored.offlineCheckpoint(), current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id, restored.boss.variant, restored.arena.id], ['red-comet', variant, 'ossuary-works']);
-    for (const alteration of [{ practiceOnly: false }, { serverOnly: true }, { protocolVersion: 136 }, { contentRevision: 'forged' }]) {
+    for (const alteration of [{ practiceOnly: false }, { serverOnly: true }, { protocolVersion: 137 }, { contentRevision: 'forged' }]) {
       assert.throws(() => Game.restoreOffline({ ...previous, ...alteration }), /versionMismatch/);
     }
   }

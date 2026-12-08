@@ -1,3 +1,4 @@
+import { drawLeviathan, drawLeviathanRib } from './leviathan-presentation.ts';
 import Phaser from 'phaser';
 import type { RaidCue, TripletGap } from '../shared/raid-director.ts';
 import { HZ } from '../shared/protocol.ts';
@@ -70,7 +71,7 @@ export class RaidPresentation {
       h.lineStyle(3, color, 0.95).strokeCircle(x, y, r);
       h.fillStyle(color, fill).fillCircle(x, y, r);
     };
-    const timer=(id:number,x:number,y:number,ticks:number)=>{
+    const caption=(id:number,x:number,y:number,value:number)=>{
       labelled.add(id);
       let label=this.labels.get(id);
       if(!label) {
@@ -78,13 +79,22 @@ export class RaidPresentation {
           backgroundColor:'#18352f',padding:{x:4,y:2}}).setOrigin(.5);
         this.labels.set(id,label);
       }
-      label.setPosition(x,y).setText(number(Math.ceil(ticks/HZ))).setAlpha(1).setDepth(8);
+      label.setPosition(x,y).setText(number(value)).setAlpha(1).setDepth(8);
     };
+    const timer = (id:number, x:number, y:number, ticks:number) => caption(id, x, y, Math.ceil(ticks / HZ));
     for (const c of cues) {
       if (now >= c.until || ((c.kind==='raid-lane' || c.kind==='raid-gap') && now<(c.warnAt??0))) continue;
       const active = now >= c.at,
         color = active ? 0xf0a07d : 0xe4d29c;
+      if (c.kind === 'raid-leviathan') {
+        drawLeviathan(h, f, c, now, highContrast, hitboxes, caption);
+        continue;
+      }
       if (c.kind === 'raid-prop') {
+        if (c.role === 'rib') {
+          drawLeviathanRib(f, c, now, highContrast, caption);
+          continue;
+        }
         if (c.health <= 0) continue;
         const part =
           c.role === 'keeper'
@@ -111,18 +121,13 @@ export class RaidPresentation {
           );
           if (actor && moving && Math.abs(c.x-c.oldX)>.12) actor.setFlipX(c.x<c.oldX);
         } else {
-          const index = ({ pylon: 0, rib: 1, core: 4, wall: 3 } as const)[
-            c.role as 'pylon' | 'rib' | 'core' | 'wall'
+          const index = ({ pylon: 0, core: 4, wall: 3 } as const)[
+            c.role as 'pylon' | 'core' | 'wall'
           ];
           image(c.id, 'raid-prop-' + index, c.x, c.y, c.radius * 2.5);
         }
-        const tint =
-          c.role === 'rib' && !c.active
-            ? 0x6d8075
-            : c.active && c.role === 'keeper'
-              ? 0xf4dba6
-              : 0xc0dfc1;
-        if (c.role === 'rib' || c.role === 'keeper' || hitboxes)
+        const tint = c.active && c.role === 'keeper' ? 0xf4dba6 : 0xc0dfc1;
+        if (c.role === 'keeper' || hitboxes)
           circle(c.x, c.y, c.radius + 4, tint, 0.035);
         if(c.role==='pylon' && c.active) {
           const mark=highContrast?0xffffff:0xffd28f, r=c.radius+12;

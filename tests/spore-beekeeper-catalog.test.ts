@@ -10,7 +10,7 @@ import issued from './fixtures/hive-issued126.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Spore Beekeeper preserves its issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,136);
+  assert.equal(PROTOCOL,137);
   const grade=bossThreat('spore-beekeeper');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -35,7 +35,7 @@ test('Issued Practice boundaries retain all Spore Beekeeper forms and reject for
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['spore-beekeeper',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:136},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

@@ -11,7 +11,7 @@ import issued from './fixtures/clock-issued122.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Clockmender preserves its grade, long route and all other encounter identities',()=>{
-  assert.equal(PROTOCOL,136);
+  assert.equal(PROTOCOL,137);
   const grade=bossThreat('clockmender');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -40,7 +40,7 @@ test('Issued Practice boundaries retain Clockmender selections in every form and
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['clockmender',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:136},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

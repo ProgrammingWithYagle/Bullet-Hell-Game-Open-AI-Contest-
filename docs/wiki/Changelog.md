@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.07-red-comet**, protocol 136. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.07-ossuary-leviathan**, protocol 137. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-07 — Break the Leviathan’s moving ribs
+
+### Ossuary Leviathan
+
+- The long spine follows clear ground. The numbered ribs change their order as the fight progresses.
+- Evade a marked strike at the brackets or break the active rib. Break two in one pass to open the casket for the team.
+- Brutal follows with a linked stroke. Crazed gives the tail its own warning and strike.
 
 ## 2026-12-07 — Read Red Comet’s numbered trail
 

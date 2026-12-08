@@ -1,3 +1,4 @@
+import { leviathanGuide } from './leviathan-text.ts';
 import { cometGuide } from './red-comet-text.ts';
 import { crowGuide } from './crow-text.ts';
 import { harpGuide } from './harp-text.ts';
@@ -56,6 +57,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='bell-triplets')return tripletGuide(locale);
   if(view.boss.id==='hourglass-widow')return view.phase==='combat'?'':hourglassGuide(locale,view.boss.variant);
   if(view.boss.id==='chain-colossus')return view.phase==='combat'?'':colossusGuide(locale);
+  if(view.boss.id==='ossuary-leviathan')return view.phase==='combat'?'':leviathanGuide(locale);
   if(view.boss.id==='anatomist')return view.phase==='combat'?'':anatomistGuide(locale);
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);

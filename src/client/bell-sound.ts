@@ -344,6 +344,21 @@ export const bellSoundSpecs = {
   'comet-return': {
     frequency: 118, duration: .32, ratios: [1, 1.94, 2.67], levels: [.049, .025, .012],
   },
+  'leviathan-lift': {
+    frequency: 199, duration: .34, ratios: [1, 1.47, 2.22], levels: [.038, .022, .014],
+  },
+  'leviathan-stroke': {
+    frequency: 105, duration: .19, ratios: [1, 1.72, 2.94], levels: [.053, .024, .014],
+  },
+  'leviathan-split': {
+    frequency: 264, duration: .14, ratios: [1, 1.87, 2.48], levels: [.046, .033, .011],
+  },
+  'leviathan-casket': {
+    frequency: 137, duration: .51, ratios: [1, 1.5, 2], levels: [.038, .033, .016],
+  },
+  'leviathan-tail': {
+    frequency: 88, duration: .55, ratios: [1, 1.48, 3.04], levels: [.047, .026, .017],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

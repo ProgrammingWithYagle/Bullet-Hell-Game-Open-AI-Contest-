@@ -11,7 +11,7 @@ import issued from './fixtures/harp-issued133.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Wire Harpist retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,136);
+  assert.equal(PROTOCOL,137);
   const grade=bossThreat('wire-harpist');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -36,7 +36,7 @@ test('Issued Practice retains Wire Harpist in all forms and rejects forged editi
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['wire-harpist',variant,'ossuary-works']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:136},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });
