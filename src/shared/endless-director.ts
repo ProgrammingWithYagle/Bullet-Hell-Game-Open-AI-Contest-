@@ -1,3 +1,4 @@
+import { MemoryTaxer, type TaxerCue } from './memory-taxer.ts';
 import { RedComet, type CometCue } from './red-comet.ts';
 import { FoldedMan, type FoldedCue } from './folded-man.ts';
 import { DT, HZ, type Vec } from './protocol.ts';
@@ -34,7 +35,7 @@ type Line = Life & {
 type State = Life &
   Vec & {
     kind: 'endless-state';
-    style: 'fan' | 'memory' | 'beat' | 'knock' | 'warp' | 'summon';
+    style: 'fan' | 'beat' | 'knock' | 'warp' | 'summon';
     index: number;
     progress: number;
     emitted: boolean;
@@ -61,8 +62,6 @@ type Marker = Life &
     pathWidth: number;
     speed: number;
   };
-type Pad = Life &
-  Vec & { kind: 'endless-pad'; radius: number; index: number; correct: boolean; order: number };
 type Echo = Life & Vec & { kind: 'endless-echo'; radius: number; damage: number; index: number };
 type Ring = Life &
   Vec & {
@@ -91,7 +90,7 @@ export type EndlessProp = Life &
     settles: number;
     index: number;
   };
-export type EndlessCue = Line | State | Marker | Pad | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue;
+export type EndlessCue = Line | State | Marker | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue | TaxerCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
 export function blockPosition(p: EndlessProp, now: number) {
   const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
@@ -148,6 +147,7 @@ export function leaveMovingBlocks(p: Vec, blocks: Rect[], fixed: Rect[], radius 
 export class EndlessDirector {
   readonly hourglass = new HourglassWidow();
   readonly comet = new RedComet();
+  readonly taxer = new MemoryTaxer();
   private now = 0;
   private kind = '';
   private shapes: EndlessCue[] = [];
@@ -162,6 +162,7 @@ export class EndlessDirector {
   reset(kind: string, encounter = false) {
     this.hourglass.reset();
     this.comet.reset(encounter || kind !== this.kind);
+    this.taxer.reset(encounter || kind !== this.kind);
     this.shapes = [];
     this.contacts.clear();
     this.folded.reset(encounter || kind !== this.kind);
@@ -174,10 +175,12 @@ export class EndlessDirector {
     if (this.kind === 'hourglass-widow') return [...this.shapes,...this.hourglass.cues(this.now)];
     if (this.kind === 'folded-man') return this.folded.cues();
     if (this.kind === 'red-comet') return this.comet.cues(this.now);
+    if (this.kind === 'memory-taxer') return this.taxer.cues(this.now);
     return this.shapes;
   }
   prepare(c: SignatureContext) {
     if (this.kind === 'red-comet') this.comet.prepare(c);
+    if (this.kind === 'memory-taxer') this.taxer.prepare(c);
     if (this.kind === 'unlit-astronomer') {
       const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
       c.relocateBoss?.(this.safe(c, { x: b.x + b.width / 2, y: b.y + b.height / 2 }, 65));
@@ -311,6 +314,12 @@ export class EndlessDirector {
       this.nextSignatureAt = this.comet.nextSignatureAt;
       return true;
     }
+    if (id === 'memory-taxer') {
+      this.now = c.tick;
+      this.taxer.cast(c, target);
+      this.nextSignatureAt = this.taxer.nextSignatureAt;
+      return true;
+    }
     if (id === 'folded-man') {
       this.folded.cast(c, target);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -333,7 +342,7 @@ export class EndlessDirector {
       at = now + ticks(warning),
       aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
     let cycle =
-      id === 'unlit-astronomer' || id === 'memory-taxer'
+      id === 'unlit-astronomer'
           ? 12
           : id === 'last-knocker' || id === 'zero-hour-conductor'
             ? 11
@@ -364,27 +373,6 @@ export class EndlessDirector {
           speed: (22 * Math.PI) / 180,
           at,
           until: at + ticks(8),
-        });
-      }
-    } else if (id === 'memory-taxer') {
-      const s = this.state(c, 'memory', point(0.5, 0.45), now, now + ticks(4) + 1);
-      s.history = [n % 3, (n + 1) % 3, (n + 2) % 3];
-      s.index = s.history[0];
-      s.endX = now + ticks(2);
-      s.endY = now + ticks(4);
-      s.damage = 18;
-      for (let i = 0; i < 3; i++) {
-        const p = point(0.25 + i * 0.25, 0.66, 110);
-        this.shapes.push({
-          kind: 'endless-pad',
-          id: c.id(),
-          ...p,
-          radius: 105,
-          index: i,
-          order: s.history.indexOf(i),
-          correct: i === s.index,
-          at: now,
-          until: s.until,
         });
       }
     } else if (id === 'choir-of-moths') {
@@ -593,6 +581,11 @@ export class EndlessDirector {
       this.nextSignatureAt = this.comet.nextSignatureAt;
       return;
     }
+    if (this.kind === 'memory-taxer') {
+      this.taxer.step(c);
+      this.nextSignatureAt = this.taxer.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'folded-man') {
       this.folded.step(c);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -614,16 +607,6 @@ export class EndlessDirector {
               s.damage * c.damageScale,
               5,
             );
-        }
-        if (s.style === 'memory') {
-          s.progress = now < s.endX ? Math.min(2, Math.floor((now - s.at) / (ticks(2) / 3))) : 3;
-          if (now >= s.endY && !s.emitted) {
-            s.emitted = true;
-            const pad = this.shapes.find((p): p is Pad => p.kind === 'endless-pad' && p.correct);
-            for (const p of c.targets)
-              if (!pad || distance(p, pad) + 9 > pad.radius)
-                c.damage(p.id, s.damage * c.damageScale);
-          }
         }
         if (s.style === 'knock') {
           s.progress = now < s.at ? Math.min(3, 1 + Math.floor((now - s.endX) / ticks(0.65))) : 3;

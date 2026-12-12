@@ -12,7 +12,7 @@ import issued from './fixtures/pallbearer-issued119.json';
 const hash = (item: unknown) => createHash('sha256').update(JSON.stringify(item)).digest('hex');
 
 test('Pallbearer keeps the long-route identity, grade and arena roster with all other encounters preserved', () => {
-  assert.equal(PROTOCOL, 137);
+  assert.equal(PROTOCOL, 138);
   const { level, subtier } = bossThreat('pallbearer');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);

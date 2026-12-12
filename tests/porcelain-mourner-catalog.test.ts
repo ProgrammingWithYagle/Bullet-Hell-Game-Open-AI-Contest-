@@ -10,7 +10,7 @@ import issued from './fixtures/porcelain-issued129.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Porcelain Mourner retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,137);
+  assert.equal(PROTOCOL,138);
   const grade=bossThreat('porcelain-mourner');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -34,7 +34,7 @@ test('Issued Practice boundaries retain Porcelain Mourner in every form and reje
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['porcelain-mourner',variant,'crown-crypt']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:138},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

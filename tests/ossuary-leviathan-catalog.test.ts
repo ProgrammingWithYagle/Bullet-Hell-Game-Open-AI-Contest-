@@ -6,18 +6,18 @@ import { Game, data } from '../src/shared/game.ts';
 import { ribRadius, spineRadius } from '../src/shared/leviathan-floor.ts';
 import { leviathanRules } from '../src/shared/ossuary-leviathan.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeLeviathan } from './helpers/pre-balance-content.ts';
+import { catalogBeforeLeviathan, catalogBeforeTaxer } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/leviathan-issued136.json';
 
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Leviathan preserves the issued grade, route, timer and every other boss entry', () => {
-  assert.equal(PROTOCOL,137);
+  assert.equal(PROTOCOL,138);
   const grade=bossThreat('ossuary-leviathan');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeLeviathan(data)),issued.revision);
-  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(data.bosses.find(boss=>boss.id===id)),digest,id);
+  for(const [id,digest] of Object.entries(issued.allOtherBosses))assert.equal(hash(catalogBeforeTaxer(data).bosses.find(boss=>boss.id===id)),digest,id);
   const boss=data.bosses.find(row=>row.id==='ossuary-leviathan')!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.route,boss.arenaIds],
     [210,.704,'raid',['ossuary-works','bell-foundry','crown-crypt']]);

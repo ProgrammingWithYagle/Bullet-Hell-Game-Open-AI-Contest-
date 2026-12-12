@@ -1,3 +1,4 @@
+import { drawTaxerCue } from './memory-taxer-presentation.ts';
 import { drawCometCue } from './red-comet-presentation.ts';
 import { drawFoldedCue } from './folded-presentation.ts';
 import Phaser from 'phaser';
@@ -84,6 +85,7 @@ export class EndlessPresentation {
         color = active ? 0xee9e7b : 0xe5d099;
       if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
       if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
+      if (c.kind === 'endless-taxer') { drawTaxerCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
       if (c.kind === 'endless-hourglass') {
         if (c.style==='recovery') {
           const mark=highContrast?0xffffff:0xfbe4a0;
@@ -179,22 +181,6 @@ export class EndlessPresentation {
             h.lineStyle(3, 0xb8e0c7, 0.9).strokeRect(c.x - 11, c.y - 11, 22, 22);
           }
         }
-      } else if (c.kind === 'endless-pad') {
-        circle(c.x, c.y, c.radius, c.correct ? 0xb4dfc5 : 0xbdc7b1, c.correct ? 0.045 : 0.015);
-        label(c.id, String(c.index + 1), c.x, c.y);
-        if (c.index === 0) h.lineStyle(3, 0xe9d5aa, 0.9).strokeCircle(c.x, c.y, 30);
-        else if (c.index === 1)
-          h.lineStyle(3, 0xe9d5aa, 0.9).strokeRect(c.x - 30, c.y - 30, 60, 60);
-        else
-          h.lineStyle(3, 0xe9d5aa, 0.9).strokeTriangle(
-            c.x,
-            c.y - 35,
-            c.x - 33,
-            c.y + 28,
-            c.x + 33,
-            c.y + 28,
-          );
-        if (c.correct) arrow(c.x, c.y - c.radius - 27, Math.PI / 2, 0xb4dfc5);
       } else if (c.kind === 'endless-prop') {
         if (c.health <= 0) continue;
         if (c.role === 'core' && !active) {

@@ -1,3 +1,4 @@
+import { taxerGuide, taxerHint } from './memory-taxer-text.ts';
 import { leviathanGuide } from './leviathan-text.ts';
 import { cometGuide } from './red-comet-text.ts';
 import { crowGuide } from './crow-text.ts';
@@ -62,6 +63,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'memory-taxer') return view.phase === 'combat' ? taxerHint(locale, view.combatTick, view.bossCues) : taxerGuide(locale);
   if(view.boss.id==='choir')return view.phase==='combat'?'':choirGuide(locale);
   if(view.boss.id==='red-abbess')return view.phase==='combat'?'':abbessGuide(locale);
   if(view.boss.id==='vesper-judge')return view.phase==='combat'?'':judgeGuide(locale);
@@ -103,14 +105,6 @@ export function signatureHelp(view: View, locale: string) {
   }
   const now = view.combatTick,
     number = (n: number) => new Intl.NumberFormat(locale).format(n);
-  const memory = view.bossCues.find(
-    (c) => c.kind === 'endless-state' && c.style === 'memory' && now < c.until,
-  );
-  if (memory?.kind === 'endless-state')
-    return extensionText(locale, 'history', {
-      history: memory.history.map((i) => number(i + 1)).join(' → '),
-      first: number(memory.index + 1),
-    });
   const beat = view.bossCues
     .filter((c) => c.kind === 'endless-state' && c.style === 'beat' && now < c.until)
     .sort((a, b) => ('at' in a ? a.at : 0) - ('at' in b ? b.at : 0))[0];

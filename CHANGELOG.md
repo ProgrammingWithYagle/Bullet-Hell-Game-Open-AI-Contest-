@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.07-ossuary-leviathan**, protocol 137. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.09-memory-taxer**, protocol 138. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-09 — Match the Memory Taxer’s requested portrait
+
+### Memory Taxer
+
+- The Taxer walks between presses. Read the three portraits and watch for the requested shape.
+- Walk beyond the ink or stand inside the requested portrait at impact to open a team damage window.
+- Later strikes turn the strip. Brutal adds a Recount and Crazed adds a separate Blank Frame.
 
 ## 2026-12-07 — Break the Leviathan’s moving ribs
 

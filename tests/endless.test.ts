@@ -22,7 +22,7 @@ import { idleInput, PROTOCOL, type BossId } from '../src/shared/protocol.ts';
 import { Prediction } from '../src/client/prediction.ts';
 import { viewOf, personalView } from '../src/shared/view.ts';
 import { recordPracticeCampaign, practiceRecords } from '../src/client/progress.ts';
-import { signatureHelp, extensionText } from '../src/client/extension-ui.ts';
+import { extensionText } from '../src/client/extension-ui.ts';
 import messages from '../src/client/extension-ui.json';
 const advance = (g: Game, n: number) => {
   for (let i = 0; i < n; i++) g.step();
@@ -160,23 +160,6 @@ test('Folded Man walks and warns its physical bank paths through the existing En
 function distance(a: { x: number; y: number }, b: { x: number; y: number }) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
-test('Memory Taxer leaves numbered history visible and hurts only outside the requested complete pad', () => {
-  const f = fixture('memory-taxer', false, 2);
-  f.cast();
-  const memory = of(f, 'endless-state')[0],
-    pads = of(f, 'endless-pad'),
-    safe = pads.find((p) => p.correct)!;
-  assert.deepEqual(memory.history, [0, 1, 2]);
-  Object.assign(f.c.targets[0], { x: safe.x, y: safe.y, oldX: safe.x, oldY: safe.y });
-  Object.assign(f.c.targets[1], { x: 100, y: 100, oldX: 100, oldY: 100 });
-  f.step(119);
-  assert.equal(f.hurt.length, 0);
-  assert.equal(memory.history.length, 3);
-  f.step(120);
-  assert.deepEqual(f.hurt, [18]);
-  f.step(121);
-  assert.equal(f.hurt.length, 1);
-});
 test('Moth ribbons contain real curved bodies, retain a 180px crossing and stop at masonry', () => {
   const f = fixture('choir-of-moths');
   f.cast();
@@ -553,14 +536,6 @@ test('new consent and visual-history messages cover all fifteen locales with mat
         }).includes('{'),
       );
   }
-  const g = new Game({ maxPlayers: 1 });
-  g.addPlayer('p', 'Read', 'soldier');
-  const f = fixture('memory-taxer');
-  f.cast();
-  const v = viewOf(g, 'p');
-  v.bossCues = f.d.cues();
-  assert(signatureHelp(v, 'en').includes('1 → 2 → 3'));
-  assert(signatureHelp(v, 'ar').includes('التسلسل'));
 });
 test('all ten bosses execute actual Normal and Brutal phases on real arena geometry and clear every cue on victory', () => {
   for (const id of finalBossIds)

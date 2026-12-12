@@ -1,13 +1,13 @@
 # Development progress
 
-Updated 2026-12-07 for **2026.12.07-ossuary-leviathan**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
+Updated 2026-12-09 for **2026.12.09-memory-taxer**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
 
 66 playable identities: 65 ordinary and 1 secret. Three ordinary bosses in every one of fifty subtiers requires 150 ordinary identities, plus secrets; 85 additional ordinary bosses remain.
 
 | Area | Implemented | Work remaining | Review status |
 | --- | --- | --- | --- |
 | New ordinary bosses | 65 / 150 | 85 new identities | 0 unintegrated art-only concepts; Early Watch and Small Wakes integrations are implemented |
-| Existing-boss phase / mobility / Brutal quality passes | 45 / 60 | 15 | Forty-five original encounter passes are implemented. Ossuary Leviathan follows terrain-clear circuits and opens three moving ribs. Breaking two opens its casket to the team. Brutal has a linked follow-up and Crazed keeps an independent tail. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. |
+| Existing-boss phase / mobility / Brutal quality passes | 46 / 60 | 14 | Forty-six original encounter passes are implemented. Memory Taxer walks clear of terrain and locks three visible portraits beside a local ink strike. The requested portrait earns a team damage window. Brutal adds a Recount and Crazed adds a separately warned Blank Frame. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. |
 | Ability-changing class-upgrade revamps | 12 / 12 | 0 | Three ability-changing upgrades per class (36 total) execute under shared authority. Alchemist adds Split Pour, Settled Batch and Second Extraction with finite stock, real landings and useful-effect refunds. Fifteen-language help is drafted. Rendered/device/native-language/listening/human/final balance review remains open. |
 | Classes with at least three developed specialization routes | 12 / 12 | 0 | All twelve classes have at least three implemented specialization routes. The balance passes adjusted Iron Rain and Short Wick. False Entrance can divert an eligible aimed fan after a paid follow-up. Human acceptance remains open. |
 | Optional large branching skill-tree view | 1 / 1 | 0 | All twelve issued54-node General maps remain. General now uses a field-manual workbook with a shared-technique subtab, reading view and35%–200%zoom. Engineer has a separate dynamic three-route specialization tree, closer route views and20%–200%zoom. Rendered/human/device/native-language review remains open. |
@@ -119,7 +119,7 @@ Updated 2026-12-07 for **2026.12.07-ossuary-leviathan**. These counts track spec
 - Review General Sprint/Double Dash on rendered keyboard, gamepad and touch surfaces, all fifteen languages and representative bosses; tune mobility tradeoffs with human feedback.
 - Complete rendered/human/device/native-language review of the testing/public split, Solo tools, optional names/chat and records UI. The manual guide works in limited 5193 human feedback; guide images are deferred polish. Public builds offer the optional guide only on Baby.
 - Continue expansion: create and verify 85 additional ordinary boss identities, with distinct mechanics, art and individual original music; the target is at least 150 ordinary plus secrets.
-- Continue expansion: assess or redesign the remaining 15 original boss encounters for distinct phases, meaningful pressure and separate Brutal behavior.
+- Continue expansion: assess or redesign the remaining 14 original boss encounters for distinct phases, meaningful pressure and separate Brutal behavior.
 - Review and tune the 36 implemented ability-changing upgrades and optional skill map on actual rendered/human/device/native-language surfaces.
 - Complete remaining boss special/action art, class special-ability art and rendered animation transitions.
 - Complete final human balance, music/listening, native-language and physical-device acceptance. Browser automation remains disabled under the current user direction; a scripted or invulnerable sample is not a personally played clear.
@@ -133,6 +133,6 @@ Updated 2026-12-07 for **2026.12.07-ossuary-leviathan**. These counts track spec
 
 ## Count definitions
 
-Boss quality counts a completed implementation of the requested phase/mobility/Brutal pass, followed by separate human review. The other 15 existing encounters await assessment or redesign; they are already playable. Class revamps count the newly requested ability-changing upgrade pass, separate from the current 12 class kits and 648 skills. Map layout counts the five requested secondary-map topology revisions; their implementation is complete, while detailed new-layout human acceptance remains pending.
+Boss quality counts a completed implementation of the requested phase/mobility/Brutal pass, followed by separate human review. The other 14 existing encounters await assessment or redesign; they are already playable. Class revamps count the newly requested ability-changing upgrade pass, separate from the current 12 class kits and 648 skills. Map layout counts the five requested secondary-map topology revisions; their implementation is complete, while detailed new-layout human acceptance remains pending.
 
 Ashen Usher, Brass Toad, Ragpicker's Kite, Candle Snail, Cobble Crab and Mourning Kettle have shared-authority encounters, complete selected motion, original themes and fifteen-locale help. Their original art-only issue records remain unchanged. The structured ledger, derived counts, in-game journal summary and this page update together. Progress does not equal final balance, rendered, device, language or release acceptance.

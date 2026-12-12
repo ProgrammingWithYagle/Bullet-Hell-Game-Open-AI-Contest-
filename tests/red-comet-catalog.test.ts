@@ -12,7 +12,7 @@ import issued from './fixtures/comet-issued135.json';
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 
 test('Red Comet keeps its issued grade, route, timer, phases and all other boss rows', () => {
-  assert.equal(PROTOCOL, 137);
+  assert.equal(PROTOCOL, 138);
   const grade = bossThreat('red-comet');
   assert.equal(threatCode(grade.level, grade.subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
@@ -43,7 +43,7 @@ test('Issued Practice preserves each Red Comet selection, arena and inventory an
     assert.deepEqual(restored.offlineCheckpoint(), current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id, restored.boss.variant, restored.arena.id], ['red-comet', variant, 'ossuary-works']);
-    for (const alteration of [{ practiceOnly: false }, { serverOnly: true }, { protocolVersion: 137 }, { contentRevision: 'forged' }]) {
+    for (const alteration of [{ practiceOnly: false }, { serverOnly: true }, { protocolVersion: 138 }, { contentRevision: 'forged' }]) {
       assert.throws(() => Game.restoreOffline({ ...previous, ...alteration }), /versionMismatch/);
     }
   }

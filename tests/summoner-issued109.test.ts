@@ -16,7 +16,7 @@ const issued = JSON.parse(bytes.toString('utf8'));
 const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 
 test('Close Stitch preserves issued protocol 109 Practice equipment, purchases and spend', () => {
-  assert.equal(PROTOCOL,137);
+  assert.equal(PROTOCOL,138);
   assert.equal(issued.protocol,109);
   assert.equal(issued.revision,binding.revision);
   assert.equal(digest(JSON.stringify(catalogBeforeCloseStitch(data))),issued.revision);
@@ -52,14 +52,14 @@ test('the old Close Stitch edition remains valid only for local Practice saves a
     assert.deepEqual(loaded.runs,profile.runs);
     assert.deepEqual(loaded.runs.map(row=>row.classId),implementedClassIds);
     assert.equal(loaded.contentRevision,CONTENT_REVISION);
-    const forged=profile.legacyCampaigns.map((row:{id:string})=>({...row,id:'wrong-'+row.id,protocol:137}));
+    const forged=profile.legacyCampaigns.map((row:{id:string})=>({...row,id:'wrong-'+row.id,protocol:138}));
     const rows=practiceRecords({getItem:()=>JSON.stringify([...forged,...profile.legacyCampaigns]),setItem:()=>assert.fail()});
     assert.deepEqual(rows,profile.legacyCampaigns);
   }
   const row=issued.groups.individual.find((entry:{name:string})=>entry.name==='summoner-bond-close-stitch-1');
   assert(row);
   const saved=row.checkpoint;
-  for (const changed of [{protocolVersion:137},{contentRevision:CONTENT_REVISION},{practiceOnly:false},
+  for (const changed of [{protocolVersion:138},{contentRevision:CONTENT_REVISION},{practiceOnly:false},
     {serverOnly:true},{players:[]},{transactions:[]}]) {
     assert.throws(()=>Game.restoreOffline({...saved,...changed}),/versionMismatch/);
   }

@@ -1,3 +1,4 @@
+import { taxerFrame } from './memory-taxer-presentation.ts';
 import { leviathanPose } from './leviathan-presentation.ts';
 import { cometFrame } from './red-comet-presentation.ts';
 import { crowFrame } from './crow-presentation.ts';
@@ -1616,6 +1617,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='memory-taxer'?taxerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-abbess'?abbessFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='vesper-judge'?judgeFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='pallbearer'?pallbearerFrame(view.bossCues,now,this.reduceMotion):

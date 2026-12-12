@@ -11,7 +11,7 @@ import issued from './fixtures/crow-issued134.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Crow Shepherd keeps the issued grade, home route, timing and other boss rows',()=>{
-  assert.equal(PROTOCOL,137);
+  assert.equal(PROTOCOL,138);
   const grade=bossThreat('crow-shepherd');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -36,7 +36,7 @@ test('Practice restores the same Crow Shepherd forms, arena and inventory withou
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['crow-shepherd',variant,'ossuary-works']);
-    for(const altered of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}])
+    for(const altered of [{practiceOnly:false},{serverOnly:true},{protocolVersion:138},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...altered}),/versionMismatch/);
   }
 });

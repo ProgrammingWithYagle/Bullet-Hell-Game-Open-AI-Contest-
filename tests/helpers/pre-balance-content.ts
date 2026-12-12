@@ -685,7 +685,36 @@ const issuedLeviathan = {
   }
 };
 
-export function catalogBeforeLeviathan<T extends Catalog>(catalog: T) {
+const issuedTaxer = {
+  "signature": {
+    "id": "memory-taxer",
+    "behavior": "Show three large safe-pad symbols, then request the first shown symbol before a bounded outside pulse.",
+    "counterplay": "Use the numbered visual history that stays on the HUD; memorization is optional and accessible.",
+    "parameters": {
+      "symbols": 3,
+      "pads": 3,
+      "padRadiusPx": 105,
+      "displaySeconds": 2,
+      "answerWarningSeconds": 2,
+      "cycleSeconds": 12
+    }
+  },
+  "mechanics": {
+    "symbols": 3,
+    "pads": 3,
+    "padRadiusPx": 105,
+    "displaySeconds": 2,
+    "answerWarningSeconds": 2,
+    "cycleSeconds": 12
+  }
+};
+
+export function catalogBeforeTaxer<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'memory-taxer' ? { ...boss, ...issuedTaxer } : boss) };
+}
+
+export function catalogBeforeLeviathan<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeTaxer(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'ossuary-leviathan' ? { ...boss, ...issuedLeviathan } : boss) };
 }
 

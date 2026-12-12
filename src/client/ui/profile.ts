@@ -1,3 +1,4 @@
+import { taxerGuide } from '../memory-taxer-text.ts';
 import { leviathanGuide } from '../leviathan-text.ts';
 import { cometGuide } from '../red-comet-text.ts';
 import { crowGuide } from '../crow-text.ts';
@@ -51,7 +52,7 @@ import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
 const customBossGuides = new Map([
-  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['ossuary-leviathan',leviathanGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['red-comet',cometGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],['ink-notary',inkGuide],['spore-beekeeper',hiveGuide],['ice-custodian',freezerGuide],['bridge-ferryman',ferryGuide],['porcelain-mourner',porcelainGuide],['boiler-tender',boilerGuide],['mirror-undertaker',mirrorGuide],['chalk-magistrate',chalkGuide],['wire-harpist',harpGuide],['crow-shepherd',crowGuide],
+  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['ossuary-leviathan',leviathanGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['red-comet',cometGuide],['memory-taxer',taxerGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],['ink-notary',inkGuide],['spore-beekeeper',hiveGuide],['ice-custodian',freezerGuide],['bridge-ferryman',ferryGuide],['porcelain-mourner',porcelainGuide],['boiler-tender',boilerGuide],['mirror-undertaker',mirrorGuide],['chalk-magistrate',chalkGuide],['wire-harpist',harpGuide],['crow-shepherd',crowGuide],
 ]);
 const bossDescription = (id: string) => customBossGuides.get(id)?.(locale) ?? t('boss.'+id+'.description');
 const hasBackup = () => {

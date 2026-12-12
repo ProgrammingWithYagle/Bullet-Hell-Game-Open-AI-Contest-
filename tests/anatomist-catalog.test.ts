@@ -11,7 +11,7 @@ import issued from './fixtures/anatomist-issued113.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('The Anatomist encounter catalog preserves the original grade, timer, phase thresholds and other encounter definitions', () => {
-  assert.equal(PROTOCOL, 137);
+  assert.equal(PROTOCOL, 138);
   const { level, subtier } = bossThreat('anatomist');
   assert.equal(threatCode(level, subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);

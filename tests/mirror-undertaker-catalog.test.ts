@@ -11,7 +11,7 @@ import issued from './fixtures/mirror-issued131.json';
 
 const hash=(item:unknown)=>createHash('sha256').update(JSON.stringify(item)).digest('hex');
 test('Mirror Undertaker retains the issued grade, route and all other boss rows',()=>{
-  assert.equal(PROTOCOL,137);
+  assert.equal(PROTOCOL,138);
   const grade=bossThreat('mirror-undertaker');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
@@ -35,7 +35,7 @@ test('Issued Practice data retains Mirror Undertaker in each form and rejects fo
     assert.deepEqual(restored.offlineCheckpoint(),current);
     assert(restored.start());
     assert.deepEqual([restored.boss.id,restored.boss.variant,restored.arena.id],['mirror-undertaker',variant,'ossuary-works']);
-    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:137},{contentRevision:'forged'}])
+    for(const changed of [{practiceOnly:false},{serverOnly:true},{protocolVersion:138},{contentRevision:'forged'}])
       assert.throws(()=>Game.restoreOffline({...prior,...changed}),/versionMismatch/);
   }
 });

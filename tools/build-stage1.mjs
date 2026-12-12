@@ -1,3 +1,6 @@
+import { applyMoldStills } from '../content/source/mold-still.mjs';
+import { applyBellReturnChain } from '../content/source/bell-return-chain.mjs';
+import { applyMemoryTaxerWatch } from '../content/source/memory-taxer-watch.mjs';
 import { applyOssuaryLeviathanWatch } from '../content/source/ossuary-leviathan-watch.mjs';
 import { applyRedCometWatch } from '../content/source/red-comet-watch.mjs';
 import { applyCrowShepherdWatch } from '../content/source/crow-shepherd-watch.mjs';
@@ -126,7 +129,20 @@ import { addBossVariants, brutalRules } from '../content/source/boss-variants.mj
 
 // Authored design data and document production only. No gameplay implementation.
 const root = path.resolve(import.meta.dirname, '..');
-const write = (file, value) => { const target = path.join(root, file); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, value); };
+// Keep catalog checks read-only. The original production bible and wiki templates
+// predate the maintained documents and are separate from the catalog.
+const checkCatalog = process.argv.includes('--check-catalog');
+const catalogOnly = checkCatalog || process.argv.includes('--catalog-only');
+const write = (file, value) => {
+  if (catalogOnly && !file.startsWith('content/')) return;
+  const target = path.join(root, file);
+  if (checkCatalog) {
+    if (fs.readFileSync(target, 'utf8') !== value) throw Error('Catalog differs at ' + file);
+    return;
+  }
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, value);
+};
 const json = (file, value) => write(file, JSON.stringify(value, null, 2) + '\n');
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const table = (headers, rows) => [ '| ' + headers.join(' | ') + ' |', '| ' + headers.map(() => '---').join(' | ') + ' |', ...rows.map(row => '| ' + row.map(value => String(value).replaceAll('|', '/').replaceAll('\n', ' ')).join(' | ') + ' |') ].join('\n');
@@ -355,7 +371,12 @@ const arenas = [
 const leaderboards=JSON.parse(fs.readFileSync(path.join(root,'content/leaderboards.json'),'utf8'));
 const manifest = {rules,locales,difficulties,modes,classes,skills,weapons,upgrades,supplies,bosses,bossPools,mutations,arenas,grades,leaderboards,threats:['Normal','Aberrant','Predator','Brute','Scourge','Dread','Disaster','Catastrophe','Cataclysm','Calamity','The Uncounted']};
 applyBard(manifest);applySwordsman(manifest);applySummoner(manifest);applyRanger(manifest);applyAlchemist(manifest);applyEncounterPacing(manifest);addClassTalents(manifest);applyEngineerPathways(manifest);applyEngineerMachinery(manifest);applyEngineerTraps(manifest);applyEngineerBuilder(manifest);applySoldierSkirmisher(manifest);applySoldierReload(manifest);applySoldierVolley(manifest);applySoldierMarksman(manifest);applyMarksmanDepth(manifest);applyMarksmanLate(manifest);applyGrenadier(manifest);applySniper(manifest);applySniperHandling(manifest);applySniperBore(manifest);applySniperRest(manifest);applySniperWithdrawal(manifest);applyHeavyFlak(manifest);applyHeavyFlakHandling(manifest);applyHeavySeam(manifest);applyHeavyTraverse(manifest);applyHeavyClutch(manifest);applyHeavyClutchHandling(manifest);applyHeavyTetheredTraverse(manifest);applyHeavyLinework(manifest);applyTankBulwark(manifest);applyTankInterceptor(manifest);applyTankBastion(manifest);
+// The issued data stored these as independent JSON objects. A later signature
+// upgrade must not also add keys to the original mechanics table.
+for (const boss of bosses) boss.signature.parameters = structuredClone(boss.signature.parameters);
 applyWardenPatrol(manifest);applyCrazedHorizon(manifest);applyCourierRoute(manifest);applyRatcatcherMuster(manifest);applyClerkAppeal(manifest);applyTollkeeperReturn(manifest);applyMarshalChains(manifest);applyWidowGates(manifest);applyAmbulanceRoute(manifest);applyMatronWard(manifest);applyMoldMixing(manifest);applyBellCarillon(manifest);applyBellCounterpoint(manifest);applyStitchwork(manifest);applyShieldSpecializations(manifest);applyGeneralMobility(manifest);applyGeneralTechniques(manifest);applyGlassSurgery(manifest);applyStoryCampaign(manifest);
+applyMoldStills(manifest);
+applyBellReturnChain(manifest);
 applyBakerOven(manifest);
 applySluicePressure(manifest);
 applyStationSignals(manifest);
@@ -418,6 +439,28 @@ applyWireHarpistWatch(manifest);
 applyCrowShepherdWatch(manifest);
 applyRedCometWatch(manifest);
 applyOssuaryLeviathanWatch(manifest);
+applyMemoryTaxerWatch(manifest);
+// Practice ownership is bound to the serialized catalog, including key order.
+// Restore the order in which the original releases introduced these tables.
+const clerk = bosses.find(boss => boss.id === 'quarantine-clerk');
+for (const { phases } of [clerk, clerk.variants.brutal, clerk.variants.crazed]) {
+  for (const [i, phase] of phases.entries()) {
+    const { stampCount, stampRadius, ...issued } = phase;
+    phases[i] = { ...issued, stampCount, stampRadius };
+  }
+}
+const { encounterAssists, phasePacing, arenaDifficulty, crazed, personalShieldCapacity, generalMobility, ...base } = rules;
+const entries = Object.entries(base);
+const split = entries.findIndex(([key]) => key === 'swordsman');
+if (split < 0) throw Error('Missing class rules');
+manifest.rules = {
+  ...Object.fromEntries(entries.slice(0, split)),
+  encounterAssists, phasePacing, arenaDifficulty, crazed, phaseTransitionCastDelaySeconds: 1.5,
+  personalShieldCapacity, generalMobility, ...Object.fromEntries(entries.slice(split)),
+};
+const specializations = manifest.specializationSkills;
+delete manifest.specializationSkills;
+manifest.specializationSkills = specializations;
 for(const [key,value] of Object.entries(manifest)) json('content/'+key+'.json',value);
 json('content/catalog.json',manifest);
 write('docs/balance/skills.csv',csv(['id','class','branch','subbranch','name','depth','cost','grade','prerequisite','capstone','effects'],skills.map(s=>[s.id,s.classId,s.branchName,s.subbranchName,s.name,s.depth,s.cost,s.grade,s.prerequisite??'',s.capstone,JSON.stringify(s.effects)])));
@@ -619,5 +662,5 @@ if(!fs.existsSync(path.join(root,'docs/ACCEPTANCE.md')))write('docs/ACCEPTANCE.m
   ['Delivery','Windows + public URL + GitHub release + Wiki + Project + ruleset','Pending'],
 ])+'\n');
 const fingerprint=crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
-json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:'2026-12-07'});
+json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:'2026-12-09'});
 console.log(JSON.stringify({classes:classes.length,skills:skills.length,weapons:weapons.length,bosses:bosses.length,mutations:mutations.length,arenas:arenas.length,locales:locales.length,revision:fingerprint}));

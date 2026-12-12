@@ -1,3 +1,4 @@
+import type { TaxerSound } from './memory-taxer.ts';
 import type { LeviathanSound } from './ossuary-leviathan.ts';
 import type { CometSound } from './red-comet.ts';
 import type { CrowSound } from './crow-shepherd.ts';
@@ -113,7 +114,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound | BoilerSound | MirrorSound | ChalkSound | HarpSound | CrowSound | CometSound | LeviathanSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound | BoilerSound | MirrorSound | ChalkSound | HarpSound | CrowSound | CometSound | LeviathanSound | TaxerSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;

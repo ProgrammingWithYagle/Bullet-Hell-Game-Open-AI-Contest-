@@ -359,6 +359,21 @@ export const bellSoundSpecs = {
   'leviathan-tail': {
     frequency: 88, duration: .55, ratios: [1, 1.48, 3.04], levels: [.047, .026, .017],
   },
+  'taxer-register': {
+    frequency: 163, duration: .29, ratios: [1, 1.43, 2.68], levels: [.038, .023, .015],
+  },
+  'taxer-request': {
+    frequency: 273, duration: .23, ratios: [1, 1.61, 2.17], levels: [.041, .023, .011],
+  },
+  'taxer-press': {
+    frequency: 111, duration: .20, ratios: [1, 1.68, 3.24], levels: [.049, .027, .012],
+  },
+  'taxer-opening': {
+    frequency: 306, duration: .31, ratios: [1, 1.5, 2.04], levels: [.042, .024, .013],
+  },
+  'taxer-blank': {
+    frequency: 96, duration: .48, ratios: [1, 1.55, 2.76], levels: [.048, .026, .015],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);
