@@ -218,3 +218,5 @@ Crow Shepherd is the forty-third implemented original-boss pass. Seventeen origi
 Red Comet is the forty-fourth implemented original-boss pass. Continue with Ossuary Leviathan. Sixteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Red Comet](RED_COMET.md).
 
 Ossuary Leviathan is the forty-fifth implemented original-boss pass. Continue with Memory Taxer. Fifteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ossuary Leviathan](OSSUARY_LEVIATHAN.md).
+
+Memory Taxer is the forty-sixth implemented original-boss pass. Continue with Choir of Moths. Fourteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Memory Taxer](MEMORY_TAXER.md).

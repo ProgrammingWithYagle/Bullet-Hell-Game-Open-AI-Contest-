@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 137 Ossuary Leviathan review
+## Current exact protocol 138 Memory Taxer review
+
+Source **ba673f4ffd8f2a6f28d4e7dcf24209720311c82b**, build **2026.12.09-memory-taxer**, protocol **138**, catalog **158**. The full local gate and both exact-source workflows passed 3,363 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5520](http://127.0.0.1:5520/) with backend 2896. Public review uses [5521](http://127.0.0.1:5521/) with backend 2897. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/48992127086) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/48992140191) · [Frozen checks](../reviews/memory-taxer-2026-12-09/frozen-verification.json).
+
+Protocol 137 Ossuary Leviathan is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `c9d974cb0cbfd160b02d635ca9492cf442cf588ebfe43f61e489a04cef02741c`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-memory-taxer-2026-12-09/retention-result.json).
+
+Memory Taxer is the forty-sixth implemented original-boss pass. Continue with Choir of Moths. Fourteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Memory Taxer](../docs/MEMORY_TAXER.md).
+
+## Historical protocol 137 Ossuary Leviathan review
 
 Source **eaab133a92220945e2407b70e9f298bbc7d8a010**, build **2026.12.07-ossuary-leviathan**, protocol **137**, catalog **158**. The full local gate and both exact-source workflows passed 3,350 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5518](http://127.0.0.1:5518/) with backend 2894. Public review uses [5519](http://127.0.0.1:5519/) with backend 2895. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47956626449) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/47956649057) · [Frozen checks](../reviews/ossuary-leviathan-2026-12-07/frozen-verification.json).
 
