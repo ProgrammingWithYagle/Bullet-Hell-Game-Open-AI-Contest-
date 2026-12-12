@@ -1,5 +1,11 @@
 # Grave Accord - Stage 1 production bible
 
+Current Story exception: Story aftermaths are untimed reading phases followed directly by route choices after party Ready. Random mutations remain in Free Play. The current Story SP/economy and fifteen-boss structure are prototypes scheduled for replacement by the accepted mastery/ordinary-encounter design in STORY_CAMPAIGN_REDESIGN.md. D- through SS+ technique grades and equipped-build estimates remain distinct from permanent narrative mastery.
+
+Current runtime override: [difficulty rules and phase pacing](DIFFICULTY_AND_PHASES.md) supersedes the initial universal revive/Accord and three/four entry-phase assumptions below. The authored design history is retained; current source is protocol 16.
+
+> Current implementation/production authority: [state](IMPLEMENTATION_STATE.md), [progress](DEVELOPMENT_PROGRESS.md), [fixed threats](FIXED_BOSS_THREATS.md) and [continuation checkpoint](CHECKPOINT_2026_10_25.md). The expanded target is 150 ordinary bosses plus secrets; 60 are currently playable (59 ordinary, one secret). Earlier route tables below retain design history; shared fixed-grade campaign selection supersedes strict primary-route fences and encounter rerating.
+
 Edition 0.2.0 | 2026-10-22 | Expanded 60-boss design | Original cooperative gothic zombie bullet hell
 
 Status: design and preproduction. Balance values are explicit starting hypotheses. Gameplay, performance and human playtesting are not yet verified.
@@ -152,140 +158,392 @@ Ultimates begin ready and advance cooldown only during active combat. Intermissi
 
 ## Skill tree and build budget
 
-Every class has three six-node branches. Depth costs are 1,2,3,4,5,6 SP; a full branch costs 21 SP. Only one capstone can be active. Start campaigns at 3 SP and award 24 more before the final boss. Before fight j+1 of R fights, cumulative SP = 3 + floor(24*j/(R-1)). All three campaign lengths therefore arrive at 27 SP, allowing a capstone and six complementary points. A free pre-encounter respec is available in the first shop; later respec costs 90 coins and cannot occur during combat.
+Every class has three parent branches, each with three six-node specialization paths: 54 nodes per class and 378 overall. Every parent branch covers all eighteen grades from D- through SS+. Grades describe investment bands and specialization complexity; same-cost alternatives provide different benefits rather than strict dominance. Depth costs are 1,2,3,4,5,6 SP; one full specialization costs 21 SP. Paths may be mixed, but prerequisites stay within their path and only one capstone can be active. Start campaigns at 3 SP and award 24 more before the final boss. Before fight j+1 of R fights, cumulative SP = 3 + floor(24*j/(R-1)). All campaigns arrive at 27 SP, allowing a capstone and six complementary points. A free pre-encounter respec is available in the first shop; later respec costs 90 coins and cannot occur during combat.
 
 Grand Raid pre-fight skill budgets are 12,20,27. Endless follows the standard ten-encounter ramp and caps purchased skill power at 27; later rewards are mastery and streak progress. Do not award unspendable infinite skill points.
 
 Effect units: weaponDamage, fireRate, cooldownReduction, ultimateCooldownReduction, abilityPotency, ultimatePotency, armor, criticalChance and named ability modifiers are additive fractions; maxHealth/healOnHit/ultimateShield are HP; regeneration is HP/s; ultimateDuration is seconds; ultimateRadius is pixels; pierce, extraShots, selfRevives, extraTurrets, ultimatePulses and ultimateCharges are integers. Apply modifier limits after combining purchased effects. Armor cannot exceed 65%; weapon cooldown and reload duration remain positive.
 
-| Class | Branch | Node | SP | Grade | Effects |
-| --- | --- | --- | --- | --- | --- |
-| soldier | Ballistics | Clean Bore | 1 | D- | weaponDamage +0.08; fireRate +0 |
-| soldier | Ballistics | Measured Pair | 2 | C- | weaponDamage +0.1; fireRate +0.04 |
-| soldier | Ballistics | Copper Jackets | 3 | B- | weaponDamage +0.12; fireRate +0.06 |
-| soldier | Ballistics | Crossfire Drill | 4 | A- | weaponDamage +0.15; fireRate +0.08 |
-| soldier | Ballistics | Long Watch | 5 | S- | weaponDamage +0.2; fireRate +0.12 |
-| soldier | Ballistics | Last Word | 6 | SS- | weaponDamage +0.35; fireRate +0.16; extraShots +1 |
-| soldier | Command | Clear Signal | 1 | D | cooldownReduction +0.025; abilityPotency +0.05 |
-| soldier | Command | Steady Orders | 2 | C | cooldownReduction +0.025; abilityPotency +0.05 |
-| soldier | Command | Shared Bearings | 3 | B | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| soldier | Command | Fire Discipline | 4 | A | cooldownReduction +0.05; abilityPotency +0.1 |
-| soldier | Command | Unbroken Line | 5 | S | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| soldier | Command | Citywide Rally | 6 | SS | cooldownReduction +0.1; abilityPotency +0.2; rallyRadius +0.5; ultimateShield +30 |
-| soldier | Survival | Field Dressing | 1 | D+ | maxHealth +10; armor +0; regeneration +0 |
-| soldier | Survival | Low Profile | 2 | C+ | maxHealth +12; armor +0.03; regeneration +0.1 |
-| soldier | Survival | Hardened Coat | 3 | B+ | maxHealth +15; armor +0.04; regeneration +0.15 |
-| soldier | Survival | Second Wind | 4 | A+ | maxHealth +20; armor +0.05; regeneration +0.2 |
-| soldier | Survival | Hold Fast | 5 | S+ | maxHealth +25; armor +0.06; regeneration +0.25 |
-| soldier | Survival | Nobody Left | 6 | SS+ | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
-| heavy | Ordnance | Fresh Belt | 1 | D | weaponDamage +0.08; fireRate +0 |
-| heavy | Ordnance | Hot Chamber | 2 | C | weaponDamage +0.1; fireRate +0.04 |
-| heavy | Ordnance | Hard Rounds | 3 | B | weaponDamage +0.12; fireRate +0.06 |
-| heavy | Ordnance | Feed Motor | 4 | A | weaponDamage +0.15; fireRate +0.08 |
-| heavy | Ordnance | Iron Torrent | 5 | S | weaponDamage +0.2; fireRate +0.12 |
-| heavy | Ordnance | Foundry Roar | 6 | SS | weaponDamage +0.35; fireRate +0.16; pierce +2 |
-| heavy | Suppression | Wide Sweep | 1 | D+ | cooldownReduction +0.025; abilityPotency +0.05 |
-| heavy | Suppression | Pinned Shadows | 2 | C+ | cooldownReduction +0.025; abilityPotency +0.05 |
-| heavy | Suppression | Heavy Rhythm | 3 | B+ | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| heavy | Suppression | Clearing Fire | 4 | A+ | cooldownReduction +0.05; abilityPotency +0.1 |
-| heavy | Suppression | Wall of Lead | 5 | S+ | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| heavy | Suppression | Quiet the Street | 6 | SS+ | cooldownReduction +0.1; abilityPotency +0.2; suppressionDuration +0.5; ultimateDuration +2 |
-| heavy | Endurance | Padded Harness | 1 | D- | maxHealth +10; armor +0; regeneration +0 |
-| heavy | Endurance | Deep Breath | 2 | C- | maxHealth +12; armor +0.03; regeneration +0.1 |
-| heavy | Endurance | Steel Shoulders | 3 | B- | maxHealth +15; armor +0.04; regeneration +0.15 |
-| heavy | Endurance | Unshaken | 4 | A- | maxHealth +20; armor +0.05; regeneration +0.2 |
-| heavy | Endurance | Long Haul | 5 | S- | maxHealth +25; armor +0.06; regeneration +0.25 |
-| heavy | Endurance | Still Standing | 6 | SS- | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
-| tank | Breaching | Close Quarters | 1 | D+ | weaponDamage +0.08; fireRate +0 |
-| tank | Breaching | Buckshot Proof | 2 | C+ | weaponDamage +0.1; fireRate +0.04 |
-| tank | Breaching | Door Knocker | 3 | B+ | weaponDamage +0.12; fireRate +0.06 |
-| tank | Breaching | Breach Pattern | 4 | A+ | weaponDamage +0.15; fireRate +0.08 |
-| tank | Breaching | Forward Pressure | 5 | S+ | weaponDamage +0.2; fireRate +0.12 |
-| tank | Breaching | Open the Way | 6 | SS+ | weaponDamage +0.35; fireRate +0.16; extraShots +2 |
-| tank | Protection | Broad Guard | 1 | D- | cooldownReduction +0.025; abilityPotency +0.05 |
-| tank | Protection | Safe Passage | 2 | C- | cooldownReduction +0.025; abilityPotency +0.05 |
-| tank | Protection | Reinforced Face | 3 | B- | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| tank | Protection | Linked Shelter | 4 | A- | cooldownReduction +0.05; abilityPotency +0.1 |
-| tank | Protection | Rescue Habit | 5 | S- | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| tank | Protection | The Last Door | 6 | SS- | cooldownReduction +0.1; abilityPotency +0.2; barrierHealth +0.6; ultimatePotency +0.25 |
-| tank | Bastion | Riveted Coat | 1 | D | maxHealth +10; armor +0; regeneration +0 |
-| tank | Bastion | Grounded Stance | 2 | C | maxHealth +12; armor +0.03; regeneration +0.1 |
-| tank | Bastion | Impact Bracing | 3 | B | maxHealth +15; armor +0.04; regeneration +0.15 |
-| tank | Bastion | Deep Reserve | 4 | A | maxHealth +20; armor +0.05; regeneration +0.2 |
-| tank | Bastion | Stone Resolve | 5 | S | maxHealth +25; armor +0.06; regeneration +0.25 |
-| tank | Bastion | Unfallen | 6 | SS | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
-| medic | Chemistry | Sharp Dose | 1 | D- | weaponDamage +0.08; fireRate +0 |
-| medic | Chemistry | Pressure Injector | 2 | C- | weaponDamage +0.1; fireRate +0.04 |
-| medic | Chemistry | Stable Mixture | 3 | B- | weaponDamage +0.12; fireRate +0.06 |
-| medic | Chemistry | Surgical Volley | 4 | A- | weaponDamage +0.15; fireRate +0.08 |
-| medic | Chemistry | Last Formula | 5 | S- | weaponDamage +0.2; fireRate +0.12 |
-| medic | Chemistry | Mercy with Teeth | 6 | SS- | weaponDamage +0.35; fireRate +0.16; healOnHit +2 |
-| medic | Triage | Clean Hands | 1 | D | cooldownReduction +0.025; abilityPotency +0.05 |
-| medic | Triage | Quick Assessment | 2 | C | cooldownReduction +0.025; abilityPotency +0.05 |
-| medic | Triage | Wide Ward | 3 | B | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| medic | Triage | Measured Serum | 4 | A | cooldownReduction +0.05; abilityPotency +0.1 |
-| medic | Triage | Rescue Protocol | 5 | S | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| medic | Triage | Nobody Forgotten | 6 | SS | cooldownReduction +0.1; abilityPotency +0.2; reviveRate +0.5; ultimateRadius +80 |
-| medic | Recovery | Padded Satchel | 1 | D+ | maxHealth +10; armor +0; regeneration +0 |
-| medic | Recovery | Stubborn Pulse | 2 | C+ | maxHealth +12; armor +0.03; regeneration +0.1 |
-| medic | Recovery | Safe Footing | 3 | B+ | maxHealth +15; armor +0.04; regeneration +0.15 |
-| medic | Recovery | Fresh Bandage | 4 | A+ | maxHealth +20; armor +0.05; regeneration +0.2 |
-| medic | Recovery | Living Memory | 5 | S+ | maxHealth +25; armor +0.06; regeneration +0.25 |
-| medic | Recovery | A Name Returned | 6 | SS+ | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
-| mage | Hexcraft | Ash Script | 1 | D | weaponDamage +0.08; fireRate +0 |
-| mage | Hexcraft | Resonant Ink | 2 | C | weaponDamage +0.1; fireRate +0.04 |
-| mage | Hexcraft | Split Glyph | 3 | B | weaponDamage +0.12; fireRate +0.06 |
-| mage | Hexcraft | Grave Arithmetic | 4 | A | weaponDamage +0.15; fireRate +0.08 |
-| mage | Hexcraft | Forbidden Meter | 5 | S | weaponDamage +0.2; fireRate +0.12 |
-| mage | Hexcraft | The Silent Chord | 6 | SS | weaponDamage +0.35; fireRate +0.16; pierce +2 |
-| mage | Control | Marked Ground | 1 | D+ | cooldownReduction +0.025; abilityPotency +0.05 |
-| mage | Control | Patient Circle | 2 | C+ | cooldownReduction +0.025; abilityPotency +0.05 |
-| mage | Control | Deep Binding | 3 | B+ | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| mage | Control | Echoing Ward | 4 | A+ | cooldownReduction +0.05; abilityPotency +0.1 |
-| mage | Control | Bell Geometry | 5 | S+ | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| mage | Control | Name the Storm | 6 | SS+ | cooldownReduction +0.1; abilityPotency +0.2; sigilRadius +0.5; ultimatePulses +1 |
-| mage | Warding | Paper Seal | 1 | D- | maxHealth +10; armor +0; regeneration +0 |
-| mage | Warding | Bone Charm | 2 | C- | maxHealth +12; armor +0.03; regeneration +0.1 |
-| mage | Warding | Quiet Mantle | 3 | B- | maxHealth +15; armor +0.04; regeneration +0.15 |
-| mage | Warding | Stolen Breath | 4 | A- | maxHealth +20; armor +0.05; regeneration +0.2 |
-| mage | Warding | Salted Hem | 5 | S- | maxHealth +25; armor +0.06; regeneration +0.25 |
-| mage | Warding | A Circle Remains | 6 | SS- | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
-| engineer | Demolitions | Fine Teeth | 1 | D+ | weaponDamage +0.08; fireRate +0 |
-| engineer | Demolitions | Charged Rivets | 2 | C+ | weaponDamage +0.1; fireRate +0.04 |
-| engineer | Demolitions | Spare Barrel | 3 | B+ | weaponDamage +0.12; fireRate +0.06 |
-| engineer | Demolitions | Impact Fuse | 4 | A+ | weaponDamage +0.15; fireRate +0.08 |
-| engineer | Demolitions | Overclock | 5 | S+ | weaponDamage +0.2; fireRate +0.12 |
-| engineer | Demolitions | Turn the Key | 6 | SS+ | weaponDamage +0.35; fireRate +0.16; turretDamage +0.5 |
-| engineer | Constructs | Level Footing | 1 | D- | cooldownReduction +0.025; abilityPotency +0.05 |
-| engineer | Constructs | Fast Assembly | 2 | C- | cooldownReduction +0.025; abilityPotency +0.05 |
-| engineer | Constructs | Spare Motor | 3 | B- | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| engineer | Constructs | Linked Repairs | 4 | A- | cooldownReduction +0.05; abilityPotency +0.1 |
-| engineer | Constructs | Long Service | 5 | S- | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| engineer | Constructs | Two Hands More | 6 | SS- | cooldownReduction +0.1; abilityPotency +0.2; extraTurrets +1; ultimateDuration +6 |
-| engineer | Repair | Work Gloves | 1 | D | maxHealth +10; armor +0; regeneration +0 |
-| engineer | Repair | Reinforced Apron | 2 | C | maxHealth +12; armor +0.03; regeneration +0.1 |
-| engineer | Repair | Patch Plate | 3 | B | maxHealth +15; armor +0.04; regeneration +0.15 |
-| engineer | Repair | Safe Ground | 4 | A | maxHealth +20; armor +0.05; regeneration +0.2 |
-| engineer | Repair | Measured Steps | 5 | S | maxHealth +25; armor +0.06; regeneration +0.25 |
-| engineer | Repair | A Thing Rebuilt | 6 | SS | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
-| assassin | Precision | Fine Needle | 1 | D- | weaponDamage +0.08; fireRate +0 |
-| assassin | Precision | Soft Trigger | 2 | C- | weaponDamage +0.1; fireRate +0.04 |
-| assassin | Precision | True Line | 3 | B- | weaponDamage +0.12; fireRate +0.06 |
-| assassin | Precision | Through the Seam | 4 | A- | weaponDamage +0.15; fireRate +0.08 |
-| assassin | Precision | Last Aperture | 5 | S- | weaponDamage +0.2; fireRate +0.12 |
-| assassin | Precision | A Single Thread | 6 | SS- | weaponDamage +0.35; fireRate +0.16; criticalChance +0.2 |
-| assassin | Ambush | Quiet Hem | 1 | D | cooldownReduction +0.025; abilityPotency +0.05 |
-| assassin | Ambush | Hidden Route | 2 | C | cooldownReduction +0.025; abilityPotency +0.05 |
-| assassin | Ambush | Long Veil | 3 | B | cooldownReduction +0.04; abilityPotency +0.08; ultimateCooldownReduction +0.1 |
-| assassin | Ambush | Borrowed Shadow | 4 | A | cooldownReduction +0.05; abilityPotency +0.1 |
-| assassin | Ambush | Safe Return | 5 | S | cooldownReduction +0.06; abilityPotency +0.12; ultimateCooldownReduction +0.1; ultimatePotency +0.25 |
-| assassin | Ambush | No Witness | 6 | SS | cooldownReduction +0.1; abilityPotency +0.2; veilDuration +0.5; ultimateCharges +1 |
-| assassin | Evasion | Light Soles | 1 | D+ | maxHealth +10; armor +0; regeneration +0 |
-| assassin | Evasion | Loose Shoulders | 2 | C+ | maxHealth +12; armor +0.03; regeneration +0.1 |
-| assassin | Evasion | Narrow Escape | 3 | B+ | maxHealth +15; armor +0.04; regeneration +0.15 |
-| assassin | Evasion | Steady Pulse | 4 | A+ | maxHealth +20; armor +0.05; regeneration +0.2 |
-| assassin | Evasion | Afterimage | 5 | S+ | maxHealth +25; armor +0.06; regeneration +0.25 |
-| assassin | Evasion | Another Way Home | 6 | SS+ | maxHealth +30; armor +0.1; regeneration +0.5; selfRevives +1 |
+| Class | Branch | Specialization | Node | SP | Grade | Effects |
+| --- | --- | --- | --- | --- | --- | --- |
+| soldier | Ballistics | weaponDamage | Clean Bore | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| soldier | Ballistics | weaponDamage | Measured Pair | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| soldier | Ballistics | weaponDamage | Copper Jackets | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| soldier | Ballistics | weaponDamage | Crossfire Drill | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| soldier | Ballistics | weaponDamage | Long Watch | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| soldier | Ballistics | weaponDamage | Last Word | 6 | SS- | weaponDamage 0.35; fireRate 0.16; extraShots 1 |
+| soldier | Ballistics | fireRate | Clean Bore · fireRate | 1 | D | fireRate 0.06; reloadReduction 0.02 |
+| soldier | Ballistics | fireRate | Measured Pair · fireRate | 2 | C | fireRate 0.07; reloadReduction 0.025 |
+| soldier | Ballistics | fireRate | Copper Jackets · fireRate | 3 | B | fireRate 0.08; reloadReduction 0.03 |
+| soldier | Ballistics | fireRate | Crossfire Drill · fireRate | 4 | A | fireRate 0.1; reloadReduction 0.035 |
+| soldier | Ballistics | fireRate | Long Watch · fireRate | 5 | S | fireRate 0.12; reloadReduction 0.04 |
+| soldier | Ballistics | fireRate | Last Word · fireRate | 6 | SS | fireRate 0.16; reloadReduction 0.05; magazine 4 |
+| soldier | Ballistics | criticalChance | Clean Bore · criticalChance | 1 | D+ | weaponDamage 0.04; criticalChance 0.02 |
+| soldier | Ballistics | criticalChance | Measured Pair · criticalChance | 2 | C+ | weaponDamage 0.05; criticalChance 0.03 |
+| soldier | Ballistics | criticalChance | Copper Jackets · criticalChance | 3 | B+ | weaponDamage 0.07; criticalChance 0.04 |
+| soldier | Ballistics | criticalChance | Crossfire Drill · criticalChance | 4 | A+ | weaponDamage 0.09; criticalChance 0.05 |
+| soldier | Ballistics | criticalChance | Long Watch · criticalChance | 5 | S+ | weaponDamage 0.12; criticalChance 0.06 |
+| soldier | Ballistics | criticalChance | Last Word · criticalChance | 6 | SS+ | weaponDamage 0.18; criticalChance 0.1; pierce 2 |
+| soldier | Command | abilityPotency | Clear Signal | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| soldier | Command | abilityPotency | Steady Orders | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| soldier | Command | abilityPotency | Shared Bearings | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| soldier | Command | abilityPotency | Fire Discipline | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| soldier | Command | abilityPotency | Unbroken Line | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| soldier | Command | abilityPotency | Citywide Rally | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; rallyRadius 0.5; ultimateShield 30 |
+| soldier | Command | Last Roll Call | Clear Signal · Last Roll Call | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| soldier | Command | Last Roll Call | Steady Orders · Last Roll Call | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| soldier | Command | Last Roll Call | Shared Bearings · Last Roll Call | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| soldier | Command | Last Roll Call | Fire Discipline · Last Roll Call | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| soldier | Command | Last Roll Call | Unbroken Line · Last Roll Call | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| soldier | Command | Last Roll Call | Citywide Rally · Last Roll Call | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.07; ultimateDuration 2 |
+| soldier | Command | Rally Field | Clear Signal · Rally Field | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; rallyRadius 0.03 |
+| soldier | Command | Rally Field | Steady Orders · Rally Field | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; rallyRadius 0.04 |
+| soldier | Command | Rally Field | Shared Bearings · Rally Field | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; rallyRadius 0.05 |
+| soldier | Command | Rally Field | Fire Discipline · Rally Field | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; rallyRadius 0.07 |
+| soldier | Command | Rally Field | Unbroken Line · Rally Field | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; rallyRadius 0.1 |
+| soldier | Command | Rally Field | Citywide Rally · Rally Field | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; rallyRadius 0.16; ultimateShield 30 |
+| soldier | Survival | maxHealth | Field Dressing | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| soldier | Survival | maxHealth | Low Profile | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| soldier | Survival | maxHealth | Hardened Coat | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| soldier | Survival | maxHealth | Second Wind | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| soldier | Survival | maxHealth | Hold Fast | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| soldier | Survival | maxHealth | Nobody Left | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| soldier | Survival | dodgeCooldown | Field Dressing · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| soldier | Survival | dodgeCooldown | Low Profile · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| soldier | Survival | dodgeCooldown | Hardened Coat · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| soldier | Survival | dodgeCooldown | Second Wind · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| soldier | Survival | dodgeCooldown | Hold Fast · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| soldier | Survival | dodgeCooldown | Nobody Left · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| soldier | Survival | reviveRate | Field Dressing · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| soldier | Survival | reviveRate | Low Profile · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| soldier | Survival | reviveRate | Hardened Coat · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| soldier | Survival | reviveRate | Second Wind · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| soldier | Survival | reviveRate | Hold Fast · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| soldier | Survival | reviveRate | Nobody Left · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
+| heavy | Ordnance | weaponDamage | Fresh Belt | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| heavy | Ordnance | weaponDamage | Hot Chamber | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| heavy | Ordnance | weaponDamage | Hard Rounds | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| heavy | Ordnance | weaponDamage | Feed Motor | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| heavy | Ordnance | weaponDamage | Iron Torrent | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| heavy | Ordnance | weaponDamage | Foundry Roar | 6 | SS- | weaponDamage 0.35; fireRate 0.16; pierce 2 |
+| heavy | Ordnance | magazine | Fresh Belt · magazine | 1 | D | magazine 3; reloadReduction 0.02 |
+| heavy | Ordnance | magazine | Hot Chamber · magazine | 2 | C | magazine 4; reloadReduction 0.025 |
+| heavy | Ordnance | magazine | Hard Rounds · magazine | 3 | B | magazine 5; reloadReduction 0.03 |
+| heavy | Ordnance | magazine | Feed Motor · magazine | 4 | A | magazine 6; reloadReduction 0.035 |
+| heavy | Ordnance | magazine | Iron Torrent · magazine | 5 | S | magazine 8; reloadReduction 0.04 |
+| heavy | Ordnance | magazine | Foundry Roar · magazine | 6 | SS | magazine 12; reloadReduction 0.05; fireRate 0.2 |
+| heavy | Ordnance | pierce | Fresh Belt · pierce | 1 | D+ | weaponDamage 0.04; criticalChance 0.02 |
+| heavy | Ordnance | pierce | Hot Chamber · pierce | 2 | C+ | weaponDamage 0.05; criticalChance 0.03 |
+| heavy | Ordnance | pierce | Hard Rounds · pierce | 3 | B+ | weaponDamage 0.07; criticalChance 0.04 |
+| heavy | Ordnance | pierce | Feed Motor · pierce | 4 | A+ | weaponDamage 0.09; criticalChance 0.05 |
+| heavy | Ordnance | pierce | Iron Torrent · pierce | 5 | S+ | weaponDamage 0.12; criticalChance 0.06 |
+| heavy | Ordnance | pierce | Foundry Roar · pierce | 6 | SS+ | weaponDamage 0.18; criticalChance 0.1; pierce 3 |
+| heavy | Suppression | abilityPotency | Wide Sweep | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| heavy | Suppression | abilityPotency | Pinned Shadows | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| heavy | Suppression | abilityPotency | Heavy Rhythm | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| heavy | Suppression | abilityPotency | Clearing Fire | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| heavy | Suppression | abilityPotency | Wall of Lead | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| heavy | Suppression | abilityPotency | Quiet the Street | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; suppressionDuration 0.5; ultimateDuration 2 |
+| heavy | Suppression | Foundry Overture | Wide Sweep · Foundry Overture | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| heavy | Suppression | Foundry Overture | Pinned Shadows · Foundry Overture | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| heavy | Suppression | Foundry Overture | Heavy Rhythm · Foundry Overture | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| heavy | Suppression | Foundry Overture | Clearing Fire · Foundry Overture | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| heavy | Suppression | Foundry Overture | Wall of Lead · Foundry Overture | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| heavy | Suppression | Foundry Overture | Quiet the Street · Foundry Overture | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.07; ultimateDuration 2 |
+| heavy | Suppression | Suppressing Cone | Wide Sweep · Suppressing Cone | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; suppressionDuration 0.03 |
+| heavy | Suppression | Suppressing Cone | Pinned Shadows · Suppressing Cone | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; suppressionDuration 0.04 |
+| heavy | Suppression | Suppressing Cone | Heavy Rhythm · Suppressing Cone | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; suppressionDuration 0.05 |
+| heavy | Suppression | Suppressing Cone | Clearing Fire · Suppressing Cone | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; suppressionDuration 0.07 |
+| heavy | Suppression | Suppressing Cone | Wall of Lead · Suppressing Cone | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; suppressionDuration 0.1 |
+| heavy | Suppression | Suppressing Cone | Quiet the Street · Suppressing Cone | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; suppressionDuration 0.16; pierce 2 |
+| heavy | Endurance | maxHealth | Padded Harness | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| heavy | Endurance | maxHealth | Deep Breath | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| heavy | Endurance | maxHealth | Steel Shoulders | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| heavy | Endurance | maxHealth | Unshaken | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| heavy | Endurance | maxHealth | Long Haul | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| heavy | Endurance | maxHealth | Still Standing | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| heavy | Endurance | dodgeCooldown | Padded Harness · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| heavy | Endurance | dodgeCooldown | Deep Breath · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| heavy | Endurance | dodgeCooldown | Steel Shoulders · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| heavy | Endurance | dodgeCooldown | Unshaken · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| heavy | Endurance | dodgeCooldown | Long Haul · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| heavy | Endurance | dodgeCooldown | Still Standing · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| heavy | Endurance | reviveRate | Padded Harness · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| heavy | Endurance | reviveRate | Deep Breath · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| heavy | Endurance | reviveRate | Steel Shoulders · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| heavy | Endurance | reviveRate | Unshaken · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| heavy | Endurance | reviveRate | Long Haul · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| heavy | Endurance | reviveRate | Still Standing · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
+| tank | Breaching | weaponDamage | Close Quarters | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| tank | Breaching | weaponDamage | Buckshot Proof | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| tank | Breaching | weaponDamage | Door Knocker | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| tank | Breaching | weaponDamage | Breach Pattern | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| tank | Breaching | weaponDamage | Forward Pressure | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| tank | Breaching | weaponDamage | Open the Way | 6 | SS- | weaponDamage 0.35; fireRate 0.16; extraShots 2 |
+| tank | Breaching | extraShots | Close Quarters · extraShots | 1 | D | weaponDamage 0.04; reloadReduction 0.02 |
+| tank | Breaching | extraShots | Buckshot Proof · extraShots | 2 | C | weaponDamage 0.05; reloadReduction 0.025 |
+| tank | Breaching | extraShots | Door Knocker · extraShots | 3 | B | weaponDamage 0.07; reloadReduction 0.03 |
+| tank | Breaching | extraShots | Breach Pattern · extraShots | 4 | A | weaponDamage 0.09; reloadReduction 0.035 |
+| tank | Breaching | extraShots | Forward Pressure · extraShots | 5 | S | weaponDamage 0.12; reloadReduction 0.04 |
+| tank | Breaching | extraShots | Open the Way · extraShots | 6 | SS | weaponDamage 0.18; reloadReduction 0.05; extraShots 2 |
+| tank | Breaching | fireRate | Close Quarters · fireRate | 1 | D+ | fireRate 0.06; magazine 0 |
+| tank | Breaching | fireRate | Buckshot Proof · fireRate | 2 | C+ | fireRate 0.07; magazine 1 |
+| tank | Breaching | fireRate | Door Knocker · fireRate | 3 | B+ | fireRate 0.08; magazine 0 |
+| tank | Breaching | fireRate | Breach Pattern · fireRate | 4 | A+ | fireRate 0.1; magazine 1 |
+| tank | Breaching | fireRate | Forward Pressure · fireRate | 5 | S+ | fireRate 0.12; magazine 0 |
+| tank | Breaching | fireRate | Open the Way · fireRate | 6 | SS+ | fireRate 0.16; magazine 2; pierce 2 |
+| tank | Protection | abilityPotency | Broad Guard | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| tank | Protection | abilityPotency | Safe Passage | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| tank | Protection | abilityPotency | Reinforced Face | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| tank | Protection | abilityPotency | Linked Shelter | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| tank | Protection | abilityPotency | Rescue Habit | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| tank | Protection | abilityPotency | The Last Door | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; barrierHealth 0.6; ultimatePotency 0.25 |
+| tank | Protection | The City Holds | Broad Guard · The City Holds | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| tank | Protection | The City Holds | Safe Passage · The City Holds | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| tank | Protection | The City Holds | Reinforced Face · The City Holds | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| tank | Protection | The City Holds | Linked Shelter · The City Holds | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| tank | Protection | The City Holds | Rescue Habit · The City Holds | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| tank | Protection | The City Holds | The Last Door · The City Holds | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.25 |
+| tank | Protection | Protective Wall | Broad Guard · Protective Wall | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; barrierHealth 0.04 |
+| tank | Protection | Protective Wall | Safe Passage · Protective Wall | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; barrierHealth 0.05 |
+| tank | Protection | Protective Wall | Reinforced Face · Protective Wall | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; barrierHealth 0.07 |
+| tank | Protection | Protective Wall | Linked Shelter · Protective Wall | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; barrierHealth 0.1 |
+| tank | Protection | Protective Wall | Rescue Habit · Protective Wall | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; barrierHealth 0.14 |
+| tank | Protection | Protective Wall | The Last Door · Protective Wall | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; barrierHealth 0.2; maxHealth 25 |
+| tank | Bastion | maxHealth | Riveted Coat | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| tank | Bastion | maxHealth | Grounded Stance | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| tank | Bastion | maxHealth | Impact Bracing | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| tank | Bastion | maxHealth | Deep Reserve | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| tank | Bastion | maxHealth | Stone Resolve | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| tank | Bastion | maxHealth | Unfallen | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| tank | Bastion | dodgeCooldown | Riveted Coat · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| tank | Bastion | dodgeCooldown | Grounded Stance · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| tank | Bastion | dodgeCooldown | Impact Bracing · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| tank | Bastion | dodgeCooldown | Deep Reserve · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| tank | Bastion | dodgeCooldown | Stone Resolve · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| tank | Bastion | dodgeCooldown | Unfallen · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| tank | Bastion | reviveRate | Riveted Coat · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| tank | Bastion | reviveRate | Grounded Stance · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| tank | Bastion | reviveRate | Impact Bracing · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| tank | Bastion | reviveRate | Deep Reserve · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| tank | Bastion | reviveRate | Stone Resolve · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| tank | Bastion | reviveRate | Unfallen · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
+| medic | Chemistry | weaponDamage | Sharp Dose | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| medic | Chemistry | weaponDamage | Pressure Injector | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| medic | Chemistry | weaponDamage | Stable Mixture | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| medic | Chemistry | weaponDamage | Surgical Volley | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| medic | Chemistry | weaponDamage | Last Formula | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| medic | Chemistry | weaponDamage | Mercy with Teeth | 6 | SS- | weaponDamage 0.35; fireRate 0.16; healOnHit 2 |
+| medic | Chemistry | healOnHit | Sharp Dose · healOnHit | 1 | D | weaponDamage 0.03; healOnHit 0.1 |
+| medic | Chemistry | healOnHit | Pressure Injector · healOnHit | 2 | C | weaponDamage 0.04; healOnHit 0.15 |
+| medic | Chemistry | healOnHit | Stable Mixture · healOnHit | 3 | B | weaponDamage 0.05; healOnHit 0.2 |
+| medic | Chemistry | healOnHit | Surgical Volley · healOnHit | 4 | A | weaponDamage 0.06; healOnHit 0.25 |
+| medic | Chemistry | healOnHit | Last Formula · healOnHit | 5 | S | weaponDamage 0.08; healOnHit 0.3 |
+| medic | Chemistry | healOnHit | Mercy with Teeth · healOnHit | 6 | SS | weaponDamage 0.12; healOnHit 1 |
+| medic | Chemistry | criticalChance | Sharp Dose · criticalChance | 1 | D+ | weaponDamage 0.04; criticalChance 0.02 |
+| medic | Chemistry | criticalChance | Pressure Injector · criticalChance | 2 | C+ | weaponDamage 0.05; criticalChance 0.03 |
+| medic | Chemistry | criticalChance | Stable Mixture · criticalChance | 3 | B+ | weaponDamage 0.07; criticalChance 0.04 |
+| medic | Chemistry | criticalChance | Surgical Volley · criticalChance | 4 | A+ | weaponDamage 0.09; criticalChance 0.05 |
+| medic | Chemistry | criticalChance | Last Formula · criticalChance | 5 | S+ | weaponDamage 0.12; criticalChance 0.06 |
+| medic | Chemistry | criticalChance | Mercy with Teeth · criticalChance | 6 | SS+ | weaponDamage 0.18; criticalChance 0.1; fireRate 0.15 |
+| medic | Triage | abilityPotency | Clean Hands | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| medic | Triage | abilityPotency | Quick Assessment | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| medic | Triage | abilityPotency | Wide Ward | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| medic | Triage | abilityPotency | Measured Serum | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| medic | Triage | abilityPotency | Rescue Protocol | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| medic | Triage | abilityPotency | Nobody Forgotten | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; reviveRate 0.5; ultimateRadius 80 |
+| medic | Triage | Names Returned | Clean Hands · Names Returned | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| medic | Triage | Names Returned | Quick Assessment · Names Returned | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| medic | Triage | Names Returned | Wide Ward · Names Returned | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| medic | Triage | Names Returned | Measured Serum · Names Returned | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| medic | Triage | Names Returned | Rescue Protocol · Names Returned | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| medic | Triage | Names Returned | Nobody Forgotten · Names Returned | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.07; ultimateRadius 80 |
+| medic | Triage | Healing Field | Clean Hands · Healing Field | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; reviveRate 0.04 |
+| medic | Triage | Healing Field | Quick Assessment · Healing Field | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; reviveRate 0.06 |
+| medic | Triage | Healing Field | Wide Ward · Healing Field | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; reviveRate 0.08 |
+| medic | Triage | Healing Field | Measured Serum · Healing Field | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; reviveRate 0.12 |
+| medic | Triage | Healing Field | Rescue Protocol · Healing Field | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; reviveRate 0.2 |
+| medic | Triage | Healing Field | Nobody Forgotten · Healing Field | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; reviveRate 0.3; healOnHit 1 |
+| medic | Recovery | maxHealth | Padded Satchel | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| medic | Recovery | maxHealth | Stubborn Pulse | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| medic | Recovery | maxHealth | Safe Footing | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| medic | Recovery | maxHealth | Fresh Bandage | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| medic | Recovery | maxHealth | Living Memory | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| medic | Recovery | maxHealth | A Name Returned | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| medic | Recovery | dodgeCooldown | Padded Satchel · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| medic | Recovery | dodgeCooldown | Stubborn Pulse · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| medic | Recovery | dodgeCooldown | Safe Footing · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| medic | Recovery | dodgeCooldown | Fresh Bandage · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| medic | Recovery | dodgeCooldown | Living Memory · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| medic | Recovery | dodgeCooldown | A Name Returned · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| medic | Recovery | reviveRate | Padded Satchel · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| medic | Recovery | reviveRate | Stubborn Pulse · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| medic | Recovery | reviveRate | Safe Footing · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| medic | Recovery | reviveRate | Fresh Bandage · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| medic | Recovery | reviveRate | Living Memory · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| medic | Recovery | reviveRate | A Name Returned · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
+| mage | Hexcraft | weaponDamage | Ash Script | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| mage | Hexcraft | weaponDamage | Resonant Ink | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| mage | Hexcraft | weaponDamage | Split Glyph | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| mage | Hexcraft | weaponDamage | Grave Arithmetic | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| mage | Hexcraft | weaponDamage | Forbidden Meter | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| mage | Hexcraft | weaponDamage | The Silent Chord | 6 | SS- | weaponDamage 0.35; fireRate 0.16; pierce 2 |
+| mage | Hexcraft | pierce | Ash Script · pierce | 1 | D | weaponDamage 0.04; reloadReduction 0.02 |
+| mage | Hexcraft | pierce | Resonant Ink · pierce | 2 | C | weaponDamage 0.05; reloadReduction 0.025 |
+| mage | Hexcraft | pierce | Split Glyph · pierce | 3 | B | weaponDamage 0.07; reloadReduction 0.03 |
+| mage | Hexcraft | pierce | Grave Arithmetic · pierce | 4 | A | weaponDamage 0.09; reloadReduction 0.035 |
+| mage | Hexcraft | pierce | Forbidden Meter · pierce | 5 | S | weaponDamage 0.12; reloadReduction 0.04 |
+| mage | Hexcraft | pierce | The Silent Chord · pierce | 6 | SS | weaponDamage 0.18; reloadReduction 0.05; pierce 3 |
+| mage | Hexcraft | extraShots | Ash Script · extraShots | 1 | D+ | fireRate 0.06; magazine 0 |
+| mage | Hexcraft | extraShots | Resonant Ink · extraShots | 2 | C+ | fireRate 0.07; magazine 1 |
+| mage | Hexcraft | extraShots | Split Glyph · extraShots | 3 | B+ | fireRate 0.08; magazine 0 |
+| mage | Hexcraft | extraShots | Grave Arithmetic · extraShots | 4 | A+ | fireRate 0.1; magazine 1 |
+| mage | Hexcraft | extraShots | Forbidden Meter · extraShots | 5 | S+ | fireRate 0.12; magazine 0 |
+| mage | Hexcraft | extraShots | The Silent Chord · extraShots | 6 | SS+ | fireRate 0.16; magazine 2; extraShots 1 |
+| mage | Control | abilityPotency | Marked Ground | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| mage | Control | abilityPotency | Patient Circle | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| mage | Control | abilityPotency | Deep Binding | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| mage | Control | abilityPotency | Echoing Ward | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| mage | Control | abilityPotency | Bell Geometry | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| mage | Control | abilityPotency | Name the Storm | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; sigilRadius 0.5; ultimatePulses 1 |
+| mage | Control | Silent Twelfth | Marked Ground · Silent Twelfth | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| mage | Control | Silent Twelfth | Patient Circle · Silent Twelfth | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| mage | Control | Silent Twelfth | Deep Binding · Silent Twelfth | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| mage | Control | Silent Twelfth | Echoing Ward · Silent Twelfth | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| mage | Control | Silent Twelfth | Bell Geometry · Silent Twelfth | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| mage | Control | Silent Twelfth | Name the Storm · Silent Twelfth | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.07; ultimatePulses 1 |
+| mage | Control | Binding Sigil | Marked Ground · Binding Sigil | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; sigilRadius 0.03 |
+| mage | Control | Binding Sigil | Patient Circle · Binding Sigil | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; sigilRadius 0.04 |
+| mage | Control | Binding Sigil | Deep Binding · Binding Sigil | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; sigilRadius 0.05 |
+| mage | Control | Binding Sigil | Echoing Ward · Binding Sigil | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; sigilRadius 0.07 |
+| mage | Control | Binding Sigil | Bell Geometry · Binding Sigil | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; sigilRadius 0.1 |
+| mage | Control | Binding Sigil | Name the Storm · Binding Sigil | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; sigilRadius 0.16; ultimatePulses 1 |
+| mage | Warding | maxHealth | Paper Seal | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| mage | Warding | maxHealth | Bone Charm | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| mage | Warding | maxHealth | Quiet Mantle | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| mage | Warding | maxHealth | Stolen Breath | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| mage | Warding | maxHealth | Salted Hem | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| mage | Warding | maxHealth | A Circle Remains | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| mage | Warding | dodgeCooldown | Paper Seal · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| mage | Warding | dodgeCooldown | Bone Charm · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| mage | Warding | dodgeCooldown | Quiet Mantle · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| mage | Warding | dodgeCooldown | Stolen Breath · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| mage | Warding | dodgeCooldown | Salted Hem · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| mage | Warding | dodgeCooldown | A Circle Remains · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| mage | Warding | reviveRate | Paper Seal · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| mage | Warding | reviveRate | Bone Charm · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| mage | Warding | reviveRate | Quiet Mantle · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| mage | Warding | reviveRate | Stolen Breath · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| mage | Warding | reviveRate | Salted Hem · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| mage | Warding | reviveRate | A Circle Remains · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
+| engineer | Demolitions | weaponDamage | Fine Teeth | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| engineer | Demolitions | weaponDamage | Charged Rivets | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| engineer | Demolitions | weaponDamage | Spare Barrel | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| engineer | Demolitions | weaponDamage | Impact Fuse | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| engineer | Demolitions | weaponDamage | Overclock | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| engineer | Demolitions | weaponDamage | Turn the Key | 6 | SS- | weaponDamage 0.35; fireRate 0.16; turretDamage 0.5 |
+| engineer | Demolitions | turretDamage | Fine Teeth · turretDamage | 1 | D | weaponDamage 0.03; turretDamage 0.04 |
+| engineer | Demolitions | turretDamage | Charged Rivets · turretDamage | 2 | C | weaponDamage 0.04; turretDamage 0.05 |
+| engineer | Demolitions | turretDamage | Spare Barrel · turretDamage | 3 | B | weaponDamage 0.05; turretDamage 0.06 |
+| engineer | Demolitions | turretDamage | Impact Fuse · turretDamage | 4 | A | weaponDamage 0.06; turretDamage 0.08 |
+| engineer | Demolitions | turretDamage | Overclock · turretDamage | 5 | S | weaponDamage 0.08; turretDamage 0.1 |
+| engineer | Demolitions | turretDamage | Turn the Key · turretDamage | 6 | SS | weaponDamage 0.12; turretDamage 0.2 |
+| engineer | Demolitions | fireRate | Fine Teeth · fireRate | 1 | D+ | fireRate 0.06; magazine 1 |
+| engineer | Demolitions | fireRate | Charged Rivets · fireRate | 2 | C+ | fireRate 0.07; magazine 1 |
+| engineer | Demolitions | fireRate | Spare Barrel · fireRate | 3 | B+ | fireRate 0.08; magazine 2 |
+| engineer | Demolitions | fireRate | Impact Fuse · fireRate | 4 | A+ | fireRate 0.1; magazine 2 |
+| engineer | Demolitions | fireRate | Overclock · fireRate | 5 | S+ | fireRate 0.12; magazine 3 |
+| engineer | Demolitions | fireRate | Turn the Key · fireRate | 6 | SS+ | fireRate 0.16; magazine 4; extraShots 1 |
+| engineer | Constructs | abilityPotency | Level Footing | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| engineer | Constructs | abilityPotency | Fast Assembly | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| engineer | Constructs | abilityPotency | Spare Motor | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| engineer | Constructs | abilityPotency | Linked Repairs | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| engineer | Constructs | abilityPotency | Long Service | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| engineer | Constructs | abilityPotency | Two Hands More | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; extraTurrets 1; ultimateDuration 6 |
+| engineer | Constructs | Impossible Machine | Level Footing · Impossible Machine | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| engineer | Constructs | Impossible Machine | Fast Assembly · Impossible Machine | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| engineer | Constructs | Impossible Machine | Spare Motor · Impossible Machine | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| engineer | Constructs | Impossible Machine | Linked Repairs · Impossible Machine | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| engineer | Constructs | Impossible Machine | Long Service · Impossible Machine | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| engineer | Constructs | Impossible Machine | Two Hands More · Impossible Machine | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.07; ultimateDuration 6 |
+| engineer | Constructs | Rivet Turret | Level Footing · Rivet Turret | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; turretDamage 0.04 |
+| engineer | Constructs | Rivet Turret | Fast Assembly · Rivet Turret | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; turretDamage 0.05 |
+| engineer | Constructs | Rivet Turret | Spare Motor · Rivet Turret | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; turretDamage 0.06 |
+| engineer | Constructs | Rivet Turret | Linked Repairs · Rivet Turret | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; turretDamage 0.08 |
+| engineer | Constructs | Rivet Turret | Long Service · Rivet Turret | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; turretDamage 0.1 |
+| engineer | Constructs | Rivet Turret | Two Hands More · Rivet Turret | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; turretDamage 0.12; extraTurrets 1 |
+| engineer | Repair | maxHealth | Work Gloves | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| engineer | Repair | maxHealth | Reinforced Apron | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| engineer | Repair | maxHealth | Patch Plate | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| engineer | Repair | maxHealth | Safe Ground | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| engineer | Repair | maxHealth | Measured Steps | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| engineer | Repair | maxHealth | A Thing Rebuilt | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| engineer | Repair | dodgeCooldown | Work Gloves · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| engineer | Repair | dodgeCooldown | Reinforced Apron · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| engineer | Repair | dodgeCooldown | Patch Plate · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| engineer | Repair | dodgeCooldown | Safe Ground · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| engineer | Repair | dodgeCooldown | Measured Steps · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| engineer | Repair | dodgeCooldown | A Thing Rebuilt · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| engineer | Repair | reviveRate | Work Gloves · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| engineer | Repair | reviveRate | Reinforced Apron · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| engineer | Repair | reviveRate | Patch Plate · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| engineer | Repair | reviveRate | Safe Ground · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| engineer | Repair | reviveRate | Measured Steps · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| engineer | Repair | reviveRate | A Thing Rebuilt · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
+| assassin | Precision | weaponDamage | Fine Needle | 1 | D- | weaponDamage 0.08; fireRate 0 |
+| assassin | Precision | weaponDamage | Soft Trigger | 2 | C- | weaponDamage 0.1; fireRate 0.04 |
+| assassin | Precision | weaponDamage | True Line | 3 | B- | weaponDamage 0.12; fireRate 0.06 |
+| assassin | Precision | weaponDamage | Through the Seam | 4 | A- | weaponDamage 0.15; fireRate 0.08 |
+| assassin | Precision | weaponDamage | Last Aperture | 5 | S- | weaponDamage 0.2; fireRate 0.12 |
+| assassin | Precision | weaponDamage | A Single Thread | 6 | SS- | weaponDamage 0.35; fireRate 0.16; criticalChance 0.2 |
+| assassin | Precision | criticalChance | Fine Needle · criticalChance | 1 | D | weaponDamage 0.04; criticalChance 0.02 |
+| assassin | Precision | criticalChance | Soft Trigger · criticalChance | 2 | C | weaponDamage 0.05; criticalChance 0.03 |
+| assassin | Precision | criticalChance | True Line · criticalChance | 3 | B | weaponDamage 0.07; criticalChance 0.04 |
+| assassin | Precision | criticalChance | Through the Seam · criticalChance | 4 | A | weaponDamage 0.09; criticalChance 0.05 |
+| assassin | Precision | criticalChance | Last Aperture · criticalChance | 5 | S | weaponDamage 0.12; criticalChance 0.06 |
+| assassin | Precision | criticalChance | A Single Thread · criticalChance | 6 | SS | weaponDamage 0.18; criticalChance 0.15 |
+| assassin | Precision | pierce | Fine Needle · pierce | 1 | D+ | fireRate 0.06; reloadReduction 0.02 |
+| assassin | Precision | pierce | Soft Trigger · pierce | 2 | C+ | fireRate 0.07; reloadReduction 0.025 |
+| assassin | Precision | pierce | True Line · pierce | 3 | B+ | fireRate 0.08; reloadReduction 0.03 |
+| assassin | Precision | pierce | Through the Seam · pierce | 4 | A+ | fireRate 0.1; reloadReduction 0.035 |
+| assassin | Precision | pierce | Last Aperture · pierce | 5 | S+ | fireRate 0.12; reloadReduction 0.04 |
+| assassin | Precision | pierce | A Single Thread · pierce | 6 | SS+ | fireRate 0.16; reloadReduction 0.05; pierce 3 |
+| assassin | Ambush | abilityPotency | Quiet Hem | 1 | D- | cooldownReduction 0.025; abilityPotency 0.05 |
+| assassin | Ambush | abilityPotency | Hidden Route | 2 | C- | cooldownReduction 0.025; abilityPotency 0.05 |
+| assassin | Ambush | abilityPotency | Long Veil | 3 | B- | cooldownReduction 0.04; abilityPotency 0.08; ultimateCooldownReduction 0.1 |
+| assassin | Ambush | abilityPotency | Borrowed Shadow | 4 | A- | cooldownReduction 0.05; abilityPotency 0.1 |
+| assassin | Ambush | abilityPotency | Safe Return | 5 | S- | cooldownReduction 0.06; abilityPotency 0.12; ultimateCooldownReduction 0.1; ultimatePotency 0.25 |
+| assassin | Ambush | abilityPotency | No Witness | 6 | SS- | cooldownReduction 0.1; abilityPotency 0.2; veilDuration 0.5; ultimateCharges 1 |
+| assassin | Ambush | Unwritten Passage | Quiet Hem · Unwritten Passage | 1 | D | ultimateCooldownReduction 0.015; ultimatePotency 0.025 |
+| assassin | Ambush | Unwritten Passage | Hidden Route · Unwritten Passage | 2 | C | ultimateCooldownReduction 0.02; ultimatePotency 0.03 |
+| assassin | Ambush | Unwritten Passage | Long Veil · Unwritten Passage | 3 | B | ultimateCooldownReduction 0.025; ultimatePotency 0.035 |
+| assassin | Ambush | Unwritten Passage | Borrowed Shadow · Unwritten Passage | 4 | A | ultimateCooldownReduction 0.03; ultimatePotency 0.04 |
+| assassin | Ambush | Unwritten Passage | Safe Return · Unwritten Passage | 5 | S | ultimateCooldownReduction 0.035; ultimatePotency 0.05 |
+| assassin | Ambush | Unwritten Passage | No Witness · Unwritten Passage | 6 | SS | ultimateCooldownReduction 0.05; ultimatePotency 0.07; ultimateCharges 1 |
+| assassin | Ambush | Invisibility | Quiet Hem · Invisibility | 1 | D+ | abilityPotency 0.04; cooldownReduction 0.015; veilDuration 0.03 |
+| assassin | Ambush | Invisibility | Hidden Route · Invisibility | 2 | C+ | abilityPotency 0.06; cooldownReduction 0.02; veilDuration 0.04 |
+| assassin | Ambush | Invisibility | Long Veil · Invisibility | 3 | B+ | abilityPotency 0.08; cooldownReduction 0.025; veilDuration 0.05 |
+| assassin | Ambush | Invisibility | Borrowed Shadow · Invisibility | 4 | A+ | abilityPotency 0.1; cooldownReduction 0.035; veilDuration 0.07 |
+| assassin | Ambush | Invisibility | Safe Return · Invisibility | 5 | S+ | abilityPotency 0.14; cooldownReduction 0.045; veilDuration 0.1 |
+| assassin | Ambush | Invisibility | No Witness · Invisibility | 6 | SS+ | abilityPotency 0.2; cooldownReduction 0.06; veilDuration 0.16; ultimateCharges 1 |
+| assassin | Evasion | maxHealth | Light Soles | 1 | D- | maxHealth 10; armor 0; regeneration 0 |
+| assassin | Evasion | maxHealth | Loose Shoulders | 2 | C- | maxHealth 12; armor 0.03; regeneration 0.1 |
+| assassin | Evasion | maxHealth | Narrow Escape | 3 | B- | maxHealth 15; armor 0.04; regeneration 0.15 |
+| assassin | Evasion | maxHealth | Steady Pulse | 4 | A- | maxHealth 20; armor 0.05; regeneration 0.2 |
+| assassin | Evasion | maxHealth | Afterimage | 5 | S- | maxHealth 25; armor 0.06; regeneration 0.25 |
+| assassin | Evasion | maxHealth | Another Way Home | 6 | SS- | maxHealth 30; armor 0.1; regeneration 0.5; selfRevives 1 |
+| assassin | Evasion | dodgeCooldown | Light Soles · dodgeCooldown | 1 | D | moveSpeed 0.015; dodgeCooldown -0.02 |
+| assassin | Evasion | dodgeCooldown | Loose Shoulders · dodgeCooldown | 2 | C | moveSpeed 0.02; dodgeCooldown -0.025 |
+| assassin | Evasion | dodgeCooldown | Narrow Escape · dodgeCooldown | 3 | B | moveSpeed 0.025; dodgeCooldown -0.03 |
+| assassin | Evasion | dodgeCooldown | Steady Pulse · dodgeCooldown | 4 | A | moveSpeed 0.03; dodgeCooldown -0.035 |
+| assassin | Evasion | dodgeCooldown | Afterimage · dodgeCooldown | 5 | S | moveSpeed 0.04; dodgeCooldown -0.04 |
+| assassin | Evasion | dodgeCooldown | Another Way Home · dodgeCooldown | 6 | SS | moveSpeed 0.05; dodgeCooldown -0.05; armor 0.08 |
+| assassin | Evasion | reviveRate | Light Soles · reviveRate | 1 | D+ | maxHealth 5; regeneration 0.05; reviveRate 0.02 |
+| assassin | Evasion | reviveRate | Loose Shoulders · reviveRate | 2 | C+ | maxHealth 6; regeneration 0.06; reviveRate 0.03 |
+| assassin | Evasion | reviveRate | Narrow Escape · reviveRate | 3 | B+ | maxHealth 8; regeneration 0.08; reviveRate 0.04 |
+| assassin | Evasion | reviveRate | Steady Pulse · reviveRate | 4 | A+ | maxHealth 10; regeneration 0.1; reviveRate 0.06 |
+| assassin | Evasion | reviveRate | Afterimage · reviveRate | 5 | S+ | maxHealth 12; regeneration 0.14; reviveRate 0.08 |
+| assassin | Evasion | reviveRate | Another Way Home · reviveRate | 6 | SS+ | maxHealth 18; regeneration 0.22; reviveRate 0.12; selfRevives 1 |
 
 ## Weapons and class shops
 
@@ -357,7 +615,7 @@ Expanded roster: 60 distinct identities, comprising fifty route-specific bosses 
 
 Threat labels: 1 Normal; 2 Aberrant; 3 Predator; 4 Brute; 5 Scourge; 6 Dread; 7 Disaster; 8 Catastrophe; 9 Cataclysm; 10 Calamity; 11 The Uncounted (secret classification above ten). Threat and selected difficulty are independent.
 
-Initial health formula: 1800 * 1.22^(threat-1) * (timer/120) * archetypeHealthFactor * (1 + 0.7*(roster-1)) * difficultyHealth * activeMutationHealth. Secret uses threat 10 health growth plus its authored health factor. Raid multiplies health by 1.25. This couples health to the encounter time budget without making longer timers synonymous with greater threat. Check all role builds against actual damage uptime before accepting the tuning.
+Current fixed-grade health starts with 1800 * 1.22^(min(level,10)-1) * (1 + 0.08*subtier) * (timer/120) * archetypeHealthFactor, then applies party, difficulty, mutation and mode/form/cycle modifiers. Use the shared runtime helper and [fixed-threat specification](FIXED_BOSS_THREATS.md) for exact rules. Secret uses threat 10 health growth plus its authored health factor. Raid multiplies health by 1.25. This couples health to the encounter time budget without making longer timers synonymous with greater threat. Check all role builds against actual damage uptime before accepting the tuning.
 
 The editable uptime-model.csv is an analytical feasibility check across every campaign/class/difficulty/fight/legal boss combination. It assumes 65% movement-and-aim uptime, 70% pellet hits for multi-pellet weapons, worst-phase armor duty cycle and affordable legal offensive builds. It excludes Q/E damage, ultimates, mutations and Accord Break bonuses. Passing this model is a preproduction calculation, not observed combat balance; measured attack uptime and human pacing remain gameplay gates.
 
@@ -373,8 +631,10 @@ A dead watch captain remembers every order except whom it was meant to protect. 
 | 1 / 1 | zone | 2 | 0 | 10 | 7 / 1.2 |
 | 2 / 0.75 | fan | 9 | 173 | 12 | 2.88 / 0.85 |
 | 2 / 0.75 | zone | 4 | 0 | 10 | 6.3 / 1.2 |
+| 2 / 0.75 | lanes | 7 | 150 | 10 | 8.5 / 1.1 |
 | 3 / 0.4 | fan | 11 | 186 | 12 | 2.56 / 0.85 |
 | 3 / 0.4 | zone | 6 | 0 | 10 | 5.6 / 1.2 |
+| 3 / 0.4 | ring | 18 | 130 | 10 | 8.2 / 1.25 |
 
 ### Carrion Courier
 
@@ -391,7 +651,7 @@ A messenger runs the same route after the streets and their names have disappear
 
 ### Pallbearer
 
-The coffin is empty. Its bearer keeps making room. Home route long; minimum threat 1; deadline 150 s; health coefficient 1.05; radius 58 px; estimated attackable fraction 1. Signature: Advance behind a resistant coffin front and moving cover, then commit to a long straight charge. Counterplay: Flank the coffin, use the moving cover against volleys and attack during the charge recovery. Mechanics: movingCoverHealth=180; movingCoverSpeed=75; coffinFrontResistance=0.5. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+The coffin is empty. Its bearer keeps making room. Home route long; minimum threat 1; deadline 150 s; health coefficient 1.05; radius 58 px; estimated attackable fraction 1. Signature: The Pallbearer marches behind one breakable coffin, commits to marked charges on clear floor, and warns separate short fans. The intact coffin blocks rays that hit it. Crazed follows a later charge with a fresh charge warning. Counterplay: Break the coffin to remove its front protection or keep it as cover from the fan. Step sideways from a marked charge before it starts and avoid the impact to earn a longer team opening. Mechanics: movingCoverHealth=180; movingCoverSpeed=75; coffinFrontResistance=0.5; coffinDepthPx=38; coffinSpanPx=92; chargeWarningSeconds=1.62; advancedChargeWarningSeconds=1.46; fanWarningSeconds=1.26; fanRangePx=416; recoverySeconds=1.55; earnedRecoverySeconds=2.38; recoveryDamageMultiplier=1.14; earnedDamageMultiplier=1.34; advancedEarnedDamageMultiplier=1.43; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -459,7 +719,7 @@ A surgeon of uniforms now mends the people who wore them. Home route standard; m
 
 ### Grave Choir
 
-The singers are separate corpses. The voice beneath them is singular. Home route standard; minimum threat 1; deadline 150 s; health coefficient 1; radius 58 px; estimated attackable fraction 1. Signature: Three coordinated casters offset their beam casts, leaving a readable sequence between the individual releases. Counterplay: Track the three numbered caster tells and move between locked beam directions; attacks remain visible without sound. Mechanics: casterCount=3; casterRadius=24; casterHealthFraction=0.34; beamOffsetSeconds=0.45. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+The singers are separate corpses. The voice beneath them is singular. Home route standard; minimum threat 1; deadline 150 s; health coefficient 1; radius 58 px; estimated attackable fraction 1. Signature: Three independent singers take turns walking into position and locking a terrain-clipped beam. Later phases change the order and add paired notes. Brutal reverses the replies and can repeat one. Crazed opens with a paired note and repeats the lead in later phases. Counterplay: Follow the marked escape or shoot the singer with the filling interruption bar. Reaching the bar threshold during the warning cuts that singer’s current note. Stopping the marked lead earns a short damage opening after the remaining singers answer. Mechanics: casterCount=3; casterRadius=24; casterHealthFraction=0.34; beamWidthPx=24; leadWarningSeconds=1.7; answerWarningSeconds=1.45; beamSeconds=0.48; leadInterruptDamage=42; advancedLeadInterruptDamage=58; answerInterruptDamage=46; advancedAnswerInterruptDamage=64; openingSeconds=2.9; openingDamageMultiplier=1.35; advancedOpeningDamageMultiplier=1.46; minimumCycleSeconds=6.1; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -679,7 +939,7 @@ A long-limbed corpse carrying a three-pronged civic candle ladder. The quarantin
 
 ### The Anatomist
 
-A corpse lecturer with a clean bone torso chart and oversized calipers. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Mark two players for a delayed caliper snap, preserving their last marked positions. Counterplay: Leave the fixed marked circles; warning icons show the target lock has ended. Mechanics: markedPlayersMaximum=2; markRadiusPx=70; lockSeconds=0.7; warningSeconds=1.6; snapDamageHP=16; cycleSeconds=8. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A corpse lecturer with a clean bone torso chart and oversized calipers. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Anatomist walks sideways while chalk circles follow up to two separated targets. At the cross, a circle fixes to legal floor and shows an exit. Later phases cut across a prior mark. Brutal adds a second tracking circle and Crazed adds earlier crosscuts. Between sequences, a short fan follows its own warning and stops at cover. Counterplay: Place your circle away from allies, follow the arrow out after it locks, and stay outside. Narrow bands cut across old marks. Side-step each one. A clean escape through the sequence exposes the Anatomist for the team. Mechanics: markedPlayersMaximum=2; markRadiusPx=70; lockSeconds=0.7; warningSeconds=1.8; snapDamageHP=16; ruledWarningSeconds=1.4; ruledDamageHP=14; activeSeconds=0.23; retreatPastBodyPx=19; exposureSeconds=2.8; exposureDamageMultiplier=1.35; advancedExposureDamageMultiplier=1.55; minimumCycleSeconds=6.6; secondaryFanWarningSeconds=1.2; secondaryFanMaximumRangePx=390; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -692,7 +952,7 @@ A corpse lecturer with a clean bone torso chart and oversized calipers. The quar
 
 ### Plague Gardener
 
-A corpse gardener under a broad wilted leaf cape carrying one pruning hook. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Grow vines along four marked radial strips, then cut one strip into a restorative path. Counterplay: Use the cut strip; destroying a root shortens the growth phase. Mechanics: roots=4; rootHealthHP=70; vineWidthPx=35; growthSeconds=3; cutPathHealHP=10; warningSeconds=1.4; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A corpse gardener under a broad wilted leaf cape carrying one pruning hook. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Gardener walks and sends a warned vine toward a shootable root. Later cycles grow a fork from a surviving root and germinate a separate floor pod. Brutal changes the order of the roots and forks. Crazed brings the pod in early and can grow a return vine. Every row and pod stays on reachable floor. Counterplay: Use the arrow to leave the marked strip or prune the root before its vine finishes. Step into a cut row from outside it for one heal per cycle. Entering a row your party pruned earns a shared opening after the sequence. The first row also wilts into a healing strip on its own. Mechanics: roots=2; rootHealthHP=70; advancedRootHealthMultiplier=1.55; vineWidthPx=[20,28,36]; warningSeconds=1.6; branchWarningSeconds=1.45; vineSeconds=0.8; podWarningSeconds=1.7; podRadiusPx=[30,44,58]; podSeconds=0.42; cutPathHealHP=10; prunedPathSeconds=3.7; naturalPathSeconds=2.4; openingSeconds=2.6; openingDamageMultiplier=1.35; normalMinimumCycleSeconds=7.1; advancedMinimumCycleSeconds=8.8; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -705,7 +965,7 @@ A corpse gardener under a broad wilted leaf cape carrying one pruning hook. The 
 
 ### Red Abbess
 
-An undead abbess with one broad red stole and an iron hymn book. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Move two sanctuaries around the arena before a slow outside-in judgment wave. Counterplay: Reach either sanctuary; any survivor can hold its neutralizing pad. Mechanics: sanctuaries=2; safeRadiusPx=100; padHoldSeconds=1.2; warningSeconds=1.6; waveSpeedPxPerSecond=90; cycleSeconds=11. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+An undead abbess with one broad red stole and an iron hymn book. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Abbess walks to the actual wave origin. Two sanctuaries seek open floor, move during the warning and then settle. The wave stops at cover or lava. Later phases change direction and link warned waves. Brutal leads inward and Crazed leads outward. Counterplay: Use the single circle for shelter. Give up attacks briefly and use Interact inside the settled double circle to complete a vigil. A surviving attendant earns a shared damage opening after the last wave. Mechanics: sanctuaries=2; mercyRadiusPx=52; vigilRadiusPx=43; waveWidthPx=24; warningSeconds=1.8; replyWarningSeconds=1.5; waveSeconds=2.8; advancedWaveSeconds=2.45; vigilSeconds=0.9; advancedVigilSeconds=1.1; openingSeconds=3.1; openingDamageMultiplier=1.4; advancedOpeningDamageMultiplier=1.51; minimumCycleSeconds=7.1; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -718,7 +978,7 @@ An undead abbess with one broad red stole and an iron hymn book. The quarantine 
 
 ### Vesper Judge
 
-A dead magistrate with a massive split gavel and simple half-white cloak. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 180 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Present a left or right floor verdict, then strike that half while the other half stays open. Counterplay: Move across the central boundary during the long verdict tell; no class-specific interaction is needed. Mechanics: verdictHalfWidthPx=800; warningSeconds=1.7; strikeSeconds=0.6; recoverySeconds=2.8; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A dead magistrate with a massive split gavel and simple half-white cloak. The quarantine left its work unfinished. Home route standard; minimum threat 1; deadline 180 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Judge walks to a new position and locks the marked side of a floor verdict with a reachable crossing. Later phases turn the boundary and warn additional verdicts one at a time. Brutal opens with a side verdict and Crazed starts on an angle. Counterplay: Leave the marked floor before the strike. Cross the arrowed path from the marked side during the warning and stay across until the strike to earn a team reprieve after the sequence. Mechanics: verdictDepthPx=176; verdictLengthPx=476; warningSeconds=1.8; followupWarningSeconds=1.5; strikeSeconds=0.46; openingSeconds=2.8; openingDamageMultiplier=1.4; advancedOpeningDamageMultiplier=1.52; minimumCycleSeconds=6.5; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -731,7 +991,7 @@ A dead magistrate with a massive split gavel and simple half-white cloak. The qu
 
 ### Cinder Foreman
 
-A blocky corpse foreman with a broad coal shovel and one furnace eye. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Assign three marked work zones; the last occupied zone cools while the other two vent. Counterplay: Touch the reachable neutral cooling switch or use the naturally safe third sector. Mechanics: zones=3; ventRadiusPx=105; coolHoldSeconds=1.2; warningSeconds=1.5; ventSeconds=3; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A blocky corpse foreman with a broad coal shovel and one furnace eye. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Foreman walks to a new position and lays out three separate plates on clear floor. A survivor entering a new plate before the gauges lock makes it cold. The other two warn and pulse on their form’s schedule. Counterplay: Choose the cold refuge or dodge the warm plates. When the neutral valve opens with the first release, hold Interact within its ring to cut the remaining pulses and expose the Foreman for the team. Mechanics: zones=3; ventRadiusPx=98; minimumVentRadiusPx=60; valveRadiusPx=31; coolHoldSeconds=1.2; warningSeconds=2.22; advancedWarningSeconds=2.03; gaugesLockTicksBeforeRelease=9; pulseSeconds=0.78; minimumCycleSeconds=6.9; openingSeconds=2.65; openingMultiplier=1.38; advancedOpeningMultiplier=1.49; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -744,7 +1004,7 @@ A blocky corpse foreman with a broad coal shovel and one furnace eye. The quaran
 
 ### Canal Diver
 
-A drowned diver in a cracked spherical brass helmet with a short anchor. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.704; radius 58 px; estimated attackable fraction 0.8. Signature: Dive into one of three visible puddles and emerge from the one that starts bubbling first. Counterplay: Read the expanding ring and move clear; the full resurfacing recovery is attackable. Mechanics: puddles=3; puddleRadiusPx=65; diveSeconds=1.8; resurfaceWarningSeconds=1.5; recoverySeconds=4; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A drowned diver in a cracked spherical brass helmet with a short anchor. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.704; radius 58 px; estimated attackable fraction 0.8. Signature: The Diver approaches on foot when out of range, then travels under a traced wake to one real pool. It remains protected while submerged. Later advanced phases return through a second pool before the recovery. Counterplay: Read the marked rise and step outside the wash to use the normal recovery. Shoot the real float while it is visible to cut the wash, cancel a planned return and extend the team opening. Mechanics: puddles=3; puddleRadiusPx=74; minimumPuddleRadiusPx=58; decoyRadiusPx=47; floatRadiusPx=18; floatHealth=52; advancedFloatHealth=70; diveWarningSeconds=0.69; resurfaceWarningSeconds=1.9; returnWarningSeconds=1.64; swimSpeed=205; advancedSwimSpeed=238; washSeconds=0.29; recoverySeconds=4; cutRecoverySeconds=4.45; recoveryDamageMultiplier=1.13; cutDamageMultiplier=1.36; advancedCutMultiplier=1.49; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -757,7 +1017,7 @@ A drowned diver in a cracked spherical brass helmet with a short anchor. The qua
 
 ### Clockmender
 
-A dead clockmaker with one huge exposed clock face and two winding keys. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Stop a ring of slow bullets visibly, then restart it in the same direction after a counted warning. Counterplay: Cross the stationary ring before the three-beat restart cue ends. Mechanics: stopAfterSeconds=1.4; stationarySeconds=2; restartWarningSeconds=1.2; ringBullets=24; bulletSpeedPxPerSecond=125; cycleSeconds=8. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A dead clockmaker with one huge exposed clock face and two winding keys. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Clockmender walks to a clear position and warns a ring of clipped rays with a traversable gap. The actual projectiles stop for two seconds and restart with their original velocities after three ticks. Later Crazed can reply with a new gap. Counterplay: Pass through the marked gap while the ring is still. Stay across until the restart to open a team recovery after the shots finish. Mechanics: minimumTravelTicks=21; maximumTravelTicks=40; stationarySeconds=2; restartWarningSeconds=1.2; warningSeconds=1.45; replyWarningSeconds=1.23; baseProjectileSpeed=132; advancedProjectileSpeed=149; replyProjectileSpeed=140; gateHalfAngle=0.27; openingSeconds=2.9; openingDamageMultiplier=1.4; advancedOpeningMultiplier=1.52; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -770,7 +1030,7 @@ A dead clockmaker with one huge exposed clock face and two winding keys. The qua
 
 ### Seamstress of Wires
 
-An undead seamstress with a smooth iron hoop skirt and two wire spools. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Sew a visible zigzag fence between three anchors, leaving one 170-pixel doorway. Counterplay: Use the stable doorway or break an anchor to remove its adjoining wire. Mechanics: anchors=3; anchorHealthHP=80; wireWidthPx=14; doorwayWidthPx=170; warningSeconds=1.5; activeSeconds=4; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+An undead seamstress with a smooth iron hoop skirt and two wire spools. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Seamstress walks to a new position and lays three wires between spools on clear floor. The marked gap stays open. One spool warns a fixed needle path. Later advanced forms can lay a second fence. Counterplay: Cross the marked gap to clear the needle lane, or shoot a spool to cut its attached wires. Breaking a spool exposes the Seamstress after the remaining wires fall and cancels the planned reply. Mechanics: anchors=3; anchorHealthHP=80; advancedAnchorHealthHP=99; wireWidthPx=14; gapWidthsPx=[170,146,126,108]; warningSeconds=1.8; replyWarningSeconds=1.6; activeSeconds=2.3; needleDelaySeconds=0.44; needleSpeed=570; openingSeconds=2.7; openingDamageMultiplier=1.36; advancedOpeningMultiplier=1.48; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -783,7 +1043,7 @@ An undead seamstress with a smooth iron hoop skirt and two wire spools. The quar
 
 ### Gravedigger
 
-A hunched burial worker with an enormous flat spade and one plain grave marker. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Lift a moving ridge of earth that blocks hostile bullets and then collapses into marked pits. Counterplay: Use the ridge as cover briefly, then step off the outlined collapse path. Mechanics: ridgeWidthPx=220; ridgeHealthHP=150; ridgeSpeedPxPerSecond=65; collapseWarningSeconds=1.5; pitSeconds=3; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A hunched burial worker with an enormous flat spade and one plain grave marker. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Gravedigger walks to clear ground and raises a moving earth ridge. It stops part of the warned dust fan before pausing at the outlined collapse site. In later advanced phases an intact collapse can lead to a second ridge. Counterplay: Shelter behind the moving ridge, then step off the marked floor. Shoot the earth to lose the cover, cancel the collapse and expose Gravedigger for the whole team. Mechanics: ridgeWidthsPx=[220,192,158,126]; ridgeDepthPx=55; ridgeHealthHP=150; advancedRidgeHealthHP=174; ridgeSpeedPxPerSecond=74; advancedRidgeSpeedPxPerSecond=91; warningSeconds=1.55; replyWarningSeconds=1.32; dustDelaySeconds=0.62; dustSpeed=278; advancedDustSpeed=306; collapseWarningSeconds=1.5; pitSeconds=3; openingSeconds=2.8; openingDamageMultiplier=1.39; advancedOpeningMultiplier=1.49; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -796,7 +1056,7 @@ A hunched burial worker with an enormous flat spade and one plain grave marker. 
 
 ### Ink Notary
 
-A narrow dead notary with a single oversized quill and an ink-black paper cloak. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Draw an incomplete spiral of ink on the ground, leaving its mouth visibly open before activation. Counterplay: Exit through the opening rather than crossing the ink stroke after it hardens. Mechanics: strokeWidthPx=26; openingDegrees=65; drawSeconds=2; warningSeconds=1.4; inkSeconds=3; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A narrow dead notary with a single oversized quill and an ink-black paper cloak. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Ink Notary walks and draws a floor-checked spiral with one marked exit. Its ink sets together and a delayed blot fills the area behind the seal. Later advanced phases can shift the opening in a new drawing. Counterplay: Leave by the marked mouth while the ink is wet. To earn a team opening, wait in the seal until it fills, carry it through the mouth without touching the ink and stay outside until the drawing fades. Mechanics: strokeWidthPx=26; openingDegrees=65; drawSeconds=1.6; warningSeconds=0.95; activeSeconds=2.95; sealHoldSeconds=0.52; blotDelaySeconds=1.24; sealRadiusPx=35; openingSeconds=2.9; openingDamageMultiplier=1.38; advancedOpeningMultiplier=1.52; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -809,7 +1069,7 @@ A narrow dead notary with a single oversized quill and an ink-black paper cloak.
 
 ### Spore Beekeeper
 
-A dead beekeeper with one large honeycomb fungus cage and a quiet canvas veil. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Send three hive drones to fixed posts; destroying a drone opens a whole wedge in the next swarm. Counterplay: Focus one outlined drone or use the permanently open fallback wedge. Mechanics: drones=3; droneHealthHP=55; swarmBullets=24; fallbackGapDegrees=45; warningSeconds=1.5; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A dead beekeeper with one large honeycomb fungus cage and a quiet canvas veil. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Beekeeper walks into range and sends three living drones to marked posts along clear paths. Their separate staggered volleys originate at those posts and leave the marked fallback lane clear. Advanced drones can fire a second volley. Counterplay: Follow the marked lane without spending shots, or break one drone to erase its live projectiles, stop its next volley and open the Beekeeper to the whole team after the swarm. Mechanics: drones=3; droneHealthHP=55; advancedDroneHealthHP=71; flightSeconds=1.17; warningSeconds=1.42; sporeSpeed=167; advancedSporeSpeed=201; advancedReplyGapSeconds=1.19; openingSeconds=2.85; openingDamageMultiplier=1.41; advancedOpeningMultiplier=1.53; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -822,7 +1082,7 @@ A dead beekeeper with one large honeycomb fungus cage and a quiet canvas veil. T
 
 ### Ice Custodian
 
-A corpse icehouse keeper in a pale square coat carrying a large cold-iron tongs. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Freeze three marked floor strips, creating bounded sideways sliding only while players choose to stand there. Counterplay: Use the dry strips; dodge remains responsive and never adds uncontrolled momentum. Mechanics: strips=3; stripWidthPx=120; slideAccelerationPxPerSecondSquared=80; maximumSlidePxPerSecond=45; warningSeconds=1.5; frozenSeconds=4; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A corpse icehouse keeper in a pale square coat carrying a large cold-iron tongs. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Custodian moves to clear ground and freezes three strips. Grounded movement gains a bounded slide on ice and regains normal footing on dry floor or with a dodge. The Custodian warns a fan of shards that leaves the dry lane clear. Counterplay: Use the marked dry lane, or run from the round mark down the central ice strip into the square brake while still sliding. A brake earns a team opening when the ice thaws. Mechanics: strips=3; slideAccelerationPxPerSecondSquared=80; maximumSlidePxPerSecond=45; minimumBrakeSlidePxPerSecond=25; warningSeconds=1.63; frozenSeconds=4.2; shardDelaySeconds=0.48; advancedSecondDelaySeconds=1.02; openingSeconds=3.05; openingDamageMultiplier=1.4; advancedOpeningMultiplier=1.54; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -835,7 +1095,7 @@ A corpse icehouse keeper in a pale square coat carrying a large cold-iron tongs.
 
 ### Bridge Ferryman
 
-A drowned ferryman carrying a broad ferry pole and folded wooden footbridge. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Place two temporary bridges across explicitly marked dangerous water bands, then alternate which bridge remains open. Counterplay: Follow the open bridge arrow; all ground stays traversable with a safe outer bypass. Mechanics: bridges=2; bridgeWidthPx=180; outerBypassWidthPx=190; waterDamageHPPerSecond=8; warningSeconds=1.6; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A drowned ferryman carrying a broad ferry pole and folded wooden footbridge. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Ferryman walks to clear ground and lowers one of two marked crossings. The other crossing lies in slowing water. Marked wakes travel from the flooded crossing, and advanced forms send a second wake along the far bank. Counterplay: Follow the green arrows around the dry bank, or cross the open wooden bridge and hold Interact at the mooring. Tying off the bridge exposes the Ferryman to the whole team. Mechanics: crossings=2; openCrossings=1; waterSpeedMultiplier=0.8; waterDamageHPPerSecond=8; warningSeconds=1.64; floodedSeconds=4.65; firstWakeDelaySeconds=0.68; advancedWakeDelaySeconds=1.69; holdMooringSeconds=0.55; openingSeconds=3.05; openingDamageMultiplier=1.42; advancedOpeningMultiplier=1.55; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -848,7 +1108,7 @@ A drowned ferryman carrying a broad ferry pole and folded wooden footbridge. The
 
 ### Porcelain Mourner
 
-A dead mourner under one large cracked porcelain mask and smooth ivory funeral cloth. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Shed four large mask fragments that act as moving cover; each fragment cracks before becoming a radial hazard. Counterplay: Use cover during its intact state and move away from the clearly cracking fragment. Mechanics: fragments=4; coverHealthHP=65; fragmentSpeedPxPerSecond=55; crackWarningSeconds=1.5; shardsPerFragment=6; shardSpeedPxPerSecond=140; cycleSeconds=11. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A dead mourner under one large cracked porcelain mask and smooth ivory funeral cloth. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Mourner sets four destructible masks on clear ground. They slide to marked stops before a volley. Intact masks stop real projectiles, then flash before their own clipped shard bursts. Counterplay: Let the marked mask stop a shot that would hit you for a longer opening. Take the marked exit from behind the intact mask to return fire. Break a mask before the cracks begin to stop its burst and open the Mourner sooner. Mechanics: fragments=4; coverHealthHP=65; fragmentSpeedPxPerSecond=79; warningSeconds=1.58; coverVolleyDelaySeconds=0.9; firstCrackSeconds=2.56; crackWarningSeconds=1.5; advancedStaggerTicks=7; maximumShardsPerFragment=6; coveredOpeningSeconds=3.1; brokenOpeningSeconds=2.2; openingDamageMultiplier=1.43; advancedOpeningMultiplier=1.55; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -861,7 +1121,7 @@ A dead mourner under one large cracked porcelain mask and smooth ivory funeral c
 
 ### Boiler Tender
 
-A broad dead stoker with one oval pressure tank and a short valve wrench. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Charge pressure through three visible valves; turning any valve vents a safe wedge. Counterplay: Hold one neutral valve briefly, or take the always-available marked outer gap. Mechanics: valves=3; valveHoldSeconds=1.2; pressureSeconds=5; warningSeconds=1.6; safeWedgeDegrees=70; fallbackGapDegrees=45; cycleSeconds=11. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A broad dead stoker with one oval pressure tank and a short valve wrench. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Tender moves to clear floor and charges three separate steam outlets. Their marked shots stop at terrain. Advanced forms send a second burst from the same outlets. Counterplay: Use the marked green bypass, or hold one valve to shut its outlet and stay in the sheltered lane. A vent opens the Tender to the whole team when the boiler releases. Mechanics: valves=3; valveHoldSeconds=1.2; valveReachPx=25; warningSeconds=1.63; chargeSeconds=2.22; advancedSecondBurstSeconds=1.02; openingSeconds=3.12; openingDamageMultiplier=1.45; advancedOpeningMultiplier=1.57; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -874,7 +1134,7 @@ A broad dead stoker with one oval pressure tank and a short valve wrench. The qu
 
 ### Mirror Undertaker
 
-A tall funeral corpse carrying a single oval silvered coffin lid. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Show one non-damaging reflection that copies a previous boss position; the real body retains its black foot marker. Counterplay: Use the persistent body marker and distinct hollow reflection outline; no invisible collision or surprise damage. Mechanics: reflections=1; positionDelaySeconds=1.5; reflectionSeconds=4; reflectionOpacity=0.35; warningSeconds=1.2; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A tall funeral corpse carrying a single oval silvered coffin lid. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Mark the real landing before the Undertaker changes position. One harmless reflection of the Undertaker remains at the old position. Every volley comes from the real body, and shots end at terrain. Counterplay: Take the green passage or stand on the silver mark as the Undertaker lands. A survivor who reads the landing cuts off the first volley and opens the boss to the whole team. In advanced forms, a warned reply still fires. Mechanics: reflections=1; reflectionSeconds=4; reflectionOpacity=0.35; warningSeconds=2.96; silverMarkRadiusPx=25; silverMarkHoldSeconds=0.26666666666666666; firstVolleyAfterLandingSeconds=1.03; advancedReplyDelaySeconds=1.56; openingSeconds=3.15; openingDamageMultiplier=1.44; advancedOpeningMultiplier=1.55; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -887,7 +1147,7 @@ A tall funeral corpse carrying a single oval silvered coffin lid. The quarantine
 
 ### Chalk Magistrate
 
-An undead survey judge with a broad black slate and one oversized chalk hand. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Draw a rectangle around a marked region, then erase one wall before the other three flash. Counterplay: Cross the erased wall during the long warning; no player is trapped by solid collision. Mechanics: walls=4; erasedWalls=1; wallWidthPx=22; rectangleWidthPx=420; rectangleHeightPx=280; warningSeconds=1.6; activeSeconds=1; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+An undead survey judge with a broad black slate and one oversized chalk hand. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Draw a rectangle that fits the playable floor, erase one edge and flash the other three. A warned ruling crosses the center. Brutal adds a later ruling, and Crazed adds a second reply. Counterplay: Follow the green exit, or hold Interact on the center seal when the walls flash. A successful appeal cancels the next center ruling and opens the Magistrate to the team. Later rulings still fire. Mechanics: walls=4; erasedWalls=1; wallWidthPx=19; centerRulingWidthPx=22; erasureSeconds=0.62; warningSeconds=2.96; wallActiveSeconds=0.77; centerRulingDelaySeconds=1.53; centerRulingActiveSeconds=0.56; appealRadiusPx=23; appealHoldSeconds=0.8; advancedReplyDelaySeconds=1.72; crazedReplySpacingSeconds=0.62; openingSeconds=3.16; openingDamageMultiplier=1.44; advancedOpeningMultiplier=1.56; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -900,7 +1160,7 @@ An undead survey judge with a broad black slate and one oversized chalk hand. Th
 
 ### Wire Harpist
 
-A corpse musician carrying one triangular street-wire harp with wide empty gaps. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Pluck parallel strings in a fixed low-middle-high sequence, showing the next string with a thick dashed outline. Counterplay: Move between the numbered lanes; audio has a matching visual countdown. Mechanics: strings=3; stringWidthPx=18; sequence=[0,1,2]; spacingSeconds=0.8; warningSeconds=1.4; activeSeconds=0.45; cycleSeconds=8. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A corpse musician carrying one triangular street-wire harp with wide empty gaps. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Walk to a playing position and pluck three numbered strings in low, middle and high order. Each string stops at terrain. Advanced forms schedule a return note, and Crazed plays one more. Counterplay: Take the green path around the strings or walk across each in order after it sounds. A survivor who crosses all three can hold Interact at the last mark during the rest, opening the Harpist and muting the first return note. Mechanics: strings=3; stringWidthPx=16; sequence=[0,1,2]; warningSeconds=1.96; spacingSeconds=1.12; activeSeconds=0.43; advancedActiveSeconds=0.53; restWindowSeconds=1.78; restHoldSeconds=0.53; restRadiusPx=20; advancedReturnSeconds=2.25; crazedReturnSpacingSeconds=0.64; openingSeconds=3.12; openingDamageMultiplier=1.48; advancedOpeningMultiplier=1.59; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -913,7 +1173,7 @@ A corpse musician carrying one triangular street-wire harp with wide empty gaps.
 
 ### Crow Shepherd
 
-A dead shepherd in a broad black felt cape carrying one curved rook staff. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Call three geometric bird flocks along crossing trails; the flocks have discrete silhouettes rather than particle swarms. Counterplay: Read the three dashed paths and cross after their leading bird passes. Mechanics: flocks=3; birdsPerFlock=5; flockSpeedPxPerSecond=150; trailWidthPx=40; warningSeconds=1.5; cycleSeconds=8. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A dead shepherd in a broad black felt cape carrying one curved rook staff. The quarantine left its work unfinished. Home route long; minimum threat 1; deadline 120 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Walk to a calling position and show three separate trails with five birds each. Each trail ends at safe terrain. Crazed warns of a fourth flock. Counterplay: Take the green path or cross after the birds pass. Break the marked perch before the third flock takes off to scatter it and briefly expose the Shepherd. Mechanics: flocks=3; birdsPerFlock=5; birdRadiusPx=8; flockSpeedPxPerSecond=158; advancedFlockSpeedPxPerSecond=178; warningSeconds=1.5; flockSpacingSeconds=0.86; reserveFlockSpacingSeconds=1.05; roostRadiusPx=18; roostHP=75; advancedRoostHP=92; openingSeconds=3.12; openingDamageMultiplier=1.48; advancedOpeningMultiplier=1.59; cycleSeconds=8; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -952,7 +1212,7 @@ An immense funeral patriarch with a broad salt-white mantle and one black censer
 
 ### Chain Colossus
 
-A giant corpse assembled around one heavy anchor chain and a square iron rib cage. The quarantine left its work unfinished. Home route raid; minimum threat 1; deadline 210 s; health coefficient 0.748; radius 58 px; estimated attackable fraction 0.85. Signature: Anchor to three pylons and pull a marked floor section; breaking one pylon creates a shared damage opening. Counterplay: Destroy any pylon or use the unobstructed outer lane; pylon health scales with roster. Mechanics: pylons=3; pylonHealthHP=110; pullSpeedPxPerSecond=45; pullSeconds=3; openingSeconds=4; warningSeconds=1.6; cycleSeconds=12. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A giant corpse assembled around one heavy anchor chain and a square iron rib cage. The quarantine left its work unfinished. Home route raid; minimum threat 1; deadline 210 s; health coefficient 0.748; radius 58 px; estimated attackable fraction 0.85. Signature: Chain Colossus pulls along a marked strip toward a visible pylon. After the first phase it can walk to a new position before the next pull, then snap the chain down its marked center after a separate warning. Later phases add successive anchors, with up to three in the last advanced phase. On tight ground it warns a ring of bolts with an open arc. Counterplay: Cross the bracketed exit to get out of the pull. Break any linked pylon in the first Normal phase, or the active pylon on later pulls. An active pylon break stops its attacks and gives four seconds to hit the exposed Colossus. Each later anchor has its own warning. Mechanics: pylons=3; pylonHealthHP=110; pullSpeedPxPerSecond=45; pullSeconds=2.6; openingSeconds=4; warningSeconds=1.8; cycleSeconds=11.8; replyPullSeconds=1.65; replyWarningSeconds=1.55; snapWarningSeconds=1.14; additionalChainCycleSeconds=3.2; breakDamageMultiplier=1.5; maximumAdvancedAnchors=3; reachableBracketedExit=true; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -965,7 +1225,7 @@ A giant corpse assembled around one heavy anchor chain and a square iron rib cag
 
 ### Ossuary Leviathan
 
-A long skeletal burial beast with three large readable ribs and one casket head. The quarantine left its work unfinished. Home route raid; minimum threat 1; deadline 210 s; health coefficient 0.704; radius 58 px; estimated attackable fraction 0.8. Signature: Expose three rib weak points sequentially while the body moves along a predictable wide curve. Counterplay: Attack the numbered exposed rib and stay outside the thick body outline. Mechanics: ribs=3; weakPointRadiusPx=28; weakPointDamageMultiplier=1.5; exposureSeconds=3; bodySpeedPxPerSecond=70; warningSeconds=1.6; cycleSeconds=12. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A long skeletal burial beast with three large readable ribs and one casket head. The quarantine left its work unfinished. Home route raid; minimum threat 1; deadline 210 s; health coefficient 0.704; radius 58 px; estimated attackable fraction 0.8. Signature: The long spine follows a terrain-clear circuit. Three numbered moving ribs open in a different order as the fight advances. Each open rib warns a fixed strike. Brutal adds a separate follow-up tied to the last rib. Crazed keeps an independent tail strike. Counterplay: Stay outside the spine and use the brackets to evade a marked strike. Break the highlighted rib to cancel its strike. Break two ribs in one pass to open the casket to the whole team. Mechanics: ribs=3; weakPointRadiusPx=28; weakPointDamageMultiplier=1.5; soloRibHealthHP=52; spineRadiusPx=31; spineLengthPx=192; walkingSpeedPxPerSecond=73; finalPhaseSpeedPxPerSecond=103; initialExposureSeconds=2.95; lastExposureSeconds=2.4; warningSeconds=1.6; followUpWarningSeconds=1.45; strokeLiveSeconds=0.44; ribsToOpenCasket=2; casketOpeningSeconds=3.1; bodyDamageMultiplier=0.72; casketDamageMultiplier=1.5; advancedCasketDamageMultiplier=1.65; bodyContactDamageHP=17; strokeDamageHP=18; tailStrikeDamageHP=23; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -978,7 +1238,7 @@ A long skeletal burial beast with three large readable ribs and one casket head.
 
 ### Bell Triplets
 
-Three dead bronze bell keepers sharing one broad shoulder yoke. The quarantine left its work unfinished. Home route raid; minimum threat 1; deadline 210 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Three keepers take turns casting; striking the highlighted keeper interrupts one crossing beam. Counterplay: Track the single highlighted caster; a fixed safe gap remains even without an interrupt. Mechanics: keepers=3; activeCasters=1; interruptHealthHP=95; beamDelaySeconds=0.65; safeGapPx=185; warningSeconds=1.5; cycleSeconds=11. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+Three dead bronze bell keepers sharing one broad shoulder yoke. The quarantine left its work unfinished. Home route raid; minimum threat 1; deadline 210 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Three keepers walk separate routes and share one health pool. The first call favors a horizontal beam. Later the axis can turn, and the final Normal phase gives the same keeper a reply through the same passage. Brutal assigns replies to different keepers and calls a third keeper at the last threshold. Crazed keeps those replies and puts faster pursuit and weaving pressure between sets. Counterplay: Follow the brackets to a reachable gap in the two beams. Both halves keep the shown angle and release clock. Hit the highlighted keeper to stop the current beam. Each reply gives a fresh interrupt window. A ring of shots begins at a visible keeper with its own warning. When the terrain offers no clear approach, the keepers keep to rings until they can warn a passage. Mechanics: keepers=3; activeCasters=1; interruptHealthHP=95; beamDelaySeconds=0.65; safeGapPx=185; warningSeconds=1.5; cycleSeconds=11; keeperRadiusPx=30; firstReleaseSeconds=2.15; replyWarningSeconds=1.1; replySpacingSeconds=2.2; beamLiveSeconds=1; beamWidthPx=24; seamRadiusPx=38; separateAdvancedCasters=true; pressureBetweenRelays=true; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -1043,7 +1303,7 @@ A towering dead hospital saint under one pale sail-shaped shroud with an iron re
 
 ### Hourglass Widow
 
-A narrow veiled corpse holding one oversized sandglass against a smooth black dress. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Record one slow bullet fan and replay its same path once after a visible countdown; never rewind players or health. Counterplay: Remember the dashed replay paths or use the persistent safe flank. Mechanics: replayDelaySeconds=2.5; replays=1; fanBullets=11; warningSeconds=1.5; cycleSeconds=9. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A narrow veiled corpse holding one oversized sandglass against a smooth black dress. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Widow records a warned fan and replays the same physical trajectories from their original position. Later she can walk away while the replay stays fixed. Brutal adds a separate fan from her new position in the later phases. Crazed can add it from the first phase. Walls shorten every displayed trajectory, and purple pressure starts between the fan sequences. Counterplay: Read the solid first fan and dashed replay. The dotted third fan has its own warning after the replay. Use real cover or a clear flank. A double chevron marks the Widow’s recovery after the last fan, when she takes extra damage. Mechanics: replayDelaySeconds=2.5; replays=1; fanBullets=11; warningSeconds=1.5; cycleSeconds=9; laterFanBullets=13; thirdFanDelaySeconds=2; thirdFanWarningSeconds=1.35; guideRangePx=660; recoverySeconds=3.2; recoveryDamageMultiplier=1.35; advancedRecoveryDamageMultiplier=1.65; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -1069,7 +1329,7 @@ A dead astronomer beneath one dark circular star chart with a short brass telesc
 
 ### Folded Man
 
-An angular corpse folded into one large paper-coat silhouette with a black seam. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Fold a visible line across the floor; bullets cross the line at a mirrored angle after a long warning. Counterplay: Use the permanently unreflected side; predicted paths show both entry and exit directions. Mechanics: foldLines=1; foldLengthPx=520; warningSeconds=1.6; activeSeconds=3; maximumReflectionsPerBullet=1; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+An angular corpse folded into one large paper-coat silhouette with a black seam. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 150 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Folded Man walks to a new position and draws the real incoming and reflected paths of its volley. Later phases move the seam to a different angle and send linked volleys. Brutal extends the sequence. Crazed includes a return volley from the opening phase. Tight floors can use a clipped straight volley with a marked sidestep. Counterplay: Leave the solid and dashed lanes. Stand in the refuge behind the seam as the shots pass to earn a brief team damage opening at the end of the sequence. Each shot can rebound once, and cover or a blocker can stop it early. Mechanics: warningSeconds=1.7; followupWarningSeconds=1.4; maximumReflectionsPerBullet=1; standingRefugeRadiusPx=27; refugeHoldSeconds=0.4; openingSeconds=2.7; openingDamageMultiplier=1.35; advancedOpeningDamageMultiplier=1.53; minimumCycleSeconds=6.8; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -1082,7 +1342,7 @@ An angular corpse folded into one large paper-coat silhouette with a black seam.
 
 ### Red Comet
 
-A dead meteor courier wrapped in one broad red scarf and a long tapered brass shell. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 120 s; health coefficient 0.748; radius 58 px; estimated attackable fraction 0.85. Signature: Dash through three fixed waypoints, leaving trails that go harmless in the order they were created. Counterplay: Follow the numbered path and cross the oldest faded trail. Mechanics: waypoints=3; dashSpeedPxPerSecond=360; trailWidthPx=30; trailSeconds=2.5; waypointWarningSeconds=1.3; recoverySeconds=3; cycleSeconds=10. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A dead meteor courier wrapped in one broad red scarf and a long tapered brass shell. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 120 s; health coefficient 0.748; radius 58 px; estimated attackable fraction 0.85. Signature: Run along three numbered, terrain-clear legs. The body lays a hot trail as it moves. Later phases turn differently and recover between legs sooner. Brutal adds a separately warned return, and Crazed adds a final reserve dash. Counterplay: Move to the marked refuge. Once the first trail cools, hold Interact at the dispatch ring to briefly expose Red Comet to the team. This cancels the first advanced return. Crazed keeps its marked reserve dash. Mechanics: waypoints=3; approachSpeedPxPerSecond=208; dashSpeedPxPerSecond=354; dashSpeedPerPhasePxPerSecond=18; dashWidthPx=116; trailWidthPx=30; trailSeconds=2.15; waypointWarningSeconds=1.5; laterWarningSeconds=1.35; returnWarningSeconds=1.35; reserveWarningSeconds=1.6; dispatchRadiusPx=23; dispatchSeconds=2.5; dispatchHoldSeconds=0.5; openingSeconds=2.9; openingDamageMultiplier=1.42; advancedOpeningMultiplier=1.55; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -1095,7 +1355,7 @@ A dead meteor courier wrapped in one broad red scarf and a long tapered brass sh
 
 ### Memory Taxer
 
-A blind corpse assessor carrying one large empty portrait frame and a square ledger bag. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 180 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: Show three large safe-pad symbols, then request the first shown symbol before a bounded outside pulse. Counterplay: Use the numbered visual history that stays on the HUD; memorization is optional and accessible. Mechanics: symbols=3; pads=3; padRadiusPx=105; displaySeconds=2; answerWarningSeconds=2; cycleSeconds=12. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
+A blind corpse assessor carrying one large empty portrait frame and a square ledger bag. The quarantine left its work unfinished. Home route endless; minimum threat 1; deadline 180 s; health coefficient 0.88; radius 58 px; estimated attackable fraction 1. Signature: The Taxer walks to clear ground and presses an ink strip through two of three numbered portraits. The portrait order stays visible and the requested place in the order rotates. Later phases turn the next strip. Brutal adds a Recount. Crazed adds a separately warned Blank Frame. Counterplay: Step outside the ink or toward the separate marked exit. Stand fully inside the requested portrait when the frame strikes to increase team damage for a short time. Consecutive correct answers in one cycle increase the bonus. Step outside the Blank Frame when it is marked. Mechanics: portraits=3; walkingSpeedPxPerSecond=160; entryReadSeconds=0.85; entryAnswerSeconds=2.15; followUpReadSeconds=0.63; followUpAnswerSeconds=1.95; blankWarningSeconds=1.65; openingSeconds=2.75; openingDamageMultiplier=1.38; secondMatchDamageMultiplier=1.52; thirdMatchDamageMultiplier=1.62; entryDamageHP=18; recountDamageHP=21; blankDamageHP=23; phaseDamageIncreaseHP=1.5; genericPressure=false; genericProjectileEchoes=false. Field names encode units: Px is world pixels; PxPerSecond is speed; Seconds/Duration/Interval are seconds; HP is health; Fraction/Slow/Resistance/Opacity are fractions; Degrees is an angle; Count/Maximum and unqualified counts are integers.
 
 | Phase / HP threshold | Attack | Count | Speed px/s | Damage HP | Interval / telegraph s |
 | --- | --- | --- | --- | --- | --- |
@@ -1183,7 +1443,7 @@ Each mutation lasts three upcoming encounters. Expire old mutations before offer
 | Steady Hands | Weapon spread -35%; move speed -10%. | None |
 | Deep Pockets | Magazine capacity +40%; reloads take 25% longer. | None |
 | Panic Drill | Dodge cooldown -35%; hostile projectiles 10% faster. | None |
-| Iron Rain | One additional weapon projectile; weapon damage -30%. | None |
+| Iron Rain | Weapon damage falls by 5%. Each ranged primary volley splits its total across one extra projectile. Single-shot weapons spread wider. Sword attacks reach one more ordinary enemy. | None |
 | Salt Circle | Gain 15 percentage points of armor; maximum health -20%. | glass-pact |
 | Grave Interest | Bounty +75%; boss damage +20%. | None |
 | Bitter Medicine | Healing -25%; weapon damage +25%. | None |
@@ -1306,7 +1566,7 @@ Free hosting starts with a Render gameplay service and a static browser client. 
 
 | Gate | Required evidence |
 | --- | --- |
-| Stage 1 | Complete definitions; 126 skills, 28 weapons, 24 mutations, 6 arenas, 60 bosses; eight visually reviewed art proof sets; animation previews; measured audio proofs; rendered PDF; verified packet and hashes. |
+| Stage 1 | Complete definitions; 378 specialization skills, 28 weapons, 24 mutations, 6 arenas, 60 bosses; eight visually reviewed art proof sets; animation previews; measured audio proofs; rendered PDF; verified packet and hashes. |
 | First playable | Soldier/Medic, one arena/boss, combat/revive, both votes, shops, offline and public/private networking; 49 active scripted clients plus one rendered client; 4000-hostile-projectile stress case. |
 | Performance | 99th percentile server tick below 25 ms; documented desktop target 60 FPS, phone target 30 FPS; memory and encoded traffic measured; free-host capacity verified separately. |
 | Full implementation | All specified content, routes, difficulties, endless loop, localization and recovery implemented; no roadmap items silently presented as released features. |
@@ -1337,3 +1597,5 @@ Free hosting starts with a Render gameplay service and a static browser client. 
 - Bloody Hell official store page: https://store.steampowered.com/app/2056220/Bloody_Hell/ - Readable action and expressive gothic bullet-hell reference only. No copied assets.
 
 The supplied current official rules are an external requirement source. They do not authorize accepting terms or making eligibility declarations. The approved human plan authorizes the game, repository, Wiki, Project and branch protection. Art generation uses the available built-in OpenAI tool; backend names are recorded only if reported. Audio is authored by deterministic local synthesis with no sampled third-party material.
+
+Current runtime classification/offer rules are specified in [Fixed boss threats](FIXED_BOSS_THREATS.md). They supersede encounter-scaled boss ratings and strict primary-route fences for the three ordinary campaigns, while retaining finale roles. Fixed grade is separate from global difficulty and Brutal.

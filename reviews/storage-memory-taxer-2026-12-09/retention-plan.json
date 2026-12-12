@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-12T16:03:13.081562+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "ba673f4ffd8f2a6f28d4e7dcf24209720311c82b",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/memory-taxer-2026-12-09",
+  "rollbackScope": "reviews/ossuary-leviathan-2026-12-07",
+  "currentSourceCommit": "ba673f4ffd8f2a6f28d4e7dcf24209720311c82b",
+  "rollbackSourceCommit": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+  "keep": [
+    {
+      "path": "output/playtest-memory-taxer-2026-12-09-testing-ba673f4",
+      "sourceCommit": "ba673f4ffd8f2a6f28d4e7dcf24209720311c82b",
+      "scope": "reviews/memory-taxer-2026-12-09",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\memory-taxer-2026-12-09-testing-files.json",
+      "manifestSha256": "7bee5308dd36a1b64517f94a15efeae446fff964c2bf9065f131ad3050608fb6",
+      "files": 2239,
+      "bytes": 960506229,
+      "treeStatSha256": "b27dd81c8fb5e918f1b319086e8e993ed3874de37077446b5dd883feb0279fdf"
+    },
+    {
+      "path": "output/playtest-memory-taxer-2026-12-09-public-ba673f4",
+      "sourceCommit": "ba673f4ffd8f2a6f28d4e7dcf24209720311c82b",
+      "scope": "reviews/memory-taxer-2026-12-09",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\memory-taxer-2026-12-09-public-files.json",
+      "manifestSha256": "fae65b2d478ebd1a0fa4937e51168f3269790be82c98648ecce4d31fb2daf187",
+      "files": 2239,
+      "bytes": 960500952,
+      "treeStatSha256": "b2d149f29aacf0340454d39632d504a6523754dbfaebd22adfbf27a48276c06a"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-memory-taxer-2026-12-09-ba673f4.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-ossuary-leviathan-2026-12-07-public-eaab133",
+      "files": 2239,
+      "bytes": 960480108,
+      "treeStatSha256": "8a740d8f65f34581ddd77b28adae7e5f81002638d2880361238c698dd6845342",
+      "identity": {
+        "sourceCommit": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+        "buildId": "2026.12.07-ossuary-leviathan",
+        "protocol": 137,
+        "contentRevision": "b25d8c8a946199aa3dba32be9401688305280101477b1e7af9b83169fccc14b7",
+        "audience": "public",
+        "runtimeSourceSha256": "7fd716ebb1fea107f9ab39c80707a8ec11d01dc4eb20991424532dfce22c7b57",
+        "sourceSnapshotSha256": "d5f6c849761d0dc6a58ac957077f7e60fc2609a545670eca99b399e9df6a5f78",
+        "endpoint": "http://127.0.0.1:2895"
+      },
+      "identitySha256": "ea92605708139534bd2415f2cd38470a89ca685a230f42e67583f17008dda38e"
+    },
+    {
+      "path": "output/playtest-ossuary-leviathan-2026-12-07-testing-eaab133",
+      "files": 2239,
+      "bytes": 960485385,
+      "treeStatSha256": "c18a191ee4443b14797d890616d706c484c5ccaf6338dc59c29660401d248a4a",
+      "identity": {
+        "sourceCommit": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+        "buildId": "2026.12.07-ossuary-leviathan",
+        "protocol": 137,
+        "contentRevision": "b25d8c8a946199aa3dba32be9401688305280101477b1e7af9b83169fccc14b7",
+        "audience": "testing",
+        "runtimeSourceSha256": "7fd716ebb1fea107f9ab39c80707a8ec11d01dc4eb20991424532dfce22c7b57",
+        "sourceSnapshotSha256": "d5f6c849761d0dc6a58ac957077f7e60fc2609a545670eca99b399e9df6a5f78",
+        "endpoint": "http://127.0.0.1:2894"
+      },
+      "identitySha256": "dbff9719c788276ed42497ebd723711ad08e73bb778f5bd53b2ca12392fd3f59"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-ossuary-leviathan-2026-12-07-eaab133.mjs",
+      "bytes": 5022927,
+      "sha256": "189073aaf30042a945960e69c04eed79151d9a8398c3083e90f3999216595861"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1925988420,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "078021bd809e32aa82901e5ddba692e075a7f78956218b7c98f55c6d43d3ca5b",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}

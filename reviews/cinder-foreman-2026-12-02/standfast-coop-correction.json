@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "originalSource": "12c0d686cf91c5637ddd674604c08f15245914f7",
+  "verifiedBaseline": "bdb3588e3d60e17fc235782d94309454f0d0d9ff",
+  "originalExactWorkflowRuns": [
+    47158864552,
+    47158896531
+  ],
+  "originalPushPassed": false,
+  "originalPullRequestPassed": true,
+  "originalLocalPreviewCases": 14,
+  "affectedTransportTests": 8,
+  "boundary": {
+    "visible": {
+      "x": 262,
+      "y": 444.75
+    },
+    "authoritative": {
+      "x": 261.876,
+      "y": 444.626
+    },
+    "originalAim": -0.7853981633974483,
+    "revisedAim": 0
+  },
+  "correctedStandfastRuns": 3,
+  "gameplayBytesExact": true,
+  "originalPrivateFilesMatched": 213,
+  "evidence": "standfast-correction-evidence.zip",
+  "evidenceSha256": "07e15cdb374292ee54789e91a9067f528116ea06f7f83c0a339a5c4f5d4f481c",
+  "scope": "A public route could pass at the rounded position and fail the exact server footprint. The test now gives the route margin, observes authoritative readiness and sends the same ordinary action. The hosted log does not identify its position."
+}
