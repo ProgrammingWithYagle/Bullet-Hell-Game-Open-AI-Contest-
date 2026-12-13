@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 138 Memory Taxer review
+## Current exact protocol 139 Choir of Moths review
+
+Source **9d01995370e609d532fdab65be95841173c00d83**, build **2026.12.12-choir-of-moths**, protocol **139**, catalog **158**. The full local gate and both exact-source workflows passed 3,379 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5524](http://127.0.0.1:5524/) with backend 2900. Public review uses [5525](http://127.0.0.1:5525/) with backend 2901. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49129656831) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49129671563) · [Frozen checks](../reviews/choir-of-moths-2026-12-13/frozen-verification.json).
+
+Protocol 138 Memory Taxer is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `0d6a93186006146205ae559d1676a3ba55cd324b1730ed0ee3d308803a5dae9d`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-choir-of-moths-2026-12-13/retention-result.json).
+
+Choir of Moths is the forty-seventh implemented original-boss pass. Continue with Quarantine Heart. Thirteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Choir of Moths](../docs/CHOIR_OF_MOTHS.md).
+
+## Historical protocol 138 Memory Taxer review
 
 Source **ba673f4ffd8f2a6f28d4e7dcf24209720311c82b**, build **2026.12.09-memory-taxer**, protocol **138**, catalog **158**. The full local gate and both exact-source workflows passed 3,363 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5520](http://127.0.0.1:5520/) with backend 2896. Public review uses [5521](http://127.0.0.1:5521/) with backend 2897. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/48992127086) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/48992140191) · [Frozen checks](../reviews/memory-taxer-2026-12-09/frozen-verification.json).
 

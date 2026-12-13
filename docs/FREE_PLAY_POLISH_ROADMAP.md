@@ -220,3 +220,5 @@ Red Comet is the forty-fourth implemented original-boss pass. Continue with Ossu
 Ossuary Leviathan is the forty-fifth implemented original-boss pass. Continue with Memory Taxer. Fifteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ossuary Leviathan](OSSUARY_LEVIATHAN.md).
 
 Memory Taxer is the forty-sixth implemented original-boss pass. Continue with Choir of Moths. Fourteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Memory Taxer](MEMORY_TAXER.md).
+
+Choir of Moths is the forty-seventh implemented original-boss pass. Continue with Quarantine Heart. Thirteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Choir of Moths](CHOIR_OF_MOTHS.md).

@@ -4,7 +4,7 @@ The Choir keeps its original 7+ Endless slot, health, 150-second Normal clock, 2
 
 ## Reading the ribbons
 
-Wait on either ring beside the middle flight. You can stay there through the entire pass. When two arrows appear, follow them across the parted ribbon to expose the singer for 3.4 seconds. The first clean crossing increases team damage by 45%. Consecutive crossings in the same phrase raise the bonus to 58% and then 70%. A missed crossing resets the chain.
+Wait on either ring beside the middle flight. You can stay there through the entire pass. When the bar between the circles changes to two arrows, cross the parted ribbon to expose the singer for 3.4 seconds. The first clean crossing increases team damage by 45%. Consecutive crossings in the same phrase raise the bonus to 58% and then 70%. A missed crossing resets the chain.
 
 The singer glides as the cast starts. Ribbons follow the curved paths drawn on the floor, stopping at cover and lava. A wall can remove a flank. The circles, crossbar, arrows and timing rail work without color or sound. Reduced motion holds each animation on its first pose and retains the moving hit bodies.
 
@@ -67,3 +67,30 @@ Both approaches now require two extra pixels of clearance from lava. If the play
 In [1,152 digital movement trials](../reviews/choir-of-moths-2026-12-13/digital-rim.json), a Soldier started at twelve positions around each lava pit, either 0.3 or 3 pixels outside contact. Both crossing directions worked on every Hellish map. The Soldier took no damage and earned each opening with at least eight ticks left. These were controlled starting positions and scripted movement inputs.
 
 The [source evidence](../reviews/choir-of-moths-2026-12-13/source-receipt-index.json) includes the interrupted full run, the fresh run, the paired movement studies and both sets of sparse crossings. The interrupted run recorded six timeouts and one network error. One idle network test process was stopped after all three of its five-minute deadlines elapsed. The full repeat passed all 3,379 tests. The last check repeated the suite on the exact published files after two trailing blank lines were removed.
+
+## How often does the Soldier need to cross?
+
+In the three-point Solo Hellish study, waiting every time left the Choir with 776–1,561 health when the clock expired. All twelve of those Soldiers avoided damage. Crossing at every opportunity cleared all twelve rematches. Spending ten points also let the Soldier clear all twelve while waiting.
+
+The [follow-up study](../reviews/choir-of-moths-2026-12-13/occasional-summary.json) kept the three-point build, both sets of six seeds and the same rules for aiming and firing. Each run attempted one crossing every N eligible gaps. One group started on the first gap and the other on gap N. The sealed flight never counted. The first three result columns show clears. The last shows earned openings over attempts.
+
+| N | From first gap | From gap N | Combined | Earned |
+|---:|---:|---:|---:|---:|
+| 2 | 12/12 | 10/12 | 22/24 | 321/322 |
+| 3 | 8/12 | 9/12 | 17/24 | 218/219 |
+| 4 | 0/12 | 4/12 | 4/24 | 165/165 |
+| 6 | 0/12 | 0/12 | 0/24 | 108/108 |
+
+Crossing changes the Soldier’s position, sightline and timing. These results describe two scripted routes per seed and interval. They cannot give a guaranteed minimum number of crossings. The [source archive](../reviews/choir-of-moths-2026-12-13/source-receipts.zip) includes the input policy, full outcomes and summary script.
+
+## Human playtest prompts
+
+1. Try Gatehouse on Normal with sound off. Watch for the bar between the rings to give way to two arrows. Can you tell them apart from the small marks along each ribbon? Try one pass in each direction.
+2. On Bell Foundry in Brutal, let a second player cross while the first holds. Check whether both players can see the damage window and tell when the next warning starts.
+3. In Ossuary Works on Hellish, watch for the X on the sealed flight. Does the hold signal read clearly near cover? Try reduced motion and high contrast, then listen for the seal over the music. Record the input device, locale and any prompt that arrived too late to act.
+
+## Verified protocol 139 previews
+
+Source **9d01995370e609d532fdab65be95841173c00d83**, build **2026.12.12-choir-of-moths**, protocol **139**, catalog **158**. The full local gate and both exact-source workflows passed 3,379 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5524](http://127.0.0.1:5524/) with backend 2900. Public review uses [5525](http://127.0.0.1:5525/) with backend 2901. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49129656831) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49129671563) · [Frozen checks](../reviews/choir-of-moths-2026-12-13/frozen-verification.json).
+
+Protocol 138 Memory Taxer is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `0d6a93186006146205ae559d1676a3ba55cd324b1730ed0ee3d308803a5dae9d`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-choir-of-moths-2026-12-13/retention-result.json).
