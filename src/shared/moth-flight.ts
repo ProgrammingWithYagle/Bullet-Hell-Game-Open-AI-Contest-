@@ -78,8 +78,20 @@ function laneOn(floor: Floor, arc: Arc, shift: number, direction: number): Ribbo
   if (last - first >= (shift ? 12 : 3)) return { shift, direction, first, last };
 }
 
+// Touching masonry is legal. Lava instead tests a swept disk and deals
+// damage even at tangency. Keep extra room for steering on the approach,
+// just as on the crossing. From inside that margin only lead away from lava.
+function clearApproach(floor: Floor, from: Vec, to: Vec) {
+  if (!clearCaliperFloor(floor, from, to, walker - .025)) return false;
+  return (floor.hazardCircles ?? []).every(pit => {
+    const rim = pit.radius + walker + 2;
+    if (distance(from, pit) <= rim)
+      return (from.x - pit.x) * (to.x - from.x) + (from.y - pit.y) * (to.y - from.y) >= 0;
+    return segmentCircleXY(from.x, from.y, to.x, to.y, pit.x, pit.y, rim) === null;
+  });
+}
+
 export function flyway(floor: Floor, target: Vec, heading: number, bow: number, counter: boolean): Flight | undefined {
-  const pad = walker - .025;
   // Put a real knot of the incoming flight on the target. At a rim, back
   // the crossing up along that same arc until both waiting circles fit.
   // Translating only the circles would leave stationary corner shots safe.
@@ -95,7 +107,7 @@ export function flyway(floor: Floor, target: Vec, heading: number, bow: number, 
     const center = { x: target.x - delta.x, y: target.y - delta.y };
     const arc = { center, angle, bow };
     const left = wingPoint(arc, 0, -40), right = wingPoint(arc, 0, 40);
-    if (![left, right].every(p => clearCaliperFloor(floor, target, p, pad) &&
+    if (![left, right].every(p => clearApproach(floor, target, p) &&
         clearCaliperFloor(floor, center, p, walker + 2))) continue;
     const lead = laneOn(floor, arc, 0, 1);
     if (!lead || lead.first > -reach || lead.last < Math.max(reach, station - 2)) continue;

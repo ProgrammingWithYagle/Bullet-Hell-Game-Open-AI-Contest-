@@ -8,7 +8,7 @@ import { clearCaliperFloor } from '../src/shared/anatomist-floor.ts';
 import { runtimeArena } from '../src/shared/arena-layouts.ts';
 import type { SignatureContext } from '../src/shared/boss-director.ts';
 import { Game, data } from '../src/shared/game.ts';
-import { distance, type Rect } from '../src/shared/geometry.ts';
+import { distance, segmentCircle, type Rect } from '../src/shared/geometry.ts';
 import { flyway, flockAt, mothBody, ribbonPoint, spot, wingPoint, walker, wingContact } from '../src/shared/moth-flight.ts';
 import { ChoirOfMoths, isMothPass, mothRules, type MothCue, type MothPass } from '../src/shared/choir-of-moths.ts';
 import { HZ, idleInput, type BossVariant, type Vec } from '../src/shared/protocol.ts';
@@ -324,5 +324,43 @@ test('Static and animated moth warnings trace every collision knot and paint exa
     });
     assert.deepEqual(paths,expected);
     assert.deepEqual(drawn,flockAt(cue,tick-cue.at,false).map(spot));
+  }
+});
+
+test('A Sunken Chapel Counterflight never leads a full player disk across lava on the way to either ring', () => {
+  const arena = runtimeArena('sunken-chapel', 'hellish');
+  const floor = { bounds: arena.bounds, obstacles: arena.obstacles, hazardCircles: arena.lavaPits };
+  const start = { x: 939.951313442298, y: 614.597618923253 };
+  // Solo seeds 1451 and 1487 at tick 6110. The old left approach
+  // passed 8.992 px from the rim, inside a 9 px body.
+  const old = { x: 980.8531998453908, y: 571.1810320730114 };
+  assert(clearCaliperFloor(floor, start, old, walker - .025));
+  assert(!clearCaliperFloor(floor, start, old, walker));
+  const plan = flyway(floor, start, 7.9247484686697, -14, true);
+  assert(plan);
+  for (const goal of [plan.left, plan.right]) {
+    assert(clearCaliperFloor(floor, start, goal, walker));
+    assert(arena.lavaPits.every(pit => segmentCircle(start, goal, pit, pit.radius + walker + 2) === null));
+  }
+});
+
+test('Close to the lava rim both rings lead outward without losing the marked flight', () => {
+  for (const arenaId of ['gatehouse','triage-yard','ossuary-works','sunken-chapel','bell-foundry','crown-crypt']) {
+    const arena = runtimeArena(arenaId, 'hellish');
+    const floor = { bounds: arena.bounds, obstacles: arena.obstacles, hazardCircles: arena.lavaPits };
+    let checked = 0;
+    for (const pit of arena.lavaPits) for (let i = 0; i < 12; i++) {
+      const angle = i * Math.PI / 6, r = pit.radius + walker + .01;
+      const start = { x: pit.x + r * Math.cos(angle), y: pit.y + r * Math.sin(angle) };
+      if (!clearCaliperFloor(floor, start, start, walker)) continue;
+      const plan = flyway(floor, start, angle + .59, i % 2 ? -14 : 14, !!(i % 3));
+      assert(plan, arenaId);
+      for (const goal of [plan.left, plan.right]) {
+        assert(arena.lavaPits.every(p => segmentCircle(start, goal, p, p.radius + walker) === null));
+        assert((start.x - pit.x) * (goal.x - start.x) + (start.y - pit.y) * (goal.y - start.y) >= 0);
+      }
+      checked++;
+    }
+    assert(checked > 0);
   }
 });

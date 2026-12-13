@@ -21,9 +21,9 @@ Check ring visibility under large bodies and busy parties, the crossing time wit
 
 ## Field studies
 
-The [issued encounter](../reviews/choir-of-moths-2026-12-12/issued-terrain.json) stayed stationary for 299,520 sampled ticks. The ribbons missed stationary starts in all 624 phase samples. The old warning drew straight lines for curved flights. The [revised study](../reviews/choir-of-moths-2026-12-12/terrain.json) checked 168 fixed rooms, 624 phases and 2,904 releases. The singer moved on 79,688 ticks. The checks included 3,029,531 individual sampled moth sweeps. These geometry studies set phase health and protected the players.
+The [issued encounter](../reviews/choir-of-moths-2026-12-13/issued-terrain.json) stayed stationary for 299,520 sampled ticks. The ribbons missed stationary starts in all 624 phase samples. The old warning drew straight lines for curved flights. The [revised study](../reviews/choir-of-moths-2026-12-13/terrain.json) checked 168 fixed rooms, 624 phases and 2,904 releases. The singer moved on 79,688 ticks. The checks included 3,029,531 individual sampled moth sweeps. These geometry studies set phase health and protected the players.
 
-An early prototype placed the crossing too far from the player in corners. The flight now places a curve sample at the target and moves the crossing back along the arc. The singer prefers sightlines from both banks. [Perimeter](../reviews/choir-of-moths-2026-12-12/perimeter.json) and [approach](../reviews/choir-of-moths-2026-12-12/approach.json) checks covered 11,412 and 5,016 positions and orientations. In [171 controlled starts](../reviews/choir-of-moths-2026-12-12/edges.json), a stationary survivor took damage at all 57 positions. Waiting and crossing avoided the first flight in all 114 movement cases. These checks used the real collision radius, shield loss and ordinary movement inputs.
+An early prototype placed the crossing too far from the player in corners. The flight now places a curve sample at the target and moves the crossing back along the arc. The singer prefers sightlines from both banks. [Perimeter](../reviews/choir-of-moths-2026-12-13/perimeter.json) and [approach](../reviews/choir-of-moths-2026-12-13/approach.json) checks covered 11,412 and 5,016 positions and orientations. In [171 controlled starts](../reviews/choir-of-moths-2026-12-13/edges.json), a stationary survivor took damage at all 57 positions. Waiting and crossing avoided the first flight in all 114 movement cases. These checks used the real collision radius, shield loss and ordinary movement inputs.
 
 ## Movement and damage
 
@@ -38,22 +38,32 @@ The held-out seeds below show clears and mean time among successful runs. Each r
 | 3 SP | Brutal | 1 | 6/6 in 197.4 s | 6/6 in 159.8 s |
 | 3 SP | Brutal | 2 | 6/6 in 157.5 s | 6/6 in 120.6 s |
 | 3 SP | Hellish Crazed | 1 | 0/6 | 6/6 in 195.0 s |
-| 3 SP | Hellish Crazed | 2 | 6/6 in 190.7 s | 6/6 in 154.7 s |
+| 3 SP | Hellish Crazed | 2 | 6/6 in 190.7 s | 6/6 in 154.5 s |
 | 10 SP | Normal | 1 | 6/6 in 81.3 s | 6/6 in 66.5 s |
 | 10 SP | Normal | 2 | 6/6 in 71.4 s | 6/6 in 57.5 s |
 | 10 SP | Brutal | 1 | 6/6 in 155.6 s | 6/6 in 125.8 s |
 | 10 SP | Brutal | 2 | 6/6 in 138.1 s | 6/6 in 110.7 s |
 | 10 SP | Hellish Crazed | 1 | 6/6 in 181.6 s | 6/6 in 154.2 s |
-| 10 SP | Hellish Crazed | 2 | 6/6 in 165.6 s | 6/6 in 136.1 s |
+| 10 SP | Hellish Crazed | 2 | 6/6 in 165.6 s | 6/6 in 135.8 s |
 
-[Three SP seeds](../reviews/choir-of-moths-2026-12-12/light-seeded.json) · [Holdout](../reviews/choir-of-moths-2026-12-12/light-holdout.json) · [Baby](../reviews/choir-of-moths-2026-12-12/light-assisted.json) · [Ten SP seeds](../reviews/choir-of-moths-2026-12-12/seeded.json) · [Holdout](../reviews/choir-of-moths-2026-12-12/holdout.json) · [Baby](../reviews/choir-of-moths-2026-12-12/assisted.json)
+[Three SP seeds](../reviews/choir-of-moths-2026-12-13/light-seeded.json) · [Holdout](../reviews/choir-of-moths-2026-12-13/light-holdout.json) · [Baby](../reviews/choir-of-moths-2026-12-13/light-assisted.json) · [Ten SP seeds](../reviews/choir-of-moths-2026-12-13/seeded.json) · [Holdout](../reviews/choir-of-moths-2026-12-13/holdout.json) · [Baby](../reviews/choir-of-moths-2026-12-13/assisted.json)
 
-The [eight-direction study](../reviews/choir-of-moths-2026-12-12/eight-way.json) used digital movement alone in both directions on all six arenas with all twelve classes. Each simulated player waited ten ticks to approach and eight more after the opening signal to cross. All 288 Baby and Hellish attempts reached the far circle without damage. The shortest margin for earning the bonus was six ticks, or 0.2 seconds. Physical controls and human reaction time remain open for review.
+The [eight-direction study](../reviews/choir-of-moths-2026-12-13/eight-way.json) used digital movement alone in both directions on all six arenas with all twelve classes. Each simulated player waited ten ticks to approach and eight more after the opening signal to cross. All 288 Baby and Hellish attempts reached the far circle without damage. The shortest margin for earning the bonus was six ticks, or 0.2 seconds. Physical controls and human reaction time remain open for review.
 
 ## Routes and multiplayer
 
-Two Solo Soldiers reached the Choir through an ordinary slot-eight Endless vote after starting at the Constable and restoring each earned intermission. The Choir fight on [Baby seed 2853](../reviews/choir-of-moths-2026-12-12/endless-baby.json) took 1073 combat ticks with 4 openings. The fight on [Normal seed 2903](../reviews/choir-of-moths-2026-12-12/endless-normal.json) took 899 combat ticks with 5 openings.
+Two Solo Soldiers reached the Choir through an ordinary slot-eight Endless vote after starting at the Constable and restoring each earned intermission. The Choir fight on [Baby seed 2853](../reviews/choir-of-moths-2026-12-13/endless-baby.json) took 1073 combat ticks with 4 openings. The fight on [Normal seed 2903](../reviews/choir-of-moths-2026-12-13/endless-normal.json) took 899 combat ticks with 5 openings.
 
-The [18 fixed openings](../reviews/choir-of-moths-2026-12-12/entrypoints.json) cover Standard, Raid and Endless. [Nine roster simulations](../reviews/choir-of-moths-2026-12-12/rosters.json) used one Game at the 8, 16 and 50 player limits. One survivor disconnected before crossing and returned to the same shared chorus. In each case only one team bonus applied. The [six native cases](../reviews/choir-of-moths-2026-12-12/native.json) used the optimized Solo Worker or two actual clients across the three forms. The non-host earned a chorus and dealt damage while the host waited. Both Crazed tests tracked the sealed flight separately.
+The [18 fixed openings](../reviews/choir-of-moths-2026-12-13/entrypoints.json) cover Standard, Raid and Endless. [Nine roster simulations](../reviews/choir-of-moths-2026-12-13/rosters.json) used one Game at the 8, 16 and 50 player limits. One survivor disconnected before crossing and returned to the same shared chorus. In each case only one team bonus applied. The [six native cases](../reviews/choir-of-moths-2026-12-13/native.json) used the optimized Solo Worker or two actual clients across the three forms. The non-host earned a chorus and dealt damage while the host waited. Both Crazed tests tracked the sealed flight separately.
 
-The [catalog check](../reviews/choir-of-moths-2026-12-12/catalog-regeneration.json) verifies all 23 outputs and the matching Game Bible entry. The [source receipts](../reviews/choir-of-moths-2026-12-12/source-receipt-index.json) include the earlier edge and movement results for comparison.
+The [catalog check](../reviews/choir-of-moths-2026-12-13/catalog-regeneration.json) verifies all 23 outputs and the matching Game Bible entry. The [source receipts](../reviews/choir-of-moths-2026-12-13/source-receipt-index.json) include the corrected edge cases and movement studies.
+
+## Sunken Chapel correction
+
+The [first frozen candidate](../reviews/choir-of-moths-2026-12-12/frozen-verification.json) passed its local suite and both [source workflows](../reviews/choir-of-moths-2026-12-12/source-ci.json). A [follow-up study](../reviews/choir-of-moths-2026-12-13/occasional-initial.json) reproduced a 12-health loss on Hellish Sunken Chapel at tick 6,113 on seeds 1451 and 1487. This happened while approaching the left ring before the counterflight began. The path grazed lava at 8.992 pixels from the rim. The player radius is 9 pixels.
+
+Both approaches now require two extra pixels of clearance from lava. If the player starts closer, each approach must lead outward. Both routes at the original position now stay at least 13.15 pixels from the rim. A [geometry study](../reviews/choir-of-moths-2026-12-13/lava-study.json) traced 110,592 approach paths on six Hellish maps. Every path cleared the player’s full radius. All 96 [repeat fights](../reviews/choir-of-moths-2026-12-13/occasional-summary.json) avoided damage, including the two affected runs. The same 43 fights cleared within the deadline. The [earlier builds](../reviews/storage-choir-of-moths-lava-2026-12-13/retention-result.json) were retired while Memory Taxer stayed available.
+
+In [1,152 digital movement trials](../reviews/choir-of-moths-2026-12-13/digital-rim.json), a Soldier started at twelve positions around each lava pit, either 0.3 or 3 pixels outside contact. Both crossing directions worked on every Hellish map. The Soldier took no damage and earned each opening with at least eight ticks left. These were controlled starting positions and scripted movement inputs.
+
+The [source evidence](../reviews/choir-of-moths-2026-12-13/source-receipt-index.json) includes the interrupted full run, the fresh run, the paired movement studies and both sets of sparse crossings. The interrupted run recorded six timeouts and one network error. One idle network test process was stopped after all three of its five-minute deadlines elapsed. The full repeat passed all 3,379 tests. The last check repeated the suite on the exact published files after two trailing blank lines were removed.
