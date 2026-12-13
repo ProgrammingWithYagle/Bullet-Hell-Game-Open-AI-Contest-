@@ -39615,15 +39615,26 @@
       "artBrief": "A silent corpse singer in one wide moth-wing shawl with three large ivory eye shapes. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "choir-of-moths",
-        "behavior": "Release three cohesive moth ribbons along curved paths; one ribbon visibly breaks to create a crossing.",
-        "counterplay": "Cross at the broken ribbon and ignore decorative wing dust, which is not generated.",
+        "behavior": "The Choir glides while three curved ribbons sweep the arena. The middle ribbon parts. Later waves turn across the first. Brutal reverses the outer streams in a fresh pass. Crazed closes with a continuous ribbon.",
+        "counterplay": "Wait in either circle. Cross through the gap to the other circle when arrows appear to expose the Choir to team damage. Successive crossings in a phrase increase the bonus. Stay put for the sealed wave.",
         "parameters": {
           "ribbons": 3,
           "mothsPerRibbon": 6,
           "ribbonSpeedPxPerSecond": 130,
           "gapWidthPx": 180,
           "warningSeconds": 1.5,
-          "cycleSeconds": 10
+          "followUpWarningSeconds": 1.7,
+          "crossingStartTicks": 34,
+          "crossingEndTicks": 60,
+          "openingSeconds": 3.4,
+          "firstCrossingMultiplier": 1.45,
+          "secondCrossingMultiplier": 1.58,
+          "thirdCrossingMultiplier": 1.7,
+          "flightDamageHP": 16,
+          "sealedDamageHP": 20,
+          "phaseDamageIncreaseHP": 1.5,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -39640,7 +39651,18 @@
         "ribbonSpeedPxPerSecond": 130,
         "gapWidthPx": 180,
         "warningSeconds": 1.5,
-        "cycleSeconds": 10
+        "followUpWarningSeconds": 1.7,
+        "crossingStartTicks": 34,
+        "crossingEndTicks": 60,
+        "openingSeconds": 3.4,
+        "firstCrossingMultiplier": 1.45,
+        "secondCrossingMultiplier": 1.58,
+        "thirdCrossingMultiplier": 1.7,
+        "flightDamageHP": 16,
+        "sealedDamageHP": 20,
+        "phaseDamageIncreaseHP": 1.5,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

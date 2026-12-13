@@ -1,3 +1,5 @@
+import { flockAt, flyway, mothOffsets, wingStep } from '../src/shared/moth-flight.ts';
+import { isMothPass } from '../src/shared/choir-of-moths.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -163,20 +165,21 @@ function distance(a: { x: number; y: number }, b: { x: number; y: number }) {
 test('Moth ribbons contain real curved bodies, retain a 180px crossing and stop at masonry', () => {
   const f = fixture('choir-of-moths');
   f.cast();
-  const moths = of(f, 'endless-marker');
-  assert.equal(moths.length, 16);
-  const broken = moths.filter((m) => m.index === 0).sort((a, b) => a.offset - b.offset);
-  assert(broken[2].offset - broken[1].offset - 18 >= 180);
-  f.step(moths[0].at);
-  for (let t = 0; t < 40; t++) {
-    f.step(f.c.tick + 1);
-    for (const m of moths) assert(distance(m, { x: m.oldX, y: m.oldY }) <= 130 / 30 + 1e-8);
+  const cue = of(f, 'endless-moths').find(isMothPass);
+  assert(cue);
+  assert.equal(flockAt(cue, 41, false).length, 16);
+  const offsets = mothOffsets(cue.lanes[0], false);
+  assert((offsets[2] - offsets[1]) * wingStep - 18 >= 180);
+  let curved = false;
+  for (let t = 0; t < 100; t++) for (const m of flockAt(cue, t, false)) {
+    assert(distance(m, m.old) <= 130 / 30 + 1e-8);
+    curved ||= Math.abs(m.old.y - m.y) > .01;
   }
-  assert(moths.some((m) => Math.abs(m.y - m.oldY) > 0.01));
-  const first = moths[0];
-  f.c.obstacles = [{ x: first.x + 1, y: first.y - 50, width: 10, height: 100 }];
-  f.step(f.c.tick + 1);
-  assert(!f.d.cues().some((c) => c.id === first.id));
+  assert(curved);
+  const wall = { x: 882, y: 652, width: 10, height: 200 };
+  const clipped = flyway({ obstacles: [wall] }, cue.center, 0, 8, false);
+  assert(clipped && clipped.lanes.length === 3);
+  for (let t = 0; t < 100; t++) for (const m of flockAt(clipped, t, false)) assert(m.x + 9 < wall.x);
 });
 test('Conductor counts four fixed beats, leaving one visually marked safe lane on every pulse', () => {
   const f = fixture('zero-hour-conductor');

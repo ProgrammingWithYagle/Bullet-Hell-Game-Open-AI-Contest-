@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.09-memory-taxer**, protocol 138. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.12-choir-of-moths**, protocol 139. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-12 — Cross the Choir of Moths’ parted ribbon
+
+### Choir of Moths
+
+- Watch the curved paths and wait in either circle. Cross to the other when the arrows appear to boost team damage.
+- Consecutive crossings in one phrase increase the bonus. Staying in the circle is safe even if you skip the crossing.
+- Later waves turn. Brutal reverses the outer ribbons in an extra pass. Crazed closes with an unbroken wave.
 
 ## 2026-12-09 — Match the Memory Taxer’s requested portrait
 

@@ -1,3 +1,4 @@
+import { drawMothCue } from './moth-presentation.ts';
 import { drawTaxerCue } from './memory-taxer-presentation.ts';
 import { drawCometCue } from './red-comet-presentation.ts';
 import { drawFoldedCue } from './folded-presentation.ts';
@@ -86,6 +87,12 @@ export class EndlessPresentation {
       if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
       if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
       if (c.kind === 'endless-taxer') { drawTaxerCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
+      if (c.kind === 'endless-moths') {
+        const clip = encounterArt.find(e => e.bossId === 'moth')!;
+        drawMothCue(h, f, c, now, reduced, hitboxes, highContrast, (id, p, frame, angle) =>
+          image(id, 'moth-action', p.x, p.y, clip.displayCell, clip.displayCell, frame, .5, angle));
+        continue;
+      }
       if (c.kind === 'endless-hourglass') {
         if (c.style==='recovery') {
           const mark=highContrast?0xffffff:0xfbe4a0;
@@ -145,41 +152,16 @@ export class EndlessPresentation {
         }
         h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
       } else if (c.kind === 'endless-marker') {
-        if (c.style === 'moth') {
-          if (!active) {
-            h.lineStyle(1, 0xdacb9c, 0.25).lineBetween(
-              c.centerX,
-              c.centerY,
-              c.centerX + c.pathWidth,
-              c.centerY,
-            );
-            continue;
-          }
-          const clip = encounterArt.find((e) => e.bossId === 'moth')!;
-          image(
-            c.id,
-            'moth-action',
-            c.x,
-            c.y,
-            clip.displayCell,
-            clip.displayCell,
-            reduced ? 0 : Math.floor((now - c.at) / 3) % 8,
-            0.5,
-            c.angle + Math.PI / 2,
-          );
-          if (hitboxes) circle(c.x, c.y, c.radius, color);
-        } else {
-          const safe = c.style === 'safe-orbit';
-          h.lineStyle(safe ? 3 : 1, safe ? 0xb3dbc3 : 0xc2b79a, safe ? 0.6 : 0.22).strokeCircle(
-            c.centerX,
-            c.centerY,
-            c.orbit,
-          );
-          circle(c.x, c.y, c.radius, safe ? 0xb8e0c7 : color, safe ? 0.01 : active ? 0.28 : 0.04);
-          if (!safe) image(c.id, 'endless-prop-3', c.x, c.y, 44);
-          else {
-            h.lineStyle(3, 0xb8e0c7, 0.9).strokeRect(c.x - 11, c.y - 11, 22, 22);
-          }
+        const safe = c.style === 'safe-orbit';
+        h.lineStyle(safe ? 3 : 1, safe ? 0xb3dbc3 : 0xc2b79a, safe ? 0.6 : 0.22).strokeCircle(
+          c.centerX,
+          c.centerY,
+          c.orbit,
+        );
+        circle(c.x, c.y, c.radius, safe ? 0xb8e0c7 : color, safe ? 0.01 : active ? 0.28 : 0.04);
+        if (!safe) image(c.id, 'endless-prop-3', c.x, c.y, 44);
+        else {
+          h.lineStyle(3, 0xb8e0c7, 0.9).strokeRect(c.x - 11, c.y - 11, 22, 22);
         }
       } else if (c.kind === 'endless-prop') {
         if (c.health <= 0) continue;

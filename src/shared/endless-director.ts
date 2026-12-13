@@ -1,3 +1,4 @@
+import { ChoirOfMoths, type MothCue } from './choir-of-moths.ts';
 import { MemoryTaxer, type TaxerCue } from './memory-taxer.ts';
 import { RedComet, type CometCue } from './red-comet.ts';
 import { FoldedMan, type FoldedCue } from './folded-man.ts';
@@ -48,7 +49,7 @@ type State = Life &
 type Marker = Life &
   Vec & {
     kind: 'endless-marker';
-    style: 'orbit' | 'safe-orbit' | 'moth';
+    style: 'orbit' | 'safe-orbit';
     oldX: number;
     oldY: number;
     centerX: number;
@@ -90,7 +91,7 @@ export type EndlessProp = Life &
     settles: number;
     index: number;
   };
-export type EndlessCue = Line | State | Marker | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue | TaxerCue;
+export type EndlessCue = Line | State | Marker | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
 export function blockPosition(p: EndlessProp, now: number) {
   const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
@@ -148,6 +149,7 @@ export class EndlessDirector {
   readonly hourglass = new HourglassWidow();
   readonly comet = new RedComet();
   readonly taxer = new MemoryTaxer();
+  readonly moths = new ChoirOfMoths();
   private now = 0;
   private kind = '';
   private shapes: EndlessCue[] = [];
@@ -163,6 +165,7 @@ export class EndlessDirector {
     this.hourglass.reset();
     this.comet.reset(encounter || kind !== this.kind);
     this.taxer.reset(encounter || kind !== this.kind);
+    this.moths.reset(encounter || kind !== this.kind);
     this.shapes = [];
     this.contacts.clear();
     this.folded.reset(encounter || kind !== this.kind);
@@ -176,11 +179,13 @@ export class EndlessDirector {
     if (this.kind === 'folded-man') return this.folded.cues();
     if (this.kind === 'red-comet') return this.comet.cues(this.now);
     if (this.kind === 'memory-taxer') return this.taxer.cues(this.now);
+    if (this.kind === 'choir-of-moths') return this.moths.cues(this.now);
     return this.shapes;
   }
   prepare(c: SignatureContext) {
     if (this.kind === 'red-comet') this.comet.prepare(c);
     if (this.kind === 'memory-taxer') this.taxer.prepare(c);
+    if (this.kind === 'choir-of-moths') this.moths.prepare(c);
     if (this.kind === 'unlit-astronomer') {
       const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
       c.relocateBoss?.(this.safe(c, { x: b.x + b.width / 2, y: b.y + b.height / 2 }, 65));
@@ -320,6 +325,12 @@ export class EndlessDirector {
       this.nextSignatureAt = this.taxer.nextSignatureAt;
       return true;
     }
+    if (id === 'choir-of-moths') {
+      this.now = c.tick;
+      this.moths.cast(c, target);
+      this.nextSignatureAt = this.moths.nextSignatureAt;
+      return true;
+    }
     if (id === 'folded-man') {
       this.folded.cast(c, target);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -375,37 +386,6 @@ export class EndlessDirector {
           until: at + ticks(8),
         });
       }
-    } else if (id === 'choir-of-moths') {
-      const width = b.width - 160;
-      for (let row = 0; row < 3; row++)
-        for (let i = 0; i < 6; i++) {
-          if (row === n % 3 && (i === 2 || i === 3)) continue;
-          const offset = i * 65 + (row === n % 3 && i >= 4 ? 50 : 0),
-            x = b.x + 80 - offset,
-            centerY = b.y + b.height * (0.3 + row * 0.2),
-            y = centerY + Math.sin(-offset / 170 + row * 0.4) * 55;
-          this.shapes.push({
-            kind: 'endless-marker',
-            id: c.id(),
-            style: 'moth',
-            x,
-            y,
-            oldX: x,
-            oldY: y,
-            centerX: b.x + 80,
-            centerY,
-            orbit: 0,
-            angle: 0,
-            radius: 9,
-            damage: 11,
-            index: row,
-            offset,
-            pathWidth: width,
-            speed: 130,
-            at,
-            until: at + ticks(7.5),
-          });
-        }
     } else if (id === 'zero-hour-conductor') {
       for (let beat = 0; beat < 4; beat++) {
         const safe = (n + (beat % 2)) % 4,
@@ -586,6 +566,11 @@ export class EndlessDirector {
       this.nextSignatureAt = this.taxer.nextSignatureAt;
       return;
     }
+    if (this.kind === 'choir-of-moths') {
+      this.moths.step(c);
+      this.nextSignatureAt = this.moths.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'folded-man') {
       this.folded.step(c);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -655,30 +640,10 @@ export class EndlessDirector {
         s.oldX = s.x;
         s.oldY = s.y;
         if (now < s.at) continue;
-        if (s.style === 'moth') {
-          const travel = s.x - s.centerX,
-            slope = (Math.cos(travel / 170 + s.index * 0.4) * 55) / 170,
-            dx = (s.speed * DT) / Math.hypot(1, slope),
-            nextX = s.x + dx,
-            nextY = s.centerY + Math.sin((nextX - s.centerX) / 170 + s.index * 0.4) * 55,
-            length = Math.hypot(nextX - s.x, nextY - s.y),
-            scale = Math.min(1, (s.speed * DT) / Math.max(1e-9, length));
-          s.x += (nextX - s.x) * scale;
-          s.y += (nextY - s.y) * scale;
-          s.angle = Math.atan2(s.y - s.oldY, s.x - s.oldX);
-        } else {
-          s.angle += s.speed * DT;
-          s.x = s.centerX + Math.cos(s.angle) * s.orbit;
-          s.y = s.centerY + Math.sin(s.angle) * s.orbit;
-        }
+        s.angle += s.speed * DT;
+        s.x = s.centerX + Math.cos(s.angle) * s.orbit;
+        s.y = s.centerY + Math.sin(s.angle) * s.orbit;
         if (s.damage > 0) {
-          const wall =
-            s.style === 'moth' &&
-            c.obstacles.some((o) => segmentRect({ x: s.oldX, y: s.oldY }, s, o, s.radius) !== null);
-          if (wall) {
-            s.until = now;
-            continue;
-          }
           const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
           if (s.x < b.x || s.x > b.x + b.width || s.y < b.y || s.y > b.y + b.height) continue;
           for (const p of c.targets)

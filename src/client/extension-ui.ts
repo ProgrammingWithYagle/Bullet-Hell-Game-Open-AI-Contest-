@@ -1,3 +1,4 @@
+import { mothGuide, mothHint } from './moth-text.ts';
 import { taxerGuide, taxerHint } from './memory-taxer-text.ts';
 import { leviathanGuide } from './leviathan-text.ts';
 import { cometGuide } from './red-comet-text.ts';
@@ -63,6 +64,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'choir-of-moths') return view.phase === 'combat' ? mothHint(locale, view.combatTick, view.bossCues) : mothGuide(locale);
   if (view.boss.id === 'memory-taxer') return view.phase === 'combat' ? taxerHint(locale, view.combatTick, view.bossCues) : taxerGuide(locale);
   if(view.boss.id==='choir')return view.phase==='combat'?'':choirGuide(locale);
   if(view.boss.id==='red-abbess')return view.phase==='combat'?'':abbessGuide(locale);

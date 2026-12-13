@@ -709,7 +709,36 @@ const issuedTaxer = {
   }
 };
 
-export function catalogBeforeTaxer<T extends Catalog>(catalog: T) {
+const issuedMoths = {
+  "signature": {
+    "id": "choir-of-moths",
+    "behavior": "Release three cohesive moth ribbons along curved paths; one ribbon visibly breaks to create a crossing.",
+    "counterplay": "Cross at the broken ribbon and ignore decorative wing dust, which is not generated.",
+    "parameters": {
+      "ribbons": 3,
+      "mothsPerRibbon": 6,
+      "ribbonSpeedPxPerSecond": 130,
+      "gapWidthPx": 180,
+      "warningSeconds": 1.5,
+      "cycleSeconds": 10
+    }
+  },
+  "mechanics": {
+    "ribbons": 3,
+    "mothsPerRibbon": 6,
+    "ribbonSpeedPxPerSecond": 130,
+    "gapWidthPx": 180,
+    "warningSeconds": 1.5,
+    "cycleSeconds": 10
+  }
+};
+
+export function catalogBeforeMoths<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'choir-of-moths' ? { ...boss, ...issuedMoths } : boss) };
+}
+
+export function catalogBeforeTaxer<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeMoths(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'memory-taxer' ? { ...boss, ...issuedTaxer } : boss) };
 }
 
