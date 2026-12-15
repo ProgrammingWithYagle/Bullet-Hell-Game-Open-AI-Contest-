@@ -92,7 +92,7 @@ export class RaidPresentation {
         continue;
       }
       if (c.kind === 'raid-lane' && c.style === 'hose') {
-        drawPumpLine(h, c, now, highContrast, hitboxes);
+        drawPumpLine(h, f, c, cues, now, highContrast, hitboxes);
         continue;
       }
       if (c.kind === 'raid-leviathan') {

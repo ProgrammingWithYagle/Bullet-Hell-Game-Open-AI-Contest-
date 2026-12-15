@@ -30,10 +30,10 @@ function arrow(g:Graphics,p:Vec,angle:number,size:number) {
 }
 
 // The same notch count pairs a wheel and its outlet even without color.
-function notches(g:Graphics,p:Vec,index:number,color:number) {
+function notches(g:Graphics,p:Vec,index:number,color:number,ux=1,uy=0) {
   for(let i=0;i<=index;i++) {
-    const x=p.x+(i-index/2)*6;
-    g.fillStyle(ink,.96).fillCircle(x,p.y,3.6).fillStyle(color,1).fillCircle(x,p.y,2.1);
+    const offset=(i-index/2)*6, x=p.x+ux*offset, y=p.y+uy*offset;
+    g.fillStyle(ink,.96).fillCircle(x,y,3.6).fillStyle(color,1).fillCircle(x,y,2.1);
   }
 }
 
@@ -52,14 +52,18 @@ export function drawHeartWheel(h:Graphics,f:Graphics,c:RaidPad,contrast:boolean)
   h.fillStyle(ink,.64).fillCircle(x,y,r).lineStyle(2,color,.93).strokeCircle(x,y,r);
   for(const dx of [-1,1]) f.lineStyle(3,color,.9)
     .lineBetween(x+dx*(r-4),y-6,x+dx*(r-4),y+6);
-  notches(f,{x,y:y-r+4},c.index,color);
   if (c.progress) {
     f.lineStyle(5,ink,.94).strokeCircle(x,y,r-2);
     progress(f,c,r-2,c.progress/(HZ*heartRules.valveHoldSeconds),contrast?0xffff00:brass);
   }
+  // Keep the count readable even while the hold ring fills.
+  notches(f,{x,y:y-r+4},c.index,color);
 }
 
-export function drawPumpLine(h:Graphics,c:RaidLane|Return,now:number,contrast:boolean,hitboxes:boolean) {
+export function drawPumpLine(
+  h:Graphics,f:Graphics,c:RaidLane|Return,cues:readonly BossCue[],
+  now:number,contrast:boolean,hitboxes:boolean,
+) {
   const active=now>=c.at, reversed='disabled' in c && c.disabled;
   const back=c.style==='recoil', color=contrast?0xffffff:reversed?mint:active?red:back?0xebb2fb:brass;
   const {x1,y1,x2,y2,width}=c,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy);
@@ -84,7 +88,15 @@ export function drawPumpLine(h:Graphics,c:RaidLane|Return,now:number,contrast:bo
       arrow(h,at(d/len),a,8);
       if(back)arrow(h,at((d-9)/len),a,6);
     }
-    if(!back)notches(h,at(Math.min(.87,57/len)),c.index,color);
+  }
+  // A wall may leave only a rounded outlet tip. Put the row across the
+  // pipe there, clear of the central timer. Dots always mean a real wheel.
+  if(c.style==='hose' && now>=(c.warnAt??0) && now<c.until && cues.some(q=>
+    q.kind==='raid-pad' && q.style==='valve' && q.index===c.index &&
+    !q.disabled && q.at<=now && now<q.until && (c.warnAt===undefined || q.at===c.warnAt))) {
+    const along=Math.min(57,Math.max(18,len*.87)), cross=len<33;
+    const point={x:x1+Math.cos(a)*along,y:y1+Math.sin(a)*along};
+    notches(f,point,c.index,color,cross?-Math.sin(a):1,cross?Math.cos(a):0);
   }
   if(!active && (back || c.index===0)) progress(h,at(0),width/2-2,
     (now-(c.warnAt??0))/(c.at-(c.warnAt??0)),color);
@@ -109,7 +121,7 @@ export function drawHeart(h:Graphics,f:Graphics,c:HeartCue,now:number,reduced:bo
     notches(f,{x,y:top-8},Math.min(1,c.turns-1),safe);
     return;
   }
-  if(c.style==='recoil')return drawPumpLine(h,c,now,contrast,hitboxes);
+  if(c.style==='recoil')return drawPumpLine(h,f,c,[],now,contrast,hitboxes);
   const {x,y,radius:r}=c,active=now>=c.at, danger=contrast?0xffff00:active?red:brass;
   h.fillStyle(danger,active?.39:.085).fillCircle(x,y,r).lineStyle(active?4:1.7,danger,.97).strokeCircle(x,y,r);
   if(!active)progress(f,c,r,(now-c.warnAt)/(c.at-c.warnAt),danger);

@@ -282,7 +282,7 @@ test('Heart reduced motion keeps collision dimensions, timing and the exit on sc
     frames.add(heartFrame(f.cues(),tick,false));
     assert.equal(heartFrame(f.cues(),tick,true),0);
     for(const c of f.cues()){
-      if(c.kind==='raid-lane')drawPumpLine(pen,c,tick,true,true);
+      if(c.kind==='raid-lane')drawPumpLine(pen,pen,c,f.cues(),tick,true,true);
       if(c.kind==='raid-pad')drawHeartWheel(pen,pen,c,true);
       if(c.kind==='raid-heart'){
         drawHeart(pen,pen,c,tick,true,true,true);
@@ -294,4 +294,55 @@ test('Heart reduced motion keeps collision dimensions, timing and the exit on sc
   assert(calls.some(([method,[width]])=>method==='lineStyle'&&width===28));
   assert(calls.some(([method,[width]])=>method==='lineStyle'&&width===20));
   assert.equal(HZ,30);
+});
+
+function markerLayer() {
+  const dots:Vec[]=[];
+  const g=new Proxy({}, {get:(_target,method)=>(...args:number[])=>{
+    if(method==='fillCircle' && args[2]===2.1)dots.push({x:args[0],y:args[1]});
+    return g;
+  }});
+  return {pen:g as Parameters<typeof drawHeart>[0],dots};
+}
+
+test('Heart short pipes pair every wheel in the foreground without covering the hub or crossing the rim',()=>{
+  const f=run(), cues=f.initial;
+  for(const hose of hoses(cues)) for(const length of [13,14.65,23,32.9,33,40,40.1,145]) {
+    const a=.32+hose.index*Math.PI/2;
+    const line={...hose,x2:hose.x1+Math.cos(a)*length,y2:hose.y1+Math.sin(a)*length};
+    const pad=pads(cues).find(p=>p.index===hose.index)!;
+    for(const now of [line.at-1,line.at,line.until-1]) for(const contrast of [false,true]) {
+      const floor=markerLayer(), front=markerLayer(), wheel=markerLayer();
+      drawPumpLine(floor.pen,front.pen,line,cues,now,contrast,false);
+      drawHeartWheel(floor.pen,wheel.pen,{...pad,progress:44},contrast);
+      assert.equal(floor.dots.length,0);
+      assert.equal(front.dots.length,hose.index+1);
+      assert.equal(front.dots.length,wheel.dots.length);
+      for(const d of front.dots) {
+        const t=Math.max(0,Math.min(length,(d.x-line.x1)*Math.cos(a)+(d.y-line.y1)*Math.sin(a)));
+        const closest={x:line.x1+t*Math.cos(a),y:line.y1+t*Math.sin(a)};
+        assert(distance(d,closest)+3.6<=line.width/2);
+        assert(distance(d,{x:line.x1,y:line.y1})-3.6>=13.6);
+      }
+    }
+  }
+});
+
+test('Heart pipes never advertise a missing, spent, closed, unrelated or previous wheel',()=>{
+  const f=run(), cues=f.initial, line=hoses(cues)[0], now=line.at;
+  const pad=pads(cues).find(p=>p.index===line.index)!;
+  const draw=(targets:RaidCue[],hose=line)=>{
+    const front=markerLayer();
+    drawPumpLine(markerLayer().pen,front.pen,hose,targets,now,false,false);
+    return front.dots.length;
+  };
+  assert.equal(draw([pad]),1);
+  assert.equal(draw(cues.filter(q=>q!==pad)),0);
+  assert.equal(draw([{...pad,disabled:true}]),0);
+  assert.equal(draw([{...pad,until:now}]),0);
+  assert.equal(draw([{...pad,at:pad.at-1}]),0);
+  assert.equal(draw([{...pad,at:now+1}]),0);
+  assert.equal(draw([{...pad,style:'shelter'}]),0);
+  assert.equal(draw([pad],{...line,disabled:true}),0);
+  assert.equal(draw([pad],{...line,until:now}),0);
 });
