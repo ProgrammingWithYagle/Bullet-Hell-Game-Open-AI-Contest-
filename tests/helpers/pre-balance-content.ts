@@ -733,7 +733,38 @@ const issuedMoths = {
   }
 };
 
-export function catalogBeforeMoths<T extends Catalog>(catalog: T) {
+const issuedHeart = {
+  "signature": {
+    "id": "quarantine-heart",
+    "behavior": "Pump four streams toward the walls; any survivor can turn one valve to reverse a stream into the core.",
+    "counterplay": "Use a neutral valve or maintain damage from the guaranteed open side; no particular class is required.",
+    "parameters": {
+      "hoses": 4,
+      "valveHoldSeconds": 1.5,
+      "reverseDamageHP": 120,
+      "coreOpeningSeconds": 4,
+      "streamWidthPx": 28,
+      "warningSeconds": 1.6,
+      "cycleSeconds": 12
+    }
+  },
+  "mechanics": {
+    "hoses": 4,
+    "valveHoldSeconds": 1.5,
+    "reverseDamageHP": 120,
+    "coreOpeningSeconds": 4,
+    "streamWidthPx": 28,
+    "warningSeconds": 1.6,
+    "cycleSeconds": 12
+  }
+};
+
+export function catalogBeforeHeart<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'quarantine-heart' ? { ...boss, ...issuedHeart } : boss) };
+}
+
+export function catalogBeforeMoths<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeHeart(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'choir-of-moths' ? { ...boss, ...issuedMoths } : boss) };
 }
 

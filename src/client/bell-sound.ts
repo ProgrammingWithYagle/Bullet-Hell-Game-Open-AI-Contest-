@@ -389,6 +389,24 @@ export const bellSoundSpecs = {
   'moths-seal': {
     frequency: 125, duration: .48, ratios: [1, 1.55, 2.76], levels: [.048, .026, .015],
   },
+  'heart-fill': {
+    frequency: 164, duration: .34, ratios: [1, 1.51, 3.03], levels: [.043, .022, .012],
+  },
+  'heart-stream': {
+    frequency: 102, duration: .22, ratios: [1, 1.18, 2.68], levels: [.047, .026, .014],
+  },
+  'heart-turn': {
+    frequency: 415, duration: .31, ratios: [1, 1.5, 2.02], levels: [.044, .022, .011],
+  },
+  'heart-wash': {
+    frequency: 238, duration: .28, ratios: [1, 1.39, 3.17], levels: [.04, .025, .012],
+  },
+  'heart-return': {
+    frequency: 186, duration: .4, ratios: [1, 1.76, 2.21], levels: [.041, .019, .016],
+  },
+  'heart-break': {
+    frequency: 82, duration: .55, ratios: [1, 2.23, 4.15], levels: [.049, .027, .013],
+  },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

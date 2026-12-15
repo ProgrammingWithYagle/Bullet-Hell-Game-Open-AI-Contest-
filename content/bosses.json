@@ -17963,16 +17963,32 @@
     "artBrief": "A suspended municipal plague pump in a corpse chest with four broad ivory hoses. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "quarantine-heart",
-      "behavior": "Pump four streams toward the walls; any survivor can turn one valve to reverse a stream into the core.",
-      "counterplay": "Use a neutral valve or maintain damage from the guaranteed open side; no particular class is required.",
+      "behavior": "The Heart drifts as a pump locks four jets onto the floor. Later, untouched wheels burst, then burst in alternating pairs. Brutal sends pressure from each unturned wheel back to the hub. Crazed adds a final blast.",
+      "counterplay": "Step between jets or hold Interact on a wheel for 1.5 seconds to reverse its jet and expose the Heart for four seconds. Match the dots. Turn another wheel for extra team damage. Follow the final arrow out of the blast.",
       "parameters": {
         "hoses": 4,
+        "warningSeconds": 1.6,
+        "streamSeconds": 2,
         "valveHoldSeconds": 1.5,
         "reverseDamageHP": 120,
         "coreOpeningSeconds": 4,
+        "openingMultiplier": 1.5,
+        "linkedMultiplier": 1.75,
+        "cycleSeconds": 10,
+        "streamDamage": 14,
+        "washDamage": 13,
+        "returnDamage": 15,
+        "ruptureDamage": 17,
+        "washWarningSeconds": 2,
+        "returnWarningSeconds": 1.7,
+        "ruptureWarningSeconds": 1.8,
         "streamWidthPx": 28,
-        "warningSeconds": 1.6,
-        "cycleSeconds": 12
+        "recoilWidthPx": 20,
+        "valveRadiusPx": 23,
+        "compactRadiusPx": 18,
+        "washRadiusPx": 32,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -17982,12 +17998,28 @@
     ],
     "mechanics": {
       "hoses": 4,
+      "warningSeconds": 1.6,
+      "streamSeconds": 2,
       "valveHoldSeconds": 1.5,
       "reverseDamageHP": 120,
       "coreOpeningSeconds": 4,
+      "openingMultiplier": 1.5,
+      "linkedMultiplier": 1.75,
+      "cycleSeconds": 10,
+      "streamDamage": 14,
+      "washDamage": 13,
+      "returnDamage": 15,
+      "ruptureDamage": 17,
+      "washWarningSeconds": 2,
+      "returnWarningSeconds": 1.7,
+      "ruptureWarningSeconds": 1.8,
       "streamWidthPx": 28,
-      "warningSeconds": 1.6,
-      "cycleSeconds": 12
+      "recoilWidthPx": 20,
+      "valveRadiusPx": 23,
+      "compactRadiusPx": 18,
+      "washRadiusPx": 32,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

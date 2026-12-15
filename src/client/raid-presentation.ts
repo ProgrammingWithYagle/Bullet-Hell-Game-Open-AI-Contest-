@@ -1,3 +1,4 @@
+import { drawHeart, drawHeartWheel, drawPumpLine } from './heart-presentation.ts';
 import { drawLeviathan, drawLeviathanRib } from './leviathan-presentation.ts';
 import Phaser from 'phaser';
 import type { RaidCue, TripletGap } from '../shared/raid-director.ts';
@@ -86,6 +87,14 @@ export class RaidPresentation {
       if (now >= c.until || ((c.kind==='raid-lane' || c.kind==='raid-gap') && now<(c.warnAt??0))) continue;
       const active = now >= c.at,
         color = active ? 0xf0a07d : 0xe4d29c;
+      if (c.kind === 'raid-heart') {
+        drawHeart(h, f, c, now, reduced, highContrast, hitboxes);
+        continue;
+      }
+      if (c.kind === 'raid-lane' && c.style === 'hose') {
+        drawPumpLine(h, c, now, highContrast, hitboxes);
+        continue;
+      }
       if (c.kind === 'raid-leviathan') {
         drawLeviathan(h, f, c, now, highContrast, hitboxes, caption);
         continue;
@@ -231,37 +240,11 @@ export class RaidPresentation {
         }
       } else if (c.kind === 'raid-pad') {
         const tint = c.disabled ? 0x7aab92 : 0xafdcc3;
-        circle(c.x, c.y, c.radius, tint, 0.04);
         if (c.style === 'valve') {
-          image(c.id, 'raid-prop-2', c.x, c.y, 48);
-          labelled.add(c.id);
-          let label = this.labels.get(c.id);
-          if (!label) {
-            label = this.scene.add
-              .text(c.x, c.y, 'F', {
-                fontFamily: 'sans-serif',
-                fontSize: '15px',
-                color: '#f0e3b9',
-                backgroundColor: '#18352f',
-              })
-              .setOrigin(0.5);
-            this.labels.set(c.id, label);
-          }
-          label
-            .setPosition(c.x, c.y + 35)
-            .setAlpha(c.disabled ? 0.4 : 1)
-            .setDepth(8);
-          h.lineStyle(5, 0xe9dca5, 1)
-            .beginPath()
-            .arc(
-              c.x,
-              c.y,
-              34,
-              -Math.PI / 2,
-              -Math.PI / 2 + Math.PI * 2 * Math.min(1, c.progress / 45),
-            )
-            .strokePath();
+          if (!c.disabled) image(c.id, 'raid-prop-2', c.x, c.y, 1.45 * c.radius);
+          drawHeartWheel(h, f, c, highContrast);
         } else {
+          circle(c.x, c.y, c.radius, tint, 0.04);
           h.lineStyle(3, tint, 0.95)
             .strokeRect(c.x - 16, c.y - 16, 32, 32)
             .lineBetween(c.x - 10, c.y, c.x + 10, c.y)

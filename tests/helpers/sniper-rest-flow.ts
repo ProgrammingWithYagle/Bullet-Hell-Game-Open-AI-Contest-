@@ -128,7 +128,7 @@ export async function sniperRestFlow(
       ...v().boss,
       radius: data.bosses.find((b) => b.id === v().boss.id)!.radius,
     },
-    approach = boreApproach(p(), arena, "through", boss);
+    near = boreApproach(p(), arena, "through", boss);
   const walk = async (target: { x: number; y: number }, aim: number) => {
     const end = Date.now() + 5500;
     for (;;) {
@@ -158,6 +158,25 @@ export async function sniperRestFlow(
       assert(Date.now() < end && v().phase === "combat", "actual stopped arrival");
     }
   };
+  // In the fixed Gatehouse Raid the boss can drift past the near corner
+  // during setup. Walk around the outside of that same block first so
+  // the original 18 px excursion stays in cover on both transports.
+  const corner = {
+    x: near.wall.x - 4 * data.rules.playerRadius,
+    y: near.y,
+  };
+  assert(
+    arena.obstacles.every(
+      (w) => segmentRect(p(), corner, w, data.rules.playerRadius) === null,
+    ),
+    "unobstructed walk around the Gatehouse corner",
+  );
+  await walk(corner, near.aim);
+  const approach = boreApproach(p(), arena, "through", {
+    ...v().boss,
+    radius: boss.radius,
+  });
+  assert(approach.protectedFromBoss, "a covered rest approach");
   await walk(approach, approach.aim);
   const aim = actualBoreAim(p(), arena, approach, "through").aim,
     ammo = p().ammo,

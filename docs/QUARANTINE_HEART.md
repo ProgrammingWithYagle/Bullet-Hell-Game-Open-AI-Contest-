@@ -1,0 +1,80 @@
+# Quarantine Heart
+
+The Heart drifts behind a floor pump. The pipes lock to the arena when the hub appears. The boss keeps moving until someone reverses a valve. Its Raid grade stays 7++ and the encounter keeps its original health, phase thresholds, roster scaling, route and deadline.
+
+## Read the floor
+
+Four spokes mark the jets for 1.6 seconds. Move into a gap before they fire. The jets stay live for two seconds. The pump can sit off center near a wall. Cover and lava limit the ends of the pipes. In a narrow passage a small wheel sits beyond a short outlet. Every wheel sits outside the jets.
+
+Dots pair a wheel with its outlet. One survivor must stand fully inside the wheel and hold their Interact binding for 1.5 continuous seconds. Letting go, disconnecting, leaving or changing operators resets the hold. The ring fills as the wheel turns. A check means the matching pipe is shut. The reversal deals 120 damage, stops that pipe and cancels its later burst and return. The Heart stops drifting and takes 1.5× team damage for four seconds. A second wheel on the same pump renews the window at 1.75×. Further wheels renew that bonus without increasing it.
+
+## Read the replies
+
+In later phases, a ring warns for two seconds before an unturned wheel bursts. The late pattern staggers the odd and even outlets. Finish the turn before the ring closes or walk out. Brutal and Crazed add a separately warned return along the double arrows toward the hub. After the returns, Crazed marks a survivor for a final blast even if every wheel was turned. Follow the single arrow out. Other survivors can move away from the disk. The last mark stays on the floor.
+
+Each wave checks movement between ticks. The four jets share a single hit limit per actor, as do the bursts and then the returns. The final blast has its own limit. No class is required. Companions cannot operate valves or take the place of the marked survivor.
+
+## Verification boundary
+
+The predecessor study measured stationary spawns in 168 rooms and 624 phases. It found no spawn contact and 1,744 of 3,744 pipes crossing cover. The revised geometry study exercised the same rooms and phases. Its 3,984 pipes stayed clear of cover and lava and each of the 996 casts offered a walkable control. These tests pinned phases and protected the actors.
+
+A separate pilot with purchased equipment, movement, aiming and no invulnerability cleared 72 prepared fights over six arenas, three forms, Solo and duo with two responses. The first movement policy lost 16 evasive runs and passed all 36 reversal runs. Committing to an exit and waiting for the jet to end before leaving a warned wheel resolved those losses in the repeated pilot. Those results describe scripted play.
+
+The atlas, municipal pulse track and victory sequence are retained. Cue shapes, timers, pose selection, six sound events, translated prompts and rebinding have programmatic checks. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open.
+
+## Movement and damage on protocol 140
+
+The runs below compare the same seeds, maps, party sizes and purchases. A Soldier spent either three or ten of twelve starting skill points on Ballistics. A second player used Engineer. All runs used regular inputs, including movement, aiming, supplies and cooldowns. The script chose a clear gap or held a valve and then fired during the opening. The table gives clears and the mean time among clears. Each row covers six maps. Combat runs at 30 ticks per second.
+
+| Ballistics | Seeds | Form | Players | Evade | Turn a valve |
+|---|---|---|---:|---:|---:|
+| 3 SP | First | Normal | 1 | 6/6 in 130.7 s | 6/6 in 93.2 s |
+| 3 SP | First | Normal | 2 | 6/6 in 106.0 s | 6/6 in 69.5 s |
+| 3 SP | First | Brutal | 1 | 6/6 in 254.7 s | 6/6 in 185.8 s |
+| 3 SP | First | Brutal | 2 | 6/6 in 210.1 s | 6/6 in 138.5 s |
+| 3 SP | First | Hellish Crazed | 1 | 5/6 in 302.3 s | 6/6 in 235.8 s |
+| 3 SP | First | Hellish Crazed | 2 | 6/6 in 246.9 s | 6/6 in 178.8 s |
+| 3 SP | Held out | Normal | 1 | 6/6 in 132.3 s | 6/6 in 93.8 s |
+| 3 SP | Held out | Normal | 2 | 6/6 in 103.5 s | 6/6 in 69.8 s |
+| 3 SP | Held out | Brutal | 1 | 6/6 in 257.2 s | 6/6 in 185.7 s |
+| 3 SP | Held out | Brutal | 2 | 6/6 in 203.7 s | 6/6 in 138.7 s |
+| 3 SP | Held out | Hellish Crazed | 1 | 5/6 in 302.9 s | 6/6 in 235.9 s |
+| 3 SP | Held out | Hellish Crazed | 2 | 6/6 in 244.2 s | 6/6 in 178.5 s |
+| 3 SP | Baby | Normal | 1 | 6/6 in 77.6 s | 6/6 in 57.8 s |
+| 3 SP | Baby | Normal | 2 | 6/6 in 59.8 s | 6/6 in 41.4 s |
+| 10 SP | First | Normal | 1 | 6/6 in 103.1 s | 6/6 in 76.6 s |
+| 10 SP | First | Normal | 2 | 6/6 in 92.8 s | 6/6 in 62.3 s |
+| 10 SP | First | Brutal | 1 | 6/6 in 202.8 s | 6/6 in 150.8 s |
+| 10 SP | First | Brutal | 2 | 6/6 in 187.0 s | 6/6 in 122.9 s |
+| 10 SP | First | Hellish Crazed | 1 | 6/6 in 236.0 s | 6/6 in 184.9 s |
+| 10 SP | First | Hellish Crazed | 2 | 6/6 in 212.5 s | 6/6 in 156.0 s |
+| 10 SP | Held out | Normal | 1 | 6/6 in 104.2 s | 6/6 in 76.4 s |
+| 10 SP | Held out | Normal | 2 | 6/6 in 90.6 s | 6/6 in 63.4 s |
+| 10 SP | Held out | Brutal | 1 | 6/6 in 202.2 s | 6/6 in 150.9 s |
+| 10 SP | Held out | Brutal | 2 | 6/6 in 186.2 s | 6/6 in 122.1 s |
+| 10 SP | Held out | Hellish Crazed | 1 | 6/6 in 235.9 s | 6/6 in 184.5 s |
+| 10 SP | Held out | Hellish Crazed | 2 | 6/6 in 211.6 s | 6/6 in 161.2 s |
+| 10 SP | Baby | Normal | 1 | 6/6 in 62.3 s | 6/6 in 47.4 s |
+| 10 SP | Baby | Normal | 2 | 6/6 in 53.3 s | 6/6 in 36.5 s |
+
+With three points, evasion yielded 82/84 clears, 2 timeouts, 0 earlier losses. Turning a valve yielded 84/84 clears, 0 timeouts, 0 earlier losses. With ten points, evasion yielded 84/84 clears, 0 timeouts, 0 earlier losses. Turning a valve yielded 84/84 clears, 0 timeouts, 0 earlier losses. The routes change positioning as well as damage. Final tuning needs human play.
+
+[Three points](../reviews/quarantine-heart-2026-12-13/light-original.json) · [Held out](../reviews/quarantine-heart-2026-12-13/light-holdout.json) · [Baby](../reviews/quarantine-heart-2026-12-13/light-accessible.json) · [Ten points](../reviews/quarantine-heart-2026-12-13/prepared-original.json) · [Held out](../reviews/quarantine-heart-2026-12-13/prepared-holdout.json) · [Baby](../reviews/quarantine-heart-2026-12-13/prepared-accessible.json)
+
+## Approach and escape
+
+The [floor study](../reviews/quarantine-heart-2026-12-13/floor.json) found a reachable valve and a separate exit for the final blast at all 19,487 sampled positions. There was room for four controls in 18,556 cases. The longest direct approach to a reachable wheel was 176.6 pixels. Compare the [previous](../reviews/quarantine-heart-2026-12-13/issued-terrain.json) and [current](../reviews/quarantine-heart-2026-12-13/terrain.json) room studies for cover, sightlines and movement.
+
+The [class runs](../reviews/quarantine-heart-2026-12-13/digital-classes.json) used full-speed movement in eight directions and waited ten or seventeen ticks to respond. All twelve classes reached a wheel, spent 45 ticks operating it and earned a single reversal without losing health or shield. In 432 attempts, the shortest margin before the jets fired was 17 ticks. The shortest margin for leaving a final blast was 20 ticks. Additional controlled starts at [576 lava edges](../reviews/quarantine-heart-2026-12-13/digital-lava.json) and [195 wall corners](../reviews/quarantine-heart-2026-12-13/digital-walls.json) passed with a ten-tick delay. These were input simulations.
+
+The [final phase study](../reviews/quarantine-heart-2026-12-13/late-approach.json) repeated those delays for all twelve classes across all six arenas on Baby, Normal, Insane and Hellish. An early pilot jumped two health bands and caught the preceding Baby shield break. The repeat started in the previous phase with boss health just below the last threshold. All 576 attempts reached the wheel before the jets, earned 120 damage, and kept full health and shield. The smallest margins were 17 ticks before a jet, 68 ticks before the wheel closed and 20 ticks before the final Crazed blast at 30 ticks per second. Turning one valve canceled its own burst and return. Other wheels still burst, and their returns played in Brutal and Crazed. This measures one pump cycle. Full fights use the separate results above.
+
+## Routes and multiplayer
+
+The [Baby](../reviews/quarantine-heart-2026-12-13/raid-baby.json) and [Normal](../reviews/quarantine-heart-2026-12-13/raid-normal.json) routes started at Chain Colossus. After an earned clear, save restoration and an ordinary vote, the Soldier cleared the Heart in slot two on seeds 3511 in 38.3 seconds and 3542 in 71.2 seconds. An earlier Normal attempt ended at Chain Colossus. There are also [18 fixed openings](../reviews/quarantine-heart-2026-12-13/entrypoints.json) across Standard, Raid and Endless.
+
+In [nine full roster simulations](../reviews/quarantine-heart-2026-12-13/rosters.json) at 8, 16 and 50 players, one operator disconnected after 25 ticks. A second operator had to complete a fresh hold. Reconnecting showed the same linked team window. The [six transport checks](../reviews/quarantine-heart-2026-12-13/native.json) used the optimized Solo worker or two native clients. The visiting player earned a reversal and then dealt additional damage during the opening. Each Crazed test observed the final blast after a successful turn.
+
+The [presentation audit](../reviews/quarantine-heart-2026-12-13/presentation.json) compares the original and delivery hashes for art and music. It checks pose selection, all six sound events and finite drawing coordinates for 33,696 combinations of tick, variant, phase, reversal, contrast and motion setting. It does not render frames or evaluate how the sounds mix.
+
+The [catalog check](../reviews/quarantine-heart-2026-12-13/catalog-regeneration.json) covers all 23 outputs and the Game Bible. The [receipt index](../reviews/quarantine-heart-2026-12-13/source-receipt-index.json) includes the first movement policy and the partial, interrupted verification log. The first complete run failed [six cover checks](../reviews/quarantine-heart-2026-12-13/cover-test-repair.json) when the moving Heart rounded a corner. A wider search still left one peer without a protected step. The test now goes around the same block before placing the rest, with the original 18 px excursion, actual progression and all deadlines intact. The Raid controller also walks around walls and holds Interact at the center of a reachable valve. Early scratch runs shared server shutdown state, which could disconnect a second room. We repeated those checks in separate processes. The results above use the fresh full run.

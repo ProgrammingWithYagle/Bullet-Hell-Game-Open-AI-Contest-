@@ -1,3 +1,4 @@
+import { heartGuide } from './heart-text.ts';
 import { mothGuide, mothHint } from './moth-text.ts';
 import { taxerGuide, taxerHint } from './memory-taxer-text.ts';
 import { leviathanGuide } from './leviathan-text.ts';
@@ -59,6 +60,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='bell-triplets')return tripletGuide(locale);
   if(view.boss.id==='hourglass-widow')return view.phase==='combat'?'':hourglassGuide(locale,view.boss.variant);
   if(view.boss.id==='chain-colossus')return view.phase==='combat'?'':colossusGuide(locale);
+  if(view.boss.id==='quarantine-heart')return view.phase==='combat'?'':heartGuide(locale);
   if(view.boss.id==='ossuary-leviathan')return view.phase==='combat'?'':leviathanGuide(locale);
   if(view.boss.id==='anatomist')return view.phase==='combat'?'':anatomistGuide(locale);
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);

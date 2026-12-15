@@ -1,3 +1,4 @@
+import { QuarantineHeart, type HeartCue } from './quarantine-heart.ts';
 import { OssuaryLeviathan, leviathanRules, type LeviathanCue } from './ossuary-leviathan.ts';
 import { DT, HZ, type Vec } from './protocol.ts';
 import { clamp, distance, moveBody, segmentCircle, type Rect } from './geometry.ts';
@@ -56,11 +57,12 @@ type Pad = Life &
     disabled: boolean;
     index: number;
   };
+export type RaidPad = Pad;
 type State = Life &
   Vec & {
     kind: 'raid-state';
     style:
-      'heart' | 'procession' | 'bite' | 'breath' | 'exhale';
+      'procession' | 'bite' | 'breath' | 'exhale';
     progress: number;
     index: number;
     emitted: boolean;
@@ -77,7 +79,7 @@ export type TripletGap = Life & Vec & {
   disabled:boolean;
   answer:number;
 };
-export type RaidCue = RaidProp | RaidLane | Pad | State | TripletGap | ColossusCue | LeviathanCue;
+export type RaidCue = RaidProp | RaidLane | Pad | State | TripletGap | ColossusCue | LeviathanCue | HeartCue;
 const ticks = (s: number) => Math.ceil(s * HZ),
   forever = 1e12;
 type Context = SignatureContext & { hurtBoss?(amount: number, sourceId?: string): void };
@@ -128,6 +130,7 @@ export function raidMovement(cues: readonly { kind: string }[], p: Vec, now: num
 export class RaidDirector {
   readonly colossus=new ChainColossus();
   readonly leviathan = new OssuaryLeviathan();
+  readonly heart = new QuarantineHeart();
   private now=0;
   private kind = '';
   private shapes: RaidCue[] = [];
@@ -145,6 +148,7 @@ export class RaidDirector {
   reset(kind: string, encounter = false) {
     this.colossus.reset();
     this.leviathan.reset(encounter || kind !== this.kind);
+    this.heart.reset(encounter || kind !== this.kind);
     const keep = kind === this.kind && kind === 'bell-triplets' && !encounter;
     this.shapes = keep
       ? this.shapes.filter((c) => c.kind === 'raid-prop' && c.role === 'keeper')
@@ -163,6 +167,7 @@ export class RaidDirector {
   }
   cues() {
     if (this.kind === 'ossuary-leviathan') return this.leviathan.cues(this.now);
+    if (this.kind === 'quarantine-heart') return this.heart.cues(this.now);
     return this.kind==='chain-colossus' ? this.colossus.cues(this.now) : this.shapes;
   }
   independentBodies() {
@@ -196,6 +201,7 @@ export class RaidDirector {
     if(this.kind==='chain-colossus') return this.colossus.bodyMultiplier(now);
     if (now < this.openingUntil) return 1.5;
     if (this.kind === 'ossuary-leviathan') return this.leviathan.bodyMultiplier(now);
+    if (this.kind === 'quarantine-heart') return this.heart.bodyMultiplier(now);
     if (this.kind === 'crown-procession') return 0.55;
     return 1;
   }
@@ -401,6 +407,10 @@ export class RaidDirector {
       this.leviathan.prepare(c);
       return;
     }
+    if (this.kind === 'quarantine-heart') {
+      this.heart.prepare(c);
+      return;
+    }
     if (this.kind!=='bell-triplets' || this.shapes.some(p=>p.kind==='raid-prop' && p.role==='keeper')) return;
     const group:RaidProp[]=[];
     const floor=this.tripletTerrain(c);
@@ -506,6 +516,11 @@ export class RaidDirector {
       this.nextSignatureAt = this.leviathan.begin(c);
       return true;
     }
+    if (kind === 'quarantine-heart') {
+      if (this.kind !== kind) this.reset(kind);
+      this.nextSignatureAt = this.heart.begin(c,target);
+      return true;
+    }
     if(kind==='chain-colossus') {
       if(this.kind!==kind) this.reset(kind);
       this.nextSignatureAt=this.colossus.begin(c,target,this.castIndex++);
@@ -543,15 +558,6 @@ export class RaidDirector {
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
     if (kind === 'bell-triplets') {
       this.castTriplets(c,target,n,at);
-    } else if (kind === 'quarantine-heart') {
-      const until = at + ticks(6);
-      this.state(c, 'heart', at, until);
-      const endpoints = [point(0.18, 0.3), point(0.82, 0.3), point(0.18, 0.75), point(0.82, 0.75)];
-      endpoints.forEach((end, i) => {
-        this.lane(c, 'hose', c.boss, end, 28, 12, at, until, i);
-        this.pad(c, 'valve', point(0.2 + 0.2 * i, 0.84), 52, i, now, until);
-      });
-      // The four narrow streams leave broad ground between them.
     } else if (kind === 'crown-procession') {
       const until = at + ticks(12),
         s = this.state(c, 'procession', at, until, n);
@@ -635,6 +641,10 @@ export class RaidDirector {
       this.leviathan.step(c);
       return;
     }
+    if (this.kind === 'quarantine-heart') {
+      this.heart.step(c);
+      return;
+    }
     if(this.kind==='chain-colossus') {
       this.colossus.step(c);
       return;
@@ -688,20 +698,6 @@ export class RaidDirector {
             13 * c.damageScale,
             5,
           );
-      }
-      if (cue.kind === 'raid-pad' && cue.style === 'valve' && !cue.disabled && now < cue.until) {
-        const user = c.targets.find(
-          (p) => (c.interactors ?? []).includes(p.id) && distance(p, cue) + 9 <= cue.radius,
-        );
-        cue.progress = user ? cue.progress + 1 : 0;
-        if (cue.progress >= ticks(1.5)) {
-          cue.disabled = true;
-          this.openingUntil = Math.max(this.openingUntil, now + ticks(4));
-          for (const line of this.shapes)
-            if (line.kind === 'raid-lane' && line.style === 'hose' && line.index === cue.index)
-              line.disabled = true;
-          c.hurtBoss?.(120, user?.id);
-        }
       }
       if (
         cue.kind === 'raid-lane' &&

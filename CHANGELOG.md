@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.12-choir-of-moths**, protocol 139. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.13-quarantine-heart**, protocol 140. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-13 — Turn the valves against the Quarantine Heart
+
+### Quarantine Heart
+
+- Step between the four jets. Match the dots and hold Interact on a wheel for 1.5 seconds to reverse its jet.
+- Turning a wheel stops the Heart for four seconds and boosts team damage. Turn a second wheel for a bigger bonus.
+- Unturned wheels burst in later phases. Brutal sends pressure back to the hub. In Crazed, follow the arrow out of the final blast.
 
 ## 2026-12-12 — Cross the Choir of Moths’ parted ribbon
 

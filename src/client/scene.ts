@@ -1,3 +1,4 @@
+import { heartFrame } from './heart-presentation.ts';
 import { mothFrame } from './moth-presentation.ts';
 import { taxerFrame } from './memory-taxer-presentation.ts';
 import { leviathanPose } from './leviathan-presentation.ts';
@@ -1618,6 +1619,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='quarantine-heart'?heartFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='choir-of-moths'?mothFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='memory-taxer'?taxerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-abbess'?abbessFrame(view.bossCues,now,this.reduceMotion):

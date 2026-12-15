@@ -2,7 +2,8 @@ import { serviceBeamContact } from "../../src/shared/service-director.ts";
 import type { RaidCue } from "../../src/shared/raid-director.ts";
 import { runtimeArena } from "../../src/shared/arena-layouts.ts";
 import { data } from "../../src/shared/game.ts";
-import { moveBody, segmentRect } from "../../src/shared/geometry.ts";
+import { bossHopRoute } from "../../src/shared/boss-hop-route.ts";
+import { moveBody, segmentRect, distance } from "../../src/shared/geometry.ts";
 import { HZ, type Shot, type InputFrame } from "../../src/shared/protocol.ts";
 import type { View, PlayerView } from "../../src/shared/view.ts";
 export type ObservedRestShot = Shot & { seenAt: number };
@@ -42,12 +43,26 @@ export function withdrawalRaidInput(
           c.kind === "raid-pad" &&
           c.style === "valve" &&
           !c.disabled &&
-          c.until > now + HZ / 2,
+          // Complete a real hold with the entire body inside the wheel.
+          // An expired route or an unreachable wheel is not a movement goal.
+          c.until - now > 1.5 * HZ - c.progress + (distance(p, c) / p.speed) * HZ &&
+          distance(p, c) < 205 &&
+          arena.obstacles.every(
+            (wall) => segmentRect(p, c, wall, data.rules.playerRadius) === null,
+          ),
       )
       .toSorted(
         (a, b) =>
           Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(p.x - b.x, p.y - b.y),
       )[0];
+  // Short local steps can keep selecting the same wall when the Heart
+  // moves out of sight. Find a clear waypoint until it comes back into view.
+  const detour =
+    !valve &&
+    boss.id === "quarantine-heart" &&
+    arena.obstacles.some((w) => segmentRect(p, boss, w, 3) !== null)
+      ? bossHopRoute(p, boss, data.rules.playerRadius - 1, arena.bounds, arena.obstacles, 145)
+      : undefined;
   const choice = [
     { x: 0, y: 0 },
     ...Array.from({ length: 16 }, (_, i) => ({
@@ -118,12 +133,7 @@ export function withdrawalRaidInput(
         danger,
         score:
           danger +
-          (valve
-            ? Math.max(
-                0,
-                Math.hypot(point.x - valve.x, point.y - valve.y) - 25,
-              ) * 0.16
-            : Math.abs(range - 240) * 0.04) +
+          (detour ? distance(point, detour) * 0.25 : Math.abs(range - 240) * 0.04) +
           (range < 95 ? 180 : 0) +
           (blocked ? 24 : 0) +
           (moving
@@ -134,16 +144,17 @@ export function withdrawalRaidInput(
       };
     })
     .sort((a, b) => a.score - b.score)[0];
+  const scale = valve ? Math.max(18, distance(p, valve)) : 1;
   return {
     clientTick: now,
-    moveX: choice.x,
-    moveY: choice.y,
+    moveX: valve ? (valve.x - p.x) / scale : choice.x,
+    moveY: valve ? (valve.y - p.y) / scale : choice.y,
     aim: Math.atan2(dy, dx),
     fire: true,
     q: p.qAt <= now,
     e: p.eAt <= now,
     ultimate: p.ultimateAt <= now,
-    dodge: now % 15 === 0 && choice.danger > 180,
+    dodge: !valve && now % 15 === 0 && choice.danger > 180,
     supply:
       p.health < p.maxHealth - 35
         ? p.supplies.findIndex((s) => s.id === "medkit" && s.count > 0)

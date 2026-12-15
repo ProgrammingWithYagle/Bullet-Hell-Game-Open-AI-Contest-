@@ -1,0 +1,198 @@
+{
+  "original": {
+    "tests": 3393,
+    "pass": 3387,
+    "failed": 6,
+    "failures": [
+      "✖ real Field Rest peers earn an ordinary first Raid clear, observe an empty fixed site, return/claim/Clear one paid round and remove actual rest on host exit (86802.2377ms)",
+      "✖ whole optimized public Field Rest worker earns20SP through an actual first Raid clear, returns to its empty site, claims one paid round and manually releases after carried settling (86657.7866ms)",
+      "✖ whole optimized testing Field Rest worker earns20SP through an actual first Raid clear, returns to its empty site, claims one paid round and manually releases after carried settling (86944.6081ms)",
+      "✖ real Prepared Withdrawal peers earn27SP through two ordinary Raid clears, settle a pair, claim one finite paid return, Clear its actual round with recovery debt and remove actual rest on host exit (86806.7632ms)",
+      "✖ whole optimized public Prepared Withdrawal worker earns27SP through two actual Raid clears, settles a real pair, fires and physically returns for one paid second release with extended recovery (87340.296ms)",
+      "✖ whole optimized testing Prepared Withdrawal worker earns27SP through two actual Raid clears, settles a real pair, fires and physically returns for one paid second release with extended recovery (87476.3207ms)"
+    ],
+    "reason": "A moving boss rounded the near corner during setup. The original 18 px protected excursion had no legal result.",
+    "logSha256": "5884ae5e5727aea543c51210cde13d1befbbb5e89bfc071df0e91da731c815db",
+    "protocol": 140,
+    "contentRevision": "fb029872b588fe9e33505ec2c590cee921398eaeeae485294e6092096390cee8",
+    "head": "efd3e44d16cb81f7fed2186760e30785011e36a8",
+    "runtimeSourceSha256": "78f9cf2ff54283df99956724b69a7c67a9cc0c03e51ec1a32223eaeaab6314ff",
+    "sourceSnapshotSha256": "6f53ff03cdc7abac3c78fd61431424a9cd9df1e54c2a19bd7f9adde23113e4c1",
+    "scripts": {
+      "audit-candidate.mjs": "45d54cce215197f8000251876e63d36599bae99aa767b8c55ff7d7d82d3251ee",
+      "check-entrypoints.mjs": "fedce08a8ed97c88f832ddea8082c47259ec139c1bfe95e2616f448370ec7285",
+      "pilot02.mjs": "772a7d72271748af9dc1bc9541008b271be46ba25a181e65b286470cf706c514",
+      "policy02.mjs": "d03f2daa8366f6c3be74312c23ce189e9fdfff253fed3c3da70b90a7d4ff29b4",
+      "native-encounter.mjs": "287ba7555ad4f9468c580fc9aadfc7f80719b146b9719b88b8f8eb30b2a3de6c",
+      "run-native.mjs": "de81a254321f0fb10d9d3d0427d8452fce6972fe67dd68905f21ac638dfff9a6"
+    }
+  },
+  "probeContext": "Early scratch processes ran two server instances in the same process. The shorter flow could disconnect both rooms during shutdown. Their failures are retained for diagnosis. Only the solo repeat and separate-process pair with the final helper and policy count as passing pilots.",
+  "probes": [
+    {
+      "passed": false,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "ddaf8cba5de290f0d8cc521b9b2da99b88edd17db4fc6d190cd3da23eb77eec8",
+      "version": "rest01",
+      "cases": [
+        {
+          "id": "sniper-rest-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-rest-peer-flow",
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: actual ordinary walk"
+        },
+        {
+          "id": "sniper-withdrawal-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: a real walkable protected excursion"
+        }
+      ]
+    },
+    {
+      "passed": false,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "af0b10d2bae94f9d693b00db54290a95bb65a3a4e2e600db980a6a0565f060ed",
+      "version": "rest02",
+      "cases": [
+        {
+          "id": "sniper-rest-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-rest-peer-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: second ordinary Raid boss within bounded wall time"
+        }
+      ]
+    },
+    {
+      "passed": false,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "4fbda64806cd896d05aab3faf3373cee62b0401d76eed77029f387cbaba466c0",
+      "version": "rest03",
+      "cases": [
+        {
+          "id": "sniper-rest-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-rest-peer-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: actual ordinary walk"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "af0b10d2bae94f9d693b00db54290a95bb65a3a4e2e600db980a6a0565f060ed",
+      "version": "rest02",
+      "cases": [
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "passed": false,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "af0b10d2bae94f9d693b00db54290a95bb65a3a4e2e600db980a6a0565f060ed",
+      "policySha256": "e690c39fe15d0d457b51b5a5999a34f2eb12e80acb1121057420a798702509c6",
+      "version": "rest04",
+      "cases": [
+        {
+          "id": "sniper-rest-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-rest-peer-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: second ordinary Raid boss within bounded wall time"
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "af0b10d2bae94f9d693b00db54290a95bb65a3a4e2e600db980a6a0565f060ed",
+      "policySha256": "e690c39fe15d0d457b51b5a5999a34f2eb12e80acb1121057420a798702509c6",
+      "version": "rest04",
+      "cases": [
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "workerSha256": "bac72711f087c81632160abd07b14431343fcbd3437561ff48bc49698da050fc",
+      "helperSha256": "af0b10d2bae94f9d693b00db54290a95bb65a3a4e2e600db980a6a0565f060ed",
+      "policySha256": "e690c39fe15d0d457b51b5a5999a34f2eb12e80acb1121057420a798702509c6",
+      "version": "rest04",
+      "cases": [
+        {
+          "id": "sniper-rest-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-rest-peer-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-worker-flow",
+          "passed": true
+        },
+        {
+          "id": "sniper-withdrawal-peer-flow",
+          "passed": true
+        }
+      ],
+      "isolatedServers": true
+    }
+  ],
+  "patch": {
+    "path": "tests/helpers/sniper-rest-flow.ts",
+    "before": "742597f52b340185d91319187bd397f8614f4f3e20957677ed979c884a12ee7e",
+    "sha256": "af0b10d2bae94f9d693b00db54290a95bb65a3a4e2e600db980a6a0565f060ed"
+  },
+  "policyPatch": {
+    "path": "tests/helpers/sniper-withdrawal-raid-policy.ts",
+    "before": "67765ac51fe9995b0e4724d0263871307f167645ce06609f8347a0271a081eee",
+    "sha256": "e690c39fe15d0d457b51b5a5999a34f2eb12e80acb1121057420a798702509c6"
+  },
+  "changedRuntimeFiles": 0,
+  "correction": "An extended search could not guarantee a reachable protected step. Walk around the same Gatehouse block before placing the site, then require a covered approach and the original real 18 px excursion. One shared-process peer run timed out on the second fight and another stalled during extra backtracking. An isolated repeat cleared it. Aim the ordinary movement inputs at reachable valve centers and steer around obstructions. Keep both transports, the same seed, earned progression, claim deadlines, movement and shot assertions."
+}
