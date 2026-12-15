@@ -88,3 +88,34 @@ The [first build](../reviews/quarantine-heart-2026-12-13/source-ci.json) passed 
 ![Pipe and valve dots before, during and after a turn, plus three constrained layouts](../reviews/quarantine-heart-2026-12-15/marker-graphics.png)
 
 The [six canvas samples](../reviews/quarantine-heart-2026-12-15/marker-graphics.json) include all 94 expected dots. The first row replays cues from a visiting player. The second row covers a 14.6 px outlet, high contrast and a narrow passage. These samples run the installed raid drawing code on simplified floors without actors or the HUD. Legibility during a full fight still needs human review. The initial canvas check counted one bonus dot above the Heart as a pipe marker. The revised check verifies the bonus count separately before testing the pixels at each pipe and wheel. The [updated index](../reviews/quarantine-heart-2026-12-15/source-receipt-index.json) includes the earlier build and its 96 intermittent-turn trials alongside the fresh measurements.
+
+## How often did a valve turn help?
+
+The [follow-up study](../reviews/quarantine-heart-2026-12-15/occasional.json) used a three-point Soldier in Solo Hellish Raid. It kept the same twelve seeds, purchases, aiming and movement rules as the earlier comparison. The test player tried one wheel every N pumps and evaded the others. One set began with the first pump, the other with pump N.
+
+| N | Clears from first pump | Clears from pump N | All clears | Timeouts | Earlier losses | Turns earned per attempt |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 12/12 | 12/12 | 24/24 | 0 | 0 | 281/284 |
+| 4 | 12/12 | 12/12 | 24/24 | 0 | 0 | 152/156 |
+| 6 | 12/12 | 12/12 | 24/24 | 0 | 0 | 108/108 |
+| 8 | 12/12 | 12/12 | 24/24 | 0 | 0 | 84/84 |
+
+All 96 trials cleared without taking damage, including the 24 that attempted a wheel once every eight pumps. Seven attempts ended without a turn. These routes also changed where the Soldier stood and how long the Heart stayed in view. The results do not establish a required number of turns. The [publication receipts](../reviews/quarantine-heart-2026-12-15/publication-receipts.zip) include the driver and individual outcomes.
+
+## Did both clients see the same cues?
+
+The first frozen Gatehouse test on the testing client found fewer than six matching ticks. It polled a visiting player and selected ticks divisible by seven. An unchanged retry on the same server found 23 matching ticks. Both frozen clients then passed all seven checks each. The [publication index](../reviews/quarantine-heart-2026-12-15/publication-receipt-index.json) retains both attempts.
+
+A [separate check](../reviews/quarantine-heart-2026-12-15/paired-updates.json) recorded each combat update as the host and visitor received it in six new Gatehouse rooms per audience. Through the last tick available to both players in each room, every one of the 1,040 updates arrived on both clients. Shared cues matched throughout, including 897 updates with active cues. In one room only two of the 56 updates with cues landed on ticks divisible by seven. This reproduces a short sample under the original rule. The first failure did not record the missing ticks, so its exact cause remains uncertain.
+
+## Human playtest prompts
+
+1. Turn off sound in Gatehouse. Before the jets fire, can you match a wheel to its pipe by the dots? Try turning the wheel after remapping Interact.
+2. In Brutal Bell Foundry, turn different valves with a teammate. Check that both of you can see the second damage bonus and the double arrows on the remaining pipes.
+3. In Hellish Ossuary Works, follow the final arrow from near cover. Try reduced motion and high contrast. Check the dots where a wall leaves a short outlet. Listen for the warning over the music. Record the locale, input device and any cue that arrived too late to act.
+
+## Verified protocol 140 previews
+
+Source **0914beda3c58d2327e78ae4b7418dcc100acedce**, build **2026.12.13-quarantine-heart**, protocol **140**, catalog **158**. The full local gate and both exact-source workflows passed 3,395 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5528](http://127.0.0.1:5528/) with backend 2904. Public review uses [5529](http://127.0.0.1:5529/) with backend 2905. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49611067442) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49611108232) · [Frozen checks](../reviews/quarantine-heart-2026-12-15/frozen-verification.json).
+
+Protocol 139 Choir of Moths is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `1bb09793973e696ee82b3a317db45d11e02eccc56e8b24c3b332d7c3a3045780`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-quarantine-heart-2026-12-15/retention-result.json).

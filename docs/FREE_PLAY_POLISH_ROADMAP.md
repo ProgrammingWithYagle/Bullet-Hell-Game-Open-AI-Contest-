@@ -222,3 +222,5 @@ Ossuary Leviathan is the forty-fifth implemented original-boss pass. Continue wi
 Memory Taxer is the forty-sixth implemented original-boss pass. Continue with Choir of Moths. Fourteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Memory Taxer](MEMORY_TAXER.md).
 
 Choir of Moths is the forty-seventh implemented original-boss pass. Continue with Quarantine Heart. Thirteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Choir of Moths](CHOIR_OF_MOTHS.md).
+
+Quarantine Heart is the forty-eighth implemented original-boss pass. Continue with Unlit Astronomer. Twelve original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Quarantine Heart](QUARANTINE_HEART.md).

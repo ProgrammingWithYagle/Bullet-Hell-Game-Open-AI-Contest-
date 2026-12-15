@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 139 Choir of Moths review
+## Current exact protocol 140 Quarantine Heart review
+
+Source **0914beda3c58d2327e78ae4b7418dcc100acedce**, build **2026.12.13-quarantine-heart**, protocol **140**, catalog **158**. The full local gate and both exact-source workflows passed 3,395 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5528](http://127.0.0.1:5528/) with backend 2904. Public review uses [5529](http://127.0.0.1:5529/) with backend 2905. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49611067442) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49611108232) · [Frozen checks](../reviews/quarantine-heart-2026-12-15/frozen-verification.json).
+
+Protocol 139 Choir of Moths is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `1bb09793973e696ee82b3a317db45d11e02eccc56e8b24c3b332d7c3a3045780`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-quarantine-heart-2026-12-15/retention-result.json).
+
+Quarantine Heart is the forty-eighth implemented original-boss pass. Continue with Unlit Astronomer. Twelve original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Quarantine Heart](../docs/QUARANTINE_HEART.md).
+
+## Historical protocol 139 Choir of Moths review
 
 Source **9d01995370e609d532fdab65be95841173c00d83**, build **2026.12.12-choir-of-moths**, protocol **139**, catalog **158**. The full local gate and both exact-source workflows passed 3,379 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5524](http://127.0.0.1:5524/) with backend 2900. Public review uses [5525](http://127.0.0.1:5525/) with backend 2901. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49129656831) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49129671563) · [Frozen checks](../reviews/choir-of-moths-2026-12-13/frozen-verification.json).
 
