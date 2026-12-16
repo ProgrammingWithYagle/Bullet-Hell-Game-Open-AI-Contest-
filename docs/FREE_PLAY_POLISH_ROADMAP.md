@@ -224,3 +224,5 @@ Memory Taxer is the forty-sixth implemented original-boss pass. Continue with Ch
 Choir of Moths is the forty-seventh implemented original-boss pass. Continue with Quarantine Heart. Thirteen original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Choir of Moths](CHOIR_OF_MOTHS.md).
 
 Quarantine Heart is the forty-eighth implemented original-boss pass. Continue with Unlit Astronomer. Twelve original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Quarantine Heart](QUARANTINE_HEART.md).
+
+Unlit Astronomer is the forty-ninth implemented original-boss pass. Continue with Ledger Leech. Eleven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Unlit Astronomer](UNLIT_ASTRONOMER.md).

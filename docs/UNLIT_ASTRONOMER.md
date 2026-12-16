@@ -102,3 +102,20 @@ Two [late-phase trials](../reviews/unlit-astronomer-2026-12-15/native-return.jso
 The [asset checks](../reviews/unlit-astronomer-2026-12-15/presentation.json) compare art and music hashes and test all seven sounds and eight poses. The [offscreen samples](../reviews/unlit-astronomer-2026-12-15/signals.png) replay five native readings and a narrow passage through the installed drawing code on simplified floors. [Sample details](../reviews/unlit-astronomer-2026-12-15/signals.json) describe the limits of this check.
 
 The [catalog check](../reviews/unlit-astronomer-2026-12-15/catalog-regeneration.json) covers all 23 regenerated outputs and the Game Bible. The [receipt index](../reviews/unlit-astronomer-2026-12-15/source-receipt-index.json) includes earlier trials, the interrupted lava sequence and the corrected results.
+
+## When to start following
+
+In the [96 intermittent runs](../reviews/unlit-astronomer-2026-12-15/occasional.json), the timing of the first attempt mattered most with ten points and one pair in four. Starting on the first pair yielded 11 clears out of 12. Waiting until the fourth yielded seven. With three points, all 48 intermittent runs reached the deadline. Try different spending choices in human play before deciding on the timer.
+
+| Ballistics | Interval in pairs | Start on first | Wait for interval | Timeouts | Earlier losses |
+|---|---:|---:|---:|---:|---:|
+| 3 SP | 2 | 0/12 | 0/12 | 24 | 0 |
+| 3 SP | 4 | 0/12 | 0/12 | 24 | 0 |
+| 10 SP | 2 | 12/12 | 12/12 | 0 | 0 |
+| 10 SP | 4 | 11/12 | 7/12 | 6 | 0 |
+
+## Verified protocol 141 previews
+
+Source **93542a792b5d5c9cce142eeb556bc17cd9e8e91b**, build **2026.12.15-unlit-astronomer**, protocol **141**, catalog **158**. The full local gate and both exact-source workflows passed 3,418 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5530](http://127.0.0.1:5530/) with backend 2906. Public review uses [5531](http://127.0.0.1:5531/) with backend 2907. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49738906426) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49738931424) · [Frozen checks](../reviews/unlit-astronomer-2026-12-15/frozen-verification.json).
+
+Protocol 140 Quarantine Heart is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `eaec46db218964e93f17cc23737b0b7cf4fb7a45fc03fe67f0d60d8451908503`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-unlit-astronomer-2026-12-15/retention-result.json).

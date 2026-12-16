@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 140 Quarantine Heart review
+## Current exact protocol 141 Unlit Astronomer review
+
+Source **93542a792b5d5c9cce142eeb556bc17cd9e8e91b**, build **2026.12.15-unlit-astronomer**, protocol **141**, catalog **158**. The full local gate and both exact-source workflows passed 3,418 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5530](http://127.0.0.1:5530/) with backend 2906. Public review uses [5531](http://127.0.0.1:5531/) with backend 2907. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49738906426) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49738931424) · [Frozen checks](../reviews/unlit-astronomer-2026-12-15/frozen-verification.json).
+
+Protocol 140 Quarantine Heart is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `eaec46db218964e93f17cc23737b0b7cf4fb7a45fc03fe67f0d60d8451908503`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-unlit-astronomer-2026-12-15/retention-result.json).
+
+Unlit Astronomer is the forty-ninth implemented original-boss pass. Continue with Ledger Leech. Eleven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Unlit Astronomer](../docs/UNLIT_ASTRONOMER.md).
+
+## Historical protocol 140 Quarantine Heart review
 
 Source **0914beda3c58d2327e78ae4b7418dcc100acedce**, build **2026.12.13-quarantine-heart**, protocol **140**, catalog **158**. The full local gate and both exact-source workflows passed 3,395 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5528](http://127.0.0.1:5528/) with backend 2904. Public review uses [5529](http://127.0.0.1:5529/) with backend 2905. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49611067442) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49611108232) · [Frozen checks](../reviews/quarantine-heart-2026-12-15/frozen-verification.json).
 
