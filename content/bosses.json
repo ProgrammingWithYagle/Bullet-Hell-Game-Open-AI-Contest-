@@ -19873,19 +19873,35 @@
     "artBrief": "A dead astronomer beneath one dark circular star chart with a short brass telescope. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
     "signature": {
       "id": "unlit-astronomer",
-      "behavior": "Move two large orbiting hazard markers around the core while a third harmless marker outlines a safe orbit.",
-      "counterplay": "Follow the clear hollow safe marker; visual paths remain readable without glow.",
+      "behavior": "The Astronomer charts two solid stars around a moving hollow ring. Later, missed charts can run in reverse and eclipses darken all three disks. Brutal adds a second chart. Crazed ends with a separate eclipse.",
+      "counterplay": "Step into the hollow ring before it moves. Follow it for one second to put out both stars and boost team damage for five seconds. Complete the second chart for a stronger opening. During an eclipse, follow the dashed arrow clear of all three disks.",
       "parameters": {
         "hazardOrbits": 2,
         "orbitRadiusPx": [
           180,
           300
         ],
-        "orbitSpeedDegreesPerSecond": 22,
         "safeOrbitRadiusPx": 240,
-        "markerRadiusPx": 32,
-        "warningSeconds": 1.5,
-        "cycleSeconds": 12
+        "orbitSpeedDegreesPerSecond": 22,
+        "starRadiusPx": 22,
+        "guideRadiusPx": 31,
+        "narrowestStarRadiusPx": 10,
+        "narrowestGuideRadiusPx": 17,
+        "warningSeconds": 1.7,
+        "returnWarningSeconds": 2.4,
+        "eclipseWarningSeconds": 2,
+        "shadowSeconds": 0.45,
+        "observationTicks": 30,
+        "openingSeconds": 5,
+        "teamMultiplier": 1.55,
+        "doubleMultiplier": 1.85,
+        "starDamage": 17,
+        "eclipseDamage": 21,
+        "phaseDamage": 1.5,
+        "pauseSeconds": 0.5,
+        "restSeconds": 1.1,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "arenaIds": [
@@ -19902,11 +19918,27 @@
         180,
         300
       ],
-      "orbitSpeedDegreesPerSecond": 22,
       "safeOrbitRadiusPx": 240,
-      "markerRadiusPx": 32,
-      "warningSeconds": 1.5,
-      "cycleSeconds": 12
+      "orbitSpeedDegreesPerSecond": 22,
+      "starRadiusPx": 22,
+      "guideRadiusPx": 31,
+      "narrowestStarRadiusPx": 10,
+      "narrowestGuideRadiusPx": 17,
+      "warningSeconds": 1.7,
+      "returnWarningSeconds": 2.4,
+      "eclipseWarningSeconds": 2,
+      "shadowSeconds": 0.45,
+      "observationTicks": 30,
+      "openingSeconds": 5,
+      "teamMultiplier": 1.55,
+      "doubleMultiplier": 1.85,
+      "starDamage": 17,
+      "eclipseDamage": 21,
+      "phaseDamage": 1.5,
+      "pauseSeconds": 0.5,
+      "restSeconds": 1.1,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "phases": [
       {

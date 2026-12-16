@@ -759,7 +759,44 @@ const issuedHeart = {
   }
 };
 
-export function catalogBeforeHeart<T extends Catalog>(catalog: T) {
+const issuedAstronomer = {
+  "signature": {
+    "id": "unlit-astronomer",
+    "behavior": "Move two large orbiting hazard markers around the core while a third harmless marker outlines a safe orbit.",
+    "counterplay": "Follow the clear hollow safe marker; visual paths remain readable without glow.",
+    "parameters": {
+      "hazardOrbits": 2,
+      "orbitRadiusPx": [
+        180,
+        300
+      ],
+      "orbitSpeedDegreesPerSecond": 22,
+      "safeOrbitRadiusPx": 240,
+      "markerRadiusPx": 32,
+      "warningSeconds": 1.5,
+      "cycleSeconds": 12
+    }
+  },
+  "mechanics": {
+    "hazardOrbits": 2,
+    "orbitRadiusPx": [
+      180,
+      300
+    ],
+    "orbitSpeedDegreesPerSecond": 22,
+    "safeOrbitRadiusPx": 240,
+    "markerRadiusPx": 32,
+    "warningSeconds": 1.5,
+    "cycleSeconds": 12
+  }
+};
+
+export function catalogBeforeAstronomer<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'unlit-astronomer' ? { ...boss, ...issuedAstronomer } : boss) };
+}
+
+export function catalogBeforeHeart<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeAstronomer(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'quarantine-heart' ? { ...boss, ...issuedHeart } : boss) };
 }
 

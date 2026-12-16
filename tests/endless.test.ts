@@ -1,3 +1,5 @@
+import { starPoint } from '../src/shared/astronomer-floor.ts';
+import { isTransit } from '../src/shared/unlit-astronomer.ts';
 import { flockAt, flyway, mothOffsets, wingStep } from '../src/shared/moth-flight.ts';
 import { isMothPass } from '../src/shared/choir-of-moths.ts';
 import test from 'node:test';
@@ -127,27 +129,28 @@ test('Widow fans emit only after warning and replay the exact eleven trajectorie
   f.step(replay.at + 200);
   assert.equal(f.shots.length, 22);
 });
-test('Astronomer has two damaging orbits and one harmless hollow safe orbit around its deployed core', () => {
-  const f = fixture('unlit-astronomer');
+test('Astronomer projects two damaging orbits around a harmless moving guide and leaves the chart in place', () => {
+  const f=fixture('unlit-astronomer');
   f.d.prepare(f.c);
-  assert.equal(f.c.boss.y, 500);
-  f.cast();
-  const orbs = of(f, 'endless-marker');
-  assert.deepEqual(
-    orbs.map((o) => o.orbit),
-    [180, 300, 240],
-  );
-  assert.equal(orbs[2].damage, 0);
-  f.step(orbs[0].at);
-  const safe = orbs[2];
-  Object.assign(f.c.targets[0], { x: safe.x, y: safe.y, oldX: safe.x, oldY: safe.y });
-  f.step(f.c.tick + 1);
-  assert.equal(f.hurt.length, 0);
-  const danger = orbs[0];
-  Object.assign(f.c.targets[0], { x: danger.x, y: danger.y, oldX: danger.x, oldY: danger.y });
-  f.step(f.c.tick + 1);
-  assert(f.hurt.length > 0);
-  assert.notEqual(danger.x, danger.oldX);
+  const start={...f.c.boss};
+  assert(f.cast());
+  const cue=of(f,'endless-sky').find(isTransit);
+  assert(cue);
+  const chart=cue.chart;
+  assert.equal(chart.file,false);
+  for(const band of [-1,0,1] as const)
+    assert(Math.abs(distance(chart.hub,starPoint(chart,band,0))-(240+60*band))<1e-6);
+  const safe=starPoint(chart,0,0);
+  Object.assign(f.c.targets[0],safe,{oldX:safe.x,oldY:safe.y});
+  f.step(cue.at);
+  assert.equal(f.hurt.length,0);
+  assert(distance(start,f.c.boss)>0);
+  const danger=starPoint(chart,-1,1);
+  assert(distance(danger,starPoint(chart,-1,0))>0);
+  Object.assign(f.c.targets[0],danger,{oldX:danger.x,oldY:danger.y});
+  f.step(cue.at+1);
+  assert(f.hurt.length>0);
+  assert.deepEqual(of(f,'endless-sky').find(isTransit)?.chart,chart);
 });
 test('Folded Man walks and warns its physical bank paths through the existing Endless director', () => {
   const f = fixture('folded-man');

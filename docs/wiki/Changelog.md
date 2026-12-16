@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.13-quarantine-heart**, protocol 140. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.15-unlit-astronomer**, protocol 141. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-15 — Follow the stars of the Unlit Astronomer
+
+### Unlit Astronomer
+
+- Watch the hollow ring between the two stars. Follow it for one second to put out the stars and boost team damage for five seconds.
+- Missed stars can retrace their paths. During an eclipse all three disks are dangerous. Take the dashed route out.
+- Brutal adds a second chart. Complete both for an even stronger opening. In Crazed, watch for an extra eclipse at the end.
 
 ## 2026-12-13 — Turn the valves against the Quarantine Heart
 

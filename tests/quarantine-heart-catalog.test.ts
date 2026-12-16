@@ -6,20 +6,20 @@ import { Game, data } from '../src/shared/game.ts';
 import { pumpSize } from '../src/shared/heart-floor.ts';
 import { heartRules } from '../src/shared/quarantine-heart.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeHeart } from './helpers/pre-balance-content.ts';
+import { catalogBeforeHeart, catalogBeforeAstronomer } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/heart-issued139.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const bossId = 'quarantine-heart';
 
 test('Quarantine Heart retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL,140);
+  assert.equal(PROTOCOL,141);
   const grade=bossThreat(bossId);
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeHeart(data)),issued.revision);
   for (const [id,digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+    assert.equal(hash(catalogBeforeAstronomer(data).bosses.find(row=>row.id===id)),digest,id);
   }
   const boss=data.bosses.find(row=>row.id===bossId)!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.radius,boss.route,boss.arenaIds.length],[210,.748,58,'raid',3]);

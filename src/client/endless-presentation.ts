@@ -1,3 +1,4 @@
+import { drawSkyCue } from './sky-presentation.ts';
 import { drawMothCue } from './moth-presentation.ts';
 import { drawTaxerCue } from './memory-taxer-presentation.ts';
 import { drawCometCue } from './red-comet-presentation.ts';
@@ -87,6 +88,7 @@ export class EndlessPresentation {
       if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
       if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
       if (c.kind === 'endless-taxer') { drawTaxerCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
+      if (c.kind === 'endless-sky') { drawSkyCue(h,f,c,now,reduced,hitboxes,highContrast); continue; }
       if (c.kind === 'endless-moths') {
         const clip = encounterArt.find(e => e.bossId === 'moth')!;
         drawMothCue(h, f, c, now, reduced, hitboxes, highContrast, (id, p, frame, angle) =>
@@ -151,18 +153,6 @@ export class EndlessPresentation {
             .fillCircle(c.x2, c.y2, c.width / 2);
         }
         h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
-      } else if (c.kind === 'endless-marker') {
-        const safe = c.style === 'safe-orbit';
-        h.lineStyle(safe ? 3 : 1, safe ? 0xb3dbc3 : 0xc2b79a, safe ? 0.6 : 0.22).strokeCircle(
-          c.centerX,
-          c.centerY,
-          c.orbit,
-        );
-        circle(c.x, c.y, c.radius, safe ? 0xb8e0c7 : color, safe ? 0.01 : active ? 0.28 : 0.04);
-        if (!safe) image(c.id, 'endless-prop-3', c.x, c.y, 44);
-        else {
-          h.lineStyle(3, 0xb8e0c7, 0.9).strokeRect(c.x - 11, c.y - 11, 22, 22);
-        }
       } else if (c.kind === 'endless-prop') {
         if (c.health <= 0) continue;
         if (c.role === 'core' && !active) {

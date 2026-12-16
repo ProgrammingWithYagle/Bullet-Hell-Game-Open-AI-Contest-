@@ -407,6 +407,13 @@ export const bellSoundSpecs = {
   'heart-break': {
     frequency: 82, duration: .55, ratios: [1, 2.23, 4.15], levels: [.049, .027, .013],
   },
+  'stars-sight': { frequency: 311, duration: .32, ratios: [1, 1.51, 2.01], levels: [.043, .024, .015] },
+  'stars-travel': { frequency: 440, duration: .19, ratios: [1, 1.34, 2.34], levels: [.038, .021, .012] },
+  'stars-return': { frequency: 207, duration: .4, ratios: [1, 1.48, 2.55], levels: [.046, .022, .016] },
+  'stars-align': { frequency: 523, duration: .39, ratios: [1, 1.25, 1.5], levels: [.041, .026, .018] },
+  'stars-double': { frequency: 659, duration: .48, ratios: [1, 1.19, 1.5], levels: [.041, .022, .015] },
+  'stars-eclipse': { frequency: 176, duration: .58, ratios: [1, 1.14, 2.3], levels: [.047, .024, .014] },
+  'stars-close': { frequency: 115, duration: .28, ratios: [1, 1.52, 3.04], levels: [.054, .031, .012] },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);
