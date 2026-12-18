@@ -6,6 +6,8 @@ Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs
 
 ## Current exact protocol 142 Ledger Leech review
 
+The [protocol 142 deployment issue](../docs/LEDGER_LEECH.md#known-protocol-142-deployment-issue) reproduced an old E command carrying into the next fight. Check the fix on the next gameplay build. Keep both the original Standfast failure and the passing isolated run.
+
 Source **8b6b6713e68d049ae06c6487405d7bdee9328129**, build **2026.12.17-ledger-leech**, protocol **142**, catalog **158**. The full local gate and both exact-source workflows passed 3,440 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5532](http://127.0.0.1:5532/) with backend 2908. Public review uses [5533](http://127.0.0.1:5533/) with backend 2909. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357476667) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357510669) · [Frozen checks](../reviews/ledger-leech-2026-12-17/frozen-verification.json).
 
 Protocol 141 Unlit Astronomer is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `34c5dcf99557b15ae96e483607faa2a09dde96db27f942be8414f0f81c23c982`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-ledger-leech-2026-12-17/retention-result.json).
