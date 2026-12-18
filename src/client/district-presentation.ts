@@ -1,3 +1,4 @@
+import { drawLedgerCue, sealAnchor } from './ledger-presentation.ts';
 import { drawCrowCue } from './crow-presentation.ts';
 import { drawHarpCue } from './harp-presentation.ts';
 import { drawChalkCue } from './chalk-presentation.ts';
@@ -65,6 +66,8 @@ export class DistrictPresentation {
     reduced: boolean,
     hitboxes: boolean,
     variantTint=0xffffff,
+    contrast=false,
+    boss={x:0,y:0},
   ) {
     this.variantTint=variantTint;
     this.alive.clear();
@@ -94,12 +97,19 @@ export class DistrictPresentation {
     const coffinIntact = cues.some(cue => cue.kind === 'district-prop' && cue.role === 'coffin' && cue.health > 0);
     const coffinRaised = coffinIntact && !cues.some(cue => cue.kind === 'district-coffin-open' && cue.at <= now && now < cue.until);
     const nextNote=cues.find(cue=>cue.kind==='district-harp-note'&&!cue.skipped&&cue.at>now);
+    const opening=cues.filter(q=>q.kind==='district-ledger-open'&&q.at<=now&&now<q.until)
+      .sort((a,b)=>a.kind==='district-ledger-open'&&b.kind==='district-ledger-open'?b.multiplier-a.multiplier||b.until-a.until:0)[0];
     for (const cue of cues) {
       if (now >= cue.until) continue;
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-crow-walk' || cue.kind === 'district-crow-flight' || cue.kind === 'district-crow-open' ||
+      if (cue.kind === 'district-ledger-walk' || cue.kind === 'district-ledger-print' || cue.kind === 'district-ledger-open' ||
+          (cue.kind === 'district-area' && (cue.style === 'seal' || cue.style === 'cleanse'))) {
+        const label=cue.kind==='district-area'&&cue.style==='seal'&&!cue.disabled?sealAnchor(cue,cues):undefined;
+        if(label)this.image(id,'pilgrimage-prop-signature-6',label.x,label.y,43,43);
+        drawLedgerCue(h,f,cue,now,hitboxes,contrast,boss,cue===opening,label);
+      } else if (cue.kind === 'district-crow-walk' || cue.kind === 'district-crow-flight' || cue.kind === 'district-crow-open' ||
           cue.kind === 'district-bird' || cue.kind === 'district-prop' && cue.role === 'roost') {
         if(cue.kind==='district-bird'&&active){
           const clip=encounterArt.find(row=>row.bossId==='crow');
@@ -210,20 +220,13 @@ export class DistrictPresentation {
             17,
           );
       } else if (cue.kind === 'district-area') {
-        const neutral = cue.style === 'cleanse' || cue.style === 'valve',
+        const neutral = cue.style === 'valve',
           safe = cue.disabled || neutral;
         const tint = safe
           ? 0xa7d9c3
           : cue.style === 'ice' || cue.style === 'water'
             ? 0xa5c5d0
             : color;
-        if (cue.style === 'seal') {
-          if (!cue.disabled) {
-            this.image(id, 'pilgrimage-prop-signature-6', cue.x, cue.y - 65, 31, 38);
-            circle(cue.x, cue.y, 16, 0xd79880);
-          }
-          continue;
-        }
         if (cue.style === 'ghost') {
           if (!active) continue;
           if (cue.targetId === 'regent') {
@@ -280,14 +283,6 @@ export class DistrictPresentation {
                 Math.PI * 2 * Math.min(1, cue.progress / (cue.targetId === 'salt' ? 60 : 36)),
             )
             .strokePath();
-        } else if (cue.style === 'cleanse') {
-          h.lineStyle(3, 0xc5dfbd, 1).strokeRect(cue.x - 12, cue.y - 12, 24, 24);
-          h.lineBetween(cue.x - 7, cue.y, cue.x + 7, cue.y).lineBetween(
-            cue.x,
-            cue.y - 7,
-            cue.x,
-            cue.y + 7,
-          );
         } else if (cue.style === 'ice') {
           for (let i = -1; i <= 1; i++)
             h.lineStyle(2, tint, 0.6).lineBetween(

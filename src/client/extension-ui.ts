@@ -1,3 +1,4 @@
+import { ledgerGuide, ledgerHint } from './ledger-text.ts';
 import { skyGuide, skyHint } from './sky-text.ts';
 import { heartGuide } from './heart-text.ts';
 import { mothGuide, mothHint } from './moth-text.ts';
@@ -57,7 +58,7 @@ export function extensionText(
   for (const [k, v] of Object.entries(values)) text = text.replaceAll('{' + k + '}', String(v));
   return text;
 }
-export function signatureHelp(view: View, locale: string) {
+export function signatureHelp(view: View, locale: string, actorId?:string) {
   if(view.boss.id==='bell-triplets')return tripletGuide(locale);
   if(view.boss.id==='hourglass-widow')return view.phase==='combat'?'':hourglassGuide(locale,view.boss.variant);
   if(view.boss.id==='chain-colossus')return view.phase==='combat'?'':colossusGuide(locale);
@@ -67,6 +68,7 @@ export function signatureHelp(view: View, locale: string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'ledger-leech') return view.phase === 'combat' ? ledgerHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : ledgerGuide(locale);
   if (view.boss.id === 'unlit-astronomer') return view.phase === 'combat' ? skyHint(locale, view.combatTick, view.bossCues) : skyGuide(locale);
   if (view.boss.id === 'choir-of-moths') return view.phase === 'combat' ? mothHint(locale, view.combatTick, view.bossCues) : mothGuide(locale);
   if (view.boss.id === 'memory-taxer') return view.phase === 'combat' ? taxerHint(locale, view.combatTick, view.bossCues) : taxerGuide(locale);

@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.15-unlit-astronomer**, protocol 141. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.17-ledger-leech**, protocol 142. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-17 — Turn the seal against Ledger Leech
+
+### Ledger Leech
+
+- A paper seal slows you for four seconds. Stand inside the shield when it attaches or walk into the shield afterward to clear it and raise team damage.
+- The gold arrow hits the boss and gives your team a bigger boost. Leave the circle before the red stamp lands.
+- Crosses warn where the next stamps land. More dots mean a later hit. Brutal repeats the first stamp. In Crazed, watch for a new row of double rings.
 
 ## 2026-12-15 — Follow the stars of the Unlit Astronomer
 

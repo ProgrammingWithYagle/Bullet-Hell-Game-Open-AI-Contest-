@@ -791,7 +791,38 @@ const issuedAstronomer = {
   }
 };
 
-export function catalogBeforeAstronomer<T extends Catalog>(catalog: T) {
+const issuedLeech = {
+  "signature": {
+    "id": "ledger-leech",
+    "behavior": "Attach a visible paper seal to a player; walking through a neutral cleansing circle removes its slow before expiration.",
+    "counterplay": "Use either cleansing circle or let the bounded slow expire; there is no stolen permanent currency or unavoidable damage.",
+    "parameters": {
+      "sealsMaximum": 2,
+      "slowFraction": 0.2,
+      "sealSeconds": 4,
+      "cleansingCircles": 2,
+      "cleanseRadiusPx": 90,
+      "warningSeconds": 1.4,
+      "cycleSeconds": 9
+    }
+  },
+  "mechanics": {
+    "sealsMaximum": 2,
+    "slowFraction": 0.2,
+    "sealSeconds": 4,
+    "cleansingCircles": 2,
+    "cleanseRadiusPx": 90,
+    "warningSeconds": 1.4,
+    "cycleSeconds": 9
+  }
+};
+
+export function catalogBeforeLeech<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'ledger-leech' ? { ...boss, ...issuedLeech } : boss) };
+}
+
+export function catalogBeforeAstronomer<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeLeech(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'unlit-astronomer' ? { ...boss, ...issuedAstronomer } : boss) };
 }
 

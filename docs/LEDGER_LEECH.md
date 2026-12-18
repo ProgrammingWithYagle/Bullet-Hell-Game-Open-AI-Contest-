@@ -1,0 +1,104 @@
+# Ledger Leech
+
+Watch for a red wax seal above your head. You have 1.4 seconds before it sticks. Walk all the way into either circle and stay there until the seal attaches, or walk in afterward to clear it. Both choices help everyone hit the boss harder. Neither costs coins or requires an interaction button.
+
+| Mark | What you can do | What happens |
+| --- | --- | --- |
+| Shield with a check | Enter to clear the seal safely. | Team attacks deal 1.45× damage for 4.5 seconds. |
+| Gold return arrow | Enter, then move out of the new cross. | You hit the boss for 145 base damage and the team deals 1.75× damage for 4.5 seconds. A stamp lands on the gold circle after 1.65 seconds. |
+| Cross with dots | Move clear before impact. | The dots give the order within the row. More dots mean a later strike. A second ring warns about a copy. |
+| Inward arrows around the boss | Shoot while the arc drains. | The strongest active bonus applies. Two simultaneous bonuses never multiply each other. |
+
+## Playing with others
+
+At most two connected survivors get a seal each turn. Both circles work for either marked survivor, even if a teammate already used one. Each seal can pay out once. If two players use gold before the first strike lands, the original timer keeps running. Check that you can get clear in time. Unmarked players can help by shooting during an opening and leaving the stamped ground clear.
+
+If you skip both circles, move away from the cross beneath you when the seal attaches. It locks in place for a 1.45 second warning. Entering a circle in time cancels your pending strike. A missed seal cuts movement speed by 20% for four seconds and then expires harmlessly. Each impact checks the space your body crossed on that tick. Overlapping impressions can hit the same body only once per tick.
+
+## Reading the page
+
+The Leech walks between casts. Each stamped row stays where it was drawn. The first prints run from one end to the other. Later rows read backward and then fold in from the edges. Advanced forms add a final pattern that starts in the middle. Brutal repeats the first impression with a fresh warning. Crazed aims another three stamps at a survivor. Circles and rows fit the floor, so a tight space can shorten the line. Follow the dots you see. A new row waits if all possible targets are crossing lava.
+
+The fight keeps its Long affiliation, fixed 8++ grade, six arenas, phase thresholds and regular 150 second timer. You can also select it directly in Free Play. In Long, take the contract when it appears.
+
+## Review
+
+Check that you can read the shield, return arrow and separate seal timers when two players stand together. Try a delayed entry, the return strike, a change of phase during a warning and a narrow passage. Compare the first row and its copy with reduced motion, high contrast and sound off. Try the same decisions on keyboard, controller and touch. The six synthesized effects accompany the existing *Unpaid Name* track.
+
+Automated movement and transport checks measure timing, collision, ownership and damage. The lightly upgraded Solo Soldier has little margin on Hellish, particularly when skipping the gold return. Human play, full rendered presentation, physical controls, listening, language review and final balance remain open.
+
+## Protocol 142 evidence
+
+The [full local check](../reviews/ledger-leech-2026-12-17/source-verification.json) passed all seven stages and 3,440 tests. The [Practice migration](../reviews/ledger-leech-2026-12-17/issued-practice-binding.json) used 26,693 cases tied to the published protocol 141 source. The [catalog check](../reviews/ledger-leech-2026-12-17/catalog-regeneration.json) compared the generated outputs. The [evidence index](../reviews/ledger-leech-2026-12-17/local-evidence-bindings.json) binds these reports to the code and content checked.
+
+### Room geometry and timing
+
+The [previous fight](../reviews/ledger-leech-2026-12-17/issued-terrain.json) and [new fight](../reviews/ledger-leech-2026-12-17/terrain.json) each ran for 299,520 ticks in 168 rooms. The study held one or two protected players still, set health to visit 624 phase segments and recorded 16 seconds per segment. The previous boss stood still. It now moved on 51,010 ticks. A shot from the first spawn had a clear path on 239,879 ticks, up from 146,880.
+
+Previously 1,526 of 2,688 circle footprints failed the floor check, including 216 at lava. For 210 of 2,016 seals neither circle had a direct approach. The new fight issued 1,020 casts with 2,040 clear circles and 1,530 seals. Each seal gave 42 ticks of warning and at least one straight approach to a circle center. Nobody cleared a seal just by standing still. The raw table includes 60 phase transitions that observed an existing cast twice. Both observations agreed on the players, circles and activation time. Of 2,160 circle observations, 351 had an obstructed shot to the boss. Players may need to reposition after collecting.
+
+Across 7,338 individual warnings, including 996 rows and 1,500 copy impressions, no new print had less than 40 ticks of warning. All 294 shorter readings were unchanged prints observed again on a phase transition. No unmarked generic shots, extra variant patterns or unearned bonuses appeared.
+
+An independent [floor survey](../reviews/ledger-leech-2026-12-17/floor.json) checked 19,487 solo positions and the same number of pairs. Early versions could put one circle in the path to the other. The final approach checks found no such crossings. One tight location needed four impressions instead of five. The [eight-direction study](../reviews/ledger-leech-2026-12-17/digital-classes.json) walked in and back with each of the twelve classes across six arenas, three difficulties, two reaction delays and both choices. All 864 first turns paid out as requested without damage. These were scripted inputs.
+
+### Earning the opening
+
+The [Free Play study](../reviews/ledger-leech-2026-12-17/free-play-openings.json) restored synthetic prior-version checkpoints for 180 combinations of five modes, six arenas, three forms and two timers. Every run earned the shield bonus by walking into the circle. A separate [entry study](../reviews/ledger-leech-2026-12-17/entrypoints.json) observed movement and attacks in Standard, Raid and Endless. In [full rosters](../reviews/ledger-leech-2026-12-17/rosters.json) of 8, 16 and 50, one marked player disconnected before attachment. The others and the returning player agreed about the earned gold bonus.
+
+A Solo Soldier also started Long at the Constable, used earned purchases, votes and checkpoint restores, then took the offer in slot 13. The two Baby clears took [29.2 seconds](../reviews/ledger-leech-2026-12-17/long-baby.json) and [34.7 seconds](../reviews/ledger-leech-2026-12-17/long-baby-2.json) in the Leech fight. In the [Normal series](../reviews/ledger-leech-2026-12-17/long-normal.json), two runs ended at the Matron in slot four before a third earned a 53.4 second Leech clear. All three Leech clears came in Ossuary Works and included weapon damage during openings.
+
+### Comparing the two circles
+
+The 504 direct Raid starts used a Soldier alone or with an Engineer. Each trio repeated the seed and purchases with a different movement policy. The first two sets played Normal and Brutal on Normal difficulty and Crazed on Hellish. The Baby set played the normal form. SP counts the Soldier’s investment in Ballistics. Extra damage estimates the part of actual weapon damage attributable to the multiplier. Return damage counts direct gold hits. Both columns average all attempts, including losses, rounded to the nearest point.
+
+| Ballistics | Aim | Clears | Timeouts | Earlier losses | Extra damage | Return damage |
+|---|---|---:|---:|---:|---:|---:|
+| 3 SP | Evade | 48/84 | 36 | 0 | 84 | 28 |
+| 3 SP | Shield | 72/84 | 12 | 0 | 4,285 | 0 |
+| 3 SP | Gold | 84/84 | 0 | 0 | 5,855 | 2,740 |
+| 10 SP | Evade | 72/84 | 12 | 0 | 92 | 28 |
+| 10 SP | Shield | 84/84 | 0 | 0 | 4,393 | 0 |
+| 10 SP | Gold | 84/84 | 0 | 0 | 5,943 | 2,369 |
+
+The headings describe intended movement. In 22 of 168 evade runs, the player crossed a circle while repositioning. In 0 runs aimed at one circle the player also collected the other. Restricting the comparison to the 146 trios in which evasion earned no opening, the clear counts were 100 for evasion, 134 for shield and 146 for gold. The tables retain every run.
+
+Each cell below reports clears across six arenas and mean duration among clears only. The Soldier has little room for missed openings in Solo Hellish. Use these comparisons to test the cost of skipping gold with a person at the controls. They do not establish the final timer or the strength of other builds.
+
+| Ballistics | Set | Form | Players | Evade | Shield | Gold |
+|---|---|---|---:|---:|---:|---:|
+| 3 SP | First | Normal | 1 | 6/6 in 127.3 s | 6/6 in 104.1 s | 6/6 in 83.5 s |
+| 3 SP | First | Normal | 2 | 6/6 in 102.8 s | 6/6 in 83.8 s | 6/6 in 67.0 s |
+| 3 SP | First | Brutal | 1 | 0/6 | 6/6 in 211.5 s | 6/6 in 166.3 s |
+| 3 SP | First | Brutal | 2 | 6/6 in 204.9 s | 6/6 in 167.6 s | 6/6 in 132.1 s |
+| 3 SP | First | Crazed on Hellish | 1 | 0/6 | 0/6 | 6/6 in 212.9 s |
+| 3 SP | First | Crazed on Hellish | 2 | 0/6 | 6/6 in 209.0 s | 6/6 in 169.6 s |
+| 3 SP | Second | Normal | 1 | 6/6 in 127.9 s | 6/6 in 103.7 s | 6/6 in 83.5 s |
+| 3 SP | Second | Normal | 2 | 6/6 in 102.7 s | 6/6 in 84.0 s | 6/6 in 66.9 s |
+| 3 SP | Second | Brutal | 1 | 0/6 | 6/6 in 210.5 s | 6/6 in 166.2 s |
+| 3 SP | Second | Brutal | 2 | 6/6 in 204.5 s | 6/6 in 167.5 s | 6/6 in 131.6 s |
+| 3 SP | Second | Crazed on Hellish | 1 | 0/6 | 0/6 | 6/6 in 213.1 s |
+| 3 SP | Second | Crazed on Hellish | 2 | 0/6 | 6/6 in 208.8 s | 6/6 in 168.4 s |
+| 3 SP | Baby | Normal | 1 | 6/6 in 79.9 s | 6/6 in 68.0 s | 6/6 in 54.1 s |
+| 3 SP | Baby | Normal | 2 | 6/6 in 64.5 s | 6/6 in 53.3 s | 6/6 in 45.2 s |
+| 10 SP | First | Normal | 1 | 6/6 in 98.8 s | 6/6 in 83.2 s | 6/6 in 67.1 s |
+| 10 SP | First | Normal | 2 | 6/6 in 90.5 s | 6/6 in 73.5 s | 6/6 in 58.6 s |
+| 10 SP | First | Brutal | 1 | 6/6 in 198.0 s | 6/6 in 165.3 s | 6/6 in 133.2 s |
+| 10 SP | First | Brutal | 2 | 6/6 in 181.1 s | 6/6 in 148.1 s | 6/6 in 115.9 s |
+| 10 SP | First | Crazed on Hellish | 1 | 0/6 | 6/6 in 201.3 s | 6/6 in 167.0 s |
+| 10 SP | First | Crazed on Hellish | 2 | 6/6 in 216.4 s | 6/6 in 183.5 s | 6/6 in 150.5 s |
+| 10 SP | Second | Normal | 1 | 6/6 in 98.9 s | 6/6 in 83.4 s | 6/6 in 67.1 s |
+| 10 SP | Second | Normal | 2 | 6/6 in 90.6 s | 6/6 in 73.8 s | 6/6 in 58.5 s |
+| 10 SP | Second | Brutal | 1 | 6/6 in 197.9 s | 6/6 in 165.5 s | 6/6 in 133.1 s |
+| 10 SP | Second | Brutal | 2 | 6/6 in 181.1 s | 6/6 in 147.9 s | 6/6 in 116.1 s |
+| 10 SP | Second | Crazed on Hellish | 1 | 0/6 | 6/6 in 200.7 s | 6/6 in 166.6 s |
+| 10 SP | Second | Crazed on Hellish | 2 | 6/6 in 216.4 s | 6/6 in 183.3 s | 6/6 in 150.3 s |
+| 10 SP | Baby | Normal | 1 | 6/6 in 62.2 s | 6/6 in 54.5 s | 6/6 in 46.6 s |
+| 10 SP | Baby | Normal | 2 | 6/6 in 56.5 s | 6/6 in 47.2 s | 6/6 in 40.5 s |
+
+The [archive index](../reviews/ledger-leech-2026-12-17/source-receipt-index.json) lists the individual traces, earlier attempts and study code. The separate intermittent study varies how often the player goes for gold.
+
+### Transports and cues
+
+The [unmodified optimized worker and non-host socket client](../reviews/ledger-leech-2026-12-17/native.json) both earned the two choices and dealt boosted damage on each form. The three socket runs agreed across 634 paired readings, including 499 active samples. A [second pair of runs](../reviews/ledger-leech-2026-12-17/native-return.json) on Baby let the first seal expire. In the final phase the player waited for attachment, walked into gold before the strike and fired through the opening. Both transports recorded the folding pattern and damage after the delayed return.
+
+The [offscreen cue samples](../reviews/ledger-leech-2026-12-17/signals.png) use recorded game states. A [drawing study](../reviews/ledger-leech-2026-12-17/presentation.json) exercised 39,024 samples, seven active poses and six new sound triggers. These checks leave full rendered play, listening, native-language review, physical controls, enjoyment and final balance to human review.

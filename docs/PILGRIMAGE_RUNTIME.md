@@ -26,7 +26,7 @@ The long route selects fifteen different regulars from seventeen and reserves on
 | Chalk Magistrate | The warned rectangle leaves one erased edge. Its other three walls strike without creating an invisible movement trap. |
 | Wire Harpist | Three visible strings strike in the fixed 0/1/2 order, 0.8 seconds apart. |
 | Crow Shepherd | Three flocks of five actual swept bird bodies follow warned paths and stop on cover. |
-| Ledger Leech | Up to two seals slow movement for four seconds. Walk through a cleansing circle; no currency is stolen. |
+| Ledger Leech | The shield clears a seal and boosts team damage. The gold arrow hits back and grants a stronger boost. Step out before the stamp lands. More dots mean a later strike. |
 | Mortuary Engine | Four seconds of body armor reduce incoming body damage by 60%; the exposed core then transfers one 1.6× hit to shared health. |
 | Drowned Regent | The true body warps with a black foot marker; two hollow decoys are harmless. Water lanes shift on an independent twelve-second clock. |
 | Salt Patriarch | Three inward salt perimeters retain two 200-pixel gates. A neutral two-second pad hold delays future steps. |

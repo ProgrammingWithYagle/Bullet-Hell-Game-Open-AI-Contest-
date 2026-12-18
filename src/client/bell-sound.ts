@@ -414,6 +414,12 @@ export const bellSoundSpecs = {
   'stars-double': { frequency: 659, duration: .48, ratios: [1, 1.19, 1.5], levels: [.041, .022, .015] },
   'stars-eclipse': { frequency: 176, duration: .58, ratios: [1, 1.14, 2.3], levels: [.047, .024, .014] },
   'stars-close': { frequency: 115, duration: .28, ratios: [1, 1.52, 3.04], levels: [.054, .031, .012] },
+  'ledger-paper': { frequency: 331, duration: .28, ratios: [1, 2.03, 3.42], levels: [.039, .025, .016] },
+  'ledger-wax': { frequency: 223, duration: .31, ratios: [1, 1.19, 2.01], levels: [.045, .026, .016] },
+  'ledger-shield': { frequency: 554, duration: .36, ratios: [1, 1.5, 2], levels: [.039, .023, .014] },
+  'ledger-return': { frequency: 740, duration: .47, ratios: [1, 1.25, 1.88], levels: [.039, .022, .015] },
+  'ledger-row': { frequency: 381, duration: .41, ratios: [1, 1.12, 2.22], levels: [.046, .022, .016] },
+  'ledger-press': { frequency: 195, duration: .17, ratios: [1, 1.53, 2.87], levels: [.052, .029, .018] },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

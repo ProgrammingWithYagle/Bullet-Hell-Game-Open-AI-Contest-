@@ -12,7 +12,7 @@ import issued from './fixtures/leviathan-issued136.json';
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 test('Leviathan preserves the issued grade, route, timer and every other boss entry', () => {
-  assert.equal(PROTOCOL,141);
+  assert.equal(PROTOCOL,142);
   const grade=bossThreat('ossuary-leviathan');
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);

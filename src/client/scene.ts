@@ -1,3 +1,4 @@
+import { ledgerFrame } from './ledger-presentation.ts';
 import { skyFrame } from './sky-presentation.ts';
 import { heartFrame } from './heart-presentation.ts';
 import { mothFrame } from './moth-presentation.ts';
@@ -1471,6 +1472,8 @@ export class CombatScene extends Phaser.Scene {
       this.reduceMotion,
       this.hitboxes,
       partTint,
+      this.highContrast,
+      view.boss,
     );
     const serviceFloor = runtimeArena(view.arenaId,view.run.difficulty);
     this.serviceArt.draw(
@@ -1620,6 +1623,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='ledger-leech'?ledgerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='unlit-astronomer'?skyFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='quarantine-heart'?heartFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='choir-of-moths'?mothFrame(view.bossCues,now,this.reduceMotion):

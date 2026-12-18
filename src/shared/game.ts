@@ -1373,7 +1373,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='red-comet' || boss.id==='memory-taxer' || boss.id==='choir-of-moths' || boss.id==='unlit-astronomer' || boss.id==='ossuary-leviathan' || boss.id==='quarantine-heart' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' || boss.id==='boiler-tender' || boss.id==='mirror-undertaker' || boss.id==='chalk-magistrate' || boss.id==='wire-harpist' || boss.id==='crow-shepherd' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='red-comet' || boss.id==='memory-taxer' || boss.id==='choir-of-moths' || boss.id==='unlit-astronomer' || boss.id==='ossuary-leviathan' || boss.id==='quarantine-heart' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' || boss.id==='boiler-tender' || boss.id==='mirror-undertaker' || boss.id==='chalk-magistrate' || boss.id==='wire-harpist' || boss.id==='crow-shepherd' || boss.id==='ledger-leech' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2197,7 +2197,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='red-comet' && this.boss.id!=='memory-taxer' && this.boss.id!=='choir-of-moths' && this.boss.id!=='unlit-astronomer' && this.boss.id!=='ossuary-leviathan' && this.boss.id!=='quarantine-heart' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger' && this.boss.id!=='ink-notary' && this.boss.id!=='spore-beekeeper' && this.boss.id!=='ice-custodian' && this.boss.id!=='bridge-ferryman' && this.boss.id!=='porcelain-mourner' && this.boss.id!=='boiler-tender' && this.boss.id!=='mirror-undertaker' && this.boss.id!=='chalk-magistrate' && this.boss.id!=='wire-harpist' && this.boss.id!=='crow-shepherd')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='red-comet' && this.boss.id!=='memory-taxer' && this.boss.id!=='choir-of-moths' && this.boss.id!=='unlit-astronomer' && this.boss.id!=='ossuary-leviathan' && this.boss.id!=='quarantine-heart' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger' && this.boss.id!=='ink-notary' && this.boss.id!=='spore-beekeeper' && this.boss.id!=='ice-custodian' && this.boss.id!=='bridge-ferryman' && this.boss.id!=='porcelain-mourner' && this.boss.id!=='boiler-tender' && this.boss.id!=='mirror-undertaker' && this.boss.id!=='chalk-magistrate' && this.boss.id!=='wire-harpist' && this.boss.id!=='crow-shepherd' && this.boss.id!=='ledger-leech')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -3467,6 +3467,7 @@ export class Game {
       if (this.boss.id==='chalk-magistrate') this.director.district.chalk.reset(false);
       if (this.boss.id==='wire-harpist') this.director.district.harp.reset(false);
       if (this.boss.id==='crow-shepherd') this.director.district.crow.reset(false);
+      if (this.boss.id==='ledger-leech') this.director.district.ledger.reset(false);
       if (this.boss.id==='spore-beekeeper') {
         this.director.district.beekeeper.reset(false);
         this.director.district.beekeeper.cleanup(this.signatureContext());
@@ -3555,6 +3556,7 @@ export class Game {
         (this.boss.id !== 'chalk-magistrate' || index === 0 && !this.director.district.chalk.busy()) &&
         (this.boss.id !== 'wire-harpist' || index === 0 && !this.director.district.harp.busy()) &&
         (this.boss.id !== 'crow-shepherd' || index === 0 && !this.director.district.crow.busy()) &&
+        (this.boss.id !== 'ledger-leech' || index === 0 && !this.director.district.ledger.busy()) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3629,7 +3631,7 @@ export class Game {
           this.director.district.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.district.nextSignatureAt;
-          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger' || this.boss.id === 'ink-notary' || this.boss.id === 'spore-beekeeper' || this.boss.id === 'ice-custodian' || this.boss.id === 'bridge-ferryman' || this.boss.id === 'porcelain-mourner' || this.boss.id === 'boiler-tender' || this.boss.id === 'mirror-undertaker' || this.boss.id === 'chalk-magistrate' || this.boss.id === 'wire-harpist' || this.boss.id === 'crow-shepherd') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
+          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger' || this.boss.id === 'ink-notary' || this.boss.id === 'spore-beekeeper' || this.boss.id === 'ice-custodian' || this.boss.id === 'bridge-ferryman' || this.boss.id === 'porcelain-mourner' || this.boss.id === 'boiler-tender' || this.boss.id === 'mirror-undertaker' || this.boss.id === 'chalk-magistrate' || this.boss.id === 'wire-harpist' || this.boss.id === 'crow-shepherd' || this.boss.id === 'ledger-leech') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.services.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -3910,6 +3912,14 @@ export class Game {
     }
     if (this.boss.id === 'crow-shepherd') {
       const release = this.director.district.crow.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
+    if (this.boss.id === 'ledger-leech') {
+      const release = this.director.district.ledger.releaseAt;
       if (release > this.boss.castReleaseAt) {
         this.boss.castAt = now;
         this.boss.castReleaseAt = release;
