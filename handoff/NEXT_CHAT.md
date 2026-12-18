@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 141 Unlit Astronomer review
+## Current exact protocol 142 Ledger Leech review
+
+Source **8b6b6713e68d049ae06c6487405d7bdee9328129**, build **2026.12.17-ledger-leech**, protocol **142**, catalog **158**. The full local gate and both exact-source workflows passed 3,440 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5532](http://127.0.0.1:5532/) with backend 2908. Public review uses [5533](http://127.0.0.1:5533/) with backend 2909. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357476667) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357510669) · [Frozen checks](../reviews/ledger-leech-2026-12-17/frozen-verification.json).
+
+Protocol 141 Unlit Astronomer is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `34c5dcf99557b15ae96e483607faa2a09dde96db27f942be8414f0f81c23c982`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-ledger-leech-2026-12-17/retention-result.json).
+
+Ledger Leech is the fiftieth implemented original-boss pass. Continue with Crown Procession. Ten original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ledger Leech](../docs/LEDGER_LEECH.md).
+
+## Historical protocol 141 Unlit Astronomer review
 
 Source **93542a792b5d5c9cce142eeb556bc17cd9e8e91b**, build **2026.12.15-unlit-astronomer**, protocol **141**, catalog **158**. The full local gate and both exact-source workflows passed 3,418 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5530](http://127.0.0.1:5530/) with backend 2906. Public review uses [5531](http://127.0.0.1:5531/) with backend 2907. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49738906426) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/49738931424) · [Frozen checks](../reviews/unlit-astronomer-2026-12-15/frozen-verification.json).
 

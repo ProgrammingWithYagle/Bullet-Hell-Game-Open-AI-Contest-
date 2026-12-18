@@ -226,3 +226,5 @@ Choir of Moths is the forty-seventh implemented original-boss pass. Continue wit
 Quarantine Heart is the forty-eighth implemented original-boss pass. Continue with Unlit Astronomer. Twelve original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Quarantine Heart](QUARANTINE_HEART.md).
 
 Unlit Astronomer is the forty-ninth implemented original-boss pass. Continue with Ledger Leech. Eleven original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Unlit Astronomer](UNLIT_ASTRONOMER.md).
+
+Ledger Leech is the fiftieth implemented original-boss pass. Continue with Crown Procession. Ten original passes remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Ledger Leech](LEDGER_LEECH.md).

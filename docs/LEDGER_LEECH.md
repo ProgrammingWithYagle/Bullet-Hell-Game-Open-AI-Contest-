@@ -60,7 +60,7 @@ The 504 direct Raid starts used a Soldier alone or with an Engineer. Each trio r
 | 10 SP | Shield | 84/84 | 0 | 0 | 4,393 | 0 |
 | 10 SP | Gold | 84/84 | 0 | 0 | 5,943 | 2,369 |
 
-The headings describe intended movement. In 22 of 168 evade runs, the player crossed a circle while repositioning. In 0 runs aimed at one circle the player also collected the other. Restricting the comparison to the 146 trios in which evasion earned no opening, the clear counts were 100 for evasion, 134 for shield and 146 for gold. The tables retain every run.
+The headings describe intended movement. In 22 of 168 evade runs, the player crossed a circle while repositioning. When players aimed for a specific circle, they never collected the other one. Restricting the comparison to the 146 trios in which evasion earned no opening, the clear counts were 100 for evasion, 134 for shield and 146 for gold. The tables retain every run.
 
 Each cell below reports clears across six arenas and mean duration among clears only. The Soldier has little room for missed openings in Solo Hellish. Use these comparisons to test the cost of skipping gold with a person at the controls. They do not establish the final timer or the strength of other builds.
 
@@ -102,3 +102,38 @@ The [archive index](../reviews/ledger-leech-2026-12-17/source-receipt-index.json
 The [unmodified optimized worker and non-host socket client](../reviews/ledger-leech-2026-12-17/native.json) both earned the two choices and dealt boosted damage on each form. The three socket runs agreed across 634 paired readings, including 499 active samples. A [second pair of runs](../reviews/ledger-leech-2026-12-17/native-return.json) on Baby let the first seal expire. In the final phase the player waited for attachment, walked into gold before the strike and fired through the opening. Both transports recorded the folding pattern and damage after the delayed return.
 
 The [offscreen cue samples](../reviews/ledger-leech-2026-12-17/signals.png) use recorded game states. A [drawing study](../reviews/ledger-leech-2026-12-17/presentation.json) exercised 39,024 samples, seven active poses and six new sound triggers. These checks leave full rendered play, listening, native-language review, physical controls, enjoyment and final balance to human review.
+
+## Choosing gold less often
+
+In the [96 intermittent runs](../reviews/ledger-leech-2026-12-17/occasional.json), a Solo Soldier aimed for gold every second or fourth seal on Hellish. Each interval began with the first or second seal. The Soldier kept shooting and tried to avoid stamps between attempts. The table includes every run. Compare the two builds in human play before deciding on the timer.
+
+| Ballistics | Interval in seals | Start on first | Start on second | Timeouts | Earlier losses |
+|---|---:|---:|---:|---:|---:|
+| 3 SP | 2 | 0/12 | 0/12 | 24 | 0 |
+| 3 SP | 4 | 0/12 | 0/12 | 24 | 0 |
+| 10 SP | 2 | 12/12 | 12/12 | 0 | 0 |
+| 10 SP | 4 | 12/12 | 12/12 | 0 | 0 |
+
+## Mixing shield and gold
+
+The [108 follow-up starts](../reviews/ledger-leech-2026-12-17/mixed.json) repeated the same Solo Hellish seeds and equipment. The 6 SP Soldier took one more Ballistics upgrade than the 3 SP Soldier. Each pattern repeats from the first seal. Delay counts ticks before the script deliberately moves toward either circle. At 30 Hz, 17 ticks add just over half a second. The script can still aim, shoot and avoid other attacks during that time. This measures reaction to the seal only.
+
+| SP | Choice | Delay | First set | Second set | Timeouts | Earlier losses | Slowest clear |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 3 | Alternate gold and shield | 0 | 0/6 | 0/6 | 12 | 0 | — |
+| 3 | Three gold then one shield | 0 | 6/6 | 5/6 | 1 | 0 | 224.7 s |
+| 3 | Three gold then one shield | 17 | 4/6 | 4/6 | 4 | 0 | 224.5 s |
+| 6 | Evade | 0 | 0/6 | 0/6 | 12 | 0 | — |
+| 6 | Shield | 0 | 0/6 | 0/6 | 12 | 0 | — |
+| 6 | Gold | 0 | 6/6 | 6/6 | 0 | 0 | 195.4 s |
+| 6 | Alternate gold and shield | 0 | 6/6 | 6/6 | 0 | 0 | 215.5 s |
+| 6 | Three gold then one shield | 0 | 6/6 | 6/6 | 0 | 0 | 200.3 s |
+| 6 | Alternate gold and shield | 17 | 6/6 | 6/6 | 0 | 0 | 213.3 s |
+
+The five timeouts with three gold choices followed by one shield all ended with less than 1% boss health remaining, even though the Soldier took no damage and collected all 21 circles. At 6 SP, alternating gold and shield cleared all twelve seeds with either delay. The shield alone still timed out in every 6 SP attempt. For a human comparison, try Triage Yard and Crown Crypt and watch how often repositioning interrupts fire. These results cover one weapon and a short delay in responding to a seal. They leave the timer and final balance open.
+
+## Verified protocol 142 previews
+
+Source **8b6b6713e68d049ae06c6487405d7bdee9328129**, build **2026.12.17-ledger-leech**, protocol **142**, catalog **158**. The full local gate and both exact-source workflows passed 3,440 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5532](http://127.0.0.1:5532/) with backend 2908. Public review uses [5533](http://127.0.0.1:5533/) with backend 2909. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357476667) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357510669) · [Frozen checks](../reviews/ledger-leech-2026-12-17/frozen-verification.json).
+
+Protocol 141 Unlit Astronomer is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `34c5dcf99557b15ae96e483607faa2a09dde96db27f942be8414f0f81c23c982`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-ledger-leech-2026-12-17/retention-result.json).
