@@ -1,7 +1,8 @@
+import { CrownProcession, processionRules, type ProcessionCue } from './crown-procession.ts';
 import { QuarantineHeart, type HeartCue } from './quarantine-heart.ts';
 import { OssuaryLeviathan, leviathanRules, type LeviathanCue } from './ossuary-leviathan.ts';
 import { DT, HZ, type Vec } from './protocol.ts';
-import { clamp, distance, moveBody, segmentCircle, type Rect } from './geometry.ts';
+import { clamp, distance, segmentCircle, type Rect } from './geometry.ts';
 import { serviceBeamContact, type ServiceAttack } from './service-director.ts';
 import type { SignatureContext } from './boss-director.ts';
 import { ChainColossus, type ColossusCue } from './chain-colossus.ts';
@@ -62,7 +63,7 @@ type State = Life &
   Vec & {
     kind: 'raid-state';
     style:
-      'procession' | 'bite' | 'breath' | 'exhale';
+      'bite' | 'breath' | 'exhale';
     progress: number;
     index: number;
     emitted: boolean;
@@ -79,7 +80,7 @@ export type TripletGap = Life & Vec & {
   disabled:boolean;
   answer:number;
 };
-export type RaidCue = RaidProp | RaidLane | Pad | State | TripletGap | ColossusCue | LeviathanCue | HeartCue;
+export type RaidCue = RaidProp | RaidLane | Pad | State | TripletGap | ColossusCue | LeviathanCue | HeartCue | ProcessionCue;
 const ticks = (s: number) => Math.ceil(s * HZ),
   forever = 1e12;
 type Context = SignatureContext & { hurtBoss?(amount: number, sourceId?: string): void };
@@ -131,6 +132,7 @@ export class RaidDirector {
   readonly colossus=new ChainColossus();
   readonly leviathan = new OssuaryLeviathan();
   readonly heart = new QuarantineHeart();
+  readonly procession = new CrownProcession();
   private now=0;
   private kind = '';
   private shapes: RaidCue[] = [];
@@ -149,6 +151,7 @@ export class RaidDirector {
     this.colossus.reset();
     this.leviathan.reset(encounter || kind !== this.kind);
     this.heart.reset(encounter || kind !== this.kind);
+    this.procession.reset(encounter || kind !== this.kind);
     const keep = kind === this.kind && kind === 'bell-triplets' && !encounter;
     this.shapes = keep
       ? this.shapes.filter((c) => c.kind === 'raid-prop' && c.role === 'keeper')
@@ -168,12 +171,14 @@ export class RaidDirector {
   cues() {
     if (this.kind === 'ossuary-leviathan') return this.leviathan.cues(this.now);
     if (this.kind === 'quarantine-heart') return this.heart.cues(this.now);
+    if (this.kind === 'crown-procession') return this.procession.cues(this.now);
     return this.kind==='chain-colossus' ? this.colossus.cues(this.now) : this.shapes;
   }
   independentBodies() {
     return this.kind === 'bell-triplets';
   }
   weakPoints() {
+    if (this.kind === 'crown-procession') return this.procession.weakPoints();
     if (this.kind === 'ossuary-leviathan') return this.leviathan.weakPoints();
     if(this.kind==='chain-colossus') return this.colossus.weakPoints(this.now);
     return this.shapes.filter(
@@ -183,6 +188,7 @@ export class RaidDirector {
   }
   transfer(id: number) {
     const p = this.weakPoints().find((p) => p.id === id);
+    if (p?.role === 'attendant' && p.active) return processionRules.markedTransfer;
     return p?.role === 'rib' ? leviathanRules.weakTransfer : p?.role === 'keeper' ? 1 : p?.role === 'core' ? 1.5 : 0;
   }
   coreContact(from: Vec, to: Vec, radius: number) {
@@ -202,10 +208,11 @@ export class RaidDirector {
     if (now < this.openingUntil) return 1.5;
     if (this.kind === 'ossuary-leviathan') return this.leviathan.bodyMultiplier(now);
     if (this.kind === 'quarantine-heart') return this.heart.bodyMultiplier(now);
-    if (this.kind === 'crown-procession') return 0.55;
+    if (this.kind === 'crown-procession') return this.procession.bodyMultiplier(now);
     return 1;
   }
   hit(id: number, amount: number, now: number) {
+    if (this.kind === 'crown-procession') return this.procession.hit(id, amount, now);
     if (this.kind === 'ossuary-leviathan') return this.leviathan.hit(id, amount, now);
     const p = this.weakPoints().find((p) => p.id === id);
     if (!p) return 0;
@@ -232,7 +239,6 @@ export class RaidDirector {
       if (p.role === 'pylon') {
         this.colossus.breakAnchor(p,now);
       }
-      if (p.role === 'attendant') this.openingUntil = Math.max(this.openingUntil, now + ticks(5));
       if (p.role === 'wall') {
         this.openingUntil = Math.max(this.openingUntil, now + ticks(4));
         const core = this.shapes.find(
@@ -411,6 +417,10 @@ export class RaidDirector {
       this.heart.prepare(c);
       return;
     }
+    if (this.kind === 'crown-procession') {
+      this.procession.prepare(c);
+      return;
+    }
     if (this.kind!=='bell-triplets' || this.shapes.some(p=>p.kind==='raid-prop' && p.role==='keeper')) return;
     const group:RaidProp[]=[];
     const floor=this.tripletTerrain(c);
@@ -521,6 +531,11 @@ export class RaidDirector {
       this.nextSignatureAt = this.heart.begin(c,target);
       return true;
     }
+    if (kind === 'crown-procession') {
+      if (this.kind !== kind) this.reset(kind);
+      this.nextSignatureAt = this.procession.begin(c,target);
+      return true;
+    }
     if(kind==='chain-colossus') {
       if(this.kind!==kind) this.reset(kind);
       this.nextSignatureAt=this.colossus.begin(c,target,this.castIndex++);
@@ -538,15 +553,13 @@ export class RaidDirector {
             ? 1.8
             : kind === 'last-breath-saint'
               ? 1.8
-              : kind === 'crown-procession'
-                ? 1.7
-                : kind === 'bell-triplets'
-                  ? 1.5
-                  : 1.6,
+              : kind === 'bell-triplets'
+                ? 1.5
+                : 1.6,
         ),
       );
     const cycle =
-      kind === 'crown-procession' || kind === 'last-breath-saint'
+      kind === 'last-breath-saint'
         ? 14
         : kind === 'city-eater'
           ? 13
@@ -558,23 +571,6 @@ export class RaidDirector {
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
     if (kind === 'bell-triplets') {
       this.castTriplets(c,target,n,at);
-    } else if (kind === 'crown-procession') {
-      const until = at + ticks(12),
-        s = this.state(c, 'procession', at, until, n);
-      const dest = point(n % 2 ? 0.3 : 0.7, 0.56);
-      s.endX = dest.x;
-      s.endY = dest.y;
-      for (let i = 0; i < 4; i++)
-        this.prop(
-          c,
-          'attendant',
-          { x: c.boss.x + (i % 2 ? 85 : -85), y: c.boss.y + (i < 2 ? -55 : 55) },
-          90,
-          i,
-          now,
-          until,
-          22,
-        );
     } else if (kind === 'city-eater') {
       const safeCenter = b.x + b.width * (n % 3 === 0 ? 0.5 : n % 3 === 1 ? 0.25 : 0.75),
         gapLeft = clamp(safeCenter - 120, b.x + 20, b.x + b.width - 260),
@@ -645,6 +641,10 @@ export class RaidDirector {
       this.heart.step(c);
       return;
     }
+    if (this.kind === 'crown-procession') {
+      this.procession.step(c);
+      return;
+    }
     if(this.kind==='chain-colossus') {
       this.colossus.step(c);
       return;
@@ -658,36 +658,6 @@ export class RaidDirector {
       }
     this.walkTriplets(c);
     for (const cue of this.shapes) {
-      if (
-        cue.kind === 'raid-state' &&
-        cue.style === 'procession' &&
-        now >= cue.at &&
-        now < cue.until
-      ) {
-        const remaining = cue.until - now;
-        cue.progress = remaining <= ticks(4) ? 1 : 0;
-        if (remaining <= ticks(4)) this.openingUntil = Math.max(this.openingUntil, now + 1);
-        if (now >= this.openingUntil && remaining > ticks(4)) {
-          const dx = cue.endX - c.boss.x,
-            dy = cue.endY - c.boss.y,
-            d = Math.hypot(dx, dy);
-          if (d > 2) {
-            const v = moveBody(
-              c.boss,
-              { x: (dx / d) * 65 * DT, y: (dy / d) * 65 * DT },
-              58,
-              c.bodyObstacles ?? c.obstacles,
-            );
-            c.boss.x = v.x;
-            c.boss.y = v.y;
-          }
-        }
-        for (const p of this.shapes)
-          if (p.kind === 'raid-prop' && p.role === 'attendant') {
-            p.x = c.boss.x + (p.index % 2 ? 85 : -85);
-            p.y = c.boss.y + (p.index < 2 ? -55 : 55);
-          }
-      }
       if (cue.kind === 'raid-state' && cue.style === 'exhale' && now >= cue.at && !cue.emitted) {
         cue.emitted = true;
         for (let i = 0; i < 16; i++)

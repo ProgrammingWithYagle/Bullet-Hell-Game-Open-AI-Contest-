@@ -111,7 +111,9 @@ Only Baby/Easy Standard offer the global shield-circle event. Baby has six circl
 | City Eater | 10+ |
 | Saint of the Last Breath | 10++ |
 
-Pylon, keeper interrupt and attendant durability scales with party size and Brutal rules. Neutral valve holds remain usable by every class.
+In Crown Procession, each bearer starts with 90 HP plus 20% per additional active survivor. Step off the carpet before it strikes. Hits on the bearer inside the diamond hurt the ruler. Drop that bearer to stop the order. Any fallen bearer gives five seconds of extra damage. Attack during the four-second rest when the attendants kneel. Brutal can repeat the first order. Crazed adds an unstoppable final strike.
+
+Pylon and keeper interrupt durability scale with party size and Brutal rules. Neutral valve holds remain usable by every class.
 
 All sixty-six identities now execute. Native art and automated combat checks do not establish final human balance, complete directional/action animation or full device acceptance. [Full numerical roster](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/blob/feat/first-playable-loop/content/bosses.json) · [Current boss implementation and verification](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/blob/feat/first-playable-loop/docs/MIDNIGHT_CIRCUIT_RUNTIME.md)
 

@@ -1,3 +1,4 @@
+import { attendantFrame, drawCarpets, drawMarch, drawShoulder, processionSignals } from './procession-presentation.ts';
 import { drawHeart, drawHeartWheel, drawPumpLine } from './heart-presentation.ts';
 import { drawLeviathan, drawLeviathanRib } from './leviathan-presentation.ts';
 import Phaser from 'phaser';
@@ -40,6 +41,7 @@ export class RaidPresentation {
     hitboxes: boolean,
     variantTint=0xffffff,
     highContrast=false,
+    boss={x:0,y:0},
   ) {
     const alive = new Set<number>(),
       labelled = new Set<number>();
@@ -83,10 +85,15 @@ export class RaidPresentation {
       label.setPosition(x,y).setText(number(value)).setAlpha(1).setDepth(8);
     };
     const timer = (id:number, x:number, y:number, ticks:number) => caption(id, x, y, Math.ceil(ticks / HZ));
+    const {walk,order}=processionSignals(cues,now);
     for (const c of cues) {
       if (now >= c.until || ((c.kind==='raid-lane' || c.kind==='raid-gap') && now<(c.warnAt??0))) continue;
       const active = now >= c.at,
         color = active ? 0xf0a07d : 0xe4d29c;
+      if (c.kind === 'raid-carpet') {
+        drawCarpets(h,f,c,now,highContrast,hitboxes);
+        continue;
+      }
       if (c.kind === 'raid-heart') {
         drawHeart(h, f, c, now, reduced, highContrast, hitboxes);
         continue;
@@ -104,7 +111,7 @@ export class RaidPresentation {
           drawLeviathanRib(f, c, now, highContrast, caption);
           continue;
         }
-        if (c.health <= 0) continue;
+        if (c.health <= 0 && c.role !== 'attendant') continue;
         const part =
           c.role === 'keeper'
             ? 'bell-keeper'
@@ -115,9 +122,10 @@ export class RaidPresentation {
           const clip = encounterArt.find((e) => e.bossId === part)!;
           const signal=c.role==='keeper' ? cues.find((cue):cue is TripletGap=>cue.kind==='raid-gap' &&
             cue.caster===c.id && !cue.disabled && cue.warnAt<=now && now<cue.until) : undefined;
-          const frame=c.role==='keeper' ? keeperFrame(signal,now,reduced) : reduced ? 0 : Math.floor(now/5)%2;
-          const moving=c.role==='keeper' && Math.hypot(c.x-c.oldX,c.y-c.oldY)>.35;
-          const bob=moving && !reduced ? 1.8*Math.sin(now/2.8) : 0;
+          const frame=c.role==='keeper' ? keeperFrame(signal,now,reduced) :
+            attendantFrame(c,walk,order,now,reduced);
+          const moving=c.health>0 && Math.hypot(c.x-c.oldX,c.y-c.oldY)>.35;
+          const bob=moving && !reduced && c.role==='keeper' ? 1.8*Math.sin(now/2.8) : 0;
           const actor=image(
             c.id,
             part + '-action',
@@ -128,14 +136,19 @@ export class RaidPresentation {
             frame,
             clip.origin[1],
           );
-          if (actor && moving && Math.abs(c.x-c.oldX)>.12) actor.setFlipX(c.x<c.oldX);
+          if (actor && moving && (c.role==='keeper' || !reduced) && Math.abs(c.x-c.oldX)>.12) actor.setFlipX(c.x<c.oldX);
+          if (c.role==='attendant') {
+            drawShoulder(f,c,walk,order,now,highContrast);
+            if (c.health<=0 || walk && now>=walk.restAt) continue;
+          }
         } else {
           const index = ({ pylon: 0, core: 4, wall: 3 } as const)[
             c.role as 'pylon' | 'core' | 'wall'
           ];
           image(c.id, 'raid-prop-' + index, c.x, c.y, c.radius * 2.5);
         }
-        const tint = c.active && c.role === 'keeper' ? 0xf4dba6 : 0xc0dfc1;
+        const tint = c.role==='attendant' && highContrast ? 0xffffff :
+          c.active && (c.role==='keeper' || c.role==='attendant') ? 0xf4dba6 : 0xc0dfc1;
         if (c.role === 'keeper' || hitboxes)
           circle(c.x, c.y, c.radius + 4, tint, 0.035);
         if(c.role==='pylon' && c.active) {
@@ -145,10 +158,11 @@ export class RaidPresentation {
             .lineBetween(c.x+r,c.y,c.x,c.y+r).lineBetween(c.x,c.y+r,c.x-r,c.y);
         }
         if (c.role !== 'keeper') {
-          f.fillStyle(0x0e231d, 1).fillRect(c.x - 25, c.y + c.radius + 10, 50, 5);
+          const barY=c.role==='attendant' ? c.y-73 : c.y+c.radius+10;
+          f.fillStyle(0x0e231d, 1).fillRect(c.x - 25, barY, 50, 5);
           f.fillStyle(tint, 1).fillRect(
             c.x - 25,
-            c.y + c.radius + 10,
+            barY,
             (50 * c.health) / c.maxHealth,
             5,
           );
@@ -252,8 +266,9 @@ export class RaidPresentation {
         }
       } else if (c.kind === 'raid-state') {
         if (c.style === 'procession') {
-          circle(c.endX, c.endY, 32, c.progress ? 0xafdcc3 : 0xe3d49f);
-          h.lineStyle(2, 0xcbd2b3, 0.6).lineBetween(c.x, c.y, c.endX, c.endY);
+          drawMarch(h,f,c,boss,now,highContrast);
+          if (now>=c.restAt || now<c.stoppedUntil)
+            timer(c.id,boss.x,boss.y+78,(now>=c.restAt || c.stoppedUntil>=c.restAt ? c.until : c.stoppedUntil)-now);
         } else if (c.style === 'breath') {
           circle(c.x, c.y, 72, active ? 0xa7c6ce : 0xe3d49f);
           for (let i = 0; i < 6; i++) {

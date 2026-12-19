@@ -817,7 +817,38 @@ const issuedLeech = {
   }
 };
 
-export function catalogBeforeLeech<T extends Catalog>(catalog: T) {
+const issuedProcession = {
+  "signature": {
+    "id": "crown-procession",
+    "behavior": "Four attendants carry the throne along visible waypoints; defeating one lowers the throne for an opening.",
+    "counterplay": "Focus any attendant or use the next scheduled throne rest; damage is never locked behind group participation.",
+    "parameters": {
+      "attendants": 4,
+      "attendantHealthHP": 90,
+      "routeSpeedPxPerSecond": 65,
+      "scheduledRestSeconds": 4,
+      "openingSeconds": 5,
+      "warningSeconds": 1.7,
+      "cycleSeconds": 14
+    }
+  },
+  "mechanics": {
+    "attendants": 4,
+    "attendantHealthHP": 90,
+    "routeSpeedPxPerSecond": 65,
+    "scheduledRestSeconds": 4,
+    "openingSeconds": 5,
+    "warningSeconds": 1.7,
+    "cycleSeconds": 14
+  }
+};
+
+export function catalogBeforeProcession<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'crown-procession' ? { ...boss, ...issuedProcession } : boss) };
+}
+
+export function catalogBeforeLeech<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeProcession(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'ledger-leech' ? { ...boss, ...issuedLeech } : boss) };
 }
 

@@ -1,3 +1,4 @@
+import { processionGuide, processionHint } from './procession-text.ts';
 import { ledgerGuide, ledgerHint } from './ledger-text.ts';
 import { skyGuide, skyHint } from './sky-text.ts';
 import { heartGuide } from './heart-text.ts';
@@ -68,6 +69,7 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'crown-procession') return view.phase === 'combat' ? processionHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : processionGuide(locale);
   if (view.boss.id === 'ledger-leech') return view.phase === 'combat' ? ledgerHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : ledgerGuide(locale);
   if (view.boss.id === 'unlit-astronomer') return view.phase === 'combat' ? skyHint(locale, view.combatTick, view.bossCues) : skyGuide(locale);
   if (view.boss.id === 'choir-of-moths') return view.phase === 'combat' ? mothHint(locale, view.combatTick, view.bossCues) : mothGuide(locale);

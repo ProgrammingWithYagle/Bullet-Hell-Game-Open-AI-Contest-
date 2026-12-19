@@ -8,7 +8,7 @@ Build 2026.10.24-raid uses protocol 11. Seven Raid bosses bring the playable ros
 - **Ossuary Leviathan:** Three ribs expose in sequence for three seconds each, transferring one 1.5x hit. The long body curves through the arena and respects cover.
 - **Bell Triplets:** Three separate keepers share boss health. Deal 95 base damage to the highlighted keeper to interrupt its beam; a 185-pixel gap remains.
 - **Quarantine Heart:** Hold F at a neutral valve for 1.5 seconds to disable its hose, reverse 120 damage and open a four-second vulnerability.
-- **Crown Procession:** Four visible attendants follow a moving throne. Defeat any attendant to stop it for five seconds, or use its scheduled four-second rest.
+- **Crown Procession:** Step off the carpet before it strikes. Hits on the bearer inside the diamond hurt the ruler. Drop that bearer to stop the order. Any fallen bearer gives five seconds of extra damage. Attack during the four-second rest when the attendants kneel. Brutal can repeat the first order. Crazed adds an unstoppable final strike.
 - **City Eater:** Leave the two warned bite lanes through the 240-pixel corridor. Break either 120-HP core cover to expose a 1.5x weak point.
 - **Saint of the Last Breath:** Move into either shelter to cancel inhalation; avoid the three later slow rings of actual projectiles.
 

@@ -1,6 +1,18 @@
 # Changelog
 
-Development build **2026.12.17-ledger-leech**, protocol 142. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.18-crown-procession**, protocol 143. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-18 — Bring down the throne
+
+### Crown Procession
+
+- Move clear of the royal carpet before it strikes. A check marks one escape. Hit the bearer inside the diamond to hurt the ruler. Drop that bearer in time to cancel the strike.
+- Drop any bearer for five seconds of extra damage, or attack when the attendants kneel for their four-second rest.
+- The first bearer strikes again in Brutal. In Crazed the ruler adds a last strike that you have to dodge.
+
+### Between encounters
+
+- Inputs sent during a vote, in the shop or on the loading screen no longer trigger actions when the next fight starts.
 
 ## 2026-12-17 — Turn the seal against Ledger Leech
 

@@ -1,3 +1,4 @@
+import { processionFrame } from './procession-presentation.ts';
 import { ledgerFrame } from './ledger-presentation.ts';
 import { skyFrame } from './sky-presentation.ts';
 import { heartFrame } from './heart-presentation.ts';
@@ -1463,6 +1464,7 @@ export class CombatScene extends Phaser.Scene {
       this.hitboxes,
       partTint,
       this.highContrast,
+      view.boss,
     );
     this.districtArt.draw(
       h,
@@ -1623,6 +1625,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='crown-procession'?processionFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='ledger-leech'?ledgerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='unlit-astronomer'?skyFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='quarantine-heart'?heartFrame(view.bossCues,now,this.reduceMotion):
