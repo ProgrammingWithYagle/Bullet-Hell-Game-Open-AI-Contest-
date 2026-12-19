@@ -97,3 +97,55 @@ Stay clear until the carpet disappears. In two lower-investment Crazed losses, w
 The [optimized Solo worker and real guest](../reviews/crown-procession-2026-12-18/native.json) both waited through a complete march and rest, broke the next marked bearer with primary fire and damaged the lowered ruler in all three forms. The socket clients agreed on the shared cues at 865 paired readings. The [separate deployment study](../reviews/crown-procession-2026-12-18/deployment-input.json) compared a late ability press, no press and a fresh press after the intermission.
 
 Six [offscreen samples](../reviews/crown-procession-2026-12-18/signals.png) replayed recorded peer states with the original art and a simplified floor. The [drawing checks](../reviews/crown-procession-2026-12-18/presentation.json) covered 59,328 samples, seven live poses and six sound triggers. The [archive index](../reviews/crown-procession-2026-12-18/source-receipt-index.json) lists the individual traces, study code, pilots and earlier failures. Full rendered play, physical controls, listening, language review, enjoyment and final balance still need human judgment.
+
+## Comparing classes
+
+The [class study](../reviews/crown-procession-2026-12-18/mixed.json) ran 144 direct Solo Raid starts in Ossuary Works and Crown Crypt. Each class spent 10 SP on four weapon skills and bought its first shop weapon and a medkit. Each pair used identical purchases and one seed. The first run aimed for the throne and the second prioritized the marked bearer when visible. The Swordsman moved into slash range. The script used ordinary cooldowns and did not plan specialized combinations.
+
+Both tactics faced Normal, Brutal and Crazed in each arena. Only Crazed ran on Hellish. The first two columns compare clears. The rest cover the six marked attempts. The openings column counts attempts with direct damage against the lowered ruler. The cancellations column counts individual orders stopped. Record losses alongside clears when deciding which weapons to try in full runs.
+
+| Class | Throne | Marked | Openings | Cancellations | At deadline | Earlier losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Soldier | 5/6 | 6/6 | 6/6 | 171 | 0 | 0 |
+| Heavy | 6/6 | 6/6 | 6/6 | 112 | 0 | 0 |
+| Tank | 5/6 | 4/6 | 6/6 | 104 | 0 | 2 |
+| Medic | 4/6 | 6/6 | 6/6 | 175 | 0 | 0 |
+| Mage | 5/6 | 6/6 | 6/6 | 181 | 0 | 0 |
+| Engineer | 4/6 | 6/6 | 6/6 | 131 | 0 | 0 |
+| Assassin | 5/6 | 6/6 | 6/6 | 151 | 0 | 0 |
+| Bard | 5/6 | 6/6 | 6/6 | 154 | 0 | 0 |
+| Swordsman | 4/6 | 6/6 | 6/6 | 103 | 0 | 0 |
+| Summoner | 4/6 | 4/6 | 6/6 | 142 | 2 | 0 |
+| Ranger | 5/6 | 6/6 | 6/6 | 171 | 0 | 0 |
+| Alchemist | 4/6 | 6/6 | 6/6 | 159 | 0 | 0 |
+
+These builds and seeds cannot establish balance across all weapons, parties or specializations.
+
+### When to use Rescue Charge and Gather
+
+The [72 follow-up attempts](../reviews/crown-procession-2026-12-18/ability.json) covered all six arenas on Solo Crazed at Hellish difficulty. The same builds aimed at the throne, nearest bearer or marked bearer. Each used E either whenever ready while attacking or never. The Tank cleared 13 of 18 when using Rescue Charge as soon as possible and 18 of 18 without it. Keep a safe path across the carpet before committing to a charge.
+
+With 10 SP in Beaconwork, the Summoner cleared none of the 18 attempts with automatic Gather and two of 18 with Gather held back. Both wins came from aiming for the marked bearer. Gather calls the retinue away from its target until the units reach the player or the order expires.
+
+The [retinue comparison](../reviews/crown-procession-2026-12-18/orders.json) repeated the six marked runs without Gather and varied two decisions. The 12 SP build spent the last two starting points on the first skills in the two other Beaconwork lanes. The Focus policy issued an order when there was a live mark and a unit available. All builds kept the Braided Staff.
+
+| Beaconwork | Order | Clears | At deadline | Earlier losses |
+|---|---|---:|---:|---:|
+| 10 SP | Escort | 2/6 | 3 | 1 |
+| 10 SP | Focus | 2/6 | 3 | 1 |
+| 12 SP | Escort | 4/6 | 1 | 1 |
+| 12 SP | Focus | 5/6 | 1 | 0 |
+
+At 12 SP, Escort cleared Gatehouse in 338 seconds while Focus ran out of time. In Triage Yard, Focus cleared in 332 seconds while Escort left 196 HP at the deadline. Both policies had a win on at least one map that the other lost. Check the timing and movement cost of changing orders in full runs with a human player.
+
+The first comparison stopped on two maps because an unset timing field was absent from the saved JSON. The archive retains those failures. Comparing the serialized results reproduced all six 10 SP Escort controls.
+
+## Verified protocol 143 previews
+
+Source **011d400f392b34868a0351ee17a31be0f17d177b**, build **2026.12.18-crown-procession**, protocol **143**, catalog **158**. The full local gate and both exact-source workflows passed 3,467 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5534](http://127.0.0.1:5534/) with backend 2910. Public review uses [5535](http://127.0.0.1:5535/) with backend 2911. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50421745644) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50421759863) · [Frozen checks](../reviews/crown-procession-2026-12-18/frozen-verification.json).
+
+The [testing](../reviews/crown-procession-2026-12-18/loading-testing.json) and [public-audience](../reviews/crown-procession-2026-12-18/loading-public.json) trials repeated the late ability press in the frozen Solo worker and with a real non-host Tank. All four runs acknowledged the command, waited through a neutral input without charging and activated the ability on a fresh press. The [earlier failure and reproduction](LEDGER_LEECH.md#known-protocol-142-deployment-issue) remain recorded.
+
+The [portable receipt list](../reviews/crown-procession-2026-12-18/portable-receipts.json) binds the original Windows captures to the published files. Verify the review with `python reviews/verify-publication.py reviews/crown-procession-2026-12-18` from the checkout.
+
+Protocol 142 Ledger Leech is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `862500e2916d77cb90b6f850250e17e20c84c72ed975f79674b7188856c88b12`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-crown-procession-2026-12-18/retention-result.json).

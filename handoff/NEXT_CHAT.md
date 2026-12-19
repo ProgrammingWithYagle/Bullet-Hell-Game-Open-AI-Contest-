@@ -4,9 +4,17 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 142 Ledger Leech review
+## Current exact protocol 143 Crown Procession review
 
-The [protocol 142 deployment issue](../docs/LEDGER_LEECH.md#known-protocol-142-deployment-issue) reproduced an old E command carrying into the next fight. Check the fix on the next gameplay build. Keep both the original Standfast failure and the passing isolated run.
+Source **011d400f392b34868a0351ee17a31be0f17d177b**, build **2026.12.18-crown-procession**, protocol **143**, catalog **158**. The full local gate and both exact-source workflows passed 3,467 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5534](http://127.0.0.1:5534/) with backend 2910. Public review uses [5535](http://127.0.0.1:5535/) with backend 2911. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50421745644) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50421759863) · [Frozen checks](../reviews/crown-procession-2026-12-18/frozen-verification.json).
+
+Protocol 142 Ledger Leech is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `862500e2916d77cb90b6f850250e17e20c84c72ed975f79674b7188856c88b12`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-crown-procession-2026-12-18/retention-result.json).
+
+Crown Procession brings the original encounters to 51 of 60 implemented and checked. Continue with Mortuary Engine at grade 9-- once both exact metadata workflows pass. Nine original encounters remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. [Crown Procession and deployment correction](../docs/CROWN_PROCESSION.md).
+
+## Historical protocol 142 Ledger Leech review
+
+The [protocol 142 deployment issue](../docs/LEDGER_LEECH.md#known-protocol-142-deployment-issue) reproduced an old E command carrying into the next fight. Protocol 143 verified the correction. The original Standfast failure and the passing isolated run remain available.
 
 Source **8b6b6713e68d049ae06c6487405d7bdee9328129**, build **2026.12.17-ledger-leech**, protocol **142**, catalog **158**. The full local gate and both exact-source workflows passed 3,440 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5532](http://127.0.0.1:5532/) with backend 2908. Public review uses [5533](http://127.0.0.1:5533/) with backend 2909. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357476667) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50357510669) · [Frozen checks](../reviews/ledger-leech-2026-12-17/frozen-verification.json).
 

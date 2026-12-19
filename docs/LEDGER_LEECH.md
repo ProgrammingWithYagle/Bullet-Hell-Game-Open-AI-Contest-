@@ -152,4 +152,4 @@ We reproduced the same symptoms in [three ordinary Short runs](../reviews/ledger
 
 The [optimized Solo worker and a real non-host](../reviews/ledger-leech-2026-12-17/replay-loading.json) also triggered a charge after sending E five ticks before loading ended. Both used the frozen local public-audience build. Earlier probes tried an unaffordable starting weapon and then read a sequence from a send method that returns nothing. The corrected driver uses the starter and checks the issued sequence against the authoritative acknowledgement. The earlier attempts are indexed with the failure.
 
-The next gameplay change should discard commands pending at deployment, acknowledge their sequence and keep the first fresh input effective. A passing workflow on this historical build does not establish a fix.
+[Protocol 143](CROWN_PROCESSION.md#verified-protocol-143-previews) clears pending inputs at deployment and retains their acknowledgements. The fresh-press control and both frozen audiences passed. The original CI trace did not record which input caused its failure.
