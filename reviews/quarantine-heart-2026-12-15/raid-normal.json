@@ -1,0 +1,214 @@
+{
+  "passed": true,
+  "protocol": 140,
+  "revision": "fb029872b588fe9e33505ec2c590cee921398eaeeae485294e6092096390cee8",
+  "difficulty": "normal",
+  "driver": "b8ced53d446acd165f47f4f2f928395e7fec69d25a104960490f36c04a12e5c1",
+  "policy": "d03f2daa8366f6c3be74312c23ce189e9fdfff253fed3c3da70b90a7d4ff29b4",
+  "runtime": "207ebb79a6864a8f670b49568d4124f8dce68f9a5f15d778caa7ba62e2909801",
+  "method": "No opening selection or forced phases. Start a normal Raid at Chain Colossus, use ordinary inputs and shop requests, restore earned intermissions, vote for the Heart in the second slot. Stop at an earned Heart clear.",
+  "trials": [
+    {
+      "seed": 3541,
+      "route": [
+        {
+          "id": "chain-colossus",
+          "number": 1,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "soldier-1",
+          "deadline": 6300,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1
+          },
+          "cleared": false,
+          "seconds": 59.93333333333333,
+          "hp": 423.1771104800026,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 110,
+          "banked": 0
+        }
+      ],
+      "offers": [],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-2",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-3",
+          "at": 0
+        },
+        {
+          "kind": "weapon",
+          "item": "soldier-1",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        }
+      ],
+      "result": "loss"
+    },
+    {
+      "seed": 3542,
+      "route": [
+        {
+          "id": "chain-colossus",
+          "number": 1,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "soldier-1",
+          "deadline": 6300,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1
+          },
+          "cleared": true,
+          "seconds": 44.4,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 103.92500000000001,
+          "banked": 1
+        },
+        {
+          "id": "quarantine-heart",
+          "number": 2,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 1332,
+          "weapon": "soldier-1",
+          "deadline": 7632,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 2,
+            "reload": 1,
+            "health": 1,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 71.2,
+          "hp": 0,
+          "windows": 7,
+          "windowDamage": 5106.604500000029,
+          "damageTaken": 103.92500000000001,
+          "banked": 2
+        }
+      ],
+      "offers": [
+        [
+          "quarantine-heart",
+          "ossuary-leviathan",
+          "bell-triplets"
+        ]
+      ],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-2",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-3",
+          "at": 0
+        },
+        {
+          "kind": "weapon",
+          "item": "soldier-1",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 2382
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 2382
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 2382
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 2382
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 2382
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 2382
+        }
+      ],
+      "result": "earned clear"
+    }
+  ]
+}

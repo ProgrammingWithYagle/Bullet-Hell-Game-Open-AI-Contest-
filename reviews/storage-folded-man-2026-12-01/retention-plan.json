@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-02T04:21:46.836917+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "7daac890bde13aa63d24c1ad340f71078e414454",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/folded-man-2026-12-01",
+  "rollbackScope": "reviews/plague-gardener-2026-12-01",
+  "currentSourceCommit": "7daac890bde13aa63d24c1ad340f71078e414454",
+  "rollbackSourceCommit": "d5d903b873b604ba2867850516a6ea82e45c3737",
+  "keep": [
+    {
+      "path": "output/playtest-folded-man-2026-12-01-testing-7daac89",
+      "sourceCommit": "7daac890bde13aa63d24c1ad340f71078e414454",
+      "scope": "reviews/folded-man-2026-12-01",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\folded-man-2026-12-01-testing-files.json",
+      "manifestSha256": "d174394bef4ccf2896d26103232781308b8fbed5c485e08c9cd9bab0659771e5",
+      "files": 2239,
+      "bytes": 960075417,
+      "treeStatSha256": "60117cc817924b2db84827a49ae3ddd5a843608087b8de4f4a7058e797c6016e"
+    },
+    {
+      "path": "output/playtest-folded-man-2026-12-01-public-7daac89",
+      "sourceCommit": "7daac890bde13aa63d24c1ad340f71078e414454",
+      "scope": "reviews/folded-man-2026-12-01",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\folded-man-2026-12-01-public-files.json",
+      "manifestSha256": "8118327f4de546b737a6c993597cec8d2167887b019e66bfec0a0ccd742701a9",
+      "files": 2239,
+      "bytes": 960070140,
+      "treeStatSha256": "97b53bf43a084af53c1d5724de4102d61296f6db2367d6005ed317ba02338cc2"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-folded-man-2026-12-01-7daac89.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-plague-gardener-2026-12-01-public-d5d903b",
+      "files": 2239,
+      "bytes": 960050076,
+      "treeStatSha256": "c8904573d8765c7c65692ea891352eaf7e48cc9a1fae18b2f05e7b4e29d4813c",
+      "identity": {
+        "sourceCommit": "d5d903b873b604ba2867850516a6ea82e45c3737",
+        "buildId": "2026.12.01-plague-gardener",
+        "protocol": 115,
+        "contentRevision": "d1b3e19314cd895ee67c328aac8d3f37e12447edff5b4ad0ef7e7b86efbddde2",
+        "audience": "public",
+        "runtimeSourceSha256": "38ddaa5452669bc7eb7f173fb6ad18a80f0a3ba33731859ebd688cfca757815d",
+        "sourceSnapshotSha256": "017e6a6b8e8884d28d93a556113fa6994cf39d020584fc4eb5d355d1a90c4318",
+        "endpoint": "http://127.0.0.1:2851"
+      },
+      "identitySha256": "a81b227da853f7e21882740fddde803fc1cf8fd2a28260dbb5723c418e487d54"
+    },
+    {
+      "path": "output/playtest-plague-gardener-2026-12-01-testing-d5d903b",
+      "files": 2239,
+      "bytes": 960055346,
+      "treeStatSha256": "d936cf99260c7856ae1c0f29358cc276b4ab0bac80a82d5f065564e19b815c45",
+      "identity": {
+        "sourceCommit": "d5d903b873b604ba2867850516a6ea82e45c3737",
+        "buildId": "2026.12.01-plague-gardener",
+        "protocol": 115,
+        "contentRevision": "d1b3e19314cd895ee67c328aac8d3f37e12447edff5b4ad0ef7e7b86efbddde2",
+        "audience": "testing",
+        "runtimeSourceSha256": "38ddaa5452669bc7eb7f173fb6ad18a80f0a3ba33731859ebd688cfca757815d",
+        "sourceSnapshotSha256": "017e6a6b8e8884d28d93a556113fa6994cf39d020584fc4eb5d355d1a90c4318",
+        "endpoint": "http://127.0.0.1:2850"
+      },
+      "identitySha256": "6a2d899fe1ce82824e8b3cfd452e21067f19ebf4fecc89a842d0a1f4330d5313"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-plague-gardener-2026-12-01-d5d903b.mjs",
+      "bytes": 4660315,
+      "sha256": "54f01adeccf32afa1b47af267d9085cc2fcb2b06140b44cf30c0a5856ecd592d"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1924765737,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "d326b0ec1e0cf60b7036a14a18bcddb5b161089c7960a6af71186877422a0853",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}

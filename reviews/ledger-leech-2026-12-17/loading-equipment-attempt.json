@@ -1,0 +1,20 @@
+{
+  "audience": "testing",
+  "source": "8b6b6713e68d049ae06c6487405d7bdee9328129",
+  "protocol": 142,
+  "content": "f8efdf963f569e008093995d18ebbed0f2085470c42fc25c2d61595cb59a146b",
+  "worker": "e00789de5c04e20910fe082bc872f93a4b129752ab57db9a60f83e04802cfad6",
+  "trialDriver": "9ddf2d7b870cce58718e8a90f911876a6ab43b11366f0c9a5e2269b69250d410",
+  "trials": [
+    {
+      "transport": "worker",
+      "status": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: tank-1 insufficientCoins"
+    },
+    {
+      "transport": "peer",
+      "status": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: tank-1 insufficientCoins"
+    }
+  ]
+}

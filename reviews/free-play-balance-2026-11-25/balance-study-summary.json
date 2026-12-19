@@ -1,0 +1,916 @@
+{
+  "passed": true,
+  "sourceBefore": "e5dc321d64c4370a102e7d4c12862e3f80f7e52d",
+  "protocolBefore": 107,
+  "protocol": 108,
+  "revision": "9d0e2d3fe667af2dcae7c8d360acccf66ada55d537b8581af8b350275cd22b43",
+  "baselineRuns": 720,
+  "balancedRuns": 288,
+  "scope": [
+    "normal-issued01",
+    "hard-issued01",
+    "weapons-issued01",
+    "mutations-issued01",
+    "normal-balanced01",
+    "mutations-balanced01"
+  ],
+  "ruleFixtures": [
+    346,
+    346
+  ],
+  "legalBuilds": 35367,
+  "restoredPractice": 26693,
+  "weaponResults": [
+    {
+      "runs": 72,
+      "wins": 61,
+      "clears": 679,
+      "partnerHealing": 435
+    },
+    {
+      "runs": 72,
+      "wins": 63,
+      "clears": 682,
+      "partnerHealing": 494
+    }
+  ],
+  "mutationResults": [
+    [
+      {
+        "runs": 72,
+        "wins": 68,
+        "clears": 706,
+        "partnerHealing": 394
+      },
+      {
+        "runs": 72,
+        "wins": 64,
+        "clears": 688,
+        "partnerHealing": 637
+      }
+    ],
+    [
+      {
+        "runs": 72,
+        "wins": 63,
+        "clears": 681,
+        "partnerHealing": 548
+      },
+      {
+        "runs": 72,
+        "wins": 64,
+        "clears": 688,
+        "partnerHealing": 573
+      }
+    ]
+  ],
+  "voteCounts": {
+    "glass-pact": 76,
+    "iron-rain": 89,
+    "lifeline": 71
+  },
+  "wickBefore": 92,
+  "wickAfter": 220,
+  "targeted": {
+    "sword": [
+      {
+        "difficulty": "normal",
+        "baseline": {
+          "wins": 0,
+          "encounters": [
+            7,
+            7,
+            9
+          ],
+          "bossDamage": 122629,
+          "stanceCues": 124
+        },
+        "tactics": {
+          "wins": 3,
+          "encounters": [
+            10,
+            10,
+            10
+          ],
+          "bossDamage": 190554,
+          "stanceCues": 141
+        },
+        "replay": "swordsman,normal,solo,gatehouse,73,role,high,defense"
+      },
+      {
+        "difficulty": "hard",
+        "baseline": {
+          "wins": 0,
+          "encounters": [
+            4,
+            1,
+            4
+          ],
+          "bossDamage": 33985,
+          "stanceCues": 39
+        },
+        "tactics": {
+          "wins": 0,
+          "encounters": [
+            2,
+            1,
+            5
+          ],
+          "bossDamage": 29243,
+          "stanceCues": 45
+        },
+        "replay": "swordsman,hard,solo,gatehouse,73,role,high,defense"
+      },
+      {
+        "difficulty": "insane",
+        "baseline": {
+          "wins": 0,
+          "encounters": [
+            0,
+            0,
+            0
+          ],
+          "bossDamage": 612,
+          "stanceCues": 0
+        },
+        "tactics": {
+          "wins": 0,
+          "encounters": [
+            0,
+            0,
+            0
+          ],
+          "bossDamage": 428,
+          "stanceCues": 4
+        },
+        "replay": "swordsman,insane,solo,gatehouse,73,role,high,defense"
+      }
+    ],
+    "bardLateFixtures": 65,
+    "bardNaturalPursuit": [
+      "matron"
+    ]
+  },
+  "controlled": {
+    "previous": "70%–140%",
+    "revised": "94%–95%"
+  },
+  "classes": [
+    {
+      "classId": "soldier",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 2,
+            "clears": 33,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 51,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "heavy",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 57,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 57,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "tank",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 52,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "medic",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 59,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 494
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 59,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 430
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 58,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 56,
+            "partnerHealing": 1301
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 688
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "mage",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 51,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 51,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 1,
+            "clears": 26,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 40,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "engineer",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 49,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 54,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 49,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 54,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 1,
+            "clears": 26,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 36,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "assassin",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 52,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 2,
+            "clears": 28,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "bard",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 1,
+            "clears": 30,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 2,
+            "clears": 29,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "swordsman",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 53,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 56,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 22,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 5,
+            "clears": 55,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "summoner",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 36,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 54,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 1,
+            "clears": 30,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 51,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 7,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 43,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "ranger",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 44,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 44,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 0
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 44,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 44,
+            "partnerHealing": 0
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    },
+    {
+      "classId": "alchemist",
+      "normal": [
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 52,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 143
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 4,
+            "clears": 52,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 6,
+            "clears": 60,
+            "partnerHealing": 143
+          }
+        ]
+      ],
+      "hard": [
+        [
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 42,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 3,
+            "clears": 45,
+            "partnerHealing": 158
+          }
+        ],
+        [
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          },
+          {
+            "runs": 6,
+            "wins": 0,
+            "clears": 0,
+            "partnerHealing": 0
+          }
+        ]
+      ]
+    }
+  ]
+}

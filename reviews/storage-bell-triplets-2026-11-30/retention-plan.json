@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-01T21:03:54.993675+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "ed5d3a0751a154afd951f8b673f81da2a63b2c87",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/bell-triplets-2026-11-30",
+  "rollbackScope": "reviews/summoner-close-stitch-2026-11-30",
+  "currentSourceCommit": "ed5d3a0751a154afd951f8b673f81da2a63b2c87",
+  "rollbackSourceCommit": "3b867aa71eb895681e4a7cdea6f2cef4fc2e5422",
+  "keep": [
+    {
+      "path": "output/playtest-bell-triplets-2026-11-30-testing-ed5d3a0",
+      "sourceCommit": "ed5d3a0751a154afd951f8b673f81da2a63b2c87",
+      "scope": "reviews/bell-triplets-2026-11-30",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\bell-triplets-2026-11-30-testing-files.json",
+      "manifestSha256": "5b0dac5a27f2bdd4dc5703bbc202ffd82ec88ea3eee0719ecc39ccaa02ec605c",
+      "files": 2239,
+      "bytes": 959969299,
+      "treeStatSha256": "af918f2851f825fbe58211f245770f4d4d638208ca2d83055a5b9daa9e3b9828"
+    },
+    {
+      "path": "output/playtest-bell-triplets-2026-11-30-public-ed5d3a0",
+      "sourceCommit": "ed5d3a0751a154afd951f8b673f81da2a63b2c87",
+      "scope": "reviews/bell-triplets-2026-11-30",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\bell-triplets-2026-11-30-public-files.json",
+      "manifestSha256": "c9d16125b1a5deeff12683fd844946a268891e311444608d8c6045fb013ae084",
+      "files": 2239,
+      "bytes": 959963981,
+      "treeStatSha256": "5ae8742f2f5f7a34bc5cdbc8e102619c34912037c412adfc893d244ddbe3ed99"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-bell-triplets-2026-11-30-ed5d3a0.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-summoner-close-stitch-2026-11-30-public-3b867aa",
+      "files": 2239,
+      "bytes": 959940193,
+      "treeStatSha256": "a941896e5db373a225972d2bdfb4a565acbade7c11015dfdf1ef490939aaf706",
+      "identity": {
+        "sourceCommit": "3b867aa71eb895681e4a7cdea6f2cef4fc2e5422",
+        "buildId": "2026.11.30-summoner-close-stitch",
+        "protocol": 110,
+        "contentRevision": "059702f831d9889b03f5fccd3a15556a25f401aa44216f28ad6d7635fd30b818",
+        "audience": "public",
+        "runtimeSourceSha256": "647b4005531bfe215bab407ac1d5a8d51dbeffe78c5dcf6b0af14d69c6e4dddf",
+        "sourceSnapshotSha256": "7c2a698f5e2706efcf797c2a98956dbcca222bb7761846ff9e9a488503a1e476",
+        "endpoint": "http://127.0.0.1:2841"
+      },
+      "identitySha256": "098cd3d556c40e8d4944b04893b1b8f90c3bbaaafc04af8547bea70dce6905ff"
+    },
+    {
+      "path": "output/playtest-summoner-close-stitch-2026-11-30-testing-3b867aa",
+      "files": 2239,
+      "bytes": 959945489,
+      "treeStatSha256": "108d93e943d169bc6d67d2ffb8bd85cd7319f36fd37055b1ddfa39f2fb97ab61",
+      "identity": {
+        "sourceCommit": "3b867aa71eb895681e4a7cdea6f2cef4fc2e5422",
+        "buildId": "2026.11.30-summoner-close-stitch",
+        "protocol": 110,
+        "contentRevision": "059702f831d9889b03f5fccd3a15556a25f401aa44216f28ad6d7635fd30b818",
+        "audience": "testing",
+        "runtimeSourceSha256": "647b4005531bfe215bab407ac1d5a8d51dbeffe78c5dcf6b0af14d69c6e4dddf",
+        "sourceSnapshotSha256": "7c2a698f5e2706efcf797c2a98956dbcca222bb7761846ff9e9a488503a1e476",
+        "endpoint": "http://127.0.0.1:2840"
+      },
+      "identitySha256": "ae19657a29499e62410a3ae2c309489d670b86785f0ddabc945724ecec54bdf6"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-summoner-close-stitch-2026-11-30-3b867aa.mjs",
+      "bytes": 4582604,
+      "sha256": "f4e9c8a9bcfcb4550c5ce41e551f5e3220a8ab56bc163dd1eb0b74437ee5438a"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1924468286,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "95bb0a8bd2265622264c09664a6032d18ae57427be3617ffd030203484dd322c",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}

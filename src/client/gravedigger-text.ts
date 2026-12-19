@@ -1,0 +1,73 @@
+import type { BossCue } from '../shared/boss-director.ts';
+
+const copy={
+  en:['Use the raised ridge as cover from the dust fan. Shoot it to cancel the collapse and earn a team opening.',
+    'The ridge is moving cover. Follow its shelter or break the earth with your weapon.',
+    'The ridge is about to fall. Leave the marked ground through a clear side.',
+    'The ridge has broken. Strike while Gravedigger is exposed.'],
+  ar:['احتمِ بالسد الترابي من شظايا الغبار. أطلق النار عليه لإلغاء الانهيار ومنح الفريق فرصة للهجوم.',
+    'السد ساتر متحرك. ابقَ في ظله أو حطّمه بسلاحك.',
+    'السد على وشك الانهيار. غادر الأرض المحددة من الجانب المفتوح.',
+    'تحطم السد. هاجم حفّار القبور أثناء انكشافه.'],
+  bn:['ধুলোর আঘাত থেকে মাটির বাঁধের আড়ালে থাকুন। বাঁধে গুলি করলে ধস থামবে এবং দল আঘাতের সুযোগ পাবে।',
+    'বাঁধটি চলমান আড়াল। এর পেছনে থাকুন অথবা অস্ত্র দিয়ে ভেঙে দিন।',
+    'বাঁধটি ধসে পড়বে। চিহ্নিত জমি ছেড়ে খোলা পাশ দিয়ে সরে যান।',
+    'বাঁধ ভেঙেছে। কবরখননকারী অরক্ষিত থাকতেই আঘাত করুন।'],
+  de:['Nutze den Erdwall als Deckung vor dem Splitterfächer. Zerschieß ihn, um den Einsturz aufzuhalten und dem Team eine Chance zu geben.',
+    'Der Erdwall bewegt sich. Bleib in seiner Deckung oder zerbrich ihn mit deiner Waffe.',
+    'Der Wall stürzt gleich ein. Verlass den markierten Boden über die freie Seite.',
+    'Der Wall ist gebrochen. Greif an, solange der Totengräber ungeschützt ist.'],
+  es:['Cúbrete tras el terraplén durante el abanico de polvo. Dispárale para impedir el derrumbe y abrir una ocasión para el equipo.',
+    'El terraplén es una cobertura móvil. Sigue su resguardo o rómpelo con tu arma.',
+    'El terraplén está a punto de caer. Sal del suelo marcado por el lado libre.',
+    'El terraplén se ha roto. Ataca mientras el Sepulturero está expuesto.'],
+  fr:['Abritez-vous derrière la levée de terre pendant l’éventail de poussière. Brisez-la pour empêcher l’effondrement et ouvrir une brèche pour l’équipe.',
+    'La levée sert d’abri mobile. Suivez-la ou brisez-la avec votre arme.',
+    'La levée va s’effondrer. Quittez le sol marqué par le côté dégagé.',
+    'La levée s’est brisée. Frappez pendant que le Fossoyeur est exposé.'],
+  hi:['धूल की मार से बचने के लिए मिट्टी के बाँध की ओट लें। उस पर गोली चलाकर ढहाव रोकें और टीम के लिए मौका बनाएँ।',
+    'मिट्टी की ओट आगे बढ़ रही है। उसके पीछे चलें या हथियार से उसे तोड़ें।',
+    'बाँध ढहने वाला है। चिह्नित ज़मीन से खुली ओर निकलें।',
+    'बाँध टूट गया है। क़ब्र खोदने वाला खुला है, अभी वार करें।'],
+  id:['Berlindung di balik gundukan saat semburan debu datang. Tembak gundukan untuk mencegah tanah runtuh dan membuka peluang serang.',
+    'Gundukan bergerak sebagai pelindung. Ikuti dari belakang atau hancurkan dengan senjatamu.',
+    'Gundukan akan runtuh. Tinggalkan petak bertanda lewat sisi yang lapang.',
+    'Gundukan hancur. Serang saat Penggali Kubur terbuka.'],
+  ja:['土の隆起を盾にして、扇状に飛ぶ砂を防ぎます。土を撃って崩落を止めると、味方全員に攻撃の隙ができます。',
+    '動く土の後ろに隠れるか、武器で壊してください。',
+    '土が間もなく崩れます。空いている側から印のついた地面を出てください。',
+    '土が砕けました。墓掘りが無防備なうちに攻撃しましょう。'],
+  ko:['흙둑 뒤에 숨어 부채꼴로 날아오는 흙먼지를 피하세요. 흙둑을 쏘면 붕괴를 막고 팀의 공격 기회를 만들 수 있습니다.',
+    '흙둑은 움직이는 엄폐물입니다. 뒤를 따라가거나 무기로 부수세요.',
+    '곧 흙둑이 무너집니다. 열린 쪽으로 표시된 땅을 벗어나세요.',
+    '흙둑이 부서졌습니다. 무덤지기가 노출된 동안 공격하세요.'],
+  'pt-BR':['Use o aterro como cobertura contra o leque de poeira. Atire nele para impedir o desmoronamento e abrir uma chance para a equipe.',
+    'O aterro é uma cobertura móvel. Fique atrás dele ou quebre-o com sua arma.',
+    'O aterro está prestes a cair. Saia do chão marcado pelo lado livre.',
+    'O aterro foi rompido. Ataque enquanto o Coveiro está exposto.'],
+  ru:['Укройтесь за земляным валом от веера пыли. Разбейте вал, чтобы предотвратить обвал и дать команде шанс на атаку.',
+    'Вал служит подвижным укрытием. Держитесь за ним или разрушьте его оружием.',
+    'Вал скоро рухнет. Уйдите с отмеченной земли в свободную сторону.',
+    'Вал разбит. Атакуйте, пока Могильщик уязвим.'],
+  ur:['گرد کے وار سے بچنے کے لیے مٹی کے پشتے کی اوٹ لیں۔ اسے گولی مار کر دھنسنے سے روکیں اور ٹیم کے لیے حملے کا موقع بنائیں۔',
+    'پشتہ چلتی ہوئی آڑ ہے۔ اس کے پیچھے رہیں یا ہتھیار سے توڑ دیں۔',
+    'پشتہ گرنے والا ہے۔ نشان زدہ زمین سے کھلی جانب نکلیں۔',
+    'پشتہ ٹوٹ گیا۔ گورکن بے دفاع ہے، ابھی وار کریں۔'],
+  'zh-Hans':['躲在土垄后挡住扇形飞尘。击碎土垄可阻止塌陷，并为全队创造攻击时机。',
+    '土垄是移动掩体。跟在它后面，或用武器将它击碎。',
+    '土垄即将坍塌。从畅通的一侧离开标记地面。',
+    '土垄已经破碎。趁掘墓人露出破绽时进攻。'],
+  'zh-Hant':['躲在土壟後擋住扇形飛塵。擊碎土壟可阻止塌陷，並為全隊創造攻擊時機。',
+    '土壟是移動掩體。跟在它後面，或用武器將它擊碎。',
+    '土壟即將坍塌。從暢通的一側離開標記地面。',
+    '土壟已經破碎。趁掘墓人露出破綻時進攻。'],
+} as const;
+const words=(locale:string)=>Object.hasOwn(copy,locale)?copy[locale as keyof typeof copy]:copy.en;
+export function gravediggerGuide(locale:string){return words(locale)[0];}
+export function gravediggerHint(locale:string,now:number,cues:readonly BossCue[]){
+  const text=words(locale);
+  if(cues.some(cue=>cue.kind==='district-digger-open'&&cue.at<=now&&now<cue.until))return text[3];
+  if(cues.some(cue=>cue.kind==='district-digger-pit'&&cue.warnAt<=now&&now<cue.until))return text[2];
+  if(cues.some(cue=>cue.kind==='district-prop'&&cue.role==='ridge'&&cue.health>0))return text[1];
+  return text[0];
+}

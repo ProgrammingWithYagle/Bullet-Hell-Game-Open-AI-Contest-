@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-04T16:38:42.598329+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "455efd6a08b97ee1a051a10cfd2393e7112cc700",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/canal-diver-2026-12-02",
+  "rollbackScope": "reviews/cinder-foreman-2026-12-02",
+  "currentSourceCommit": "455efd6a08b97ee1a051a10cfd2393e7112cc700",
+  "rollbackSourceCommit": "bace081c8a54de6df0c3f9a20f9b1674cdea8e8a",
+  "keep": [
+    {
+      "path": "output/playtest-canal-diver-2026-12-02-testing-455efd6",
+      "sourceCommit": "455efd6a08b97ee1a051a10cfd2393e7112cc700",
+      "scope": "reviews/canal-diver-2026-12-02",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\canal-diver-2026-12-02-testing-files.json",
+      "manifestSha256": "1786e596b793a7453b7c6d4fa0a538a00a389bcad3e31ec2afee15ed6c7dd245",
+      "files": 2239,
+      "bytes": 960191566,
+      "treeStatSha256": "bfa65446b2f9c6a0c0c0edffc39df1ee58fe68b7e48f525daa30146a7ce212dc"
+    },
+    {
+      "path": "output/playtest-canal-diver-2026-12-02-public-455efd6",
+      "sourceCommit": "455efd6a08b97ee1a051a10cfd2393e7112cc700",
+      "scope": "reviews/canal-diver-2026-12-02",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\canal-diver-2026-12-02-public-files.json",
+      "manifestSha256": "dd61f3b247fb9c9b1668776fb2863dc2345ac839faad8becee8039691ffd8536",
+      "files": 2239,
+      "bytes": 960186289,
+      "treeStatSha256": "52acc2f3bfa431fe35e5f2988ac2b1dc9d8ffe1497850a1a278b6c1b85d4768a"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-canal-diver-2026-12-02-455efd6.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-cinder-foreman-2026-12-02-public-bace081",
+      "files": 2239,
+      "bytes": 960167124,
+      "treeStatSha256": "09fa236d3d9cc5ffb1530325d6097892e53b9d0b65e1f92ffa62d161e4c35b80",
+      "identity": {
+        "sourceCommit": "bace081c8a54de6df0c3f9a20f9b1674cdea8e8a",
+        "buildId": "2026.12.02-cinder-foreman",
+        "protocol": 121,
+        "contentRevision": "13f0d33301d77baea845c3cbf93ae1965651cae0c924afffdc3a8361118b985a",
+        "audience": "public",
+        "runtimeSourceSha256": "892fe43a1f74493db15e11d33039d11170df517d892f170a31b6fa2d8016fadf",
+        "sourceSnapshotSha256": "7bca37b0b91be343d529d2a00dde205f2b058f18ecff8ce9af15dac1567753cb",
+        "endpoint": "http://127.0.0.1:2863"
+      },
+      "identitySha256": "a3638fcb56f073ceedea537a415a2126521af116b38d2a58f914ab02728d0282"
+    },
+    {
+      "path": "output/playtest-cinder-foreman-2026-12-02-testing-bace081",
+      "files": 2239,
+      "bytes": 960172401,
+      "treeStatSha256": "2080760c66a8cc898df15fec63f895a0047110ef8062a16210282f5bcbd3eb2e",
+      "identity": {
+        "sourceCommit": "bace081c8a54de6df0c3f9a20f9b1674cdea8e8a",
+        "buildId": "2026.12.02-cinder-foreman",
+        "protocol": 121,
+        "contentRevision": "13f0d33301d77baea845c3cbf93ae1965651cae0c924afffdc3a8361118b985a",
+        "audience": "testing",
+        "runtimeSourceSha256": "892fe43a1f74493db15e11d33039d11170df517d892f170a31b6fa2d8016fadf",
+        "sourceSnapshotSha256": "7bca37b0b91be343d529d2a00dde205f2b058f18ecff8ce9af15dac1567753cb",
+        "endpoint": "http://127.0.0.1:2862"
+      },
+      "identitySha256": "128a2fe710b68a8316306a3b567098b81333f559d21cfe12853e6759cf1428db"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-cinder-foreman-2026-12-02-bace081.mjs",
+      "bytes": 4759764,
+      "sha256": "07f2bdcf83f3e20af490e922da254d01dbd0e82e31e0720bc5184590de1890a4"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1925099289,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "525e47dad5495dc1c9cd6450a6849727ab44529b2b574295ffc240136cbcfecb",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}
