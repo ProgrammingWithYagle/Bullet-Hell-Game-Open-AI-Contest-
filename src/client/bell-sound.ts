@@ -426,6 +426,12 @@ export const bellSoundSpecs = {
   'crown-lower': { frequency: 293, duration: .46, ratios: [1, 1.25, 1.5], levels: [.041, .027, .019] },
   'crown-reply': { frequency: 696, duration: .34, ratios: [1, 1.03, 2.05], levels: [.036, .022, .016] },
   'crown-last': { frequency: 784, duration: .51, ratios: [1, 1.48, 1.99], levels: [.042, .024, .018] },
+  'engine-ratchet': { frequency: 161, duration: .44, ratios: [1, 2.03, 4.31], levels: [.042, .026, .018] },
+  'engine-slide': { frequency: 327, duration: .34, ratios: [1, 1.09, 2.18], levels: [.042, .023, .013] },
+  'engine-strike': { frequency: 107, duration: .2, ratios: [1, 1.82, 3.23], levels: [.051, .03, .02] },
+  'engine-wheel': { frequency: 525, duration: .48, ratios: [1, 1.47, 2.15], levels: [.038, .021, .013] },
+  'engine-vent': { frequency: 254, duration: .54, ratios: [1, 1.04, 2.72], levels: [.039, .024, .014] },
+  'engine-jam': { frequency: 723, duration: .51, ratios: [1, 1.26, 1.5], levels: [.038, .021, .015] },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

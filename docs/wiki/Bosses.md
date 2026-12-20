@@ -86,7 +86,7 @@ For projectile-bearing techniques, Brutal ordinary projectile budgets are 2.5x S
 | Wire Harpist | 8 | Three visible strings strike in the fixed 0/1/2 order, 0.8 seconds apart. |
 | Crow Shepherd | 8+ | Three flocks of five actual swept bird bodies follow warned paths and stop on cover. |
 | Ledger Leech | 8++ | The shield clears a seal and boosts team damage. The gold arrow hits back and grants a stronger boost. Step out before the stamp lands. More dots mean a later strike. |
-| Mortuary Engine | 9-- | Four seconds of body armor reduce incoming body damage by 60%; the exposed core then transfers one 1.6× hit to shared health. |
+| Mortuary Engine | 9-- | Leave the crossed steam lanes. Armor reduces body damage by 60% for four seconds. Hit the exposed side wheel for 1.6× damage. Fill the gauge in 4.2 seconds to cancel the main fan and raise hull damage to 1.35×. Brutal ends with a cross. Crazed adds a cross and a final fan. |
 | Drowned Regent | 9- | The true body warps with a black foot marker; two hollow decoys are harmless. Water lanes shift on an independent twelve-second clock. |
 | Salt Patriarch | 9 | Three inward salt perimeters retain two 200-pixel gates. A neutral two-second pad hold delays future steps. |
 

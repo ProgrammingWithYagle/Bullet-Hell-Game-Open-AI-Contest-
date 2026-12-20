@@ -1,6 +1,18 @@
 # Changelog
 
-Development build **2026.12.18-crown-procession**, protocol 143. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.19-mortuary-engine**, protocol 144. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-19 — Jam the flywheel
+
+### Mortuary Engine
+
+- Leave the crossed steam lanes before the dials empty. Once the shield drops, aim at the wheel on the side for 1.6× damage.
+- Fill the wheel gauge in 4.2 seconds to stop the main fan. Everyone deals 1.35× damage to the hull until the wheel retracts.
+- Brutal ends with a cross. Crazed follows a fresh cross with one more fan. The wheel cannot stop these return strikes.
+
+### Black Bell Pilgrimage
+
+- The last vote keeps its two highest-ranked choices. The third card draws from eligible Pilgrimage finales, including Mortuary Engine and Drowned Regent. Saved votes keep their original offers.
 
 ## 2026-12-18 — Bring down the throne
 

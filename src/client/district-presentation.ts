@@ -1,3 +1,4 @@
+import { drawEngineCue } from './engine-presentation.ts';
 import { drawLedgerCue, sealAnchor } from './ledger-presentation.ts';
 import { drawCrowCue } from './crow-presentation.ts';
 import { drawHarpCue } from './harp-presentation.ts';
@@ -104,7 +105,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-ledger-walk' || cue.kind === 'district-ledger-print' || cue.kind === 'district-ledger-open' ||
+      if (cue.kind === 'district-engine-drive' || cue.kind === 'district-engine-steam' ||
+          (cue.kind === 'district-state' && cue.style === 'armor')) {
+        drawEngineCue(h,f,cue,now,reduced,hitboxes,contrast,boss);
+      } else if (cue.kind === 'district-ledger-walk' || cue.kind === 'district-ledger-print' || cue.kind === 'district-ledger-open' ||
           (cue.kind === 'district-area' && (cue.style === 'seal' || cue.style === 'cleanse'))) {
         const label=cue.kind==='district-area'&&cue.style==='seal'&&!cue.disabled?sealAnchor(cue,cues):undefined;
         if(label)this.image(id,'pilgrimage-prop-signature-6',label.x,label.y,43,43);
@@ -172,12 +176,13 @@ export class DistrictPresentation {
           cue.kind === 'district-coffin-charge' || cue.kind === 'district-coffin-fan' || cue.kind === 'district-coffin-open') {
         drawPallbearerCue(h, f, cue, now, coffinIntact, coffinRaised);
       } else if (cue.kind === 'district-prop') {
+        if (cue.role === 'core') {
+          drawEngineCue(h,f,cue,now,reduced,hitboxes,contrast,boss);
+          continue;
+        }
         if (cue.role==='roost' || cue.health <= 0 || cue.role==='fragment' && now<cue.at) continue;
         const key =
-          cue.role === 'core'
-            ? 'detail-0'
-            : 'signature-' +
-              ({ coffin: 0, ridge: 1, anchor: 2, drone: 3, fragment: 4, float: 6 } as const)[cue.role];
+          'signature-' + ({ coffin: 0, ridge: 1, anchor: 2, drone: 3, fragment: 4, float: 6 } as const)[cue.role];
         const width = cue.width || cue.radius * 2.8,
           height = cue.height || cue.radius * 2.8;
         if (cue.role === 'coffin') {
@@ -188,7 +193,7 @@ export class DistrictPresentation {
           h.lineStyle(2.4,0xe0bd87,.91).strokeRect(cue.x-width/2,cue.y-height/2,width,height);
         } else this.image(id, 'pilgrimage-prop-' + key, cue.x, cue.y, width + 16, height + 16);
         f.fillStyle(0x071713, 0.9).fillRect(cue.x - 26, cue.y + height / 2 + 7, 52, 5);
-        f.fillStyle(cue.role === 'core' ? 0xe9c877 : 0xc3dfb5, 1).fillRect(
+        f.fillStyle(0xc3dfb5, 1).fillRect(
           cue.x - 26,
           cue.y + height / 2 + 7,
           (52 * cue.health) / cue.maxHealth,
@@ -301,10 +306,7 @@ export class DistrictPresentation {
             );
         }
       } else if (cue.kind === 'district-state') {
-        if (cue.style === 'armor') {
-          rect(cue.x, cue.y, 110, 110, active ? 0xaeb7b2 : 0xd8c696, 0.02);
-          h.lineStyle(3, 0xc3ccc2, 0.8).strokeRect(cue.x - 9, cue.y - 16, 18, 28);
-        } else if (cue.style === 'warp' && cue.index !== -1) {
+        if (cue.style === 'warp' && cue.index !== -1) {
           circle(cue.endX, cue.endY, 40, 0xb9ccc0, 0.02);
           circle(cue.x, cue.y, 12, 0xc6c9ba, 0.08);
         } else if (cue.style === 'warp' && cue.index === -1) {

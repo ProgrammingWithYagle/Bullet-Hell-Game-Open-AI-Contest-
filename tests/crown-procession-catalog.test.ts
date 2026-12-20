@@ -5,20 +5,20 @@ import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { processionRules } from '../src/shared/crown-procession.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeProcession } from './helpers/pre-balance-content.ts';
+import { catalogBeforeProcession, catalogBeforeEngine } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/procession-issued142.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const bossId = 'crown-procession';
 
 test('Crown Procession retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL,143);
+  assert.equal(PROTOCOL,144);
   const grade=bossThreat(bossId);
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeProcession(data)),issued.revision);
   for (const [id,digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+    assert.equal(hash(catalogBeforeEngine(data).bosses.find(row=>row.id===id)),digest,id);
   }
   const boss=data.bosses.find(row=>row.id===bossId)!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.radius,boss.route,boss.arenaIds.length],[240,.704,58,'raid',3]);

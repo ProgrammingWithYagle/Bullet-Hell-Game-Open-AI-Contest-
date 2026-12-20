@@ -843,7 +843,32 @@ const issuedProcession = {
   }
 };
 
-export function catalogBeforeProcession<T extends Catalog>(catalog: T) {
+const issuedEngine = {
+  "signature": {
+    "id": "engine",
+    "behavior": "Alternate armored firing cycles with an exposed weak point while ordered lanes and broad fans cover the floor.",
+    "counterplay": "Aim at the outlined weak point, use the firing gaps and save burst damage for the exposed cycle.",
+    "parameters": {
+      "weakPointRadius": 26,
+      "weakPointDamageMultiplier": 1.6,
+      "armorSeconds": 4,
+      "armorResistance": 0.6
+    }
+  },
+  "mechanics": {
+    "weakPointRadius": 26,
+    "weakPointDamageMultiplier": 1.6,
+    "armorSeconds": 4,
+    "armorResistance": 0.6
+  }
+};
+
+export function catalogBeforeEngine<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'engine' ? { ...boss, ...issuedEngine } : boss) };
+}
+
+export function catalogBeforeProcession<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeEngine(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'crown-procession' ? { ...boss, ...issuedProcession } : boss) };
 }
 

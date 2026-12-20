@@ -1,3 +1,4 @@
+import { engineFrame } from './engine-presentation.ts';
 import { processionFrame } from './procession-presentation.ts';
 import { ledgerFrame } from './ledger-presentation.ts';
 import { skyFrame } from './sky-presentation.ts';
@@ -1626,6 +1627,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='crown-procession'?processionFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='engine'?engineFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='ledger-leech'?ledgerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='unlit-astronomer'?skyFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='quarantine-heart'?heartFrame(view.bossCues,now,this.reduceMotion):

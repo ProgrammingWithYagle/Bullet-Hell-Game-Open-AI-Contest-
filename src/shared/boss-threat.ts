@@ -72,9 +72,11 @@ export function rankedThreatCandidates(
   targetLevel: number,
   rng: Random,
   affinity?: string,
+  finaleChoices?: readonly string[],
 ): BossId[] {
   const target = threatScore(Math.min(10, targetLevel), 0);
-  const sorted = rng.shuffle(ids).toSorted((a, b) => {
+  const shuffled = rng.shuffle(ids);
+  const sorted = shuffled.toSorted((a, b) => {
     const score = (id: BossId) => {
       const p = bossThreat(id);
       return (
@@ -92,6 +94,16 @@ export function rankedThreatCandidates(
     if (grades.has(key)) continue;
     chosen.push(id);
     grades.add(key);
+    if (chosen.length === 2 && finaleChoices) {
+      // Keep the two nearest grades. Drawing the last card from this same
+      // shuffle keeps every eligible Pilgrimage finale in rotation without
+      // advancing the random state used for rewards and mutations.
+      const finale = shuffled.find(candidate => {
+        const profile = bossThreat(candidate);
+        return finaleChoices.includes(candidate) && !grades.has(profile.level + '/' + profile.subtier);
+      });
+      if (finale) chosen.push(finale);
+    }
     if (chosen.length === 3) break;
   }
   for (const id of sorted) {
