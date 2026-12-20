@@ -119,3 +119,50 @@ The [12 simulated rosters](../reviews/mortuary-engine-2026-12-19/rosters.json) r
 The first Crazed room failed a combined deadline and goal check. It did not record the roster at failure. A repeat lost the visitor before the second wheel. A full unchanged rerun passed. With a controlled stop after the first exposure, the host fell at tick 336. The first wheel retained its goal of 90. The next required 72, and the guest jammed it. The clients agreed on 426 paired readings. This shows why a fixed two-player goal can be wrong. The original failure remains unclassified.
 
 The [six offscreen views](../reviews/mortuary-engine-2026-12-19/signals.png) use recorded peer positions. The [command checks](../reviews/mortuary-engine-2026-12-19/presentation.json) covered 69,264 snapshots, seven live poses and six sound triggers. The [archive index](../reviews/mortuary-engine-2026-12-19/source-receipt-index.json) includes earlier attempts, complete traces and study code. Human review of readability, physical controls, listening, translations, enjoyment and final balance remains open.
+
+## Class checks
+
+The [class comparison](../reviews/mortuary-engine-2026-12-19/mixed.json) paired 144 Solo Raid fights by seed, gear, form and arena. Each class spent ten points on the first four weapon skills, bought the first shop weapon and a medkit, then attempted the same upgrade sequence. Both policies delayed their response to floor warnings by nine ticks. One aimed at the body, the other sought a clear shot at the wheel. The Swordsman closed to slash range. Abilities fired on their ordinary cooldowns.
+
+Each tactic faced Normal, Brutal and Crazed in Ossuary Works and Crown Crypt. Crazed used Hellish difficulty. Wheel hits count runs that dealt damage through the wheel. Stops count individual fan cancellations. The last three columns refer to wheel aim.
+
+| Class | Center clears | Wheel clears | Wheel hits | Center stops | Wheel stops | Fans fired | Timeouts | Earlier defeats |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Soldier | 2/6 | 4/6 | 6/6 | 18 | 76 | 0 | 2 | 0 |
+| Heavy | 5/6 | 6/6 | 6/6 | 10 | 52 | 0 | 0 | 0 |
+| Tank | 4/6 | 6/6 | 6/6 | 19 | 65 | 0 | 0 | 0 |
+| Medic | 2/6 | 4/6 | 6/6 | 17 | 82 | 0 | 2 | 0 |
+| Mage | 2/6 | 4/6 | 6/6 | 29 | 82 | 0 | 2 | 0 |
+| Engineer | 3/6 | 6/6 | 6/6 | 20 | 70 | 0 | 0 | 0 |
+| Assassin | 2/6 | 5/6 | 6/6 | 16 | 70 | 0 | 0 | 1 |
+| Bard | 2/6 | 6/6 | 6/6 | 14 | 74 | 0 | 0 | 0 |
+| Swordsman | 6/6 | 5/6 | 6/6 | 48 | 52 | 0 | 0 | 1 |
+| Summoner | 2/6 | 2/6 | 6/6 | 58 | 84 | 0 | 4 | 0 |
+| Ranger | 2/6 | 4/6 | 6/6 | 8 | 82 | 0 | 2 | 0 |
+| Alchemist | 2/6 | 6/6 | 6/6 | 11 | 74 | 0 | 0 | 0 |
+
+Use these results to choose further playtests. A single weapon and a generic ability rotation cannot settle class balance. Direct starts also miss the purchases and mutations accumulated over a full Pilgrimage.
+
+### Ability timing and gear
+
+In [72 follow-up fights](../reviews/mortuary-engine-2026-12-19/abilities.json), Assassin and Swordsman each went from five clears to six when they held Shadow Step or Measured Cut during visible steam warnings. The script waited nine ticks before reacting. Both classes finished those six runs unharmed. Skipping Shadow Step throughout the fight cost Assassin two timeouts. Test how easy it is to judge the landing spot while moving.
+
+With the Braided Staff and ten skill points, Summoner cleared the same two Normal starts whether the script used Gather, held Gather, focused a marked wheel or combined the last two tactics. The other four fights reached the timer in every set.
+
+The [equipment study](../reviews/mortuary-engine-2026-12-19/summoner.json) first reproduced six of those fights. It then spent all twelve points on four builds for each of three weapon budgets. The choices paired the Caller’s Baton with extra upgrades, the Braided Staff with a medkit, or the Surveyor’s Crook with fewer upgrades. All 24 Normal starts cleared, five Brutal starts cleared and all 24 Crazed Hellish starts reached the timer. The scripts triggered 866 Cohort Drive orders and 370 relays across the full budgets. All 78 replay summaries matched the original logs after the recorder was fixed to save the detailed traces.
+
+The [double timer](../reviews/mortuary-engine-2026-12-19/timer.json) changed all 43 timeouts into clears. The 19 late Brutal clears needed a median of 19.9 additional seconds. The 24 Crazed Hellish clears needed 123.1 additional seconds at the median. Boss health, movement, shooting ticks, fan stops, orders, relays and damage taken matched at the old deadline. The five earlier victories also matched after accounting for the timer setting. Custom starts and the double timer exclude the run from normal class experience and team records.
+
+### Earning the same fight
+
+Of [15 Summoner Pilgrimages](../reviews/mortuary-engine-2026-12-19/earned-summoner.json), twelve ended in earlier defeats and two reached a final vote without the Engine. On Easy, seed 2871 offered it in slot sixteen. With thirteen skills, a Braided Staff and twenty upgrades, the Summoner gave two orders, jammed both wheels and beat the Normal form in 32.2 seconds. The script often stood still after finding a clear shot in earlier rooms. These runs show one reachable build and leave open how often players can earn it.
+
+## Verified protocol 144 previews
+
+Source **338c5ba56d8305b0c8cde666ae47981a3e63d180**, build **2026.12.19-mortuary-engine**, protocol **144**, catalog **158**. The full local gate and both exact-source workflows passed 3,489 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5536](http://127.0.0.1:5536/) with backend 2912. Local public-audience review uses [5537](http://127.0.0.1:5537/) with backend 2913. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50658722767) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50658737643) · [Frozen checks](../reviews/mortuary-engine-2026-12-19/frozen-verification.json).
+
+On both frozen previews the host and guest repeated the [change in active roster](../reviews/mortuary-engine-2026-12-19/midfight.json) independently of the seven regular checks. Each first wheel kept the two-player target of 90. After the host fell, the next wheel required 72. The guest jammed it and dealt damage during the opening. Shared cue readings agreed at 415 on testing and 415 on public. The rooms closed with no players left connected.
+
+The [archive index](../reviews/mortuary-engine-2026-12-19/publication-receipt-index.json) binds workflow reports, individual transport records and additional trials. The [portable receipts](../reviews/mortuary-engine-2026-12-19/portable-receipts.json) retain original bytes when text normalization changes a file in Git.
+
+Protocol 143 Crown Procession is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `e5fd321da0007dedc4c48823074b35d2234435bd8085c0ec07c7a640eb36b967`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-mortuary-engine-2026-12-19/retention-result.json).

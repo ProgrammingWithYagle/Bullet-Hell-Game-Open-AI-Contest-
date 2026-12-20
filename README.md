@@ -1,18 +1,18 @@
 # Grave Accord
 
-Development source **21f490af74c2a05c59fa94e1bf3ce6f8614c9279** uses build **2026.11.12-heavy-corner-guide**, protocol **76** and catalog **69**. The local gate and both exact-source workflows passed 2,331 tests and all seven checks. The testing and public review clients each bind 2,065 files and passed native HTTP plus six earned Corner Guide cases. [Verification](reviews/heavy-corner-guide-r2-2026-11-12/frozen-verification.json), [current continuation](handoff/NEXT_CHAT.md).
-
-Local build storage follows [bounded review retention](docs/REVIEW_STORAGE_POLICY.md): one current testing/public pair and one verified rollback archive. The authorized cleanup reduced this checkout from87.6GiB to~8.95GiB; older full copies/services are retired while original assets, receipts, Git and private SQLite remain.
-
-The game remains unfinished. Classes are the current focus, followed by individual bosses, the later weapon workshop, and Campaign last. Published Site/Windows builds below are separate older releases. Only the user decides whole-game completion. [Current checkpoint](handoff/NEXT_CHAT.md).
+Grave Accord is a cooperative gothic bullet-hell game. Fight solo or with friends, learn each boss’s tells, and shape your class with weapons and specializations. Free Play offers five routes. The story campaign follows a separate progression.
 
 ![Grave Accord cover](https://raw.githubusercontent.com/wiki/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/images/cover.jpg)
 
-A cooperative gothic bullet-hell game. Play solo or with friends, dodge hostile patterns and build a class through story-free runs or the slower chapter campaign.
+## Development build
+
+The [current checkpoint](handoff/NEXT_CHAT.md) lists the verified source commit, local review builds, workflow results and next encounter. See the [implementation ledger](docs/DEVELOPMENT_PROGRESS.md) and [Free Play roadmap](docs/FREE_PLAY_POLISH_ROADMAP.md) for remaining work. The public contest build and Windows download below are older releases.
+
+Local review keeps one testing build, one public-audience build and one verified rollback archive under the [storage policy](docs/REVIEW_STORAGE_POLICY.md).
 
 ## Public contest checkpoint
 
-Public Site **version 4** uses source366c12d. Equipment and abilities can share a panel or use separate panels, with the choice saved in Settings. Boss information stays centered and music changes to each boss theme. Testing and public share these fixes. Portrait arena presentation remains deferred. [Current state](docs/IMPLEMENTATION_STATE.md).
+Public Site **version 4** uses source `366c12d`. Equipment and abilities can share a panel or use separate panels, with the choice saved in Settings. Boss information stays centered and music changes to each boss theme. Testing and public share these fixes. Portrait arena presentation remains deferred. [Current state](docs/IMPLEMENTATION_STATE.md).
 
 [Play Grave Accord](https://grave-accord.yigallin0423.chatgpt.site/). Only the public audience is published; testing tools remain local. Multiplayer uses the matching Free service at https://grave-accord-contest.onrender.com with an eight-player, one-room limit. Server team records work while its local SQLite storage is retained; durable storage across host sleep/restart is future work. [New-chat handoff](handoff/NEXT_CHAT.md) records exact versions, lessons and remaining verification limits.
 
@@ -29,7 +29,7 @@ Equipment and skill tabs retain keyboard focus, support arrow keys and keep purc
 | Version | What it contains |
 | --- | --- |
 | Current source, below | Latest content and presentation; offline Solo and matching local online rooms |
-| [Play the public contest version](https://grave-accord.yigallin0423.chatgpt.site/) | Current protocol-43 build, Solo and matching public/private online rooms |
+| [Play the public contest version](https://grave-accord.yigallin0423.chatgpt.site/) | Contest protocol-43 build, Solo and matching public/private online rooms |
 | [Older browser prototype](https://grave-accord-playtest.ivoryflame12.chatgpt.site/) | Earlier protocol-4 Site under the other account; retained separately |
 | [Portable Windows development download](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/releases/tag/dev-windows-20261024-1) | Earlier immutable protocol-13 build; unsigned, 706.8 MiB |
 
@@ -48,15 +48,15 @@ pnpm dev
 
 Open [localhost:5173](http://127.0.0.1:5173/). Offline Solo runs in a worker and needs no multiplayer server. For local online rooms from this checkout, run `pnpm server` in a second terminal; its default loopback port is 2567.
 
-Development and testing builds include rehearsal tools. Public builds omit the boss selector and currency tools. Use `pnpm build:testing` or `pnpm build:public` for the intended audience. [Public polish](docs/PUBLIC_POLISH.md) describes the current scope and review boundaries.
+In Free Play, the setup review lets you choose any non-secret opening boss and double the boss timer. Both audiences can use these options. Customized runs award no class experience and do not count toward team records. Testing builds also include rehearsal and currency tools. Use `pnpm build:testing` or `pnpm build:public` for the intended audience. [Public polish](docs/PUBLIC_POLISH.md) describes the current scope and review boundaries.
 
 ## Current game
 
 | Part | Implemented content |
 | --- | --- |
 | Survivors | Twelve classes, each with two abilities and an ultimate |
-| Builds | 648 General class nodes, four shared techniques, 69 specialization techniques, 36 ability transformations and 48 weapons |
-| Encounters | 66 executable identities, including nine scheduled Endless exclusives and an optional Uncounted finale; individual original themes |
+| Builds | 648 General class nodes, four shared techniques, 158 specialization techniques, 36 ability transformations and 48 weapons |
+| Encounters | 65 ordinary bosses, including nine scheduled Endless exclusives, plus the optional Uncounted finale |
 | Routes | Quarantine Run, Midnight Circuit, Black Bell Pilgrimage, Grand Raid and Endless Vigil |
 | Arenas | Six different playable layouts with difficulty-specific cover and hazards |
 | Sessions | Offline Solo, public/private online rooms, boundary saves and process-live reconnect |
@@ -67,7 +67,7 @@ The optional expanded skill map shows all 54 skills per class with zoom, scrolli
 
 ## Development status
 
-The October 25 checkpoint recorded 956 passing tests alongside authored content, TypeScript, production build and atlas checks. [Historical verification](docs/CHECKPOINT_2026_10_25.md).
+The [historical Heavy Corner Guide checks](reviews/heavy-corner-guide-r2-2026-11-12/frozen-verification.json) cover protocol 76. The October 25 checkpoint recorded 956 passing tests alongside authored content, TypeScript, production build and atlas checks. [Historical verification](docs/CHECKPOINT_2026_10_25.md).
 
 The implementation ledger records the completed encounter quality passes and remaining work. General includes Sprint and Double Dash among its four shared techniques. Complete action/facing animation, final encounter tuning, verified hosted rankings and durable online recovery remain unfinished. Rendered, listening, native-language, physical-device, WAN, endurance, capacity and human balance acceptance remain open.
 
