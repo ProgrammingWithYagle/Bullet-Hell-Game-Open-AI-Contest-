@@ -863,7 +863,32 @@ const issuedEngine = {
   }
 };
 
-export function catalogBeforeEngine<T extends Catalog>(catalog: T) {
+const issuedRegent = {
+  "signature": {
+    "id": "regent",
+    "behavior": "Shift flooded ground and relocate among harmless decoys before announcing the true ring and pool attacks.",
+    "counterplay": "Follow the solid true-body marker, use dry paths and wait for the relocation tell before committing a dodge.",
+    "parameters": {
+      "waterShiftInterval": 12,
+      "waterSlow": 0.2,
+      "decoyDuration": 2,
+      "decoyMaximum": 2
+    }
+  },
+  "mechanics": {
+    "waterShiftInterval": 12,
+    "waterSlow": 0.2,
+    "decoyDuration": 2,
+    "decoyMaximum": 2
+  }
+};
+
+export function catalogBeforeRegent<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'regent' ? { ...boss, ...issuedRegent } : boss) };
+}
+
+export function catalogBeforeEngine<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeRegent(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'engine' ? { ...boss, ...issuedEngine } : boss) };
 }
 

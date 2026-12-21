@@ -3754,10 +3754,20 @@
       "crown-crypt"
     ],
     "mechanics": {
-      "waterShiftInterval": 12,
+      "cycleSeconds": 12,
+      "landingSeconds": 1.3,
+      "lockSeconds": 3.4,
+      "splashWarning": 1.6,
+      "waveWarning": 1.4,
+      "reflectionRadius": 36,
+      "reflectionPool": 58,
+      "decoyMaximum": 2,
       "waterSlow": 0.2,
-      "decoyDuration": 2,
-      "decoyMaximum": 2
+      "floodSeconds": 3,
+      "exposureSeconds": 5.6,
+      "exposedDamage": 1.7,
+      "genericPressure": false,
+      "genericProjectileEchoes": false
     },
     "secret": false,
     "radius": 58,
@@ -3868,13 +3878,23 @@
     "damageWindowFraction": 1,
     "signature": {
       "id": "regent",
-      "behavior": "Shift flooded ground and relocate among harmless decoys before announcing the true ring and pool attacks.",
-      "counterplay": "Follow the solid true-body marker, use dry paths and wait for the relocation tell before committing a dodge.",
+      "behavior": "A solid crown marks the Regent and the next landing. One survivor carries a dial. When it empties, a pool locks in place. Rings can leave a dry eye until a new warning fills it. Brutal adds a third wave to the first pattern. In Crazed the final wave returns to the first pool.",
+      "counterplay": "Lead the dial to a hollow crown and hold the check. Leave the crosses as soon as the pool locks. A broken reflection drains the pool, cancels the surge and lets everyone deal 1.7× damage for 5.6 seconds. Avoid the remaining waves. Flooded ground slows movement by 20%.",
       "parameters": {
-        "waterShiftInterval": 12,
+        "cycleSeconds": 12,
+        "landingSeconds": 1.3,
+        "lockSeconds": 3.4,
+        "splashWarning": 1.6,
+        "waveWarning": 1.4,
+        "reflectionRadius": 36,
+        "reflectionPool": 58,
+        "decoyMaximum": 2,
         "waterSlow": 0.2,
-        "decoyDuration": 2,
-        "decoyMaximum": 2
+        "floodSeconds": 3,
+        "exposureSeconds": 5.6,
+        "exposedDamage": 1.7,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       }
     },
     "artBrief": "The mayor opens the floodgates for a city that no longer breathes. One dominant silhouette and one signature prop; quiet matte fabric masses, restrained surface detail.",

@@ -1,3 +1,4 @@
+import { regentCrown, regentFrame } from './regent-presentation.ts';
 import { engineFrame } from './engine-presentation.ts';
 import { processionFrame } from './procession-presentation.ts';
 import { ledgerFrame } from './ledger-presentation.ts';
@@ -1477,6 +1478,8 @@ export class CombatScene extends Phaser.Scene {
       partTint,
       this.highContrast,
       view.boss,
+      view.players,
+      this.localId,
     );
     const serviceFloor = runtimeArena(view.arenaId,view.run.difficulty);
     this.serviceArt.draw(
@@ -1554,7 +1557,8 @@ export class CombatScene extends Phaser.Scene {
         h.lineStyle(2, 0xf1e2aa, 0.8).strokeRect(point.x - 11, point.y - 11, 22, 22);
       }
     }
-    if (view.phase === 'combat' && ['regent', 'mirror-undertaker'].includes(view.boss.id)) {
+    if (view.phase === 'combat' && view.boss.id === 'regent') regentCrown(f,view.boss,this.highContrast);
+    if (view.phase === 'combat' && view.boss.id === 'mirror-undertaker') {
       f.fillStyle(0x071410, 1).fillCircle(view.boss.x, view.boss.y, 9);
       f.lineStyle(2, 0xd2d7b7, 1).strokeCircle(view.boss.x, view.boss.y, 11);
     }
@@ -1627,6 +1631,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='crown-procession'?processionFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='regent'?regentFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='engine'?engineFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='ledger-leech'?ledgerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='unlit-astronomer'?skyFrame(view.bossCues,now,this.reduceMotion):

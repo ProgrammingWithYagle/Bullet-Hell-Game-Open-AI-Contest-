@@ -87,7 +87,7 @@ For projectile-bearing techniques, Brutal ordinary projectile budgets are 2.5x S
 | Crow Shepherd | 8+ | Three flocks of five actual swept bird bodies follow warned paths and stop on cover. |
 | Ledger Leech | 8++ | The shield clears a seal and boosts team damage. The gold arrow hits back and grants a stronger boost. Step out before the stamp lands. More dots mean a later strike. |
 | Mortuary Engine | 9-- | Leave the crossed steam lanes. Armor reduces body damage by 60% for four seconds. Hit the exposed side wheel for 1.6× damage. Fill the gauge in 4.2 seconds to cancel the main fan and raise hull damage to 1.35×. Brutal ends with a cross. Crazed adds a cross and a final fan. |
-| Drowned Regent | 9- | The true body warps with a black foot marker; two hollow decoys are harmless. Water lanes shift on an independent twelve-second clock. |
+| Drowned Regent | 9- | Stand on a hollow crown if the dial follows you. Leave the crosses at lock. Breaking the reflection drains the pool, cancels the surge and gives everyone 1.7× damage for 5.6 seconds. Watch for fills and a Crazed return. Attack the solid crown. |
 | Salt Patriarch | 9 | Three inward salt perimeters retain two 200-pixel gates. A neutral two-second pad hold delays future steps. |
 
 ## Accord breaks

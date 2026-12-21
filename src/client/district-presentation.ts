@@ -1,3 +1,4 @@
+import { drawRegentCue } from './regent-presentation.ts';
 import { drawEngineCue } from './engine-presentation.ts';
 import { drawLedgerCue, sealAnchor } from './ledger-presentation.ts';
 import { drawCrowCue } from './crow-presentation.ts';
@@ -69,6 +70,8 @@ export class DistrictPresentation {
     variantTint=0xffffff,
     contrast=false,
     boss={x:0,y:0},
+    players:readonly {id:string;x:number;y:number}[]=[],
+    localId='',
   ) {
     this.variantTint=variantTint;
     this.alive.clear();
@@ -105,7 +108,20 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-engine-drive' || cue.kind === 'district-engine-steam' ||
+      if (cue.kind === 'district-regent-court' || cue.kind === 'district-regent-tide' ||
+          cue.kind === 'district-regent-open' || cue.kind === 'district-regent-glide') {
+        const court=cue.kind==='district-regent-court'?cue:undefined;
+        if(court){
+          const clip=encounterArt.find(e=>e.bossId==='regent');
+          if(clip)for(const [i,m] of court.mirrors.entries()){
+            if(now>=court.lock&&i!==court.aligned)continue;
+            const size=clip.displayCell*.82;
+            this.image(id+'-reflection-'+i,'regent-action',m.x,m.y,size,size,0,now<court.lock?.38:.18,0,clip.origin);
+          }
+        }
+        const mark=court&&players.find(p=>p.id===court.targetId);
+        drawRegentCue(h,f,cue,now,reduced,hitboxes,contrast,boss,mark,!!mark&&mark.id===localId);
+      } else if (cue.kind === 'district-engine-drive' || cue.kind === 'district-engine-steam' ||
           (cue.kind === 'district-state' && cue.style === 'armor')) {
         drawEngineCue(h,f,cue,now,reduced,hitboxes,contrast,boss);
       } else if (cue.kind === 'district-ledger-walk' || cue.kind === 'district-ledger-print' || cue.kind === 'district-ledger-open' ||
@@ -234,33 +250,18 @@ export class DistrictPresentation {
             : color;
         if (cue.style === 'ghost') {
           if (!active) continue;
-          if (cue.targetId === 'regent') {
-            const clip = encounterArt.find((e) => e.bossId === 'regent');
-            if (clip)
-              this.image(
-                id,
-                'regent-action',
-                cue.x,
-                cue.y - clip.displayCell * 0.33,
-                clip.displayCell,
-                clip.displayCell,
-                0,
-                0.35,
-              );
-          } else {
-            const source = this.person(cue.targetId);
-            if (source)
-              this.image(
-                id,
-                source.texture.key,
-                cue.x,
-                cue.y - source.displayHeight * 0.3,
-                source.displayWidth,
-                source.displayHeight,
-                source.frame.name,
-                0.35,
-              );
-          }
+          const source = this.person(cue.targetId);
+          if (source)
+            this.image(
+              id,
+              source.texture.key,
+              cue.x,
+              cue.y - source.displayHeight * 0.3,
+              source.displayWidth,
+              source.displayHeight,
+              source.frame.name,
+              0.35,
+            );
           circle(cue.x, cue.y, 11, 0xb3ccbc, 0.03);
           continue;
         }
@@ -304,14 +305,6 @@ export class DistrictPresentation {
               cue.x + Math.min(cue.width / 3, 80),
               cue.y + i * 22,
             );
-        }
-      } else if (cue.kind === 'district-state') {
-        if (cue.style === 'warp' && cue.index !== -1) {
-          circle(cue.endX, cue.endY, 40, 0xb9ccc0, 0.02);
-          circle(cue.x, cue.y, 12, 0xc6c9ba, 0.08);
-        } else if (cue.style === 'warp' && cue.index === -1) {
-          h.lineStyle(3, color, 0.8).lineBetween(cue.x, cue.y, cue.x + cue.endX, cue.y + cue.endY);
-          arrow(cue.x + cue.endX, cue.y + cue.endY, Math.atan2(cue.endY, cue.endX), color, 24);
         }
       }
     }

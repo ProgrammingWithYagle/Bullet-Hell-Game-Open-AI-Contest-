@@ -432,6 +432,13 @@ export const bellSoundSpecs = {
   'engine-wheel': { frequency: 525, duration: .48, ratios: [1, 1.47, 2.15], levels: [.038, .021, .013] },
   'engine-vent': { frequency: 254, duration: .54, ratios: [1, 1.04, 2.72], levels: [.039, .024, .014] },
   'engine-jam': { frequency: 723, duration: .51, ratios: [1, 1.26, 1.5], levels: [.038, .021, .015] },
+  'regent-call': { frequency: 172, duration: .63, ratios: [1, 1.5, 2.97], levels: [.045, .024, .013] },
+  'regent-land': { frequency: 334, duration: .32, ratios: [1, 1.03, 2.03], levels: [.032, .016, .009] },
+  'regent-lock': { frequency: 435, duration: .4, ratios: [1, 1.43, 2.14], levels: [.042, .021, .016] },
+  'regent-crack': { frequency: 528, duration: .42, ratios: [1, 1.25, 1.5], levels: [.043, .025, .015] },
+  'regent-rise': { frequency: 298, duration: .54, ratios: [1, 1.07, 2.09], levels: [.038, .024, .016] },
+  'regent-splash': { frequency: 127, duration: .25, ratios: [1, 2.17, 3.83], levels: [.05, .024, .018] },
+  'regent-drain': { frequency: 658, duration: .58, ratios: [1, 1.26, 1.51], levels: [.036, .02, .012] },
 } as const;
 export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
   return Object.hasOwn(bellSoundSpecs, id);

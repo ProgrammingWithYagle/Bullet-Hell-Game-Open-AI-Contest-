@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.19-mortuary-engine**, protocol 144. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.20-drowned-regent**, protocol 145. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-20 — Break a reflection
+
+### Drowned Regent
+
+- Follow the solid crown to find the real Regent. If the dial follows you, stand on a hollow crown and hold the check until the pool locks.
+- Leave the crosses before the splash. Break the reflection to drain the pool, cancel the extra surge and give your team 1.7× damage for 5.6 seconds.
+- Watch the inner and outer edges of each ring. A fresh warning can fill the dry eye. In Crazed, the last wave comes back to the first pool.
 
 ## 2026-12-19 — Jam the flywheel
 

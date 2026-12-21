@@ -1,3 +1,4 @@
+import { DrownedRegent, regentRules, type RegentCue } from './drowned-regent.ts';
 import { MortuaryEngine, type EngineCue, type Flywheel } from './mortuary-engine.ts';
 import { LedgerLeech, type LedgerCue } from './ledger-leech.ts';
 import { CrowShepherd, type CrowBird, type CrowCue } from './crow-shepherd.ts';
@@ -100,7 +101,7 @@ export type DistrictState = Life &
     targetId: string;
     index: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | DistrictState | EngineCue | LedgerCue | CrowBird | CrowCue | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
+export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | DistrictState | RegentCue | EngineCue | LedgerCue | CrowBird | CrowCue | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
 const ticks = (s: number) => Math.ceil(s * HZ),
@@ -160,6 +161,8 @@ export function districtMovement(
     )
   )
     multiplier = Math.min(multiplier, 0.8);
+  if (live.some(c => c.kind === 'district-regent-tide' && now < c.floodUntil && distance(p,c) <= c.radius))
+    multiplier = Math.min(multiplier, 1 - regentRules.slow);
   const icy = live.some(
     (c) => c.kind === 'district-area' && c.style === 'ice' && !c.disabled && inside(p, c),
   );
@@ -198,13 +201,10 @@ export class DistrictDirector {
   readonly crow = new CrowShepherd();
   readonly ledger = new LedgerLeech();
   readonly engine = new MortuaryEngine();
+  readonly regent = new DrownedRegent();
   private kind = '';
-  private castIndex = 0;
   private shapes: DistrictCue[] = [];
   private contacts = new Map<string, number>();
-  private once = new Set<string>();
-  private waterShiftAt = 0;
-  private waterIndex = 0;
   nextSignatureAt = 0;
   handles(kind: string) {
     return districtBossIds.some((id) => id === kind);
@@ -230,14 +230,9 @@ export class DistrictDirector {
     this.crow.reset(encounter || kind !== this.kind);
     this.ledger.reset(encounter || kind !== this.kind);
     this.engine.reset(encounter || kind !== this.kind);
+    this.regent.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
-    if (kind !== this.kind || encounter) {
-      this.waterShiftAt = 0;
-      this.waterIndex = 0;
-    }
     this.contacts.clear();
-    this.once.clear();
-    if (kind !== this.kind || encounter) this.castIndex = 0;
     this.kind = kind;
   }
   cues() {
@@ -258,6 +253,7 @@ export class DistrictDirector {
     if (this.kind === 'wire-harpist') return this.harp.cues();
     if (this.kind === 'ledger-leech') return this.ledger.cues();
     if (this.kind === 'engine') return this.engine.cues();
+    if (this.kind === 'regent') return this.regent.cues();
     return this.kind === 'crow-shepherd' ? this.crow.cues() : this.shapes;
   }
   weakPoints() {
@@ -316,6 +312,7 @@ export class DistrictDirector {
   }
   bodyMultiplier(source: Vec | undefined, boss: Vec, now: number) {
     if (this.kind === 'engine') return this.engine.multiplier(now);
+    if (this.kind === 'regent') return this.regent.multiplier(now);
     if (this.kind === 'pallbearer') return this.pallbearer.bodyMultiplier(source, boss, now);
     if (this.kind === 'cinder-foreman') return this.foreman.multiplier(now);
     if (this.kind === 'canal-diver') return this.diver.multiplier(now);
@@ -475,6 +472,11 @@ export class DistrictDirector {
       this.nextSignatureAt = this.engine.nextSignatureAt;
       return true;
     }
+    if (kind === 'regent') {
+      this.regent.cast(c);
+      this.nextSignatureAt = this.regent.nextSignatureAt;
+      return true;
+    }
     if (kind === 'wire-harpist') {
       this.harp.cast(c, target);
       this.nextSignatureAt = this.harp.nextSignatureAt;
@@ -555,8 +557,7 @@ export class DistrictDirector {
       cy = b.y + b.height / 2;
     const boss = catalog.bosses.find((x) => x.id === kind)!,
       p = boss.mechanics as unknown as Record<string, number>;
-    const n = this.castIndex++,
-      now = c.tick;
+    const now = c.tick;
     const at = now + ticks(Math.max(c.brutal ? 0.85 : 0, p.warningSeconds ?? attack.telegraph));
     this.nextSignatureAt =
       now +
@@ -566,15 +567,7 @@ export class DistrictDirector {
       );
     const point = (x: number, y: number) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'regent') {
-      const state = this.state(c, 'warp', at, at + 1),
-        dest = this.safe(c, { x: 2 * cx - c.boss.x, y: b.y + b.height * 0.65 }, c.radius + 20);
-      state.endX = dest.x;
-      state.endY = dest.y;
-      for (let i = 0; i < 2; i++)
-        this.area(c, 'ghost', point(0.25 + 0.5 * i, 0.4), now, at + ticks(2), 0, 0, 0, i).targetId =
-          'regent';
-    } else if (kind === 'salt-patriarch') {
+    if (kind === 'salt-patriarch') {
       const state = this.state(c, 'salt', at, at + ticks(3 * 3.6));
       state.endX = cx;
       state.endY = cy;
@@ -602,20 +595,6 @@ export class DistrictDirector {
     return true;
   }
   prepare(c: Context) {
-    if (this.kind === 'regent' && c.tick >= this.waterShiftAt) {
-      const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
-      this.area(
-        c,
-        'water',
-        { x: b.x + b.width / 2, y: b.y + b.height * (this.waterIndex++ % 2 ? 0.3 : 0.7) },
-        c.tick + ticks(1.5),
-        c.tick + ticks(12),
-        0,
-        b.width - 100,
-        130,
-      ).slow = 0.2;
-      this.waterShiftAt = c.tick + ticks(12);
-    }
     if (this.kind === 'pallbearer') this.pallbearer.prepare(c);
   }
   step(c: Context) {
@@ -638,6 +617,11 @@ export class DistrictDirector {
     if (this.kind === 'engine') {
       this.engine.step(c);
       this.nextSignatureAt = this.engine.nextSignatureAt;
+      return;
+    }
+    if (this.kind === 'regent') {
+      this.regent.step(c);
+      this.nextSignatureAt = this.regent.nextSignatureAt;
       return;
     }
     if (this.kind === 'wire-harpist') {
@@ -746,15 +730,6 @@ export class DistrictDirector {
         for (const p of c.targets)
           if (serviceBeamContact({ x: p.oldX, y: p.oldY }, p, cue))
             this.touch(c, cue, p, cue.damage);
-      } else if (cue.kind === 'district-state') {
-        if (
-          cue.style === 'warp' &&
-          now >= cue.until &&
-          !this.once.has('warp:' + cue.id)
-        ) {
-          this.once.add('warp:' + cue.id);
-          c.relocateBoss?.({ x: cue.endX, y: cue.endY });
-        }
       }
     }
     this.shapes = this.shapes.filter(
@@ -763,7 +738,6 @@ export class DistrictDirector {
     // Bounded transient contact records; entries expire with their shapes.
     if (now % HZ === 0) {
       const ids = new Set(this.shapes.map((s) => String(s.id)));
-      for (const key of this.once) if (!ids.has(key.split(':').at(-1)!)) this.once.delete(key);
       for (const key of this.contacts.keys())
         if (!ids.has(key.split(':')[0])) this.contacts.delete(key);
     }

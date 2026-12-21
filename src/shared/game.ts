@@ -1379,7 +1379,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='red-comet' || boss.id==='memory-taxer' || boss.id==='choir-of-moths' || boss.id==='unlit-astronomer' || boss.id==='ossuary-leviathan' || boss.id==='quarantine-heart' || boss.id==='crown-procession' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' || boss.id==='boiler-tender' || boss.id==='mirror-undertaker' || boss.id==='chalk-magistrate' || boss.id==='wire-harpist' || boss.id==='crow-shepherd' || boss.id==='ledger-leech' || boss.id==='engine' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='red-comet' || boss.id==='memory-taxer' || boss.id==='choir-of-moths' || boss.id==='unlit-astronomer' || boss.id==='ossuary-leviathan' || boss.id==='quarantine-heart' || boss.id==='crown-procession' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' || boss.id==='boiler-tender' || boss.id==='mirror-undertaker' || boss.id==='chalk-magistrate' || boss.id==='wire-harpist' || boss.id==='crow-shepherd' || boss.id==='ledger-leech' || boss.id==='engine' || boss.id==='regent' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -3475,6 +3475,7 @@ export class Game {
       if (this.boss.id==='wire-harpist') this.director.district.harp.reset(false);
       if (this.boss.id==='crow-shepherd') this.director.district.crow.reset(false);
       if (this.boss.id==='engine') this.director.district.engine.interrupt(now);
+      if (this.boss.id==='regent') this.director.district.regent.interrupt(now);
       if (this.boss.id==='ledger-leech') this.director.district.ledger.reset(false);
       if (this.boss.id==='spore-beekeeper') {
         this.director.district.beekeeper.reset(false);
@@ -3567,6 +3568,7 @@ export class Game {
         (this.boss.id !== 'crow-shepherd' || index === 0 && !this.director.district.crow.busy()) &&
         (this.boss.id !== 'ledger-leech' || index === 0 && !this.director.district.ledger.busy()) &&
         (this.boss.id !== 'engine' || index === 0 && !this.director.district.engine.busy()) &&
+        (this.boss.id !== 'regent' || index === 0 && !this.director.district.regent.busy()) &&
         (this.boss.id !== 'hourglass-widow' ||
           (index===0 ? !this.variantPressure.hasPendingRelease(now) : !this.director.endless.hourglass.pressuring(now))) &&
         (this.boss.id !== 'chain-colossus' ||
@@ -3641,7 +3643,7 @@ export class Game {
           this.director.district.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.district.nextSignatureAt;
-          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger' || this.boss.id === 'ink-notary' || this.boss.id === 'spore-beekeeper' || this.boss.id === 'ice-custodian' || this.boss.id === 'bridge-ferryman' || this.boss.id === 'porcelain-mourner' || this.boss.id === 'boiler-tender' || this.boss.id === 'mirror-undertaker' || this.boss.id === 'chalk-magistrate' || this.boss.id === 'wire-harpist' || this.boss.id === 'crow-shepherd' || this.boss.id === 'ledger-leech' || this.boss.id === 'engine') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
+          if (this.boss.id === 'pallbearer' || this.boss.id === 'cinder-foreman' || this.boss.id === 'canal-diver' || this.boss.id === 'clockmender' || this.boss.id === 'wire-seamstress' || this.boss.id === 'gravedigger' || this.boss.id === 'ink-notary' || this.boss.id === 'spore-beekeeper' || this.boss.id === 'ice-custodian' || this.boss.id === 'bridge-ferryman' || this.boss.id === 'porcelain-mourner' || this.boss.id === 'boiler-tender' || this.boss.id === 'mirror-undertaker' || this.boss.id === 'chalk-magistrate' || this.boss.id === 'wire-harpist' || this.boss.id === 'crow-shepherd' || this.boss.id === 'ledger-leech' || this.boss.id === 'engine' || this.boss.id === 'regent') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.services.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -3938,6 +3940,14 @@ export class Game {
     }
     if (this.boss.id === 'engine') {
       const release = this.director.district.engine.releaseAt;
+      if (release > this.boss.castReleaseAt) {
+        this.boss.castAt = now;
+        this.boss.castReleaseAt = release;
+        this.boss.castEndsAt = release + ticks(.35);
+      }
+    }
+    if (this.boss.id === 'regent') {
+      const release = this.director.district.regent.releaseAt;
       if (release > this.boss.castReleaseAt) {
         this.boss.castAt = now;
         this.boss.castReleaseAt = release;

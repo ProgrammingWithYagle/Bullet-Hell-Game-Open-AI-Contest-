@@ -5,20 +5,20 @@ import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { engineRules } from '../src/shared/mortuary-engine.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeEngine } from './helpers/pre-balance-content.ts';
+import { catalogBeforeEngine, catalogBeforeRegent } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/engine-issued143.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const bossId = 'engine';
 
 test('Mortuary Engine retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL,144);
+  assert.equal(PROTOCOL,145);
   const grade=bossThreat(bossId);
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
   assert.equal(hash(catalogBeforeEngine(data)),issued.revision);
   for (const [id,digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find(row=>row.id===id)),digest,id);
+    assert.equal(hash(catalogBeforeRegent(data).bosses.find(row=>row.id===id)),digest,id);
   }
   const boss=data.bosses.find(row=>row.id===bossId)!;
   assert.deepEqual([boss.timer,boss.healthFactor,boss.radius,boss.route,boss.arenaIds.length],[180,1.15,76,'long',6]);
