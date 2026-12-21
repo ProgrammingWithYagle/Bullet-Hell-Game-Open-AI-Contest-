@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 144 Mortuary Engine review
+## Current exact protocol 145 Drowned Regent review
+
+Source **472cc6b9c4d3e23469d1dfeb4d76fc2bda16bb1c**, build **2026.12.20-drowned-regent**, protocol **145**, catalog **158**. The full local gate and both exact-source workflows passed 3,510 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5538](http://127.0.0.1:5538/) with backend 2914. Local public-audience review uses [5539](http://127.0.0.1:5539/) with backend 2915. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50724102611) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50724117342) · [Frozen checks](../reviews/drowned-regent-2026-12-20/frozen-verification.json).
+
+Protocol 144 Mortuary Engine is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `48a9903f64891d8d4fd0ec13508cb44a44d4ca8a655f3a4776a32e87919956a7`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-drowned-regent-2026-12-20/retention-result.json).
+
+Drowned Regent brings the original encounters to 53 of 60 implemented and checked. Continue with Salt Patriarch at grade 9 after both exact metadata workflows pass. Seven original encounters remain. Human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. The Regent assigns a dial to one survivor. Hold a hollow crown until lock, then leave the crosses. A broken reflection cancels the surge and opens team damage. [Regent checks and recorded views](../docs/DROWNED_REGENT.md).
+
+## Historical protocol 144 Mortuary Engine review
 
 Source **338c5ba56d8305b0c8cde666ae47981a3e63d180**, build **2026.12.19-mortuary-engine**, protocol **144**, catalog **158**. The full local gate and both exact-source workflows passed 3,489 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5536](http://127.0.0.1:5536/) with backend 2912. Local public-audience review uses [5537](http://127.0.0.1:5537/) with backend 2913. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50658722767) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50658737643) · [Frozen checks](../reviews/mortuary-engine-2026-12-19/frozen-verification.json).
 

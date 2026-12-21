@@ -132,3 +132,89 @@ Across 2,160 openings on primary fire alone, 2,160 broke a reflection and 2,141 
 The [optimized Solo worker and two-client checks](../reviews/drowned-regent-2026-12-20/native.json) covered both missing the lure and earning it on every form. The peers agreed on 1,143 paired updates with Regent cues. The first pilot mistakenly demanded full precision from the integer boss position on the wire. The rerun checked the encoded position exactly and preserved the original cue precision. [Two real connection interruptions](../reviews/drowned-regent-2026-12-20/reconnections.json) confirmed the difference between losing the marked player before lock and leaving after it.
 
 The [seven local checks](../reviews/drowned-regent-2026-12-20/source-verification.json) passed with 3,510 tests. The [presentation checks](../reviews/drowned-regent-2026-12-20/presentation.json) covered 69,264 cue snapshots, seven live poses and seven sound triggers. The [archive index](../reviews/drowned-regent-2026-12-20/source-receipt-index.json) includes unsuccessful trials, the paired traces and their study code. Human acceptance and final balance remain open.
+
+## Verified protocol 145 previews
+
+Source **472cc6b9c4d3e23469d1dfeb4d76fc2bda16bb1c**, build **2026.12.20-drowned-regent**, protocol **145**, catalog **158**. The full local gate and both exact-source workflows passed 3,510 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5538](http://127.0.0.1:5538/) with backend 2914. Local public-audience review uses [5539](http://127.0.0.1:5539/) with backend 2915. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50724102611) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50724117342) · [Frozen checks](../reviews/drowned-regent-2026-12-20/frozen-verification.json).
+
+Protocol 144 Mortuary Engine is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `48a9903f64891d8d4fd0ec13508cb44a44d4ca8a655f3a4776a32e87919956a7`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-drowned-regent-2026-12-20/retention-result.json).
+
+Across both audiences the ordinary checks covered the entire frozen manifest, HTTP delivery, the optimized Solo worker and a real two-client session on each form. The [additional reconnection checks](../reviews/drowned-regent-2026-12-20/recovery-frozen.json) compared paired updates after the marked player lost connection and returned. Matching counts cover testing (68 after the early disconnect and 63 after the later one) and public (69 after the early disconnect and 63 after the later one). A disconnect spanning the lock left no pool. After lock, the marked pool and the opening survived.
+
+### Missed checks and movement near lava
+
+The first public Crazed visitor went down at tick 452. The replay passed on the same running backend, with the same driver and frozen files. The other 11 native runs kept their original results. Two early reconnect attempts first showed the visitor offline at the lock tick, too late to prove a pre-lock disconnect. Another visitor went down during the reconnect study. Both audiences subsequently met the original timing requirement. The [movement report](../reviews/drowned-regent-2026-12-20/movement-result.json) links the attempts to the logs in the [verification archive](../reviews/drowned-regent-2026-12-20/publication-receipts.zip).
+
+A separate native trace caught a test visitor just inside the lava boundary. Its route check rejected every step starting in lava. The controller sent 73 stationary inputs while the visitor lost health. The first two losses lack that trace, so their exact causes remain unknown.
+
+In 240 matched pairs of two-player simulations, movement samples varied from one to eight ticks apart with up to three ticks of added input delay. The original controller lost 55 visitors by tick 530. Lava dealt the last hit in 44. When the visitor moved away from the pit center on contact, 17 went down, all on announced strikes. Only the control inputs changed. These short trials measure recovery through the second lock.
+
+### Raid equipment across all 12 classes
+
+The [matched Raid trials](../reviews/drowned-regent-2026-12-20/mixed.json) used Ossuary Works and Crown Crypt. Each class bought four skills in its first weapon damage branch, the first shop weapon, a medkit and affordable upgrades. It faced Normal, Brutal and Hellish Crazed once per arena with each policy. The controller delayed responses by nine ticks, used primary fire and attempted available class abilities. Evasion could break a reflection by chance. The lure policy sought a reflection deliberately.
+
+Evasion cleared 35 of 72 attempts and the lure cleared 58. The lure produced damage during an opening in 72 attempts. The last two columns distinguish timeouts from earlier losses for the lure. These are results for one controller and equipment plan per class. Compare different builds, input habits and earned gear before tuning the classes.
+
+| Class | Evade clears | Lure clears | Runs with opening damage | Incidental breaks | Lure breaks | Timeouts | Earlier losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Soldier | 2/6 | 6/6 | 6/6 | 0 | 99 | 0 | 0 |
+| Heavy | 6/6 | 6/6 | 6/6 | 0 | 66 | 0 | 0 |
+| Tank | 4/6 | 5/6 | 6/6 | 0 | 80 | 0 | 1 |
+| Medic | 2/6 | 4/6 | 6/6 | 0 | 110 | 2 | 0 |
+| Mage | 2/6 | 4/6 | 6/6 | 0 | 109 | 2 | 0 |
+| Engineer | 4/6 | 6/6 | 6/6 | 0 | 90 | 0 | 0 |
+| Assassin | 2/6 | 4/6 | 6/6 | 6 | 69 | 1 | 1 |
+| Bard | 2/6 | 5/6 | 6/6 | 0 | 98 | 1 | 0 |
+| Swordsman | 6/6 | 6/6 | 6/6 | 1 | 76 | 0 | 0 |
+| Summoner | 1/6 | 2/6 | 6/6 | 0 | 110 | 4 | 0 |
+| Ranger | 2/6 | 4/6 | 6/6 | 0 | 107 | 2 | 0 |
+| Alchemist | 2/6 | 6/6 | 6/6 | 0 | 98 | 0 | 0 |
+
+### Weapon choice on a fresh Grand Raid
+
+The [weapon comparison](../reviews/drowned-regent-2026-12-20/raid-weapons.json) repeats the six lure attempts for each class with its starting weapon, first shop weapon and second shop weapon. It keeps the skill choices, seeds, arenas, movement and ability policy. All 216 trials leave unused coins in the purse. None buys a supply or upgrade. The final column repeats the prepared results above for context.
+
+| Class | Starting weapon | 240 coins | 460 coins | 240 coins with supplies and upgrades |
+| --- | ---: | ---: | ---: | ---: |
+| Soldier | 1/6 | 4/6 | 5/6 | 6/6 |
+| Heavy | 4/6 | 6/6 | 6/6 | 6/6 |
+| Tank | 2/6 | 5/6 | 3/6 | 5/6 |
+| Medic | 0/6 | 2/6 | 6/6 | 4/6 |
+| Mage | 2/6 | 2/6 | 6/6 | 4/6 |
+| Engineer | 2/6 | 6/6 | 6/6 | 6/6 |
+| Assassin | 2/6 | 4/6 | 4/6 | 4/6 |
+| Bard | 2/6 | 4/6 | 6/6 | 5/6 |
+| Swordsman | 4/6 | 6/6 | 6/6 | 6/6 |
+| Summoner | 2/6 | 2/6 | 2/6 | 2/6 |
+| Ranger | 0/6 | 2/6 | 6/6 | 4/6 |
+| Alchemist | 0/6 | 4/6 | 6/6 | 6/6 |
+| All classes | 21/72 | 47/72 | 62/72 | 58/72 |
+
+Normal and Brutal here use a 600-coin budget. Hellish starts with 510. Paying 460 leaves 50, short of the 90 needed for a medkit. The 720-coin weapon is outside both budgets. An opener comparison alone cannot rank these weapons for a full run. The Armory pass should test earned purchases, class-specific aim and alternative ability timing.
+
+### Two checks on the scripted controls
+
+The tables above preserve the original trials. [Replaying all 120 Hellish cases](../reviews/drowned-regent-2026-12-20/raid-lava.json) with an outward step on lava contact changed eight movement traces and one result. The prepared Tank escaped and cleared Ossuary Works in 248.8 seconds with the lure. The prepared lure total rose from 58 to 59 of 72. Every unupgraded weapon kept its original win or loss.
+
+For Summoner, [72 matches](../reviews/drowned-regent-2026-12-20/raid-gather.json) tested how often companions should come home. The first controller used Gather while attacking as soon as the ability was ready. The second waited until a living companion had half health or less. The third withheld Gather. Call Retinue and Open Muster kept the same instructions. Spending two more skill points bought the first skill on each of the two Beaconwork side paths.
+
+| SP | Equipment | Whenever ready | Injured companion | No Gather |
+| ---: | --- | ---: | ---: | ---: |
+| 10 | Prepared 240 | 2/6 | 2/6 | 2/6 |
+| 10 | Bare 460 | 2/6 | 3/6 | 2/6 |
+| 12 | Prepared 240 | 2/6 | 2/6 | 2/6 |
+| 12 | Bare 460 | 3/6 | 3/6 | 4/6 |
+
+The Summoner took no damage in these 72 trials. All 43 losses were timeouts. The closest Hellish Crazed run left 9.7% boss health. The [second set](../reviews/drowned-regent-2026-12-20/raid-timer.json) used the existing double boss timer. The script checked boss health, opening damage, normal damage, shooting ticks and companion activity against the original finish or deadline in every pair.
+
+| Form | Standard timer | Double timer | Timeouts converted to wins | Extra time for those wins |
+| --- | ---: | ---: | ---: | ---: |
+| Normal | 24/24 | 24/24 | 0 | — |
+| Brutal | 5/24 | 24/24 | 19 | 1.8–39.5 s |
+| Hellish Crazed | 0/24 | 24/24 | 24 | 26.7–124.4 s |
+
+All 43 timeouts became clears. Among those runs the median extra time was 16.9 seconds on Brutal and 62.6 on Hellish Crazed. The first comparison excluded one winning tick from a single side. Both runs recorded a drain at tick 3,820. The corrected check compares both complete event lists through the finish. The earlier check and failed log remain in the archive.
+
+The comparison isolates the effect of time for these starting builds. Check an earned late-run party and a player giving orders before changing the timer or Summoner damage.
+
+For a human pass, check the transition from the check mark to the splash while the party overlaps, then judge whether a fresh fill is clear inside a ring. Compare the guidance on a small display in both HUD layouts. Check the sound timing, translations, physical controls, enjoyment and final balance separately.
