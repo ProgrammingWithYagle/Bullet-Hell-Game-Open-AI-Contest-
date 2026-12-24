@@ -883,7 +883,38 @@ const issuedRegent = {
   }
 };
 
-export function catalogBeforeRegent<T extends Catalog>(catalog: T) {
+const issuedSalt = {
+  "signature": {
+    "id": "salt-patriarch",
+    "behavior": "Move a salt boundary inward in three visible steps while opening two broad gates through the boundary.",
+    "counterplay": "Pass through either gate and use an Accord pad to hold the next step briefly.",
+    "parameters": {
+      "steps": 3,
+      "gateCount": 2,
+      "gateWidthPx": 200,
+      "stepWarningSeconds": 1.6,
+      "boundaryWidthPx": 25,
+      "holdSeconds": 2,
+      "cycleSeconds": 12
+    }
+  },
+  "mechanics": {
+    "steps": 3,
+    "gateCount": 2,
+    "gateWidthPx": 200,
+    "stepWarningSeconds": 1.6,
+    "boundaryWidthPx": 25,
+    "holdSeconds": 2,
+    "cycleSeconds": 12
+  }
+};
+
+export function catalogBeforeSalt<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'salt-patriarch' ? { ...boss, ...issuedSalt } : boss) };
+}
+
+export function catalogBeforeRegent<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeSalt(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'regent' ? { ...boss, ...issuedRegent } : boss) };
 }
 

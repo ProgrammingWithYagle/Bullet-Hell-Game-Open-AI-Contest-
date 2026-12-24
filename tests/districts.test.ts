@@ -394,21 +394,25 @@ test('engine armor protects the body before the distinct core opens', () => {
   assert.equal(f.d.bodyMultiplier(f.c.targets[0], f.c.boss, f.c.tick), 1);
   assert(f.d.transfersDamage(prop(f, 'core').id));
 });
-test('salt sequence retains two gates and a neutral hold delays all future steps', () => {
+test('Salt Patriarch waits two extra seconds after a held walk through a gate', () => {
   const f = fixture('salt-patriarch');
   f.cast();
-  const lines = f.d.cues().filter((c) => c.kind === 'district-line');
-  assert.equal(lines.length, 18);
-  assert.equal(new Set(lines.map((l) => l.at)).size, 3);
-  const valve = area(f, 'valve')[0];
-  f.c.targets[0].x = valve.x;
-  f.c.targets[0].y = valve.y;
+  const gate = f.d.cues().find(c => c.kind === 'district-salt-gates');
+  assert(gate && gate.pads.length === 2 && gate.strike === 48);
+  const p = f.c.targets[0];
+  Object.assign(p, gate.pads[0]);
+  p[gate.axis] -= 30;
   f.c.interactors = ['p'];
-  const next = lines.find((l) => l.index === 1)!,
-    start = next.at;
-  f.step(60);
-  assert.equal(next.at, start + 60);
-  assert(valve.disabled);
+  for (let n = 1; n <= 10; n++) {
+    p.oldX = p.x; p.oldY = p.y; p[gate.axis] += 6;
+    f.step(n);
+  }
+  assert.equal(f.d.bodyMultiplier(p, f.c.boss, f.c.tick), 1.8);
+  assert.equal(f.d.nextSignatureAt, 420);
+  f.step(179);
+  assert(!f.d.cues().some(c => c.kind === 'district-salt-gates'));
+  f.step(180);
+  assert(f.d.cues().some(c => c.kind === 'district-salt-gates' && c.step === 2 && c.strike === 228));
 });
 test('sixteen-fight Pilgrimage restores boundaries, never repeats and reaches the same final build budget', () => {
   for (const seed of [4, 19, 831]) {

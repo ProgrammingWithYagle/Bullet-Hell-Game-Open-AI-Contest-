@@ -1,3 +1,4 @@
+import { saltFrame } from './salt-presentation.ts';
 import { regentCrown, regentFrame } from './regent-presentation.ts';
 import { engineFrame } from './engine-presentation.ts';
 import { processionFrame } from './procession-presentation.ts';
@@ -1631,6 +1632,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='crown-procession'?processionFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='salt-patriarch'?saltFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='regent'?regentFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='engine'?engineFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='ledger-leech'?ledgerFrame(view.bossCues,now,this.reduceMotion):

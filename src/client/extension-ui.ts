@@ -1,3 +1,4 @@
+import { saltGuide, saltHint } from './salt-text.ts';
 import { regentGuide, regentHint } from './regent-text.ts';
 import { engineGuide, engineHint } from './engine-text.ts';
 import { processionGuide, processionHint } from './procession-text.ts';
@@ -72,6 +73,7 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
   if (view.boss.id === 'crown-procession') return view.phase === 'combat' ? processionHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : processionGuide(locale);
+  if (view.boss.id === 'salt-patriarch') return view.phase === 'combat' ? saltHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : saltGuide(locale);
   if (view.boss.id === 'regent') return view.phase === 'combat' ? regentHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : regentGuide(locale);
   if (view.boss.id === 'engine') return view.phase === 'combat' ? engineHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : engineGuide(locale);
   if (view.boss.id === 'ledger-leech') return view.phase === 'combat' ? ledgerHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : ledgerGuide(locale);

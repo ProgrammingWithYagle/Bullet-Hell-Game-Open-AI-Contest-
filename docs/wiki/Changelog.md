@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.20-drowned-regent**, protocol 145. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.23-salt-patriarch**, protocol 146. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-23 — Break the salt walls
+
+### Salt Patriarch
+
+- Pick either gate. Hold Interact and walk across both stripes in either direction. The two walls break together.
+- A crossing buys two seconds and gives everyone 1.8× damage for 3.4 seconds. Follow the dotted line to aim ahead of the Patriarch.
+- Move off the crystal lines before the dial empties. Brutal and Crazed can aim again. Watch for a fresh cross.
 
 ## 2026-12-20 — Break a reflection
 

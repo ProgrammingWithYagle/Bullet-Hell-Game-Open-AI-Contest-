@@ -1,3 +1,4 @@
+import type { SaltSound } from '../shared/salt-patriarch.ts';
 export const bellSoundSpecs = {
   "bell-toll": {
     frequency: 196,
@@ -440,17 +441,28 @@ export const bellSoundSpecs = {
   'regent-splash': { frequency: 127, duration: .25, ratios: [1, 2.17, 3.83], levels: [.05, .024, .018] },
   'regent-drain': { frequency: 658, duration: .58, ratios: [1, 1.26, 1.51], levels: [.036, .02, .012] },
 } as const;
-export function isBellSound(id: string): id is keyof typeof bellSoundSpecs {
-  return Object.hasOwn(bellSoundSpecs, id);
+// Keep the existing effect bank. The six signals are distinct within this encounter.
+export const saltSignals = {
+  'salt-step': 'ice-mark',
+  'salt-seal': 'chalk-ruling',
+  'salt-break': 'regent-drain',
+  'salt-rise': 'mirror-landing',
+  'salt-chime': 'regent-lock',
+  'salt-burst': 'porcelain-crack',
+} as const satisfies Record<SaltSound, keyof typeof bellSoundSpecs>;
+type Bell = keyof typeof bellSoundSpecs | SaltSound;
+export function isBellSound(id: string): id is Bell {
+  return Object.hasOwn(bellSoundSpecs, id) || Object.hasOwn(saltSignals, id);
 }
 /** Bounded three-partial metallic cues. Uses the existing effects volume and audio gate. */
 export function playBellSound(
   context: AudioContext,
-  id: keyof typeof bellSoundSpecs,
+  id: Bell,
   volume: number,
   ended: () => void,
 ) {
-  const spec = bellSoundSpecs[id],
+  const key = id in saltSignals ? saltSignals[id as SaltSound] : id as keyof typeof bellSoundSpecs;
+  const spec = bellSoundSpecs[key],
     now = context.currentTime;
   let remaining = spec.ratios.length;
   spec.ratios.forEach((ratio, i) => {

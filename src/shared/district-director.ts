@@ -1,3 +1,4 @@
+import { SaltPatriarch, type SaltCue } from './salt-patriarch.ts';
 import { DrownedRegent, regentRules, type RegentCue } from './drowned-regent.ts';
 import { MortuaryEngine, type EngineCue, type Flywheel } from './mortuary-engine.ts';
 import { LedgerLeech, type LedgerCue } from './ledger-leech.ts';
@@ -18,10 +19,9 @@ import { CanalDiver, type CanalCue } from './canal-diver.ts';
 import { CinderForeman, type ForemanCue } from './cinder-foreman.ts';
 import { Pallbearer, type PallbearerCue } from './pallbearer.ts';
 import { coffinContact } from './pallbearer-floor.ts';
-import catalog from '../../content/catalog.json' with { type: 'json' };
-import { DT, HZ, type Vec } from './protocol.ts';
+import { DT, type Vec } from './protocol.ts';
 import { clamp, distance, segmentCircle, segmentRect, type Rect } from './geometry.ts';
-import { serviceBeamContact, type ServiceAttack } from './service-director.ts';
+import type { ServiceAttack } from './service-director.ts';
 import type { SignatureContext } from './boss-director.ts';
 
 export const districtBossIds = [
@@ -64,19 +64,6 @@ export type DistrictProp = Life &
     oldAngle?: number;
     flywheel?: Flywheel;
   };
-export type DistrictLine = Life & {
-  kind: 'district-line';
-  style: 'salt';
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  width: number;
-  damage: number;
-  dependencies: number[];
-  disabled: boolean;
-  index: number;
-};
 export type DistrictArea = Life &
   Vec & {
     kind: 'district-area';
@@ -94,18 +81,16 @@ export type DistrictArea = Life &
 export type DistrictState = Life &
   Vec & {
     kind: 'district-state';
-    style: 'armor' | 'warp' | 'salt';
+    style: 'armor' | 'warp';
     progress: number;
     endX: number;
     endY: number;
     targetId: string;
     index: number;
   };
-export type DistrictCue = DistrictProp | DistrictLine | DistrictArea | DistrictState | RegentCue | EngineCue | LedgerCue | CrowBird | CrowCue | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
+export type DistrictCue = DistrictProp | DistrictArea | DistrictState | SaltCue | RegentCue | EngineCue | LedgerCue | CrowBird | CrowCue | PallbearerCue | ForemanCue | CanalCue | ClockCue | SeamCue | GravediggerCue | InkCue | HiveCue | FreezerCue | FerrymanCue | PorcelainCue | BoilerCue | MirrorCue | ChalkCue | HarpCue;
 export type TerrainStatus = { iceX: number; iceY: number; cleansedSeals: number[] };
 export const freshTerrain = (): TerrainStatus => ({ iceX: 0, iceY: 0, cleansedSeals: [] });
-const ticks = (s: number) => Math.ceil(s * HZ),
-  forever = 1e12;
 type Context = SignatureContext & {
   emitControlled?(
     p: Vec,
@@ -202,16 +187,14 @@ export class DistrictDirector {
   readonly ledger = new LedgerLeech();
   readonly engine = new MortuaryEngine();
   readonly regent = new DrownedRegent();
+  readonly salt = new SaltPatriarch();
   private kind = '';
-  private shapes: DistrictCue[] = [];
-  private contacts = new Map<string, number>();
   nextSignatureAt = 0;
   handles(kind: string) {
     return districtBossIds.some((id) => id === kind);
   }
   reset(kind: string, encounter = false) {
     // A cancelled phase must remove its stopped shots rather than leaving permanent mines.
-    this.shapes = [];
     this.pallbearer.reset(encounter || kind !== this.kind);
     this.foreman.reset(encounter || kind !== this.kind);
     this.diver.reset(encounter || kind !== this.kind);
@@ -231,11 +214,11 @@ export class DistrictDirector {
     this.ledger.reset(encounter || kind !== this.kind);
     this.engine.reset(encounter || kind !== this.kind);
     this.regent.reset(encounter || kind !== this.kind);
+    this.salt.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
-    this.contacts.clear();
     this.kind = kind;
   }
-  cues() {
+  cues(): DistrictCue[] {
     if (this.kind === 'pallbearer') return this.pallbearer.cues();
     if (this.kind === 'cinder-foreman') return this.foreman.cues();
     if (this.kind === 'canal-diver') return this.diver.cues();
@@ -254,7 +237,8 @@ export class DistrictDirector {
     if (this.kind === 'ledger-leech') return this.ledger.cues();
     if (this.kind === 'engine') return this.engine.cues();
     if (this.kind === 'regent') return this.regent.cues();
-    return this.kind === 'crow-shepherd' ? this.crow.cues() : this.shapes;
+    if (this.kind === 'salt-patriarch') return this.salt.cues();
+    return this.kind === 'crow-shepherd' ? this.crow.cues() : [];
   }
   weakPoints() {
     if (this.kind === 'engine') return this.engine.weakPoints();
@@ -265,7 +249,7 @@ export class DistrictDirector {
     if (this.kind === 'wire-seamstress') return this.seamstress.weakPoints();
     if (this.kind === 'gravedigger') return this.digger.weakPoints();
     if (this.kind === 'spore-beekeeper') return this.beekeeper.weakPoints();
-    return this.shapes.filter((c): c is DistrictProp => c.kind === 'district-prop' && c.health > 0);
+    return [] as DistrictProp[];
   }
   weakContact(from: Vec, to: Vec, p: DistrictProp, radius: number) {
     if (p.role === 'coffin') return coffinContact(from, to, p, radius);
@@ -300,19 +284,12 @@ export class DistrictDirector {
     if (this.kind === 'wire-seamstress') return this.seamstress.hit(id, amount, now);
     if (this.kind === 'gravedigger') return this.digger.hit(id, amount, now);
     if (this.kind === 'spore-beekeeper') return this.beekeeper.hit(id, amount, now);
-    const p = this.weakPoints().find((p) => p.id === id);
-    if (!p) return 0;
-    const actual = Math.min(p.health, Math.max(0, amount));
-    p.health -= actual;
-    if (p.health <= 0) {
-      for (const cue of this.shapes)
-        if (cue.kind === 'district-line' && cue.dependencies.includes(id)) cue.disabled = true;
-    }
-    return actual;
+    return 0;
   }
   bodyMultiplier(source: Vec | undefined, boss: Vec, now: number) {
     if (this.kind === 'engine') return this.engine.multiplier(now);
     if (this.kind === 'regent') return this.regent.multiplier(now);
+    if (this.kind === 'salt-patriarch') return this.salt.multiplier(now);
     if (this.kind === 'pallbearer') return this.pallbearer.bodyMultiplier(source, boss, now);
     if (this.kind === 'cinder-foreman') return this.foreman.multiplier(now);
     if (this.kind === 'canal-diver') return this.diver.multiplier(now);
@@ -331,130 +308,7 @@ export class DistrictDirector {
     if (this.kind === 'ledger-leech') return this.ledger.multiplier(now);
     return this.kind === 'crow-shepherd' ? this.crow.multiplier(now) : 1;
   }
-  private safe(c: Context, p: Vec, margin = 40): Vec {
-    const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
-    const clamped = {
-      x: clamp(p.x, b.x + margin, b.x + b.width - margin),
-      y: clamp(p.y, b.y + margin, b.y + b.height - margin),
-    };
-    const free = (v: Vec) =>
-      !c.obstacles.some(
-        (r) =>
-          v.x > r.x - margin &&
-          v.x < r.x + r.width + margin &&
-          v.y > r.y - margin &&
-          v.y < r.y + r.height + margin,
-      );
-    if (free(clamped)) return clamped;
-    for (let radius = 50; radius <= 600; radius += 50)
-      for (let i = 0; i < 16; i++) {
-        const v = {
-          x: clamp(
-            clamped.x + Math.cos((i * Math.PI) / 8) * radius,
-            b.x + margin,
-            b.x + b.width - margin,
-          ),
-          y: clamp(
-            clamped.y + Math.sin((i * Math.PI) / 8) * radius,
-            b.y + margin,
-            b.y + b.height - margin,
-          ),
-        };
-        if (free(v)) return v;
-      }
-    return { ...c.boss };
-  }
-  private area(
-    c: Context,
-    style: DistrictArea['style'],
-    p: Vec,
-    at: number,
-    until: number,
-    radius = 0,
-    width = 0,
-    height = 0,
-    index = 0,
-  ) {
-    const a: DistrictArea = {
-      kind: 'district-area',
-      id: c.id(),
-      style,
-      x: p.x,
-      y: p.y,
-      at,
-      until,
-      radius,
-      width,
-      height,
-      index,
-      targetId: '',
-      progress: 0,
-      disabled: false,
-      damage: 0,
-      slow: 0,
-    };
-    this.shapes.push(a);
-    return a;
-  }
-  private line(
-    c: Context,
-    style: DistrictLine['style'],
-    from: Vec,
-    to: Vec,
-    at: number,
-    until: number,
-    width: number,
-    damage: number,
-    index = 0,
-    dependencies: number[] = [],
-  ) {
-    const l: DistrictLine = {
-      kind: 'district-line',
-      style,
-      id: c.id(),
-      x1: from.x,
-      y1: from.y,
-      x2: to.x,
-      y2: to.y,
-      at,
-      until,
-      width,
-      damage,
-      index,
-      dependencies,
-      disabled: false,
-    };
-    this.shapes.push(l);
-    return l;
-  }
-  private state(c: Context, style: DistrictState['style'], at: number, until: number, p = c.boss) {
-    const s: DistrictState = {
-      kind: 'district-state',
-      id: c.id(),
-      style,
-      x: p.x,
-      y: p.y,
-      at,
-      until,
-      progress: 0,
-      endX: p.x,
-      endY: p.y,
-      index: 0,
-      targetId: '',
-    };
-    this.shapes.push(s);
-    return s;
-  }
-  private touch(c: Context, cue: Life, target: { id: string }, damage: number, rate = 0.5) {
-    const key = cue.id + ':' + target.id;
-    if (c.tick < (this.contacts.get(key) ?? 0)) return;
-    this.contacts.set(key, c.tick + ticks(rate));
-    c.damage(target.id, damage * c.damageScale);
-  }
-  private emit(c: Context, p: Vec, angle: number, speed: number, damage: number, radius = 5) {
-    c.emitHostile?.(p, angle, speed, damage * c.damageScale, radius);
-  }
-  cast(c: Context, target: Vec, attack: ServiceAttack) {
+  cast(c: Context, target: Vec, _attack: ServiceAttack) {
     const kind = String(c.bossId);
     if (!this.handles(kind)) return false;
     if (kind === 'crow-shepherd') {
@@ -475,6 +329,11 @@ export class DistrictDirector {
     if (kind === 'regent') {
       this.regent.cast(c);
       this.nextSignatureAt = this.regent.nextSignatureAt;
+      return true;
+    }
+    if (kind === 'salt-patriarch') {
+      this.salt.cast(c);
+      this.nextSignatureAt = this.salt.nextSignatureAt;
       return true;
     }
     if (kind === 'wire-harpist') {
@@ -552,47 +411,7 @@ export class DistrictDirector {
       this.nextSignatureAt = this.pallbearer.nextSignatureAt;
       return true;
     }
-    const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 },
-      cx = b.x + b.width / 2,
-      cy = b.y + b.height / 2;
-    const boss = catalog.bosses.find((x) => x.id === kind)!,
-      p = boss.mechanics as unknown as Record<string, number>;
-    const now = c.tick;
-    const at = now + ticks(Math.max(c.brutal ? 0.85 : 0, p.warningSeconds ?? attack.telegraph));
-    this.nextSignatureAt =
-      now +
-      ticks(
-        (p.cycleSeconds ?? p.firingCycleSeconds ?? attack.interval ?? 10) *
-          Math.max(0.7, 1 - 0.1 * c.phase),
-      );
-    const point = (x: number, y: number) =>
-      this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height });
-    if (kind === 'salt-patriarch') {
-      const state = this.state(c, 'salt', at, at + ticks(3 * 3.6));
-      state.endX = cx;
-      state.endY = cy;
-      // Perimeters keep two 200-pixel opposite gates; neutral pads can hold the next step.
-      for (let step = 0; step < 3; step++) {
-        const inset = 80 + step * 75,
-          x1 = b.x + inset,
-          x2 = b.x + b.width - inset,
-          y1 = b.y + inset,
-          y2 = b.y + b.height - inset;
-        const start = at + ticks(step * 3.6),
-          until = start + ticks(2);
-        this.line(c, 'salt', { x: x1, y: y1 }, { x: cx - 100, y: y1 }, start, until, 25, 18, step);
-        this.line(c, 'salt', { x: cx + 100, y: y1 }, { x: x2, y: y1 }, start, until, 25, 18, step);
-        this.line(c, 'salt', { x: x1, y: y2 }, { x: cx - 100, y: y2 }, start, until, 25, 18, step);
-        this.line(c, 'salt', { x: cx + 100, y: y2 }, { x: x2, y: y2 }, start, until, 25, 18, step);
-        this.line(c, 'salt', { x: x1, y: y1 }, { x: x1, y: y2 }, start, until, 25, 18, step);
-        this.line(c, 'salt', { x: x2, y: y1 }, { x: x2, y: y2 }, start, until, 25, 18, step);
-      }
-      for (let i = 0; i < 2; i++)
-        this.area(c, 'valve', point(0.35 + 0.3 * i, 0.5), now, state.until, 60, 0, 0, i).targetId =
-          'salt';
-      this.nextSignatureAt = Math.max(this.nextSignatureAt, state.until + ticks(0.7));
-    }
-    return true;
+    return false;
   }
   prepare(c: Context) {
     if (this.kind === 'pallbearer') this.pallbearer.prepare(c);
@@ -622,6 +441,11 @@ export class DistrictDirector {
     if (this.kind === 'regent') {
       this.regent.step(c);
       this.nextSignatureAt = this.regent.nextSignatureAt;
+      return;
+    }
+    if (this.kind === 'salt-patriarch') {
+      this.salt.step(c);
+      this.nextSignatureAt = this.salt.nextSignatureAt;
       return;
     }
     if (this.kind === 'wire-harpist') {
@@ -694,52 +518,6 @@ export class DistrictDirector {
       this.pallbearer.step(c);
       this.nextSignatureAt = this.pallbearer.nextSignatureAt;
       return;
-    }
-    this.prepare(c);
-    const now = c.tick;
-    for (const cue of [...this.shapes]) {
-      if (cue.kind === 'district-prop') {
-        cue.oldX = cue.x;
-        cue.oldY = cue.y;
-      } else if (cue.kind === 'district-area') {
-        if (cue.style === 'valve' && !cue.disabled && now < cue.until) {
-          const users = c.targets.filter(
-            (p) => (c.interactors ?? []).includes(p.id) && inside(p, cue, 9),
-          );
-          cue.progress = users.length ? cue.progress + 1 : 0;
-          const duration = cue.targetId === 'salt' ? 2 : 1.2;
-          if (cue.progress >= ticks(duration)) {
-            cue.disabled = true;
-            if (cue.targetId === 'salt') {
-              for (const line of this.shapes)
-                if (line.kind === 'district-line' && line.style === 'salt' && line.at > now) {
-                  line.at += ticks(2);
-                  line.until += ticks(2);
-                }
-              for (const s of this.shapes)
-                if (s.kind === 'district-state' && s.style === 'salt') s.until += ticks(2);
-              this.nextSignatureAt += ticks(2);
-            }
-          }
-        }
-        if (cue.disabled || now < cue.at || now >= cue.until) continue;
-        if (cue.damage > 0)
-          for (const p of c.targets) if (inside(p, cue)) this.touch(c, cue, p, cue.damage);
-      } else if (cue.kind === 'district-line') {
-        if (cue.disabled || now < cue.at || now >= cue.until) continue;
-        for (const p of c.targets)
-          if (serviceBeamContact({ x: p.oldX, y: p.oldY }, p, cue))
-            this.touch(c, cue, p, cue.damage);
-      }
-    }
-    this.shapes = this.shapes.filter(
-      (cue) => now < cue.until,
-    );
-    // Bounded transient contact records; entries expire with their shapes.
-    if (now % HZ === 0) {
-      const ids = new Set(this.shapes.map((s) => String(s.id)));
-      for (const key of this.contacts.keys())
-        if (!ids.has(key.split(':')[0])) this.contacts.delete(key);
     }
   }
 }

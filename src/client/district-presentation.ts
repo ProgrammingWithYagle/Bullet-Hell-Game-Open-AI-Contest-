@@ -1,3 +1,4 @@
+import { drawSaltCue } from './salt-presentation.ts';
 import { drawRegentCue } from './regent-presentation.ts';
 import { drawEngineCue } from './engine-presentation.ts';
 import { drawLedgerCue, sealAnchor } from './ledger-presentation.ts';
@@ -108,7 +109,10 @@ export class DistrictPresentation {
       const active = now >= cue.at,
         color = active ? 0xf19a77 : 0xe4cf91,
         id = String(cue.id);
-      if (cue.kind === 'district-regent-court' || cue.kind === 'district-regent-tide' ||
+      if (cue.kind === 'district-salt-gates' || cue.kind === 'district-salt-crystal' ||
+          cue.kind === 'district-salt-pillar' || cue.kind === 'district-salt-open') {
+        drawSaltCue(h,f,cue,now,reduced,hitboxes,contrast,boss);
+      } else if (cue.kind === 'district-regent-court' || cue.kind === 'district-regent-tide' ||
           cue.kind === 'district-regent-open' || cue.kind === 'district-regent-glide') {
         const court=cue.kind==='district-regent-court'?cue:undefined;
         if(court){
@@ -219,27 +223,6 @@ export class DistrictPresentation {
           if (cue.width) rect(cue.x, cue.y, cue.width, cue.height, 0xe9d5a0);
           else circle(cue.x, cue.y, cue.radius, 0xe9d5a0);
         }
-      } else if (cue.kind === 'district-line') {
-        const lineColor = cue.disabled ? 0xaedec3 : color;
-        h.lineStyle(
-          cue.disabled ? 2 : cue.width,
-          lineColor,
-          cue.disabled ? 0.5 : active ? 0.38 : 0.14,
-        ).lineBetween(cue.x1, cue.y1, cue.x2, cue.y2);
-        h.lineStyle(cue.disabled ? 1 : 2, lineColor, 0.95).lineBetween(
-          cue.x1,
-          cue.y1,
-          cue.x2,
-          cue.y2,
-        );
-        if (cue.disabled)
-          arrow(
-            (cue.x1 + cue.x2) / 2,
-            (cue.y1 + cue.y2) / 2,
-            Math.atan2(cue.y2 - cue.y1, cue.x2 - cue.x1) + Math.PI / 2,
-            lineColor,
-            17,
-          );
       } else if (cue.kind === 'district-area') {
         const neutral = cue.style === 'valve',
           safe = cue.disabled || neutral;
