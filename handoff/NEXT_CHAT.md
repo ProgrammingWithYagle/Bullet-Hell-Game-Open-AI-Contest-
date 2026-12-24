@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 145 Drowned Regent review
+## Current exact protocol 146 Salt Patriarch review
+
+Source **47bbc41ce8f2b75674f3adbede5effca9cf5cf9d**, build **2026.12.23-salt-patriarch**, protocol **146**, catalog **158**. The full local gate and both exact-source workflows passed 3,528 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5540](http://127.0.0.1:5540/) with backend 2916. Local public-audience review uses [5541](http://127.0.0.1:5541/) with backend 2917. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51520328263) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51520350419) · [Frozen checks](../reviews/salt-patriarch-2026-12-23/frozen-verification.json).
+
+Protocol 145 Drowned Regent is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `9e2bc9177fbcd8c9eb0efed67ece2919e2b64c35dbe288c7bc54bccf8fac5dd8`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-salt-patriarch-2026-12-23/retention-result.json).
+
+Salt Patriarch brings the original encounters to 54 of 60 implemented and checked. Verify the push and pull request workflows on the metadata commit before starting Zero-Hour Conductor at grade 9+. Six original encounters remain. Human acceptance and final balance are open. Hold Interact across both stripes of either opening. One successful crossing breaks the wall pair for everyone. Move off the crystal lines before they strike. [Salt Patriarch evidence and player guide](../docs/SALT_PATRIARCH.md).
+
+## Historical protocol 145 Drowned Regent review
 
 Source **472cc6b9c4d3e23469d1dfeb4d76fc2bda16bb1c**, build **2026.12.20-drowned-regent**, protocol **145**, catalog **158**. The full local gate and both exact-source workflows passed 3,510 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5538](http://127.0.0.1:5538/) with backend 2914. Local public-audience review uses [5539](http://127.0.0.1:5539/) with backend 2915. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50724102611) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/50724117342) · [Frozen checks](../reviews/drowned-regent-2026-12-20/frozen-verification.json).
 

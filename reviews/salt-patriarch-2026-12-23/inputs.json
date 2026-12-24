@@ -1,0 +1,214 @@
+{
+  "passed": true,
+  "source": "47bbc41ce8f2b75674f3adbede5effca9cf5cf9d",
+  "driver": "5cbc8d252062db2edf8abe5bf035ddcfae3e8b14ff5687ad6f9d522d82d86410",
+  "check": "177b60cbbefa680259871dae8128b53137f93375300c7ccbbc0d30ad04f79267",
+  "protocol": 146,
+  "revision": "3859b0405f5ddbe8449daa9c43750613212eb7f5cf205a89a82fac62439352fa",
+  "inputs": [
+    {
+      "name": "cadence01-gatehouse.json",
+      "sha256": "1926c187c95f1f21c393c59d67c0019e566c23242ea21e80a52c347c609259a4",
+      "reference": "2c8143fa151ff1fa72cb8233172e7a8af6bb2f4a85fa0656a24b12e560da5c77"
+    },
+    {
+      "name": "cadence01-triage-yard.json",
+      "sha256": "e9186139e037eaf00f33cc467b239b13d92d5a88a097ed7d7e1d1653936776b0",
+      "reference": "4da9821b940e07693ba27c795b358c4a8caac667f1416176f5f5cc1337a2112f"
+    },
+    {
+      "name": "cadence01-ossuary-works.json",
+      "sha256": "7f68a7cbf49c4084ff19cf24160fed55718683adb90f4f50b16df716629cb468",
+      "reference": "4ec150a6a71fa2f1bda7f1cb813bd95269ad65a44f323c6728b6dbd5abc39a01"
+    },
+    {
+      "name": "cadence01-sunken-chapel.json",
+      "sha256": "dac02051ea2513842bf97e967a6f2fe30914cec96700b010db4128ed2e52c8c1",
+      "reference": "8b305cb264d76c8f5ccf8ccaf36d1d0c0d7262ea1ea970c140e9a7466ab8cb2c"
+    },
+    {
+      "name": "cadence01-bell-foundry.json",
+      "sha256": "e712f28d9a3e7356562687d1ed517f24c7352ef7e86da47a046eee2050a26f23",
+      "reference": "09a0c2f5c7a00febae6300a56f0761d27b5c637584d58530f56d8364ef907b80"
+    },
+    {
+      "name": "cadence01-crown-crypt.json",
+      "sha256": "07d81ac050c25be42fa5bd8311dc347ef8eab70e7130dfa4cd0992c7f5cf19de",
+      "reference": "3ba4109c869f8c076a6d8b134c3589e7d312911b3db99050605f0768ca65e02c"
+    }
+  ],
+  "summary": [
+    {
+      "delay": 12,
+      "interval": 1,
+      "trials": 36,
+      "survivors": 36,
+      "meanDamage": 0,
+      "gates": 312,
+      "crossed": 309,
+      "secondPad": 0,
+      "afterSeal": 6,
+      "hitTicks": {}
+    },
+    {
+      "delay": 12,
+      "interval": 4,
+      "trials": 36,
+      "survivors": 33,
+      "meanDamage": 24.03333333333333,
+      "gates": 297,
+      "crossed": 294,
+      "secondPad": 0,
+      "afterSeal": 14,
+      "hitTicks": {
+        "crystal": 5,
+        "lava": 35
+      }
+    },
+    {
+      "delay": 21,
+      "interval": 1,
+      "trials": 36,
+      "survivors": 36,
+      "meanDamage": 0,
+      "gates": 312,
+      "crossed": 300,
+      "secondPad": 2,
+      "afterSeal": 38,
+      "hitTicks": {}
+    },
+    {
+      "delay": 21,
+      "interval": 4,
+      "trials": 36,
+      "survivors": 29,
+      "meanDamage": 36.87333333333333,
+      "gates": 279,
+      "crossed": 264,
+      "secondPad": 2,
+      "afterSeal": 54,
+      "hitTicks": {
+        "crystal": 14,
+        "lava": 32
+      }
+    },
+    {
+      "delay": 24,
+      "interval": 1,
+      "trials": 36,
+      "survivors": 36,
+      "meanDamage": 2.64,
+      "gates": 313,
+      "crossed": 297,
+      "secondPad": 8,
+      "afterSeal": 55,
+      "hitTicks": {
+        "crystal": 1
+      }
+    },
+    {
+      "delay": 24,
+      "interval": 4,
+      "trials": 36,
+      "survivors": 29,
+      "meanDamage": 35.845555555555556,
+      "gates": 283,
+      "crossed": 269,
+      "secondPad": 0,
+      "afterSeal": 84,
+      "hitTicks": {
+        "crystal": 15,
+        "lava": 35
+      }
+    },
+    {
+      "delay": 27,
+      "interval": 1,
+      "trials": 36,
+      "survivors": 30,
+      "meanDamage": 45.846666666666664,
+      "gates": 292,
+      "crossed": 279,
+      "secondPad": 13,
+      "afterSeal": 78,
+      "hitTicks": {
+        "crystal": 20
+      }
+    },
+    {
+      "delay": 27,
+      "interval": 4,
+      "trials": 36,
+      "survivors": 19,
+      "meanDamage": 86.6722222222222,
+      "gates": 243,
+      "crossed": 231,
+      "secondPad": 5,
+      "afterSeal": 114,
+      "hitTicks": {
+        "crystal": 46,
+        "lava": 15
+      }
+    },
+    {
+      "delay": 30,
+      "interval": 1,
+      "trials": 36,
+      "survivors": 12,
+      "meanDamage": 93.33333333333333,
+      "gates": 199,
+      "crossed": 197,
+      "secondPad": 9,
+      "afterSeal": 68,
+      "hitTicks": {
+        "crystal": 54
+      }
+    },
+    {
+      "delay": 30,
+      "interval": 4,
+      "trials": 36,
+      "survivors": 6,
+      "meanDamage": 114.86666666666666,
+      "gates": 157,
+      "crossed": 154,
+      "secondPad": 9,
+      "afterSeal": 89,
+      "hitTicks": {
+        "crystal": 89,
+        "lava": 15
+      }
+    },
+    {
+      "delay": 33,
+      "interval": 1,
+      "trials": 36,
+      "survivors": 6,
+      "meanDamage": 118.53333333333333,
+      "gates": 127,
+      "crossed": 126,
+      "secondPad": 7,
+      "afterSeal": 75,
+      "hitTicks": {
+        "crystal": 96
+      }
+    },
+    {
+      "delay": 33,
+      "interval": 4,
+      "trials": 36,
+      "survivors": 6,
+      "meanDamage": 118.53333333333333,
+      "gates": 129,
+      "crossed": 124,
+      "secondPad": 9,
+      "afterSeal": 114,
+      "hitTicks": {
+        "crystal": 94,
+        "lava": 15
+      }
+    }
+  ],
+  "method": "First 54 seconds or until dropped. Six response delays for new gate and crystal warnings. Submit updated directions every tick or hold them for four. The steering policy still observes the floor on every tick. Same seed, digital movement, no attacks, no purchases. This models input choices, not network latency.",
+  "attribution": "Count changes in damage taken by tick. Identify lava first, then crystal strike, then active walls. Simultaneous sources may share a tick."
+}
