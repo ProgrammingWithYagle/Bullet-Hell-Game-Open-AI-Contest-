@@ -1,0 +1,1581 @@
+{
+  "passed": true,
+  "source": "73971e73596a4558d30c6987a6bdff590f41f53d",
+  "protocol": 147,
+  "revision": "00a1cd602eceecd16a7b58f48c66f7b3a60158ac7c65cea9ef13c9f6e0029582",
+  "sourceSnapshotSha256": "f644337239a06d17de947a46848c5663b77831750b530e48b25d10ce946a07c6",
+  "runtimeSourceSha256": "4e5c7e641dc02fc1f286d81e582eaef1dce65fd81ad4403216d99583358ac68d",
+  "driverSha256": "2a0a014a80a188ad4fe1a823240289fe7e0c7e2f66048ec61109e6e3b37787f2",
+  "policySha256": "f8750609a18d17ad4ee2f1e2b9e5d466cc802b6a5e510516a9aa4d7c73012771",
+  "checkSha256": "1a26f5b02b79a5c77f7cdc8112b1eef8b1b82b943188de62dff0631844004cad",
+  "runtimeSha256": "2b997615fc7a39db8a33a1f3e80e76b7ce17af67aecdb10a54be67f674e19196",
+  "floorSha256": "a747de1a4a8b76573458b8e8b2d6c887398b6fe90c632b10602cc2f9afc933a1",
+  "controllerSha256": "d43c0a3eef72dc1e6cd9fcf543122e217532f4bc42d0c32d13c2b858312211e2",
+  "runnerSha256": "024577375be18f130bf21be72ba6a9e1de7a958cfcd75f93b7711daf583ce0cd",
+  "inputs": [
+    {
+      "name": "kit01-soldier.json",
+      "sha256": "fbeb0cb3a2b2852341515ef76af24afa0bef0b7a25af022b460bb1402b82aae3"
+    },
+    {
+      "name": "kit01-heavy.json",
+      "sha256": "c4f347ecfb3910297e875361f4c1914437467596403aab99673ab0cf7f847f1d"
+    },
+    {
+      "name": "kit01-tank.json",
+      "sha256": "5bd3b5b3181029d5ffb76c2641030c9a71775007485b4aa56107f6c8f059468a"
+    },
+    {
+      "name": "kit01-medic.json",
+      "sha256": "f6e5d0bcdd8a3576faf07fe5dc6338dcdc463d998169468d62de345444b3576e"
+    },
+    {
+      "name": "kit01-mage.json",
+      "sha256": "f81e151cfd8e923c4ee44f7366b2b65499ba716c52d03615ccd512b073df9ba8"
+    },
+    {
+      "name": "kit01-engineer.json",
+      "sha256": "bc4e77d49e70842e8a26cfad9a7417274b9f0de6aa0f130fc3b29ce1eb2e1108"
+    },
+    {
+      "name": "kit01-assassin.json",
+      "sha256": "854b73b521d9e7121c99fa67fe9fd9d4b4e5b0e68d998d4c95b3a7e3c1c300b8"
+    },
+    {
+      "name": "kit01-bard.json",
+      "sha256": "28639a7898a80409618c1e2eaca71f16b69599d2dd520f718ce7b82a02123762"
+    },
+    {
+      "name": "kit01-swordsman.json",
+      "sha256": "0ce8797c77d1c3d5685b6d65ebc7379c62a1590b3a353d4d23709c7b36cf1252"
+    },
+    {
+      "name": "kit01-summoner.json",
+      "sha256": "76101ee7dc354a72ff7b4d93ee0602523c850b65cc43cd117ecfcd19a8c1610a"
+    },
+    {
+      "name": "kit01-ranger.json",
+      "sha256": "69ba69f210dc63c261cb6ff7c636b596ce46bacf21659c62038227133766e660"
+    },
+    {
+      "name": "kit01-alchemist.json",
+      "sha256": "ecd1dd2bdbb58dd56a4aa1f1655c23a00cc58a7fb4f62573d43d2434f5703325"
+    }
+  ],
+  "summary": [
+    {
+      "id": "soldier",
+      "name": "Soldier",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            14.14,
+            28.33,
+            0,
+            14.31,
+            28.76
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            160.9,
+            null,
+            null,
+            161.8,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 5,
+          "opened": 6,
+          "timedOut": 1,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.54
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            112.2,
+            226.9,
+            268.5,
+            116.6,
+            228.7,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            102.3,
+            202.7,
+            241.3,
+            102.6,
+            203,
+            242.5
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          98.9,
+          196.4,
+          233.8,
+          99.7,
+          198.4,
+          237.1
+        ]
+      }
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy",
+      "raw": [
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            98.3,
+            208.3,
+            257.3,
+            98.8,
+            208.7,
+            259
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            73.5,
+            148,
+            182.5,
+            74.7,
+            147.7,
+            183.1
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            55.2,
+            109.1,
+            139.9,
+            55.3,
+            109.1,
+            139.3
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          62,
+          122.2,
+          158.9,
+          62.4,
+          124.4,
+          156.6
+        ]
+      }
+    },
+    {
+      "id": "tank",
+      "name": "Tank",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 2,
+          "sooner": 2,
+          "retained": [
+            0,
+            9.59,
+            69.7,
+            0,
+            11.86,
+            37.05
+          ],
+          "damage": [
+            0,
+            0,
+            170,
+            0,
+            0,
+            170
+          ],
+          "times": [
+            149.7,
+            null,
+            null,
+            154,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 5,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 1,
+          "retained": [
+            0,
+            0,
+            55.3,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            170,
+            0,
+            0,
+            164
+          ],
+          "times": [
+            97,
+            198.1,
+            null,
+            96.7,
+            203.9,
+            238.7
+          ]
+        },
+        {
+          "cleared": 4,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 2,
+          "retained": [
+            0,
+            0,
+            62.98,
+            0,
+            0,
+            20.14
+          ],
+          "damage": [
+            0,
+            2,
+            170,
+            0,
+            0,
+            170
+          ],
+          "times": [
+            121.6,
+            246.8,
+            null,
+            118.3,
+            251.6,
+            null
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 5,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 1,
+        "retained": [
+          0,
+          0,
+          7.57,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          208,
+          0,
+          0,
+          102
+        ],
+        "times": [
+          88.7,
+          183.1,
+          null,
+          89.6,
+          176.6,
+          212.6
+        ]
+      }
+    },
+    {
+      "id": "medic",
+      "name": "Medic",
+      "raw": [
+        {
+          "cleared": 0,
+          "opened": 6,
+          "timedOut": 6,
+          "sooner": 0,
+          "retained": [
+            6.95,
+            30.1,
+            41.79,
+            8,
+            30.99,
+            42.12
+          ],
+          "damage": [
+            0,
+            0,
+            62,
+            0,
+            0,
+            62
+          ],
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            0.15,
+            16.22,
+            0,
+            0.8,
+            16.62
+          ],
+          "damage": [
+            0,
+            0,
+            62,
+            0,
+            0,
+            62
+          ],
+          "times": [
+            135,
+            null,
+            null,
+            135.2,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            62
+          ],
+          "times": [
+            87.2,
+            172.2,
+            205.2,
+            87.1,
+            172.7,
+            205.5
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 4,
+        "opened": 6,
+        "timedOut": 2,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          5.27,
+          0,
+          0,
+          4.93
+        ],
+        "damage": [
+          0,
+          0,
+          62,
+          0,
+          0,
+          62
+        ],
+        "times": [
+          116.5,
+          233.7,
+          null,
+          117.1,
+          234.2,
+          null
+        ]
+      }
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            4.77,
+            21.67,
+            0,
+            4.85,
+            22.12
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            141.8,
+            null,
+            null,
+            143.7,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 4,
+          "opened": 6,
+          "timedOut": 2,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            13.93,
+            0,
+            0,
+            13.77
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            128.6,
+            253.1,
+            null,
+            129.7,
+            257.2,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            65.4,
+            129.7,
+            160.7,
+            65.3,
+            129.5,
+            154.5
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 4,
+        "opened": 6,
+        "timedOut": 2,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          6.41,
+          0,
+          0,
+          6.94
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          113.3,
+          226.5,
+          null,
+          116.6,
+          229.4,
+          null
+        ]
+      }
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "raw": [
+        {
+          "cleared": 4,
+          "opened": 6,
+          "timedOut": 2,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            9.26,
+            0,
+            0,
+            9.96
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            116.5,
+            241.5,
+            null,
+            116.6,
+            242.4,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            97.7,
+            198.1,
+            231.8,
+            99.8,
+            200.8,
+            230
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            81.9,
+            159.5,
+            186.6,
+            83.4,
+            163,
+            192.2
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          86.3,
+          174.5,
+          210.7,
+          86.9,
+          175.2,
+          211.2
+        ]
+      }
+    },
+    {
+      "id": "assassin",
+      "name": "Assassin",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 2,
+          "sooner": 2,
+          "retained": [
+            0,
+            14.57,
+            34.23,
+            0,
+            15.76,
+            69.14
+          ],
+          "damage": [
+            17,
+            34,
+            90,
+            0,
+            34,
+            90
+          ],
+          "times": [
+            159.2,
+            null,
+            null,
+            162.1,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 4,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 2,
+          "retained": [
+            0,
+            0,
+            41.56,
+            0,
+            0,
+            36.68
+          ],
+          "damage": [
+            17,
+            34,
+            90,
+            17,
+            0,
+            90
+          ],
+          "times": [
+            118.4,
+            238.4,
+            null,
+            118.9,
+            239.2,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            17,
+            0,
+            62,
+            17,
+            0,
+            62
+          ],
+          "times": [
+            69.3,
+            138.8,
+            171.7,
+            69.3,
+            139.2,
+            172.4
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 5,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 1,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          41.44
+        ],
+        "damage": [
+          17,
+          69,
+          123,
+          17,
+          34,
+          128
+        ],
+        "times": [
+          102.4,
+          205.5,
+          262.1,
+          102.7,
+          207.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "bard",
+      "name": "Bard",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            11.62,
+            26.13,
+            0,
+            14.17,
+            28.13
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            162.4,
+            null,
+            null,
+            155.7,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            109,
+            219.1,
+            253.4,
+            109.5,
+            215.8,
+            264.4
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            65.9,
+            128.6,
+            151.8,
+            66,
+            130.2,
+            154.4
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          97.7,
+          189.2,
+          227,
+          98.4,
+          187,
+          233.2
+        ]
+      }
+    },
+    {
+      "id": "swordsman",
+      "name": "Swordsman",
+      "raw": [
+        {
+          "cleared": 4,
+          "opened": 6,
+          "timedOut": 2,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            3.63,
+            0,
+            0,
+            3.28
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            121.8,
+            239.9,
+            null,
+            121.2,
+            249.4,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            62
+          ],
+          "times": [
+            96.4,
+            190,
+            227.1,
+            101.4,
+            196.7,
+            220.3
+          ]
+        },
+        {
+          "cleared": 5,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 1,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9.85
+          ],
+          "damage": [
+            0,
+            0,
+            62,
+            0,
+            0,
+            130
+          ],
+          "times": [
+            86,
+            166.7,
+            205.1,
+            88,
+            176.2,
+            null
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          62
+        ],
+        "times": [
+          86.1,
+          161.2,
+          198.2,
+          86.6,
+          172.2,
+          193.5
+        ]
+      }
+    },
+    {
+      "id": "summoner",
+      "name": "Summoner",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            39.34,
+            54.6,
+            0,
+            42.26,
+            56.53
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            167,
+            null,
+            null,
+            173.1,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            24.7,
+            44.89,
+            0,
+            25.26,
+            45.61
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            134.7,
+            null,
+            null,
+            142.7,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            12.89,
+            24.41,
+            0,
+            6.48,
+            23.76
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            118.3,
+            null,
+            null,
+            128.1,
+            null,
+            null
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 2,
+        "opened": 6,
+        "timedOut": 4,
+        "sooner": 0,
+        "retained": [
+          0,
+          7.94,
+          36.7,
+          0,
+          6.41,
+          33.79
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          121.7,
+          null,
+          null,
+          124.3,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "raw": [
+        {
+          "cleared": 0,
+          "opened": 6,
+          "timedOut": 6,
+          "sooner": 0,
+          "retained": [
+            7.66,
+            30.26,
+            42.42,
+            9.9,
+            31.95,
+            41.53
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 4,
+          "opened": 6,
+          "timedOut": 2,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            11.33,
+            0,
+            0,
+            9.78
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            125.3,
+            249.1,
+            null,
+            126.7,
+            250.5,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            88.2,
+            174.2,
+            210.7,
+            89.6,
+            177.9,
+            209.1
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          107.6,
+          215.2,
+          258.3,
+          109.1,
+          217.6,
+          256.6
+        ]
+      }
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchemist",
+      "raw": [
+        {
+          "cleared": 2,
+          "opened": 6,
+          "timedOut": 4,
+          "sooner": 0,
+          "retained": [
+            0,
+            23.56,
+            38.57,
+            0,
+            23.23,
+            36.79
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            172.6,
+            null,
+            null,
+            175.7,
+            null,
+            null
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            107.2,
+            217.2,
+            262.4,
+            106.9,
+            215.2,
+            262.3
+          ]
+        },
+        {
+          "cleared": 6,
+          "opened": 6,
+          "timedOut": 0,
+          "sooner": 0,
+          "retained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damage": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "times": [
+            78,
+            153.5,
+            187.6,
+            76.5,
+            153.2,
+            184.1
+          ]
+        }
+      ],
+      "prepared": {
+        "cleared": 6,
+        "opened": 6,
+        "timedOut": 0,
+        "sooner": 0,
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "times": [
+          96.3,
+          192.8,
+          239.9,
+          94.6,
+          195.1,
+          238.2
+        ]
+      }
+    }
+  ],
+  "reference": "ab963c0a32b731092a19f9dbe7527e75859e6b05cdce17efcc7ebe8f225641a4",
+  "method": "Solo Grand Raid opener with first four weapon skills and an attempt to score every beat. In each class and setting, buy no supplies or upgrades and use either the starting weapon or one of the two affordable weapons, leaving unspent coins. Crazed on Hellish has 510 coins, so the 460-coin weapon cannot pair with a 90-coin medkit. The earlier prepared run includes a medkit and upgrades. Compare on this boss only. Order for each series is Ossuary Works then Crown Crypt, each Normal, Brutal, Hellish Crazed."
+}

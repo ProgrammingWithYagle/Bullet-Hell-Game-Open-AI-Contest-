@@ -1,0 +1,85 @@
+{
+  "audience": "testing",
+  "source": "8b6b6713e68d049ae06c6487405d7bdee9328129",
+  "protocol": 142,
+  "content": "f8efdf963f569e008093995d18ebbed0f2085470c42fc25c2d61595cb59a146b",
+  "worker": "e00789de5c04e20910fe082bc872f93a4b129752ab57db9a60f83e04802cfad6",
+  "trialDriver": "457dfeaad7ccd92ba89e2354fb0f71464b07328a2514a5ebe2419cca88930e44",
+  "trials": [
+    {
+      "transport": "worker",
+      "status": "fulfilled",
+      "start": {
+        "phase": "combat",
+        "tick": 2,
+        "now": 0,
+        "boss": "constable",
+        "ack": 0,
+        "eAt": 0,
+        "dash": 0,
+        "x": 695,
+        "y": 752,
+        "armed": true
+      },
+      "cleared": {
+        "phase": "mutationVote",
+        "tick": 993,
+        "now": 991,
+        "boss": "constable",
+        "ack": 1067,
+        "eAt": 0,
+        "dash": 638,
+        "x": 937.5452959940267,
+        "y": 227.6005543277195,
+        "armed": false
+      },
+      "sent": {
+        "phase": "loading",
+        "tick": 2938,
+        "now": 991,
+        "boss": "constable",
+        "ack": 1067,
+        "eAt": 0,
+        "dash": 638,
+        "x": 937.5452959940267,
+        "y": 227.6005543277195,
+        "armed": false
+      },
+      "remaining": 5,
+      "edge": 1069,
+      "entry": {
+        "phase": "combat",
+        "tick": 2943,
+        "now": 991,
+        "boss": "stitchwright",
+        "ack": 1067,
+        "eAt": 0,
+        "dash": 0,
+        "x": 695,
+        "y": 752,
+        "armed": false
+      },
+      "neutral": 1070,
+      "observed": {
+        "phase": "combat",
+        "tick": 2951,
+        "now": 999,
+        "boss": "stitchwright",
+        "ack": 1070,
+        "eAt": 1292,
+        "dash": 1002,
+        "x": 695,
+        "y": 612,
+        "armed": false
+      },
+      "replay": true,
+      "wholeOptimizedWorker": true,
+      "workerPatched": false
+    },
+    {
+      "transport": "peer",
+      "status": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: neutral"
+    }
+  ]
+}

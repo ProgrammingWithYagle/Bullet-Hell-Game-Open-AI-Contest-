@@ -1,0 +1,8815 @@
+{
+  "passed": true,
+  "protocol": 144,
+  "revision": "84bdef1868fdb0ef1a777f3a9c92c60b3ad4ba3e13317beeb9e3fae6f0af8fdc",
+  "sourceSnapshotSha256": "97d4d63e542aaafe047f79fee4cf215f0f381fdec123149761bfb174dcc9447f",
+  "runtimeSourceSha256": "755e7ed87e47ad94f54cb65709cee62e5f622784b1d1aedaeb731f6f7cb7edf3",
+  "routes": [
+    {
+      "diff": "baby",
+      "seed": 2867,
+      "seconds": 41.5,
+      "jams": 3,
+      "banked": 16
+    },
+    {
+      "diff": "easy",
+      "seed": 2868,
+      "seconds": 36.46666666666667,
+      "jams": 2,
+      "banked": 16
+    },
+    {
+      "diff": "normal",
+      "seed": 2874,
+      "seconds": 62.53333333333333,
+      "jams": 4,
+      "banked": 16
+    }
+  ],
+  "responses": {
+    "classes": 216,
+    "range": [
+      21,
+      96
+    ],
+    "hurt": 0,
+    "standing": 18,
+    "walking": 18,
+    "movingFire": 18,
+    "movingDamage": 0,
+    "delays": [
+      {
+        "ticks": 0,
+        "checks": 36,
+        "digital": 18,
+        "jams": 36,
+        "hurt": 0
+      },
+      {
+        "ticks": 6,
+        "checks": 36,
+        "digital": 18,
+        "jams": 36,
+        "hurt": 0
+      },
+      {
+        "ticks": 12,
+        "checks": 36,
+        "digital": 18,
+        "jams": 36,
+        "hurt": 0
+      },
+      {
+        "ticks": 18,
+        "checks": 36,
+        "digital": 18,
+        "jams": 36,
+        "hurt": 0
+      },
+      {
+        "ticks": 23,
+        "checks": 36,
+        "digital": 18,
+        "jams": 36,
+        "hurt": 0
+      },
+      {
+        "ticks": 29,
+        "checks": 36,
+        "digital": 18,
+        "jams": 36,
+        "hurt": 0
+      }
+    ]
+  },
+  "sharedSamples": 1271,
+  "native": [
+    {
+      "form": "normal",
+      "transport": "worker",
+      "damage": 302.0800000000054,
+      "openingDamage": 181.24800000000323,
+      "at": 61
+    },
+    {
+      "form": "brutal",
+      "transport": "worker",
+      "damage": 302.0799999999872,
+      "openingDamage": 181.24799999999232,
+      "at": 61
+    },
+    {
+      "form": "crazed",
+      "transport": "worker",
+      "damage": 302.0799999999872,
+      "openingDamage": 181.24799999999232,
+      "at": 61
+    },
+    {
+      "form": "normal",
+      "transport": "peer",
+      "damage": 332.287109375,
+      "openingDamage": 166.14453125,
+      "at": 70,
+      "matching": 424,
+      "activeOnlyInOneView": []
+    },
+    {
+      "form": "brutal",
+      "transport": "peer",
+      "damage": 317.18359375,
+      "openingDamage": 166.14453125,
+      "at": 70,
+      "matching": 423,
+      "activeOnlyInOneView": []
+    },
+    {
+      "form": "crazed",
+      "transport": "peer",
+      "damage": 317.18359375,
+      "openingDamage": 151.04296875,
+      "at": 72,
+      "matching": 424,
+      "activeOnlyInOneView": []
+    }
+  ],
+  "midfight": {
+    "roster": [
+      {
+        "now": 2,
+        "status": "active",
+        "hp": 105
+      },
+      {
+        "now": 336,
+        "status": "downed",
+        "hp": 0
+      }
+    ],
+    "goals": [
+      90,
+      72
+    ],
+    "paired": 426
+  },
+  "reactions": [
+    {
+      "lag": 0,
+      "trials": 216,
+      "stops": 210,
+      "main": 0,
+      "beforeWheel": 3,
+      "beforeSight": 3,
+      "tookDamage": 10,
+      "defeats": 9,
+      "early": 6,
+      "lava": 10,
+      "misses": {
+        "soldier": 0,
+        "heavy": 0,
+        "tank": 0,
+        "medic": 0,
+        "mage": 0,
+        "engineer": 0,
+        "assassin": 1,
+        "bard": 0,
+        "swordsman": 2,
+        "summoner": 1,
+        "ranger": 1,
+        "alchemist": 1
+      }
+    },
+    {
+      "lag": 12,
+      "trials": 216,
+      "stops": 208,
+      "main": 0,
+      "beforeWheel": 3,
+      "beforeSight": 3,
+      "tookDamage": 10,
+      "defeats": 9,
+      "early": 8,
+      "lava": 10,
+      "misses": {
+        "soldier": 0,
+        "heavy": 1,
+        "tank": 0,
+        "medic": 0,
+        "mage": 0,
+        "engineer": 1,
+        "assassin": 1,
+        "bard": 0,
+        "swordsman": 2,
+        "summoner": 1,
+        "ranger": 1,
+        "alchemist": 1
+      }
+    },
+    {
+      "lag": 24,
+      "trials": 216,
+      "stops": 208,
+      "main": 0,
+      "beforeWheel": 3,
+      "beforeSight": 4,
+      "tookDamage": 10,
+      "defeats": 9,
+      "early": 8,
+      "lava": 10,
+      "misses": {
+        "soldier": 0,
+        "heavy": 1,
+        "tank": 0,
+        "medic": 0,
+        "mage": 0,
+        "engineer": 1,
+        "assassin": 1,
+        "bard": 0,
+        "swordsman": 2,
+        "summoner": 1,
+        "ranger": 1,
+        "alchemist": 1
+      }
+    },
+    {
+      "lag": 36,
+      "trials": 216,
+      "stops": 191,
+      "main": 17,
+      "beforeWheel": 3,
+      "beforeSight": 4,
+      "tookDamage": 10,
+      "defeats": 9,
+      "early": 8,
+      "lava": 10,
+      "misses": {
+        "soldier": 0,
+        "heavy": 1,
+        "tank": 0,
+        "medic": 0,
+        "mage": 0,
+        "engineer": 1,
+        "assassin": 1,
+        "bard": 0,
+        "swordsman": 2,
+        "summoner": 18,
+        "ranger": 1,
+        "alchemist": 1
+      }
+    },
+    {
+      "lag": 60,
+      "trials": 216,
+      "stops": 184,
+      "main": 23,
+      "beforeWheel": 3,
+      "beforeSight": 7,
+      "tookDamage": 11,
+      "defeats": 9,
+      "early": 9,
+      "lava": 11,
+      "misses": {
+        "soldier": 0,
+        "heavy": 1,
+        "tank": 1,
+        "medic": 0,
+        "mage": 0,
+        "engineer": 1,
+        "assassin": 1,
+        "bard": 0,
+        "swordsman": 2,
+        "summoner": 18,
+        "ranger": 7,
+        "alchemist": 1
+      }
+    }
+  ],
+  "detours": {
+    "changed": 95,
+    "avoided": 51,
+    "gained": 36,
+    "lost": 1,
+    "prior": {
+      "plays": 360,
+      "jams": 309,
+      "defeats": 45,
+      "hazards": 51,
+      "priorToWheel": 15,
+      "triage": 25
+    },
+    "after": {
+      "plays": 360,
+      "jams": 344,
+      "defeats": 0,
+      "hazards": 0,
+      "priorToWheel": 0,
+      "triage": 0
+    },
+    "byDelay": [
+      {
+        "lag": 0,
+        "trials": 72,
+        "stops": 72,
+        "main": 0,
+        "beforeWheel": 0,
+        "beforeSight": 0,
+        "tookDamage": 0,
+        "defeats": 0,
+        "early": 0,
+        "lava": 0,
+        "misses": {
+          "soldier": 0,
+          "heavy": 0,
+          "tank": 0,
+          "medic": 0,
+          "mage": 0,
+          "engineer": 0,
+          "assassin": 0,
+          "bard": 0,
+          "swordsman": 0,
+          "summoner": 0,
+          "ranger": 0,
+          "alchemist": 0
+        }
+      },
+      {
+        "lag": 12,
+        "trials": 72,
+        "stops": 72,
+        "main": 0,
+        "beforeWheel": 0,
+        "beforeSight": 0,
+        "tookDamage": 0,
+        "defeats": 0,
+        "early": 0,
+        "lava": 0,
+        "misses": {
+          "soldier": 0,
+          "heavy": 0,
+          "tank": 0,
+          "medic": 0,
+          "mage": 0,
+          "engineer": 0,
+          "assassin": 0,
+          "bard": 0,
+          "swordsman": 0,
+          "summoner": 0,
+          "ranger": 0,
+          "alchemist": 0
+        }
+      },
+      {
+        "lag": 24,
+        "trials": 72,
+        "stops": 72,
+        "main": 0,
+        "beforeWheel": 0,
+        "beforeSight": 0,
+        "tookDamage": 0,
+        "defeats": 0,
+        "early": 0,
+        "lava": 0,
+        "misses": {
+          "soldier": 0,
+          "heavy": 0,
+          "tank": 0,
+          "medic": 0,
+          "mage": 0,
+          "engineer": 0,
+          "assassin": 0,
+          "bard": 0,
+          "swordsman": 0,
+          "summoner": 0,
+          "ranger": 0,
+          "alchemist": 0
+        }
+      },
+      {
+        "lag": 36,
+        "trials": 72,
+        "stops": 66,
+        "main": 6,
+        "beforeWheel": 0,
+        "beforeSight": 0,
+        "tookDamage": 0,
+        "defeats": 0,
+        "early": 0,
+        "lava": 0,
+        "misses": {
+          "soldier": 0,
+          "heavy": 0,
+          "tank": 0,
+          "medic": 0,
+          "mage": 0,
+          "engineer": 0,
+          "assassin": 0,
+          "bard": 0,
+          "swordsman": 0,
+          "summoner": 6,
+          "ranger": 0,
+          "alchemist": 0
+        }
+      },
+      {
+        "lag": 60,
+        "trials": 72,
+        "stops": 62,
+        "main": 10,
+        "beforeWheel": 0,
+        "beforeSight": 0,
+        "tookDamage": 0,
+        "defeats": 0,
+        "early": 0,
+        "lava": 0,
+        "misses": {
+          "soldier": 0,
+          "heavy": 0,
+          "tank": 0,
+          "medic": 0,
+          "mage": 0,
+          "engineer": 0,
+          "assassin": 0,
+          "bard": 0,
+          "swordsman": 0,
+          "summoner": 6,
+          "ranger": 4,
+          "alchemist": 0
+        }
+      }
+    ]
+  },
+  "method": "Scripted movement in the real Game. Each pair uses the same arena, seed, party, loadout and form. Both steer around steam. One policy seeks the hull, the other the side wheel. These choices also affect path and incidental damage. Original and holdout hide new attack warnings for five and nine ticks respectively. Baby uses a third seed set. The archive contains every individual trace, including defeats.",
+  "inputs": [
+    {
+      "name": "play-original-starter-gatehouse.json",
+      "sha256": "34cd70f31347b4b8f513222d13b0b085a1e97f47856b61adfd682d547ea95411"
+    },
+    {
+      "name": "play-original-starter-triage-yard.json",
+      "sha256": "0d4cfc8ded1c48c488ce3945a8c7efc54c6b50fb0638d19d0bf3bd278618fc19"
+    },
+    {
+      "name": "play-original-starter-ossuary-works.json",
+      "sha256": "32818784d117ce1164009346a3b0cac7643afaf259c26b4af90d5f76265d42fc"
+    },
+    {
+      "name": "play-original-starter-sunken-chapel.json",
+      "sha256": "31eae23a4e01bb33d672745d953a33932dbec3a3b6ba1764481771472c8c0dc9"
+    },
+    {
+      "name": "play-original-starter-bell-foundry.json",
+      "sha256": "a08738392a97385618deea55c3e93b7b17b0d192cea64cf27587ae4b269fd617"
+    },
+    {
+      "name": "play-original-starter-crown-crypt.json",
+      "sha256": "16bcee347874bc52f5a328e265448c1ac38aeaf3e0d163268462235df1bcc8cf"
+    },
+    {
+      "name": "play-original-damage-gatehouse.json",
+      "sha256": "ea7362e321912a195d250a046c8c23826f507318e1fe88a6d2b593abc2224524"
+    },
+    {
+      "name": "play-original-damage-triage-yard.json",
+      "sha256": "317e50ef67e3ca08b06a0e6d27da961fbdad2f3e1a47e0def6313f56591103d3"
+    },
+    {
+      "name": "play-original-damage-ossuary-works.json",
+      "sha256": "0c3734962414eb4d7376fb6db91ff9eb6ac612ea245fa9f6f290f6eb13b28b4b"
+    },
+    {
+      "name": "play-original-damage-sunken-chapel.json",
+      "sha256": "fd129ee960f5754cd2d74426e223972966309311be71ae2189d49d257aa760f7"
+    },
+    {
+      "name": "play-original-damage-bell-foundry.json",
+      "sha256": "f128720f151b4a0d639cd1002ba90ca84a09cfd148e2a61c5012ec09be11cf31"
+    },
+    {
+      "name": "play-original-damage-crown-crypt.json",
+      "sha256": "b2c51caf238037512e2e28b69dc81c5a85bbafe373677d89a3364c363233609e"
+    },
+    {
+      "name": "play-original-prepared-gatehouse.json",
+      "sha256": "8b29d75d2c149a2149ea226188fda9799360b500cc0f68343ea2bb289c5a913f"
+    },
+    {
+      "name": "play-original-prepared-triage-yard.json",
+      "sha256": "7b962350eaef34e8ddf64873b09bf0cbb9720ce97e4e11a5b3b6e24fc107987e"
+    },
+    {
+      "name": "play-original-prepared-ossuary-works.json",
+      "sha256": "f6ef2698d5e3363b75d9fbb773bffb1c95f712670af8ad42fddf0a9f9e06f774"
+    },
+    {
+      "name": "play-original-prepared-sunken-chapel.json",
+      "sha256": "3ca8b8b43f9927bed8df52071f8e9428a7bc314124b3422813e9f558961f7448"
+    },
+    {
+      "name": "play-original-prepared-bell-foundry.json",
+      "sha256": "31974c6deb11f791a7799d0511939db47e858d5bc0bd460f562e14dec9616cdd"
+    },
+    {
+      "name": "play-original-prepared-crown-crypt.json",
+      "sha256": "044b782f33be5694ed7139787ac5e755d0d1fd8397686d8da26a63d8dde11447"
+    },
+    {
+      "name": "play-original-legal-gatehouse.json",
+      "sha256": "078479e8dfad382381c50dfacd17767af23d9c90bd5cf36e9dc2aa302e83315d"
+    },
+    {
+      "name": "play-original-legal-triage-yard.json",
+      "sha256": "15878d73e882f36cc2186f3fdb4aa1960897feb72be12a4ddd131f891dd7c7c6"
+    },
+    {
+      "name": "play-original-legal-ossuary-works.json",
+      "sha256": "544aa0420131accf77eecc726b4e33ce37b6a91cf75145ccc1e1026ad0c3175a"
+    },
+    {
+      "name": "play-original-legal-sunken-chapel.json",
+      "sha256": "ece55272441435146d81231f49f8d7123d1fca44252566b45c83f7d618f2981e"
+    },
+    {
+      "name": "play-original-legal-bell-foundry.json",
+      "sha256": "e663039e46f1959afaa74622627fd510003d84a7176b40a289676dc99c1ba4ce"
+    },
+    {
+      "name": "play-original-legal-crown-crypt.json",
+      "sha256": "b669f638deb7c374d9297ab2beb27a40fb0c36a8e77a2c9ee4a86eda8c3afc05"
+    },
+    {
+      "name": "play-holdout-starter-gatehouse.json",
+      "sha256": "5a5865ca510f9e0c8139586aa6683621c1677aeb46e9500f3690f1936fa3a76f"
+    },
+    {
+      "name": "play-holdout-starter-triage-yard.json",
+      "sha256": "b2b9b966b4fb115828ad80c45948bd2e029cabc62c1b058ffb30263afe7e132a"
+    },
+    {
+      "name": "play-holdout-starter-ossuary-works.json",
+      "sha256": "ced1f181578fbfcaae5096b5fbb6f1be562521a0dca1bfb5bcfe1664ba38b03c"
+    },
+    {
+      "name": "play-holdout-starter-sunken-chapel.json",
+      "sha256": "b85a60b3976ba683b3aea44aae701ec668333ebd5b8c8c0837c68c02a0b16c15"
+    },
+    {
+      "name": "play-holdout-starter-bell-foundry.json",
+      "sha256": "e26d72ba84de189d2d422d37af60e7950cef3ba17e663501bc3b0aceaebcedb7"
+    },
+    {
+      "name": "play-holdout-starter-crown-crypt.json",
+      "sha256": "94f75a3862147284f777bf31da3e929e50525cbe2965c652f5d2b922bc012abe"
+    },
+    {
+      "name": "play-holdout-damage-gatehouse.json",
+      "sha256": "d7dfdb0e4a6914ee6babf9a193b82d7f661a273f7135052b8e071db139019f09"
+    },
+    {
+      "name": "play-holdout-damage-triage-yard.json",
+      "sha256": "2c5b24b2fbe0469fcae0a90d7406813a87377baa632affc21f001b1555ec80f6"
+    },
+    {
+      "name": "play-holdout-damage-ossuary-works.json",
+      "sha256": "e247490c80bd5d60151bc7383467620c5245bc669a057587520ef5c17d29f187"
+    },
+    {
+      "name": "play-holdout-damage-sunken-chapel.json",
+      "sha256": "19d286704d7186c1ff137f5e88d0fabcb03dfb415385b96a9585a880e912c5f0"
+    },
+    {
+      "name": "play-holdout-damage-bell-foundry.json",
+      "sha256": "2600f61dcf8ea8d8d31691e7b685c02a305b66349a58ab7717ca56c274feeea9"
+    },
+    {
+      "name": "play-holdout-damage-crown-crypt.json",
+      "sha256": "8e358b4515a9c7f4d13249005360bd4df43566aa6281e45eebae9d5b10e4e0ea"
+    },
+    {
+      "name": "play-holdout-prepared-gatehouse.json",
+      "sha256": "b30e116e020b956fc3b2adcd4530b0902cc05ce94783712a934ddd2baa0d5fd0"
+    },
+    {
+      "name": "play-holdout-prepared-triage-yard.json",
+      "sha256": "30c117dbddab02d1dd7b899b803c52b9711a6ef5356ac224b7b910b541e309b8"
+    },
+    {
+      "name": "play-holdout-prepared-ossuary-works.json",
+      "sha256": "7d0cf67aa4024ee5b0265e64b1585aa2f3d5f72a3228a3ab1dd7b2ad5b5bf36d"
+    },
+    {
+      "name": "play-holdout-prepared-sunken-chapel.json",
+      "sha256": "2947050573b6c1ca27c7b511228664643db9b0873f292acabb52363ceb9f599d"
+    },
+    {
+      "name": "play-holdout-prepared-bell-foundry.json",
+      "sha256": "f7b5a5686f886c857c3a6ef84843eeac5b8fc778f7e8f059dd7c04dc331ee2b0"
+    },
+    {
+      "name": "play-holdout-prepared-crown-crypt.json",
+      "sha256": "e1e3380440dff14b7666e4d523c5db470f9fb4c468eff26125cc01abfa1aeee6"
+    },
+    {
+      "name": "play-holdout-legal-gatehouse.json",
+      "sha256": "b022d0f598fe0f6e7dc262bf291ca92b3101f2e91eb7bc9471e80cec6e860289"
+    },
+    {
+      "name": "play-holdout-legal-triage-yard.json",
+      "sha256": "1cfd95e4a43da64ed3ece92345f4e15b7f01dd8a0bb76ae01f39b30a3853c1dc"
+    },
+    {
+      "name": "play-holdout-legal-ossuary-works.json",
+      "sha256": "fc36b7f2bfab148e09baeab30e287da93d58388ecc081bebc52ab4d12c889341"
+    },
+    {
+      "name": "play-holdout-legal-sunken-chapel.json",
+      "sha256": "fc7cca223e7928f6edb2c2c6af727a7d6ab6f023273ed4362410cdd765663da9"
+    },
+    {
+      "name": "play-holdout-legal-bell-foundry.json",
+      "sha256": "f45829e8ca5cc5ce755e1bd9b435f70a00ec7aa64ba1a013f0efbb1ef9173787"
+    },
+    {
+      "name": "play-holdout-legal-crown-crypt.json",
+      "sha256": "dfbf0dfa1b40f9bf6a895686a5595d51aec1c2d4805d7a9dd6028cea29f2d495"
+    },
+    {
+      "name": "play-accessible-starter-gatehouse.json",
+      "sha256": "c778fcc30fdc31793f786ba93b7f39a2b9de26bc5625fa25895e485fd7ce72c7"
+    },
+    {
+      "name": "play-accessible-starter-triage-yard.json",
+      "sha256": "36395fdb7cd09a70e899a4f74e0c8ace0d42e1bab2d3c1935618e75e451169c3"
+    },
+    {
+      "name": "play-accessible-starter-ossuary-works.json",
+      "sha256": "67de846146d26d4b323c882062ce45f7c013ce8ebaaeca1032223d77ca372a58"
+    },
+    {
+      "name": "play-accessible-starter-sunken-chapel.json",
+      "sha256": "43b12c2acbb9a6d2ededa134cd8457eeb8997c73bb07006b1fa9a174d6abeef0"
+    },
+    {
+      "name": "play-accessible-starter-bell-foundry.json",
+      "sha256": "1e6da430ea4a62ef0c582727de73a94a1b0d27d68c440f4b718f93d37e69d7c9"
+    },
+    {
+      "name": "play-accessible-starter-crown-crypt.json",
+      "sha256": "33e0f8175134008ff30c4680e2e97bdaeaa966db2bfd251a693122a0ec57bfba"
+    },
+    {
+      "name": "play-accessible-prepared-gatehouse.json",
+      "sha256": "f807380ac429989e26065246c7eed95a6252d02ecd210126a7f830ba2871f36b"
+    },
+    {
+      "name": "play-accessible-prepared-triage-yard.json",
+      "sha256": "59db23d226c1f7d05c43fbd8a2db50c86649fc307e6dc55f2e40645a6ea840a4"
+    },
+    {
+      "name": "play-accessible-prepared-ossuary-works.json",
+      "sha256": "de9cb22b7827215e7a80ca07bd4efcc125857fe434c4db0fe84c35056257762a"
+    },
+    {
+      "name": "play-accessible-prepared-sunken-chapel.json",
+      "sha256": "e09bdc56f116dd6346f17c498e202305355bef88fa022cca96e16fb02f55a5ce"
+    },
+    {
+      "name": "play-accessible-prepared-bell-foundry.json",
+      "sha256": "0e105f9524fea0d7f9671ce1ef3ee013f6a918f671697899f31420beee24f556"
+    },
+    {
+      "name": "play-accessible-prepared-crown-crypt.json",
+      "sha256": "c093394df69ddf8f5876552839daf79830dda2986ba43c7ec771581e9654ea7a"
+    }
+  ],
+  "byLoadout": [
+    {
+      "name": "original/starter",
+      "center": {
+        "runs": 36,
+        "clears": 3,
+        "seconds": 163.53,
+        "timedOut": 32,
+        "lastPercent": 0,
+        "completed": 533,
+        "stops": 136,
+        "mainFans": 397,
+        "core": 177507.08,
+        "exposedBody": 84376.42,
+        "bonus": 88440.52,
+        "remainingPct": 30.84,
+        "damageTaken": 4.46
+      },
+      "core": {
+        "runs": 36,
+        "clears": 8,
+        "seconds": 148.71,
+        "timedOut": 28,
+        "lastPercent": 0,
+        "completed": 527,
+        "stops": 527,
+        "mainFans": 0,
+        "core": 686116.57,
+        "exposedBody": 84541.62,
+        "bonus": 279211.91,
+        "remainingPct": 15.03,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "original/damage",
+      "center": {
+        "runs": 36,
+        "clears": 6,
+        "seconds": 157.47,
+        "timedOut": 30,
+        "lastPercent": 0,
+        "completed": 532,
+        "stops": 144,
+        "mainFans": 388,
+        "core": 193191.97,
+        "exposedBody": 95431.96,
+        "bonus": 97188.61,
+        "remainingPct": 24.9,
+        "damageTaken": 0.33
+      },
+      "core": {
+        "runs": 36,
+        "clears": 18,
+        "seconds": 182.93,
+        "timedOut": 18,
+        "lastPercent": 0,
+        "completed": 509,
+        "stops": 509,
+        "mainFans": 0,
+        "core": 728746.84,
+        "exposedBody": 90584.76,
+        "bonus": 296765,
+        "remainingPct": 10.42,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "original/prepared",
+      "center": {
+        "runs": 36,
+        "clears": 18,
+        "seconds": 180.57,
+        "timedOut": 17,
+        "lastPercent": 0,
+        "completed": 503,
+        "stops": 137,
+        "mainFans": 366,
+        "core": 268320.03,
+        "exposedBody": 158336.77,
+        "bonus": 141670.28,
+        "remainingPct": 9.18,
+        "damageTaken": 6.99
+      },
+      "core": {
+        "runs": 36,
+        "clears": 32,
+        "seconds": 186.89,
+        "timedOut": 4,
+        "lastPercent": 4,
+        "completed": 444,
+        "stops": 444,
+        "mainFans": 0,
+        "core": 1085250.98,
+        "exposedBody": 78671.13,
+        "bonus": 427365.34,
+        "remainingPct": 0.05,
+        "damageTaken": 1.41
+      }
+    },
+    {
+      "name": "original/reserve",
+      "center": {
+        "runs": 36,
+        "clears": 19,
+        "seconds": 170.11,
+        "timedOut": 16,
+        "lastPercent": 0,
+        "completed": 484,
+        "stops": 144,
+        "mainFans": 340,
+        "core": 289488.6,
+        "exposedBody": 170675.67,
+        "bonus": 152807.47,
+        "remainingPct": 7.7,
+        "damageTaken": 7.21
+      },
+      "core": {
+        "runs": 36,
+        "clears": 30,
+        "seconds": 172.2,
+        "timedOut": 6,
+        "lastPercent": 5,
+        "completed": 427,
+        "stops": 427,
+        "mainFans": 0,
+        "core": 1086749.38,
+        "exposedBody": 72050.19,
+        "bonus": 426210.7,
+        "remainingPct": 0.11,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "holdout/starter",
+      "center": {
+        "runs": 36,
+        "clears": 5,
+        "seconds": 172.01,
+        "timedOut": 31,
+        "lastPercent": 0,
+        "completed": 539,
+        "stops": 136,
+        "mainFans": 403,
+        "core": 189084.51,
+        "exposedBody": 78289.69,
+        "bonus": 91204.02,
+        "remainingPct": 29.65,
+        "damageTaken": 3.49
+      },
+      "core": {
+        "runs": 36,
+        "clears": 6,
+        "seconds": 139.59,
+        "timedOut": 30,
+        "lastPercent": 2,
+        "completed": 528,
+        "stops": 528,
+        "mainFans": 0,
+        "core": 682591.48,
+        "exposedBody": 86910.77,
+        "bonus": 278504.23,
+        "remainingPct": 15.03,
+        "damageTaken": 0.19
+      }
+    },
+    {
+      "name": "holdout/damage",
+      "center": {
+        "runs": 36,
+        "clears": 6,
+        "seconds": 161.21,
+        "timedOut": 30,
+        "lastPercent": 0,
+        "completed": 534,
+        "stops": 130,
+        "mainFans": 404,
+        "core": 193590.5,
+        "exposedBody": 85442.13,
+        "bonus": 94748.1,
+        "remainingPct": 24.29,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 36,
+        "clears": 18,
+        "seconds": 182.79,
+        "timedOut": 18,
+        "lastPercent": 0,
+        "completed": 513,
+        "stops": 513,
+        "mainFans": 0,
+        "core": 725478.38,
+        "exposedBody": 92229.88,
+        "bonus": 295965.84,
+        "remainingPct": 10.43,
+        "damageTaken": 0.53
+      }
+    },
+    {
+      "name": "holdout/prepared",
+      "center": {
+        "runs": 36,
+        "clears": 18,
+        "seconds": 174.21,
+        "timedOut": 18,
+        "lastPercent": 0,
+        "completed": 497,
+        "stops": 174,
+        "mainFans": 323,
+        "core": 317971.69,
+        "exposedBody": 203592.11,
+        "bonus": 172022.52,
+        "remainingPct": 7.98,
+        "damageTaken": 1.34
+      },
+      "core": {
+        "runs": 36,
+        "clears": 33,
+        "seconds": 189.56,
+        "timedOut": 3,
+        "lastPercent": 2,
+        "completed": 444,
+        "stops": 444,
+        "mainFans": 0,
+        "core": 1082668.83,
+        "exposedBody": 79535.08,
+        "bonus": 426621.02,
+        "remainingPct": 0.06,
+        "damageTaken": 0.33
+      }
+    },
+    {
+      "name": "holdout/reserve",
+      "center": {
+        "runs": 36,
+        "clears": 20,
+        "seconds": 172.36,
+        "timedOut": 16,
+        "lastPercent": 0,
+        "completed": 483,
+        "stops": 152,
+        "mainFans": 331,
+        "core": 309109.01,
+        "exposedBody": 190572.3,
+        "bonus": 165323.51,
+        "remainingPct": 6.99,
+        "damageTaken": 3.87
+      },
+      "core": {
+        "runs": 36,
+        "clears": 30,
+        "seconds": 172.36,
+        "timedOut": 6,
+        "lastPercent": 4,
+        "completed": 427,
+        "stops": 427,
+        "mainFans": 0,
+        "core": 1080449.41,
+        "exposedBody": 77335.5,
+        "bonus": 425218.48,
+        "remainingPct": 0.11,
+        "damageTaken": 0.33
+      }
+    },
+    {
+      "name": "accessible/starter",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 125.34,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 88,
+        "stops": 24,
+        "mainFans": 62,
+        "core": 24291.65,
+        "exposedBody": 15085.85,
+        "bonus": 13020.52,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 98.98,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 69,
+        "stops": 69,
+        "mainFans": 0,
+        "core": 87171.56,
+        "exposedBody": 8391.4,
+        "bonus": 34864.88,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "accessible/prepared",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 85.62,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 60,
+        "stops": 21,
+        "mainFans": 39,
+        "core": 26418.93,
+        "exposedBody": 18674.28,
+        "bonus": 14748.58,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 69.41,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 47,
+        "stops": 47,
+        "mainFans": 0,
+        "core": 102607.14,
+        "exposedBody": 6325.72,
+        "bonus": 40117.68,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    }
+  ],
+  "byForm": [
+    {
+      "name": "normal/starter/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 132,
+        "stops": 16,
+        "mainFans": 116,
+        "core": 30949.03,
+        "exposedBody": 817.6,
+        "bonus": 11817.86,
+        "remainingPct": 24.45,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 2,
+        "seconds": 177.92,
+        "timedOut": 10,
+        "lastPercent": 2,
+        "completed": 132,
+        "stops": 132,
+        "mainFans": 0,
+        "core": 124745.35,
+        "exposedBody": 50.98,
+        "bonus": 46792.72,
+        "remainingPct": 1.42,
+        "damageTaken": 0.58
+      }
+    },
+    {
+      "name": "normal/starter/2",
+      "center": {
+        "runs": 12,
+        "clears": 8,
+        "seconds": 168.83,
+        "timedOut": 4,
+        "lastPercent": 0,
+        "completed": 129,
+        "stops": 53,
+        "mainFans": 76,
+        "core": 63999.96,
+        "exposedBody": 36758.52,
+        "bonus": 33529.97,
+        "remainingPct": 1.07,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 139.28,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 107,
+        "stops": 107,
+        "mainFans": 0,
+        "core": 176377.75,
+        "exposedBody": 38868.71,
+        "bonus": 76218.73,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/starter/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 23,
+        "mainFans": 181,
+        "core": 38018.14,
+        "exposedBody": 3244.28,
+        "bonus": 15097.91,
+        "remainingPct": 44.24,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 185822.21,
+        "exposedBody": 259.98,
+        "bonus": 69750.73,
+        "remainingPct": 26.32,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/starter/2",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 90,
+        "mainFans": 114,
+        "core": 111337.85,
+        "exposedBody": 68645.99,
+        "bonus": 59548.8,
+        "remainingPct": 20.66,
+        "damageTaken": 7.1
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 347750.54,
+        "exposedBody": 67393.52,
+        "bonus": 147878.85,
+        "remainingPct": 3.95,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "crazed/starter/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 11,
+        "lastPercent": 0,
+        "completed": 199,
+        "stops": 24,
+        "mainFans": 175,
+        "core": 29095.08,
+        "exposedBody": 3153.87,
+        "bonus": 11728.32,
+        "remainingPct": 55.27,
+        "damageTaken": 9.17
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 183111.12,
+        "exposedBody": 338.71,
+        "bonus": 68754.48,
+        "remainingPct": 38.89,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "crazed/starter/2",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 66,
+        "mainFans": 138,
+        "core": 93191.53,
+        "exposedBody": 50045.84,
+        "bonus": 47921.67,
+        "remainingPct": 35.78,
+        "damageTaken": 7.59
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 350901.08,
+        "exposedBody": 64540.5,
+        "bonus": 148320.63,
+        "remainingPct": 19.61,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "normal/damage/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 132,
+        "stops": 18,
+        "mainFans": 114,
+        "core": 31458.16,
+        "exposedBody": 1356.91,
+        "bonus": 12148.6,
+        "remainingPct": 16.87,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 166.35,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 121,
+        "stops": 121,
+        "mainFans": 0,
+        "core": 125337.6,
+        "exposedBody": 102.64,
+        "bonus": 47028.21,
+        "remainingPct": 0,
+        "damageTaken": 0.58
+      }
+    },
+    {
+      "name": "normal/damage/2",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 159.34,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 118,
+        "stops": 46,
+        "mainFans": 72,
+        "core": 62099.7,
+        "exposedBody": 36738.06,
+        "bonus": 32812.07,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 126.05,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 96,
+        "stops": 96,
+        "mainFans": 0,
+        "core": 179902.97,
+        "exposedBody": 35450.07,
+        "bonus": 76654.37,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/damage/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 25,
+        "mainFans": 179,
+        "core": 42088.7,
+        "exposedBody": 3010.02,
+        "bonus": 16563.64,
+        "remainingPct": 38.21,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 206778.62,
+        "exposedBody": 335.02,
+        "bonus": 77628.84,
+        "remainingPct": 18.26,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/damage/2",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 88,
+        "mainFans": 116,
+        "core": 116542.65,
+        "exposedBody": 72703.85,
+        "bonus": 62552.64,
+        "remainingPct": 13.81,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 256.19,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 193,
+        "stops": 193,
+        "mainFans": 0,
+        "core": 358410.89,
+        "exposedBody": 72999.05,
+        "bonus": 153329.76,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "crazed/damage/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 24,
+        "mainFans": 180,
+        "core": 30948.02,
+        "exposedBody": 3768.8,
+        "bonus": 12582.6,
+        "remainingPct": 49.54,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 204378.89,
+        "exposedBody": 288.55,
+        "bonus": 76716.9,
+        "remainingPct": 32.13,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "crazed/damage/2",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 73,
+        "mainFans": 131,
+        "core": 103645.23,
+        "exposedBody": 63296.45,
+        "bonus": 55277.15,
+        "remainingPct": 29.16,
+        "damageTaken": 1
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 379416.23,
+        "exposedBody": 73639.3,
+        "bonus": 161372.76,
+        "remainingPct": 12.16,
+        "damageTaken": 1
+      }
+    },
+    {
+      "name": "normal/prepared/1",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 151.42,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 111,
+        "stops": 20,
+        "mainFans": 91,
+        "core": 45914.31,
+        "exposedBody": 1455.3,
+        "bonus": 17595.17,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 113.36,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 84,
+        "stops": 84,
+        "mainFans": 0,
+        "core": 157974.81,
+        "exposedBody": 385.08,
+        "bonus": 59340.39,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "normal/prepared/2",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 125.72,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 92,
+        "stops": 49,
+        "mainFans": 43,
+        "core": 86802.45,
+        "exposedBody": 68186.54,
+        "bonus": 50228.91,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 106.99,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 84,
+        "stops": 84,
+        "mainFans": 0,
+        "core": 237090.34,
+        "exposedBody": 30340.5,
+        "bonus": 96774.93,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/prepared/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 27,
+        "mainFans": 177,
+        "core": 66401.9,
+        "exposedBody": 7382.4,
+        "bonus": 26814.67,
+        "remainingPct": 10.94,
+        "damageTaken": 4.03
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 226.82,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 168,
+        "stops": 168,
+        "mainFans": 0,
+        "core": 319306.48,
+        "exposedBody": 726.23,
+        "bonus": 119928.21,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/prepared/2",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 255.04,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 189,
+        "stops": 93,
+        "mainFans": 96,
+        "core": 168958.07,
+        "exposedBody": 131241.24,
+        "bonus": 97384.78,
+        "remainingPct": 0,
+        "damageTaken": 4.22
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 208.99,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 156,
+        "stops": 156,
+        "mainFans": 0,
+        "core": 492724.06,
+        "exposedBody": 54815.88,
+        "bonus": 198983.05,
+        "remainingPct": 0,
+        "damageTaken": 4.22
+      }
+    },
+    {
+      "name": "crazed/prepared/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 11,
+        "lastPercent": 0,
+        "completed": 200,
+        "stops": 20,
+        "mainFans": 180,
+        "core": 50203.14,
+        "exposedBody": 7786.94,
+        "bonus": 20845.02,
+        "remainingPct": 27.87,
+        "damageTaken": 9.17
+      },
+      "core": {
+        "runs": 12,
+        "clears": 5,
+        "seconds": 269.42,
+        "timedOut": 7,
+        "lastPercent": 6,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 380281.59,
+        "exposedBody": 938.31,
+        "bonus": 142848.86,
+        "remainingPct": 0.33,
+        "damageTaken": 1
+      }
+    },
+    {
+      "name": "crazed/prepared/2",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 102,
+        "mainFans": 102,
+        "core": 168011.84,
+        "exposedBody": 145876.46,
+        "bonus": 100824.26,
+        "remainingPct": 12.68,
+        "damageTaken": 7.59
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 251.26,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 192,
+        "stops": 192,
+        "mainFans": 0,
+        "core": 580542.52,
+        "exposedBody": 71000.21,
+        "bonus": 236110.91,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "normal/reserve/1",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 139.6,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 101,
+        "stops": 17,
+        "mainFans": 84,
+        "core": 44314.1,
+        "exposedBody": 2076.75,
+        "bonus": 17156.21,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 105.8,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 82,
+        "stops": 82,
+        "mainFans": 0,
+        "core": 155364.35,
+        "exposedBody": 0,
+        "bonus": 58261.63,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "normal/reserve/2",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 115.97,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 86,
+        "stops": 45,
+        "mainFans": 41,
+        "core": 90131.64,
+        "exposedBody": 67765.09,
+        "bonus": 51368.09,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 99.74,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 75,
+        "stops": 75,
+        "mainFans": 0,
+        "core": 240992.42,
+        "exposedBody": 27311.92,
+        "bonus": 97453.03,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/reserve/1",
+      "center": {
+        "runs": 12,
+        "clears": 3,
+        "seconds": 262.36,
+        "timedOut": 9,
+        "lastPercent": 0,
+        "completed": 201,
+        "stops": 32,
+        "mainFans": 169,
+        "core": 74541.17,
+        "exposedBody": 10402.01,
+        "bonus": 30649.76,
+        "remainingPct": 3.53,
+        "damageTaken": 4.03
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 208.59,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 156,
+        "stops": 156,
+        "mainFans": 0,
+        "core": 318078.56,
+        "exposedBody": 607.23,
+        "bonus": 119436.89,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "brutal/reserve/2",
+      "center": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 235.46,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 175,
+        "stops": 90,
+        "mainFans": 85,
+        "core": 168273.68,
+        "exposedBody": 138105.4,
+        "bonus": 98907.73,
+        "remainingPct": 0,
+        "damageTaken": 12.47
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 196.88,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 147,
+        "stops": 147,
+        "mainFans": 0,
+        "core": 493625.86,
+        "exposedBody": 49417.61,
+        "bonus": 197921.67,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "crazed/reserve/1",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 11,
+        "lastPercent": 0,
+        "completed": 200,
+        "stops": 17,
+        "mainFans": 183,
+        "core": 47889.6,
+        "exposedBody": 7597.99,
+        "bonus": 19928.45,
+        "remainingPct": 28.21,
+        "damageTaken": 9.17
+      },
+      "core": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 9,
+        "completed": 204,
+        "stops": 204,
+        "mainFans": 0,
+        "core": 378622.04,
+        "exposedBody": 982.96,
+        "bonus": 142238.1,
+        "remainingPct": 0.65,
+        "damageTaken": 1
+      }
+    },
+    {
+      "name": "crazed/reserve/2",
+      "center": {
+        "runs": 12,
+        "clears": 0,
+        "seconds": null,
+        "timedOut": 12,
+        "lastPercent": 0,
+        "completed": 204,
+        "stops": 95,
+        "mainFans": 109,
+        "core": 173447.42,
+        "exposedBody": 135300.73,
+        "bonus": 100120.75,
+        "remainingPct": 12.33,
+        "damageTaken": 7.59
+      },
+      "core": {
+        "runs": 12,
+        "clears": 12,
+        "seconds": 250.39,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 190,
+        "stops": 190,
+        "mainFans": 0,
+        "core": 580515.57,
+        "exposedBody": 71065.98,
+        "bonus": 236117.85,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "baby/starter/1",
+      "center": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 146.91,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 52,
+        "stops": 7,
+        "mainFans": 43,
+        "core": 7867.88,
+        "exposedBody": 1011.22,
+        "bonus": 3212.62,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 109.93,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 38,
+        "stops": 38,
+        "mainFans": 0,
+        "core": 35919.34,
+        "exposedBody": 25.49,
+        "bonus": 13476.36,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "baby/starter/2",
+      "center": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 103.77,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 36,
+        "stops": 17,
+        "mainFans": 19,
+        "core": 16423.78,
+        "exposedBody": 14074.63,
+        "bonus": 9807.89,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 88.03,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 31,
+        "stops": 31,
+        "mainFans": 0,
+        "core": 51252.22,
+        "exposedBody": 8365.91,
+        "bonus": 21388.52,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "baby/prepared/1",
+      "center": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 90.98,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 31,
+        "stops": 8,
+        "mainFans": 23,
+        "core": 7525.89,
+        "exposedBody": 2844.32,
+        "bonus": 3559.63,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 72.7,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 24,
+        "stops": 24,
+        "mainFans": 0,
+        "core": 39242.05,
+        "exposedBody": 0,
+        "bonus": 14715.77,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    },
+    {
+      "name": "baby/prepared/2",
+      "center": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 80.25,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 29,
+        "stops": 13,
+        "mainFans": 16,
+        "core": 18893.04,
+        "exposedBody": 15829.96,
+        "bonus": 11188.95,
+        "remainingPct": 0,
+        "damageTaken": 0
+      },
+      "core": {
+        "runs": 6,
+        "clears": 6,
+        "seconds": 66.11,
+        "timedOut": 0,
+        "lastPercent": 0,
+        "completed": 23,
+        "stops": 23,
+        "mainFans": 0,
+        "core": 63365.09,
+        "exposedBody": 6325.72,
+        "bonus": 25401.91,
+        "remainingPct": 0,
+        "damageTaken": 0
+      }
+    }
+  ],
+  "comparison": {
+    "both": 119,
+    "onlyCore": 80,
+    "onlyCenter": 0,
+    "neither": 113
+  },
+  "paired": [
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 25.57,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 178.86666666666667,
+        "pct": 0,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 158.53333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 131.2,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 42.42,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 25.32,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 21.35,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 3.23,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2081,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 50.74,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 37.79,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2081,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 33.21,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.95,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 28.84,
+        "jams": 0,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 2.53,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 2.4,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 137.9,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 44.87,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.74,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.89,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 5.84,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2083,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 55.89,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.4,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2083,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 36.3,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.81,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 26.9,
+        "jams": 0,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 1.55,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 1.34,
+        "jams": 5,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 146.2,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 44.15,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.44,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.08,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 6.35,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2087,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 203.6,
+        "pct": 66.35,
+        "jams": 0,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.28,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2087,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 37.89,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.37,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 25.28,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 1.95,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 155.46666666666667,
+        "pct": 0,
+        "jams": 8,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 143.96666666666667,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 46.65,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.11,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 23.53,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 5.85,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2089,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 53.8,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.21,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2089,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 35.25,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 19.94,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 24.03,
+        "jams": 0,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 2.27,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 1.96,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 137.23333333333332,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 45.66,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.2,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.01,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 2.47,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2099,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 55.09,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.94,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2099,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 31.66,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.24,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 30.11,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 176.96666666666667,
+        "pct": 0,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 176.6,
+        "pct": 0,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 137.33333333333334,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 42.56,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 25.29,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.78,
+        "jams": 11,
+        "main": 6
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.09,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2111,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 54.67,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.27,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2111,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 35.09,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.58,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 22.22,
+        "jams": 0,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 161.26666666666668,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 159.46666666666667,
+        "pct": 0,
+        "jams": 3,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 120.86666666666666,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 36.89,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 15.23,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.68,
+        "jams": 11,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 254.9,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2081,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 46.23,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 29.47,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2081,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 25.94,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.33,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 20.58,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 168,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 166.9,
+        "pct": 0,
+        "jams": 3,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 127.03333333333333,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.54,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 19.91,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.72,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 259.96666666666664,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2083,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 51.7,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 33.59,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2083,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 30.84,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.76,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 15.19,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 167.03333333333333,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 165.26666666666668,
+        "pct": 0,
+        "jams": 6,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 131.76666666666668,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 36.52,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.69,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 16.26,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 263.76666666666665,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2087,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 51.09,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.87,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2087,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.79,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.09,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 17.04,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 167.86666666666667,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 150.23333333333332,
+        "pct": 0,
+        "jams": 4,
+        "main": 5
+      },
+      "core": {
+        "clear": true,
+        "seconds": 131.2,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 40.34,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 19.07,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.73,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 254.16666666666666,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2089,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 50.27,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.64,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2089,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 29.49,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.68,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 14.98,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 167.8,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 142.5,
+        "pct": 0,
+        "jams": 6,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 121.1,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.73,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.67,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.74,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": true,
+        "seconds": 254.56666666666666,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2099,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 50.8,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.41,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2099,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.77,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 10.91,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 23.73,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 163.4,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 160.46666666666667,
+        "pct": 0,
+        "jams": 3,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 123.86666666666666,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 36.4,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.29,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 15.16,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 254.2,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2111,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 49.55,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 31.57,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2111,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 28.6,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.05,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 151.33333333333334,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 111.33333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 123.86666666666666,
+        "pct": 0,
+        "jams": 4,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 104.63333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 7.13,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": true,
+        "seconds": 225.3,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 261.5,
+        "pct": 0,
+        "jams": 6,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.76666666666668,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2081,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.5,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": true,
+        "seconds": 269.03333333333336,
+        "pct": 0,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2081,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 15.68,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 248.33333333333334,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 152.16666666666666,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 114.23333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 126.46666666666667,
+        "pct": 0,
+        "jams": 4,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 106.46666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.63,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.16666666666666,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 257.3,
+        "pct": 0,
+        "jams": 7,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 209.76666666666668,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2083,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 30.03,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.92,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2083,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.6,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.46666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 157.06666666666666,
+        "pct": 0,
+        "jams": 2,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.1,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 134.33333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 109.93333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.08,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.2,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 261.3333333333333,
+        "pct": 0,
+        "jams": 9,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 212.86666666666667,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2087,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.38,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.45,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2087,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.65,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 253.36666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 145.83333333333334,
+        "pct": 0,
+        "jams": 2,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.5,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 114.4,
+        "pct": 0,
+        "jams": 6,
+        "main": 1
+      },
+      "core": {
+        "clear": true,
+        "seconds": 110.06666666666666,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.28,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.06666666666666,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 266.46666666666664,
+        "pct": 0,
+        "jams": 6,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 209.86666666666667,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2089,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 29.09,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.23,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2089,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 8.83,
+        "jams": 11,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 251.5,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 155.53333333333333,
+        "pct": 0,
+        "jams": 1,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 122.56666666666666,
+        "pct": 0,
+        "jams": 4,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 104.86666666666666,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.27,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.36666666666667,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 269.43333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.4,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2099,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.9,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.32,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2099,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.14,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 249.13333333333333,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 159.6,
+        "pct": 0,
+        "jams": 2,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.2,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 133.63333333333333,
+        "pct": 0,
+        "jams": 3,
+        "main": 5
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.6,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 15.24,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 225.96666666666667,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 257.43333333333334,
+        "pct": 0,
+        "jams": 6,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.6,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2111,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 219.63333333333333,
+        "pct": 41.13,
+        "jams": 0,
+        "main": 13
+      },
+      "core": {
+        "clear": true,
+        "seconds": 269.46666666666664,
+        "pct": 0,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2111,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.96,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 141.7,
+        "pct": 0,
+        "jams": 2,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 103.23333333333333,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 113.46666666666667,
+        "pct": 0,
+        "jams": 3,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 96.5,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2081,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 266.1,
+        "pct": 0,
+        "jams": 6,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.2,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2081,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 236.4,
+        "pct": 0,
+        "jams": 7,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 192.93333333333334,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2081,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.23,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.11,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2081,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.01,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 246.7,
+        "pct": 0,
+        "jams": 15,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 143.4,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 107.63333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 119.26666666666667,
+        "pct": 0,
+        "jams": 2,
+        "main": 5
+      },
+      "core": {
+        "clear": true,
+        "seconds": 97.9,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2083,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 3.98,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": true,
+        "seconds": 209.2,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2083,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 237.03333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 199.43333333333334,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2083,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 30.31,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.51,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2083,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.31,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 251.83333333333334,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 143.7,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 104.5,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 122.9,
+        "pct": 0,
+        "jams": 4,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.53333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2087,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 6.22,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.46666666666667,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2087,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 252.23333333333332,
+        "pct": 0,
+        "jams": 5,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 203.43333333333334,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2087,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.12,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.49,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2087,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.55,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": true,
+        "seconds": 251.96666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 127.66666666666667,
+        "pct": 0,
+        "jams": 2,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 106.96666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 107.56666666666666,
+        "pct": 0,
+        "jams": 6,
+        "main": 1
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.13333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2089,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 5.81,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.76666666666668,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2089,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 227.4,
+        "pct": 0,
+        "jams": 9,
+        "main": 5
+      },
+      "core": {
+        "clear": true,
+        "seconds": 198.66666666666666,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2089,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 29.41,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.63,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2089,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.46,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 249.2,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 138.6,
+        "pct": 0,
+        "jams": 2,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 104.6,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 113.7,
+        "pct": 0,
+        "jams": 3,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 95.83333333333333,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2099,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 3.91,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.93333333333334,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2099,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 233.86666666666667,
+        "pct": 0,
+        "jams": 8,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 194.66666666666666,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2099,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.03,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.99,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2099,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.14,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 248.36666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 148.46666666666667,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.16666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 121.06666666666666,
+        "pct": 0,
+        "jams": 3,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 98.6,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2111,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 3.41,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.33333333333334,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2111,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 237.6,
+        "pct": 0,
+        "jams": 9,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 193.9,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2111,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 219.63333333333333,
+        "pct": 41.3,
+        "jams": 0,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.1,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "original",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2111,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.19,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.43333333333334,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 16.56,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 0.38,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 170.56666666666666,
+        "pct": 0,
+        "jams": 4,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 131.26666666666668,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 41.82,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 25.74,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.36,
+        "jams": 12,
+        "main": 5
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.78,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2113,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 55.14,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.24,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2113,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 41.19,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.11,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 23.3,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 2.22,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 172.63333333333333,
+        "pct": 0,
+        "jams": 4,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 140.1,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 43.06,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.27,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 17.76,
+        "jams": 10,
+        "main": 7
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 3.6,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2129,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 51.9,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.2,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2129,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.08,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.86,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 27.23,
+        "jams": 0,
+        "main": 11
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 1.86,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 7.14,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 152.3,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 45.51,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.7,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 17.81,
+        "jams": 10,
+        "main": 7
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 7.33,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2131,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 55.14,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.32,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2131,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.1,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 21.39,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 21,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 1.98,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 172.9,
+        "pct": 0,
+        "jams": 5,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 140.56666666666666,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 44.96,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.85,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 23.89,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 5.07,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2137,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 53.52,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.22,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2137,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 33.77,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.78,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 20.38,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 2.03,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 173.53333333333333,
+        "pct": 0,
+        "jams": 5,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 136.3,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 45.59,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.38,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.63,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.4,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2141,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 55.13,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.98,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2141,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 36.32,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 19.17,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 24.24,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 0.23,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 170.4,
+        "pct": 0,
+        "jams": 4,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 137.03333333333333,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 43.64,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.82,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.83,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 3.34,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2143,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 55.9,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.81,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2143,
+      "investment": "starter",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 37.45,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.15,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 9.55,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 161.53333333333333,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 154.3,
+        "pct": 0,
+        "jams": 3,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 124.1,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 35.88,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 15.62,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.08,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 253.13333333333333,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2113,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 49.59,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 30,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2113,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 35.54,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.65,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 16.62,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 170.76666666666668,
+        "pct": 0,
+        "jams": 11,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 157.96666666666667,
+        "pct": 0,
+        "jams": 4,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 127.76666666666667,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.82,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 19.53,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.95,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 254.73333333333332,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2129,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 48.11,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.6,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2129,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 28.28,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.12,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 24.86,
+        "jams": 0,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 167.53333333333333,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 177.16666666666666,
+        "pct": 0,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 137.13333333333333,
+        "pct": 0,
+        "jams": 9,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 39.43,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.63,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.32,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 268,
+        "pct": 0,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2131,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 51.37,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.76,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2131,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 31.55,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.55,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 12.67,
+        "jams": 2,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 167.9,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 160.43333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 125.2,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 38.64,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.84,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.25,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 254.43333333333334,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2137,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 48.48,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.67,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2137,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 28.49,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.88,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 13.36,
+        "jams": 3,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 167.7,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 159.83333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 120.56666666666666,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 40.28,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.55,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 10.23,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.56666666666666,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2141,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 49.25,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.65,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2141,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.55,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.13,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 180,
+        "pct": 11.63,
+        "jams": 1,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 165.36666666666667,
+        "pct": 0,
+        "jams": 10,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "damage",
+      "center": {
+        "clear": true,
+        "seconds": 157.56666666666666,
+        "pct": 0,
+        "jams": 3,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 122,
+        "pct": 0,
+        "jams": 8,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 37.05,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 18.05,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 20.59,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 249.86666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2143,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 48.08,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 32.32,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2143,
+      "investment": "damage",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 31.05,
+        "jams": 4,
+        "main": 13
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.78,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 146.26666666666668,
+        "pct": 0,
+        "jams": 2,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 111.6,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 108.43333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.53333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 8.15,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": true,
+        "seconds": 225.46666666666667,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 233.63333333333333,
+        "pct": 0,
+        "jams": 12,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.2,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2113,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.18,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 269,
+        "pct": 0,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2113,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 17.4,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": true,
+        "seconds": 248.53333333333333,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 153.43333333333334,
+        "pct": 0,
+        "jams": 2,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 114.33333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 121.53333333333333,
+        "pct": 0,
+        "jams": 4,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 107.73333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.54,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.06666666666666,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 243.4,
+        "pct": 0,
+        "jams": 9,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.63333333333333,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2129,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.12,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 269.8666666666667,
+        "pct": 0,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2129,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.06,
+        "jams": 12,
+        "main": 5
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.86666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 144.83333333333334,
+        "pct": 0,
+        "jams": 2,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.96666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 153,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 109.93333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 5.8,
+        "jams": 5,
+        "main": 12
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.76666666666668,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 253.96666666666667,
+        "pct": 0,
+        "jams": 8,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 214.03333333333333,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2131,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 28.06,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.08,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2131,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 13.39,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 253.83333333333334,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 154.3,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 114.03333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 117.23333333333333,
+        "pct": 0,
+        "jams": 4,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 108.7,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 10.35,
+        "jams": 3,
+        "main": 14
+      },
+      "core": {
+        "clear": true,
+        "seconds": 227.2,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 248.5,
+        "pct": 0,
+        "jams": 8,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.9,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2137,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.71,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.52,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2137,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 7.54,
+        "jams": 13,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.36666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 150.46666666666667,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.16666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 118.96666666666667,
+        "pct": 0,
+        "jams": 4,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 104.8,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.12,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 228.16666666666666,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 252.33333333333334,
+        "pct": 0,
+        "jams": 9,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.93333333333334,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2141,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 25.16,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.44,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2141,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.44,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 249.36666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 146.26666666666668,
+        "pct": 0,
+        "jams": 3,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 114.83333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 134.16666666666666,
+        "pct": 0,
+        "jams": 4,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.66666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 11.72,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 226.1,
+        "pct": 0,
+        "jams": 14,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 255.13333333333333,
+        "pct": 0,
+        "jams": 9,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 206.9,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2143,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.16,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 269.73333333333335,
+        "pct": 0,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2143,
+      "investment": "prepared",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.47,
+        "jams": 10,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 251.36666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 137.96666666666667,
+        "pct": 0,
+        "jams": 2,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 103.2,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 101.8,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      },
+      "core": {
+        "clear": true,
+        "seconds": 96.46666666666667,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2113,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 252.83333333333334,
+        "pct": 0,
+        "jams": 8,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 207.63333333333333,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2113,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 232.26666666666668,
+        "pct": 0,
+        "jams": 7,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 192.83333333333334,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2113,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 24.36,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.01,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2113,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 12.63,
+        "jams": 7,
+        "main": 10
+      },
+      "core": {
+        "clear": true,
+        "seconds": 247.43333333333334,
+        "pct": 0,
+        "jams": 15,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 138.76666666666668,
+        "pct": 0,
+        "jams": 2,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 107.93333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 112.13333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 99.3,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2129,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.18,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 209.46666666666667,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2129,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 228.06666666666666,
+        "pct": 0,
+        "jams": 8,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 193.3,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2129,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 26.85,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.62,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2129,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.52,
+        "jams": 11,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 251.96666666666667,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 136.03333333333333,
+        "pct": 0,
+        "jams": 1,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.06666666666666,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 140.6,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 104.93333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2131,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 4.57,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.3,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2131,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 233.36666666666667,
+        "pct": 0,
+        "jams": 9,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 202.53333333333333,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2131,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 28.67,
+        "jams": 2,
+        "main": 15
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.07,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2131,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 14.24,
+        "jams": 8,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.5,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 139.13333333333333,
+        "pct": 0,
+        "jams": 1,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 107,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 110.7,
+        "pct": 0,
+        "jams": 5,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 103.36666666666666,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2137,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 268.1333333333333,
+        "pct": 0,
+        "jams": 3,
+        "main": 13
+      },
+      "core": {
+        "clear": true,
+        "seconds": 209,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2137,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 227.73333333333332,
+        "pct": 0,
+        "jams": 8,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 201.43333333333334,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2137,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.85,
+        "jams": 0,
+        "main": 17
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.91,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2137,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 9.2,
+        "jams": 11,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 252.13333333333333,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 139.33333333333334,
+        "pct": 0,
+        "jams": 1,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 105.13333333333334,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 111.33333333333333,
+        "pct": 0,
+        "jams": 4,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 95.53333333333333,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2141,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 7.17,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 208.76666666666668,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2141,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 238.03333333333333,
+        "pct": 0,
+        "jams": 6,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 195.56666666666666,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2141,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 25.58,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 1.13,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2141,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 10.19,
+        "jams": 9,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 249.5,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 140.43333333333334,
+        "pct": 0,
+        "jams": 1,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 109.16666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 117.1,
+        "pct": 0,
+        "jams": 4,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 97.76666666666667,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 2143,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 6.12,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": true,
+        "seconds": 209,
+        "pct": 0,
+        "jams": 13,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 2143,
+      "investment": "reserve",
+      "center": {
+        "clear": true,
+        "seconds": 241.46666666666667,
+        "pct": 0,
+        "jams": 7,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 193.86666666666667,
+        "pct": 0,
+        "jams": 12,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 2143,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 27.85,
+        "jams": 1,
+        "main": 16
+      },
+      "core": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 0.17,
+        "jams": 17,
+        "main": 0
+      }
+    },
+    {
+      "group": "holdout",
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 2143,
+      "investment": "reserve",
+      "center": {
+        "clear": false,
+        "seconds": 270,
+        "pct": 15.48,
+        "jams": 6,
+        "main": 11
+      },
+      "core": {
+        "clear": true,
+        "seconds": 250.63333333333333,
+        "pct": 0,
+        "jams": 16,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2153,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 142.9,
+        "pct": 0,
+        "jams": 1,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 108.9,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2153,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 102.6,
+        "pct": 0,
+        "jams": 2,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 84.03333333333333,
+        "pct": 0,
+        "jams": 5,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2161,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 144.93333333333334,
+        "pct": 0,
+        "jams": 2,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 108.76666666666667,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2161,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 100.5,
+        "pct": 0,
+        "jams": 3,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 85.5,
+        "pct": 0,
+        "jams": 5,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2179,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 155.53333333333333,
+        "pct": 0,
+        "jams": 0,
+        "main": 8
+      },
+      "core": {
+        "clear": true,
+        "seconds": 107.5,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2179,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 103.43333333333334,
+        "pct": 0,
+        "jams": 5,
+        "main": 1
+      },
+      "core": {
+        "clear": true,
+        "seconds": 94.66666666666667,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2203,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 151.6,
+        "pct": 0,
+        "jams": 0,
+        "main": 9
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.23333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2203,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 110.06666666666666,
+        "pct": 0,
+        "jams": 1,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 95.93333333333334,
+        "pct": 0,
+        "jams": 5,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2207,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 140.9,
+        "pct": 0,
+        "jams": 2,
+        "main": 7
+      },
+      "core": {
+        "clear": true,
+        "seconds": 107.93333333333334,
+        "pct": 0,
+        "jams": 6,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2207,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 103.7,
+        "pct": 0,
+        "jams": 3,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 83.26666666666667,
+        "pct": 0,
+        "jams": 5,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2213,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 145.6,
+        "pct": 0,
+        "jams": 2,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 113.23333333333333,
+        "pct": 0,
+        "jams": 7,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2213,
+      "investment": "starter",
+      "center": {
+        "clear": true,
+        "seconds": 102.33333333333333,
+        "pct": 0,
+        "jams": 3,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 84.8,
+        "pct": 0,
+        "jams": 5,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 2153,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 85.63333333333334,
+        "pct": 0,
+        "jams": 2,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 70.2,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 2153,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 75.96666666666667,
+        "pct": 0,
+        "jams": 2,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 63.53333333333333,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 2161,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 85.7,
+        "pct": 0,
+        "jams": 3,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 67.66666666666667,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 2161,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 77.6,
+        "pct": 0,
+        "jams": 2,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 64.56666666666666,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 2179,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 92.33333333333333,
+        "pct": 0,
+        "jams": 1,
+        "main": 4
+      },
+      "core": {
+        "clear": true,
+        "seconds": 71.86666666666666,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 2179,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 93.03333333333333,
+        "pct": 0,
+        "jams": 1,
+        "main": 5
+      },
+      "core": {
+        "clear": true,
+        "seconds": 68.46666666666667,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 2203,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 102.23333333333333,
+        "pct": 0,
+        "jams": 0,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 78.8,
+        "pct": 0,
+        "jams": 5,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 2203,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 82.03333333333333,
+        "pct": 0,
+        "jams": 3,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 67.93333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 2207,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 84.23333333333333,
+        "pct": 0,
+        "jams": 2,
+        "main": 2
+      },
+      "core": {
+        "clear": true,
+        "seconds": 72.43333333333334,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 2207,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 69.9,
+        "pct": 0,
+        "jams": 3,
+        "main": 1
+      },
+      "core": {
+        "clear": true,
+        "seconds": 64.4,
+        "pct": 0,
+        "jams": 3,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 2213,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 95.76666666666667,
+        "pct": 0,
+        "jams": 0,
+        "main": 6
+      },
+      "core": {
+        "clear": true,
+        "seconds": 75.23333333333333,
+        "pct": 0,
+        "jams": 3,
+        "main": 0
+      }
+    },
+    {
+      "group": "accessible",
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 2213,
+      "investment": "prepared",
+      "center": {
+        "clear": true,
+        "seconds": 82.96666666666667,
+        "pct": 0,
+        "jams": 2,
+        "main": 3
+      },
+      "core": {
+        "clear": true,
+        "seconds": 67.76666666666667,
+        "pct": 0,
+        "jams": 4,
+        "main": 0
+      }
+    }
+  ]
+}

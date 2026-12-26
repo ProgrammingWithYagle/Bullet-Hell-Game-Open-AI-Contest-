@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-02T01:15:08.094241+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "f1fec0166747c31745888872c13bf5316a51dc03",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/anatomist-2026-12-01",
+  "rollbackScope": "reviews/chain-colossus-2026-12-01",
+  "currentSourceCommit": "f1fec0166747c31745888872c13bf5316a51dc03",
+  "rollbackSourceCommit": "cc0baa4adadb3ecffb954b21397677631def7b5a",
+  "keep": [
+    {
+      "path": "output/playtest-anatomist-2026-12-01-testing-f1fec01",
+      "sourceCommit": "f1fec0166747c31745888872c13bf5316a51dc03",
+      "scope": "reviews/anatomist-2026-12-01",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\anatomist-2026-12-01-testing-files.json",
+      "manifestSha256": "f72d26358a6eb5fa4ec961020f08c805b0ed6b561ea56aceac0754d5cd5bbe34",
+      "files": 2239,
+      "bytes": 960032677,
+      "treeStatSha256": "54b4f7a772c9caa398d532010ad8372ebedee2d79a098ac4fc25ed849407ea34"
+    },
+    {
+      "path": "output/playtest-anatomist-2026-12-01-public-f1fec01",
+      "sourceCommit": "f1fec0166747c31745888872c13bf5316a51dc03",
+      "scope": "reviews/anatomist-2026-12-01",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\anatomist-2026-12-01-public-files.json",
+      "manifestSha256": "c23d60ff1d80915afb9b0f2af1a1a213e77c27386e827e37869828f267ac4388",
+      "files": 2239,
+      "bytes": 960027401,
+      "treeStatSha256": "947398b367e450265b51740d3b9c9d0cd5c58662081b12f8abba554d600e09c3"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-anatomist-2026-12-01-f1fec01.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-chain-colossus-2026-12-01-public-cc0baa4",
+      "files": 2239,
+      "bytes": 960005173,
+      "treeStatSha256": "46c80be2eef4fa3fcb9220f5180b34efd42c8f354e8094c61bef13f60674dc16",
+      "identity": {
+        "sourceCommit": "cc0baa4adadb3ecffb954b21397677631def7b5a",
+        "buildId": "2026.12.01-chain-colossus",
+        "protocol": 113,
+        "contentRevision": "5726b3bfecc0c8470ab794e062e1854ed1e7d6ecd6b0ff71e80f8c6ed36eb459",
+        "audience": "public",
+        "runtimeSourceSha256": "176af7677e197ced337ea7c042f0b3aaefdb1193f1d5d0bcf79df19fc1bc0b18",
+        "sourceSnapshotSha256": "2832e44cb449ef6373b92b97a691e82f75bffbd9f5c35c14a3d9b5fc6907ff4c",
+        "endpoint": "http://127.0.0.1:2847"
+      },
+      "identitySha256": "582aab30f558b791426548d17812c217132f26724af1c69c844bd14404fcfb3e"
+    },
+    {
+      "path": "output/playtest-chain-colossus-2026-12-01-testing-cc0baa4",
+      "files": 2239,
+      "bytes": 960010453,
+      "treeStatSha256": "0e8852b8c950801f280f03151fbdd904bb2a441aa8bc8314cde4a22ace629faa",
+      "identity": {
+        "sourceCommit": "cc0baa4adadb3ecffb954b21397677631def7b5a",
+        "buildId": "2026.12.01-chain-colossus",
+        "protocol": 113,
+        "contentRevision": "5726b3bfecc0c8470ab794e062e1854ed1e7d6ecd6b0ff71e80f8c6ed36eb459",
+        "audience": "testing",
+        "runtimeSourceSha256": "176af7677e197ced337ea7c042f0b3aaefdb1193f1d5d0bcf79df19fc1bc0b18",
+        "sourceSnapshotSha256": "2832e44cb449ef6373b92b97a691e82f75bffbd9f5c35c14a3d9b5fc6907ff4c",
+        "endpoint": "http://127.0.0.1:2846"
+      },
+      "identitySha256": "6b3cff8bfb84e5c54e1cec8a3dcff61496a4d08e59e4c3c1857d89f2fb4edcea"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-chain-colossus-2026-12-01-cc0baa4.mjs",
+      "bytes": 4623044,
+      "sha256": "b0bbc731a3d18a57b816e136ffd82dae62f01ab11fc3e1972b3c4025c744fb5e"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1924638670,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "0762e8cea230304702f989f6a838bcd5227b544e40337bccbf0ddb54669faaaa",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}

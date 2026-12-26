@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "protocol": 147,
+  "revision": "00a1cd602eceecd16a7b58f48c66f7b3a60158ac7c65cea9ef13c9f6e0029582",
+  "driver": "e531a7de1483c244718940aa2232af2a6fee39dd4f87249767de5b075f3c75f6",
+  "assets": [
+    {
+      "path": "assets/production/generated/endless-2026-10-24/native/zero-hour-conductor-action-v2.png",
+      "sha256": "451b93c505c855ea2e6b02bb2d55f33b30676ae5ff61d533d4a41b3dfb607a80"
+    },
+    {
+      "path": "assets/production/motion/zero-hour-conductor-action-v1-atlas.png",
+      "sha256": "c48770a6ef0aef02fd3de24b76e70e7a7dfbd02fd84e74716f344935623e3edf"
+    },
+    {
+      "path": "assets/production/audio/boss-themes/four-empty-beats.wav",
+      "sha256": "55773ea9dfa0d6a48783dac20a2aeec80437da28a05838f4323b8bc7c70fbbaf"
+    },
+    {
+      "path": "assets/production/audio/delivery/four-empty-beats.mp3",
+      "sha256": "f0c98b1f22719bedab8fb53d1fd6ab37229a89770550987393bca065fbc482c7"
+    }
+  ],
+  "gameplay": [
+    [
+      60,
+      "conductor-lift"
+    ],
+    [
+      114,
+      "conductor-miss"
+    ],
+    [
+      141,
+      "conductor-miss"
+    ],
+    [
+      168,
+      "conductor-miss"
+    ],
+    [
+      195,
+      "conductor-miss"
+    ],
+    [
+      204,
+      "conductor-point"
+    ],
+    [
+      240,
+      "conductor-drop"
+    ],
+    [
+      249,
+      "conductor-point"
+    ],
+    [
+      285,
+      "conductor-drop"
+    ],
+    [
+      294,
+      "conductor-point"
+    ],
+    [
+      330,
+      "conductor-drop"
+    ],
+    [
+      339,
+      "conductor-point"
+    ],
+    [
+      375,
+      "conductor-drop"
+    ],
+    [
+      390,
+      "conductor-lift"
+    ],
+    [
+      444,
+      "conductor-stamp"
+    ],
+    [
+      471,
+      "conductor-stamp"
+    ],
+    [
+      498,
+      "conductor-stamp"
+    ],
+    [
+      525,
+      "conductor-stamp"
+    ],
+    [
+      525,
+      "conductor-rest"
+    ]
+  ],
+  "client": "faf98ac43f67eea80364cea6b7a60d01eee063e4a317299104f5cb1910b65760",
+  "motion": [
+    "Idle",
+    "Prepare",
+    "Lift",
+    "Anticipation",
+    "Release",
+    "Channel",
+    "Recovery",
+    "Defeat"
+  ],
+  "poses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "sounds": [
+    "conductor-drop",
+    "conductor-lift",
+    "conductor-miss",
+    "conductor-point",
+    "conductor-rest",
+    "conductor-stamp"
+  ],
+  "styles": [
+    "endless-count",
+    "endless-ovation",
+    "endless-spotlight"
+  ],
+  "snapshots": 63492,
+  "commands": 2484064,
+  "scope": "Recorded source and delivery hashes, PNG atlas dimensions, shared cue processing and finite graphics command arguments across variants, phases, misses and both reward windows, contrast and motion settings. The eighth pose stays reserved for defeat. No rendering, human listening or device acceptance."
+}

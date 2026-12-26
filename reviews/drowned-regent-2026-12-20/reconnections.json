@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "protocol": 145,
+  "revision": "b032dca8571a7e8d72955525c36fbd0c4b4f29553c1131fad604c34b56b01995",
+  "source": "2d3cf81e0c859472df38da1470d93162d19095e16a6ff8ec7d0ad515ac768d0c",
+  "audience": "testing",
+  "mode": "source",
+  "rows": [
+    {
+      "early": true,
+      "drop": 518,
+      "lock": 523,
+      "aligned": 440,
+      "offline": [
+        521,
+        523,
+        524,
+        527,
+        528
+      ],
+      "recovered": 530,
+      "at": 571,
+      "notice": [
+        "ui.reconnecting",
+        "ui.reconnected"
+      ],
+      "damage": 0,
+      "opened": [],
+      "waves": [
+        {
+          "x": 801.6449469167899,
+          "y": 427.2596367732588,
+          "radius": 131,
+          "eye": 68,
+          "kind": "district-regent-tide",
+          "id": 12,
+          "warned": 574,
+          "at": 616,
+          "order": 1,
+          "origin": "surge",
+          "drains": false,
+          "floodUntil": 616,
+          "until": 624,
+          "damage": 25
+        },
+        {
+          "x": 745.5123477632454,
+          "y": 483.4915618598381,
+          "radius": 108,
+          "eye": 56,
+          "kind": "district-regent-tide",
+          "id": 13,
+          "warned": 625,
+          "at": 667,
+          "order": 2,
+          "origin": "wave",
+          "drains": false,
+          "floodUntil": 667,
+          "until": 675,
+          "damage": 18
+        }
+      ],
+      "impacts": [
+        12
+      ],
+      "matchedAfter": 68,
+      "earliest": 530,
+      "latest": 653,
+      "digest": "e89d0e3a8d6396742242c6b7a397e591fc415950b12acda9a3b57c06fae195c4"
+    },
+    {
+      "early": false,
+      "drop": 529,
+      "lock": 523,
+      "aligned": 440,
+      "offline": [
+        533,
+        534,
+        537
+      ],
+      "recovered": 538,
+      "at": 571,
+      "notice": [
+        "ui.reconnecting",
+        "ui.reconnected"
+      ],
+      "damage": 499.80078125,
+      "opened": [
+        571
+      ],
+      "waves": [
+        {
+          "x": 457.69222168205727,
+          "y": 327.76614854866864,
+          "radius": 58,
+          "eye": 0,
+          "kind": "district-regent-tide",
+          "id": 12,
+          "warned": 523,
+          "at": 571,
+          "order": 0,
+          "origin": "lure",
+          "drains": true,
+          "floodUntil": 571,
+          "until": 579,
+          "damage": 16
+        },
+        {
+          "x": 776.183575611055,
+          "y": 359.52850414800423,
+          "radius": 108,
+          "eye": 56,
+          "kind": "district-regent-tide",
+          "id": 27,
+          "warned": 625,
+          "at": 667,
+          "order": 2,
+          "origin": "wave",
+          "drains": false,
+          "floodUntil": 667,
+          "until": 675,
+          "damage": 18
+        }
+      ],
+      "impacts": [
+        12
+      ],
+      "matchedAfter": 64,
+      "earliest": 538,
+      "latest": 653,
+      "digest": "8659561091a8b194de8b7958aff345b005e4fc5d5db420c7ec784f2088df1c2f"
+    }
+  ],
+  "inputs": {
+    "src/client/session": "2e0f8a71fdca890b206bc7bb3a56db3e953f94829570ad2dac56b95425013bab",
+    "src/shared/protocol": "c59c159820573d9abbd457b79207e558b964a9c0dea3dd7add13f09eb5488932",
+    "src/shared/drowned-regent": "a6bd02ddd9f67c134724dd4bda7c727f78b0909c3f47972effb9d5b994e4f0e1",
+    "src/shared/game": "0b528ca9ded9e21744086ce28148f9dc450847ee991bb289e75bc94ffe8b7275",
+    "src/server/GraveRoom": "598a0792f5a8304a55b57629070ef1e4bc57af5878f2e3695b7976b5bfddc8a6",
+    "tests/helpers/tank-interceptor-transport": "f16444eace8b1571b702a48d65b0e7d3a02c74bf303287ae919f008dc4c610e7"
+  },
+  "driver": "3c31baff3e95906983245bf1b45a95c579e77633b318c57604ce0e2d163c0ecd",
+  "policy": "e08b0000521612d9cedd918a6743c39bb9ca91249383914884294e15e5e9983c",
+  "method": "Two native two-player Crazed rooms. Close the marked visitor connection around lock, wait for normal Session recovery, compare shared cues on return, and end the room. No saved identities or connection tokens."
+}

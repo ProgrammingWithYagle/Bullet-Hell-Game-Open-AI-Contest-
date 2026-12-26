@@ -1,0 +1,354 @@
+{
+  "passed": true,
+  "source": "472cc6b9c4d3e23469d1dfeb4d76fc2bda16bb1c",
+  "protocol": 145,
+  "revision": "b032dca8571a7e8d72955525c36fbd0c4b4f29553c1131fad604c34b56b01995",
+  "sourceSnapshotSha256": "2d3cf81e0c859472df38da1470d93162d19095e16a6ff8ec7d0ad515ac768d0c",
+  "runtimeSourceSha256": "e422e33ca19b174bbc46536ea47a7fd2b5e629c30aee14866d0dd4c7da96360c",
+  "drivers": {
+    "mixed": "af0c4acf40fe56541e0d7f557bc1b0f87c00cc5fa7f30538c946c77f453b9287",
+    "kit": "b9572e98bbfdfd7573870483d63320522b6827ea2560bed47696b9ed7d2ebf30",
+    "esc-mixed": "cd9e7ff5bbe1236a7095fc7e61fb389392347bdc250f2e28e29202aff84025cd",
+    "esc-kit": "c449f7da1bd9addb6c8186eb36b013d83c390aaa4b0c52f9147d050d5d48526f"
+  },
+  "policySha256": "e08b0000521612d9cedd918a6743c39bb9ca91249383914884294e15e5e9983c",
+  "checkSha256": "a9be6a94f0c43b2be7d081d4400d99b63b4ef8d6ee6ece997a7b3b96c38a0227",
+  "runtimeSha256": "a6bd02ddd9f67c134724dd4bda7c727f78b0909c3f47972effb9d5b994e4f0e1",
+  "floorSha256": "5cb832e9d7857783b96fb175615e13f45382454d3303e6b96f4681e86c40ba62",
+  "controllerSha256": "07665be384c1dd78def2a18f3a269049172f8c9882f0a621726c4d3cf1ec0f38",
+  "runnerSha256": "024577375be18f130bf21be72ba6a9e1de7a958cfcd75f93b7711daf583ce0cd",
+  "inputs": [
+    {
+      "name": "esc-mixed01-soldier.json",
+      "sha256": "d10553c19a851a574422aa95842b264123f371bad9d47f8ad8c296cd23881e17",
+      "raw": "mix01-soldier.json",
+      "base": "7799f9ac04dc60dbf4a5038eedcbfca9b1f43226c47aeffc8243463e24be5ef3"
+    },
+    {
+      "name": "esc-mixed01-heavy.json",
+      "sha256": "6318597d05c13992370d7807fe86cf8e3c55fd2cb282d5fccbae541a1ddd4953",
+      "raw": "mix01-heavy.json",
+      "base": "38fc1676f2debcce2422cf25c4909bd8427a9d0f3823c977aac972ed0bc6ae12"
+    },
+    {
+      "name": "esc-mixed01-tank.json",
+      "sha256": "ae2d3a6320d4d5d817c00c91dee117e10bda886a0dc412e514c98255007304f5",
+      "raw": "mix01-tank.json",
+      "base": "7cf37217812276fa98964b066f70ace92a2650bd1e3ed22012e9f7b830afa79d"
+    },
+    {
+      "name": "esc-mixed01-medic.json",
+      "sha256": "4b0267b1c2a37ae4789181e6db09837d7b8c202d57fc0cf98ed2dbf65c602207",
+      "raw": "mix01-medic.json",
+      "base": "9b839e0ab8d4a4ab2eacc9b9b1b7c66502605f50ecffbf816313a4e28285b536"
+    },
+    {
+      "name": "esc-mixed01-mage.json",
+      "sha256": "e4a21b73e71d7668f13d96619b78f2658c9f9e32ace9fa79d07063e708d7c316",
+      "raw": "mix01-mage.json",
+      "base": "8f3d3a7e07d1cec4d8e123bf838c1762f27e58dd5414ff6f969a59dfce405503"
+    },
+    {
+      "name": "esc-mixed01-engineer.json",
+      "sha256": "e83659591c9fc4654eefb95bafbeaea9ca64c8178e6564604fefbffeea0adf50",
+      "raw": "mix01-engineer.json",
+      "base": "7846b0cdc8ba8a4a5d81f2d94e3b57354945c5c593df4d96e9be94964d4237ad"
+    },
+    {
+      "name": "esc-mixed01-assassin.json",
+      "sha256": "2e70f99d86bbfabce08e7ca2d6deff8afc9c0c88a7030fae7394bcee0d4a56db",
+      "raw": "mix01-assassin.json",
+      "base": "418f3d4103ef4c4115ec0f0886178b7f5fccfdf7f7bce87b91527130f228f40e"
+    },
+    {
+      "name": "esc-mixed01-bard.json",
+      "sha256": "92646288f422014527a03313c79d19ad589e4bf60772bd24a6bfec7dd8189e36",
+      "raw": "mix01-bard.json",
+      "base": "d93d83b488201dad9b05a28acc732458ff4fdfc3765f6cf4d85c9f90dd711f33"
+    },
+    {
+      "name": "esc-mixed01-swordsman.json",
+      "sha256": "0a948ac2b540db0b56c68c6ac589824338bd4ebb95cf0415e2aedd5b67d26a99",
+      "raw": "mix01-swordsman.json",
+      "base": "39a739906b308f7823acf8a8838058f7a48554e331c8feab78aa4643583c08d9"
+    },
+    {
+      "name": "esc-mixed01-summoner.json",
+      "sha256": "5abd09e302102b5597e2529a919b4c3e3df2f7cace8a6db5ec123e87d2eb685c",
+      "raw": "mix01-summoner.json",
+      "base": "7bef8db08743a9ac3bba88f4ba30de97d4a6965b555bd20b39c32e5bf457c703"
+    },
+    {
+      "name": "esc-mixed01-ranger.json",
+      "sha256": "55deb78dac350a5f9977af6d082fe2f223cd5382036e94475f6a90cf79228666",
+      "raw": "mix01-ranger.json",
+      "base": "11e44add067c9c6a945bd2e5f404575628c851d4d5f0cb735d030ae178d459d7"
+    },
+    {
+      "name": "esc-mixed01-alchemist.json",
+      "sha256": "7336e7ccd452698e908cc0e7f841ab5d19be7a29da14406c3664565e1ac29ab8",
+      "raw": "mix01-alchemist.json",
+      "base": "df96d200f8440a3aade69c99fe8aa14a51882a01a78039100269467f5ef34c55"
+    },
+    {
+      "name": "esc-kit01-soldier.json",
+      "sha256": "cb511cc5e55bd7db1e2a308a447c01a32e729de0475a361bd783de2edc205251",
+      "raw": "kit01-soldier.json",
+      "base": "cd112d330d1e929bece26936d532137c122cf02a0bd87dd69317149039032fe6"
+    },
+    {
+      "name": "esc-kit01-heavy.json",
+      "sha256": "f68235711035158c1e929ddb07997a2d397cfe119f5feea8fbd538bb4033f285",
+      "raw": "kit01-heavy.json",
+      "base": "a09089afd4ddb6e88833d33ab6cb835c4f10cde24ad7eb1a6294c485959ab786"
+    },
+    {
+      "name": "esc-kit01-tank.json",
+      "sha256": "a9401ca8579373b036e955c72e8a414338e1cdc534771e5d64d0446cbc2d11cd",
+      "raw": "kit01-tank.json",
+      "base": "cd85b35e8804b29d98f752b56cf3b45cd35d3cb57f58479cb5cace09734fbf74"
+    },
+    {
+      "name": "esc-kit01-medic.json",
+      "sha256": "28160485be88b14487231fe1f6eae4751ec6fb2c90dd9efa93689d9743c5386c",
+      "raw": "kit01-medic.json",
+      "base": "04287036aef4a59f5fd6f5595b8b4a7a78e20814f064838364268ca62033f1e8"
+    },
+    {
+      "name": "esc-kit01-mage.json",
+      "sha256": "17216c5b145672f4f79551bfc05e0d3ce6daa481a6f6f743c7e47b442ea6000b",
+      "raw": "kit01-mage.json",
+      "base": "8653f30084f79f0d306a6c4e9f42e11710912e9e7c01cc6ec5d11aa4528fc24a"
+    },
+    {
+      "name": "esc-kit01-engineer.json",
+      "sha256": "2045018b97fe5d865f53cbbf73252eea59c1d5e7f4ec40f220e7120724bf3189",
+      "raw": "kit01-engineer.json",
+      "base": "f4ae9a04a18fabaaf9a87023c464cab74b587e0b2ad9ac4b40c9e99f26317391"
+    },
+    {
+      "name": "esc-kit01-assassin.json",
+      "sha256": "eeeca17532a0d2b6acc38fea20ade1f524499a949516c25198338a4848b4a15a",
+      "raw": "kit01-assassin.json",
+      "base": "cd23ddb85f9ba776195117bac4523ad20958a5cab767336e03e946cc9d4db26c"
+    },
+    {
+      "name": "esc-kit01-bard.json",
+      "sha256": "605d0733ddea560585fadeca4d5fe8818c74a9a0cd36170e047e40b1de9a1a49",
+      "raw": "kit01-bard.json",
+      "base": "d7792bcc09321712fff266922735540146321b36613b7ff8b641a9df4fc4a5a7"
+    },
+    {
+      "name": "esc-kit01-swordsman.json",
+      "sha256": "25838cee5e1ddf22ac0541dc8d7ee1392795ef29b7842f64b174c1ef54ac935e",
+      "raw": "kit01-swordsman.json",
+      "base": "9d9115e82b15f1c85963410ee0a9d325f4e4ec7066af25ebc338bd40f4b5e688"
+    },
+    {
+      "name": "esc-kit01-summoner.json",
+      "sha256": "5d4e4c4a737508cc6273cb089482d7a8a3afc6d7b3b5cd4825d14628649c952c",
+      "raw": "kit01-summoner.json",
+      "base": "3de386e0ea91734673e6b7e3c257b730d149a9e0bd602c890b1f196f08910bed"
+    },
+    {
+      "name": "esc-kit01-ranger.json",
+      "sha256": "48e291f5a0ed39d9aa6c26cb597346040c27e96cdd4bff10f05a5642c71a7582",
+      "raw": "kit01-ranger.json",
+      "base": "c0b037905672e1b5e92b9ada3fa4dcb7ac604a2f444dd0a7c6818373f631c0ef"
+    },
+    {
+      "name": "esc-kit01-alchemist.json",
+      "sha256": "9b447deb7737c7b0c84929da9dc5c5c1a12bf521b84a021f92fffd7b5e639a98",
+      "raw": "kit01-alchemist.json",
+      "base": "d53b8c35ca1be03a48bc773e00d951d4339964a15e43b43c1058640e37510287"
+    }
+  ],
+  "pairs": 120,
+  "changed": [
+    {
+      "id": "soldier",
+      "arena": "ossuary-works",
+      "choice": "avoid",
+      "departures": 1,
+      "old": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 9630.374064194846,
+        "opened": 0,
+        "pitHits": 2,
+        "finalPit": false
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 9609.704064194846,
+        "opened": 0,
+        "pitHits": 2,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "ossuary-works",
+      "choice": "avoid",
+      "departures": 2,
+      "old": {
+        "cleared": false,
+        "seconds": 225.1,
+        "remaining": 10340.207564191769,
+        "opened": 0,
+        "pitHits": 0,
+        "finalPit": false
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 225.1,
+        "remaining": 10340.207564191769,
+        "opened": 0,
+        "pitHits": 0,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "ossuary-works",
+      "choice": "lure",
+      "departures": 2,
+      "old": {
+        "cleared": false,
+        "seconds": 138.83333333333334,
+        "remaining": 17677.88256419352,
+        "opened": 14092.574999999415,
+        "pitHits": 12,
+        "finalPit": true
+      },
+      "moved": {
+        "cleared": true,
+        "seconds": 248.8,
+        "remaining": 0,
+        "opened": 26251.907564192526,
+        "pitHits": 0,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "crown-crypt",
+      "choice": "avoid",
+      "departures": 6,
+      "old": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 4654.707564191956,
+        "opened": 0,
+        "pitHits": 0,
+        "finalPit": false
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 4654.707564191956,
+        "opened": 0,
+        "pitHits": 0,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "engineer",
+      "arena": "ossuary-works",
+      "choice": "avoid",
+      "departures": 1,
+      "old": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 6400.232564193104,
+        "opened": 0,
+        "pitHits": 1,
+        "finalPit": false
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 6379.017564193104,
+        "opened": 0,
+        "pitHits": 1,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "ossuary-works",
+      "choice": "weapon-1",
+      "departures": 3,
+      "old": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 2922.582564192933,
+        "opened": 21995.875000000917,
+        "pitHits": 0,
+        "finalPit": false
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 2922.582564192933,
+        "opened": 21995.875000000917,
+        "pitHits": 0,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "ossuary-works",
+      "choice": "weapon-2",
+      "departures": 1,
+      "old": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 7632.232564193977,
+        "opened": 20541.524999999674,
+        "pitHits": 0,
+        "finalPit": false
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 7632.232564193977,
+        "opened": 20541.524999999674,
+        "pitHits": 0,
+        "finalPit": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "crown-crypt",
+      "choice": "weapon-0",
+      "departures": 7,
+      "old": {
+        "cleared": false,
+        "seconds": 38.233333333333334,
+        "remaining": 36340.25756419362,
+        "opened": 2339.200000000128,
+        "pitHits": 9,
+        "finalPit": true
+      },
+      "moved": {
+        "cleared": false,
+        "seconds": 270,
+        "remaining": 14316.87756419375,
+        "opened": 16318.980000000756,
+        "pitHits": 0,
+        "finalPit": false
+      }
+    }
+  ],
+  "score": {
+    "original": 40,
+    "repeat": 41,
+    "originalLava": 2,
+    "repeatLava": 0,
+    "changed": 8,
+    "flips": 1
+  },
+  "method": "Re-ran all Hellish Raid cases with the same controller except for outbound movement on lava contact. A run without contact must match all recorded fields. Match settings, equipment, starting health and injuries through first intervention for the other runs. No combat state edits."
+}

@@ -1,0 +1,4194 @@
+{
+  "passed": true,
+  "source": "47bbc41ce8f2b75674f3adbede5effca9cf5cf9d",
+  "protocol": 146,
+  "revision": "3859b0405f5ddbe8449daa9c43750613212eb7f5cf205a89a82fac62439352fa",
+  "sourceSnapshotSha256": "e4fe0688685ca02f42fee468ce8f5e2497ec56a0aa8da855864650d4fe5f643f",
+  "runtimeSourceSha256": "3b476973b7e2da6cd17dbd2f1fd31a7edfc90235c742838e10bf4627cb0d945f",
+  "drivers": {
+    "kit": "0dfb99a1744de0220b53a1a65308b4a8c7af821636200182d47567f58e989d26",
+    "esc-kit": "066d966409e7afff1854444e34cc738cb455fe68905d1850db8d09cb95ca1d79",
+    "slot": "891381d5e869fd521af27a4f5ebe0114412549c1fbf0799224275386d9d21426"
+  },
+  "policySha256": "6967349be18adf690e929378988a8cefd53b750be0987886827e59ed736928e3",
+  "checkSha256": "fed5379f6b936fdf1a53ecb6d46ce0b19bfa23c626dcd384907776d69567d759",
+  "runtimeSha256": "2d0e5ede26b71dc234dd79cb2ca2f63a6be77fafe8dd1dcda244a76c9bd23e49",
+  "floorSha256": "8bad6a044f3678df99f2d173902c9623b42d17f0c9426342b922603a00bb28ef",
+  "controllerSha256": "6b8495259c6889ed1e6e937d7ad9ef9e0ce8d81b1e51b2032c0b6a094327d573",
+  "runnerSha256": "024577375be18f130bf21be72ba6a9e1de7a958cfcd75f93b7711daf583ce0cd",
+  "prior": {
+    "kit01-assassin.json": "a8e13473a2d6b936e49a5696205cc9f52fcfe75b7902cb9086728e822cbb06d1",
+    "esc-kit01-assassin.json": "5c942ad6428aeef83e6427c74b607f1b298baa27440b865f56c9e5349562245b",
+    "kit01-tank.json": "0a394b9d5f5aad343c74bf0c8b342b47644382aa789b5df644a2f80f418208c0",
+    "esc-kit01-tank.json": "41337274cbc2b1aafee03e8b54a150000dec8faa5d76119364562079a1a4e03e",
+    "kit01-swordsman.json": "0c590c234e7fd69761979db743f3052c98028a28c94a438a1b31e7cd6051d1ce",
+    "esc-kit01-swordsman.json": "ac4756d8c5b342cb1279cd097ec6d0f04da4fcccae0320ee9f5283fad2779374"
+  },
+  "inputs": [
+    {
+      "name": "slot01-assassin-ready.json",
+      "sha256": "74ec71cd7df157ada6dc1626b71c4b3363adbcc0d5f2c90b36f67dbeaa30dfba"
+    },
+    {
+      "name": "slot01-assassin-travel.json",
+      "sha256": "31c6e5e305b170c8f7e8372c6b1c0330c13f8f8afdcd1ced9918135f657d8307"
+    },
+    {
+      "name": "slot01-assassin-cloak.json",
+      "sha256": "5ac5c0e7b7e100e957f1cfca731406707accd93fc9427e894975f52df7ea8258"
+    },
+    {
+      "name": "slot01-assassin-both.json",
+      "sha256": "5e54a78fbbc2e5aa06647f78196cc934e88f22bef86096f1d8348f623cd51815"
+    },
+    {
+      "name": "slot01-tank-ready.json",
+      "sha256": "bc25b9ece560b7544eb7fd1811ca3a506198163b258c2bdff2b538391ce62238"
+    },
+    {
+      "name": "slot01-tank-travel.json",
+      "sha256": "516f35a43214efcbe75dee44d1877f0bcb6ccb15c9682668f7d31c5f9d3eb649"
+    },
+    {
+      "name": "slot01-swordsman-ready.json",
+      "sha256": "fa5a94c3627673a53bf785500d01cc1fb45f30ec8cdf619e2c3ccf7396c1ce93"
+    },
+    {
+      "name": "slot01-swordsman-travel.json",
+      "sha256": "e09b6e9ae1b23598a2fe53dee206455ac8a736ceb970b2a18c44ac5d0c789ca3"
+    }
+  ],
+  "rows": [
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 145.33333333333334,
+      "gates": 26,
+      "breaks": 17,
+      "opened": 7913.295000000022,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 15,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1073,
+      "concealed": 595
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 109.36666666666666,
+      "gates": 19,
+      "breaks": 13,
+      "opened": 8075.015421809256,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 11,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 826,
+      "concealed": 477
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 60.46666666666667,
+      "gates": 10,
+      "breaks": 8,
+      "opened": 9362.490421809302,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 6,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 360,
+      "concealed": 184
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 45,
+      "breaks": 26,
+      "opened": 12309.390000000007,
+      "deadline": true,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 17,
+        "e": 30,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 2186,
+      "concealed": 1378
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 223.83333333333334,
+      "gates": 36,
+      "breaks": 22,
+      "opened": 14105.475000000104,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 26,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1676,
+      "concealed": 1023
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 129.4,
+      "gates": 20,
+      "breaks": 14,
+      "opened": 15248.699999999862,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 8,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 837,
+      "concealed": 436
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 122.26666666666667,
+      "gates": 18,
+      "breaks": 10,
+      "opened": 4708.304999999953,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 8,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 924,
+      "concealed": 525
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 40,
+      "breaks": 23,
+      "opened": 14246.100000000146,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 30,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1910,
+      "concealed": 1013
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 161.83333333333334,
+      "gates": 22,
+      "breaks": 15,
+      "opened": 15291.89999999986,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 11,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 961,
+      "concealed": 403
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 149.96666666666667,
+      "gates": 29,
+      "breaks": 17,
+      "opened": 7555.215421809308,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 10,
+        "e": 15,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1310,
+      "concealed": 758
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 113.13333333333334,
+      "gates": 22,
+      "breaks": 13,
+      "opened": 7276.76542180925,
+      "deadline": false,
+      "early": false,
+      "hurt": 26.4,
+      "sent": {
+        "q": 7,
+        "e": 11,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 994,
+      "concealed": 702
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 65.13333333333334,
+      "gates": 13,
+      "breaks": 8,
+      "opened": 7746.490421809285,
+      "deadline": false,
+      "early": false,
+      "hurt": 26.4,
+      "sent": {
+        "q": 4,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 555,
+      "concealed": 362
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 264.43333333333334,
+      "gates": 42,
+      "breaks": 22,
+      "opened": 9614.970000000018,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 16,
+        "e": 28,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1955,
+      "concealed": 1141
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 214.33333333333334,
+      "gates": 33,
+      "breaks": 17,
+      "opened": 11086.875000000111,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 12,
+        "e": 23,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1526,
+      "concealed": 901
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 139.73333333333332,
+      "gates": 23,
+      "breaks": 11,
+      "opened": 11310.299999999897,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 9,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1197,
+      "concealed": 726
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 122.76666666666667,
+      "gates": 18,
+      "breaks": 10,
+      "opened": 4816.664999999954,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 8,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 902,
+      "concealed": 519
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 242.96666666666667,
+      "gates": 36,
+      "breaks": 19,
+      "opened": 12030.30000000017,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 16,
+        "e": 28,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1788,
+      "concealed": 989
+    },
+    {
+      "id": "assassin",
+      "when": "ready",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 160,
+      "gates": 22,
+      "breaks": 17,
+      "opened": 15822.837012341683,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 10,
+        "e": 16,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 831,
+      "concealed": 389
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 142.76666666666668,
+      "gates": 27,
+      "breaks": 17,
+      "opened": 8763.705000000022,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1358,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1135,
+      "concealed": 476
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 106.76666666666667,
+      "gates": 21,
+      "breaks": 12,
+      "opened": 8185.72499999996,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1005,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 905,
+      "concealed": 320
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 60.9,
+      "gates": 12,
+      "breaks": 7,
+      "opened": 9068.790421809299,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 507,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 541,
+      "concealed": 259
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 43,
+      "breaks": 27,
+      "opened": 13878.855000000007,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 23,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 2187,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1873,
+      "concealed": 1049
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 223.86666666666667,
+      "gates": 37,
+      "breaks": 21,
+      "opened": 14818.530843618515,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1769,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1747,
+      "concealed": 935
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 130.56666666666666,
+      "gates": 22,
+      "breaks": 12,
+      "opened": 13891.980843618263,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 12,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1174,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1061,
+      "concealed": 557
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 40,
+      "breaks": 24,
+      "opened": 12610.619999999952,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 21,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1954,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1809,
+      "concealed": 1005
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 40,
+      "breaks": 24,
+      "opened": 15357.600000000168,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 22,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1664,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1809,
+      "concealed": 1001
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 162.7,
+      "gates": 23,
+      "breaks": 15,
+      "opened": 15807.337012341692,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 11,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 941,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 986,
+      "concealed": 541
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 157.23333333333332,
+      "gates": 31,
+      "breaks": 17,
+      "opened": 7647.065421809305,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 10,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1866,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1465,
+      "concealed": 986
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 117.23333333333333,
+      "gates": 23,
+      "breaks": 13,
+      "opened": 7300.515421809253,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 7,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1385,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1050,
+      "concealed": 702
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 65.56666666666666,
+      "gates": 13,
+      "breaks": 8,
+      "opened": 7911.690421809292,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 4,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 779,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 549,
+      "concealed": 362
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 45,
+      "breaks": 25,
+      "opened": 12157.875000000024,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 20,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 2184,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 2172,
+      "concealed": 1145
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 231.5,
+      "gates": 38,
+      "breaks": 20,
+      "opened": 13549.050000000116,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 18,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1471,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1881,
+      "concealed": 1080
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 135.83333333333334,
+      "gates": 22,
+      "breaks": 11,
+      "opened": 12457.079999999893,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 978,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1087,
+      "concealed": 701
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 40,
+      "breaks": 24,
+      "opened": 12551.849999999962,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 21,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1955,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1852,
+      "concealed": 998
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 40,
+      "breaks": 25,
+      "opened": 15428.025000000178,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 22,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 0,
+        "e": 1725,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1747,
+      "concealed": 887
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 159.86666666666667,
+      "gates": 22,
+      "breaks": 16,
+      "opened": 16973.13701234169,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 10,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 777,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 871,
+      "concealed": 399
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 137.76666666666668,
+      "gates": 26,
+      "breaks": 17,
+      "opened": 8633.295000000022,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 9,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 6,
+        "e": 0,
+        "ultimate": 155
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1036,
+      "concealed": 306
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 104.73333333333333,
+      "gates": 19,
+      "breaks": 14,
+      "opened": 9141.299999999945,
+      "deadline": false,
+      "early": false,
+      "hurt": 26.4,
+      "sent": {
+        "q": 7,
+        "e": 11,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 64,
+        "e": 0,
+        "ultimate": 6
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 734,
+      "concealed": 248
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 63.166666666666664,
+      "gates": 12,
+      "breaks": 8,
+      "opened": 8683.890421809303,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 7,
+        "e": 0,
+        "ultimate": 6
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 488,
+      "concealed": 138
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 43,
+      "breaks": 31,
+      "opened": 15282.045000000013,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 30,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 755,
+        "e": 0,
+        "ultimate": 167
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1703,
+      "concealed": 505
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 143.8,
+      "gates": 21,
+      "breaks": 15,
+      "opened": 9748.12500000014,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 7,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 377,
+        "e": 0,
+        "ultimate": 6
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 748,
+      "concealed": 194
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 119.86666666666666,
+      "gates": 19,
+      "breaks": 15,
+      "opened": 17633.280843618228,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 7,
+        "e": 15,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 232,
+        "e": 0,
+        "ultimate": 13
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 649,
+      "concealed": 204
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 252.66666666666666,
+      "gates": 36,
+      "breaks": 30,
+      "opened": 14534.504999999968,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 15,
+        "e": 29,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 443,
+        "e": 0,
+        "ultimate": 328
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1295,
+      "concealed": 388
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 102.43333333333334,
+      "gates": 15,
+      "breaks": 12,
+      "opened": 7876.575000000157,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 6,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 264,
+        "e": 0,
+        "ultimate": 118
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 556,
+      "concealed": 145
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 151.9,
+      "gates": 22,
+      "breaks": 18,
+      "opened": 18769.937012341743,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 19,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 303,
+        "e": 0,
+        "ultimate": 60
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 804,
+      "concealed": 163
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 139.63333333333333,
+      "gates": 26,
+      "breaks": 17,
+      "opened": 8295.345000000021,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 9,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 34,
+        "e": 0,
+        "ultimate": 157
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1096,
+      "concealed": 558
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 104.73333333333333,
+      "gates": 20,
+      "breaks": 13,
+      "opened": 8573.399999999954,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 34,
+        "e": 0,
+        "ultimate": 154
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 790,
+      "concealed": 388
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 64.23333333333333,
+      "gates": 12,
+      "breaks": 8,
+      "opened": 8649.090421809296,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 34,
+        "e": 0,
+        "ultimate": 34
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 513,
+      "concealed": 248
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 44,
+      "breaks": 31,
+      "opened": 15052.455000000005,
+      "deadline": true,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 16,
+        "e": 33,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 593,
+        "e": 0,
+        "ultimate": 78
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1779,
+      "concealed": 548
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 219,
+      "gates": 35,
+      "breaks": 25,
+      "opened": 15530.175000000056,
+      "deadline": false,
+      "early": false,
+      "hurt": 52.8,
+      "sent": {
+        "q": 13,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 593,
+        "e": 0,
+        "ultimate": 167
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1432,
+      "concealed": 459
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 124.43333333333334,
+      "gates": 20,
+      "breaks": 15,
+      "opened": 15553.980843618223,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 16,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 254,
+        "e": 0,
+        "ultimate": 34
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 767,
+      "concealed": 159
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 39,
+      "breaks": 32,
+      "opened": 15089.174999999967,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 30,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 517,
+        "e": 0,
+        "ultimate": 380
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1380,
+      "concealed": 371
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 102.93333333333334,
+      "gates": 15,
+      "breaks": 12,
+      "opened": 8001.900000000183,
+      "deadline": false,
+      "early": true,
+      "hurt": 90,
+      "sent": {
+        "q": 6,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 271,
+        "e": 0,
+        "ultimate": 125
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 553,
+      "concealed": 140
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 147.73333333333332,
+      "gates": 21,
+      "breaks": 18,
+      "opened": 19339.837012341766,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 290,
+        "e": 0,
+        "ultimate": 49
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 702,
+      "concealed": 137
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 143.43333333333334,
+      "gates": 27,
+      "breaks": 18,
+      "opened": 8790.39042180931,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 7,
+        "e": 1437,
+        "ultimate": 154
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1090,
+      "concealed": 313
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 106.3,
+      "gates": 20,
+      "breaks": 13,
+      "opened": 8773.199999999959,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 7,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 7,
+        "e": 995,
+        "ultimate": 155
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 810,
+      "concealed": 243
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 63.2,
+      "gates": 12,
+      "breaks": 8,
+      "opened": 8729.490421809303,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 5,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 6,
+        "e": 544,
+        "ultimate": 6
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 485,
+      "concealed": 136
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 43,
+      "breaks": 30,
+      "opened": 15388.605000000012,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 26,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 814,
+        "e": 1285,
+        "ultimate": 237
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1705,
+      "concealed": 507
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 221.9,
+      "gates": 36,
+      "breaks": 25,
+      "opened": 16317.00000000005,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 13,
+        "e": 17,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 524,
+        "e": 1432,
+        "ultimate": 67
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1462,
+      "concealed": 432
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 128.6,
+      "gates": 21,
+      "breaks": 15,
+      "opened": 17029.79999999985,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 217,
+        "e": 761,
+        "ultimate": 6
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 775,
+      "concealed": 236
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 39,
+      "breaks": 31,
+      "opened": 16032.329999999967,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 22,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 628,
+        "e": 1440,
+        "ultimate": 156
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1391,
+      "concealed": 290
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 258.3666666666667,
+      "gates": 37,
+      "breaks": 31,
+      "opened": 20540.137012342377,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 26,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 536,
+        "e": 1085,
+        "ultimate": 157
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1240,
+      "concealed": 255
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 148.36666666666667,
+      "gates": 21,
+      "breaks": 18,
+      "opened": 20531.437012341736,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 16,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 288,
+        "e": 597,
+        "ultimate": 61
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 690,
+      "concealed": 131
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 142.63333333333333,
+      "gates": 27,
+      "breaks": 18,
+      "opened": 8693.965421809307,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 13,
+        "e": 1437,
+        "ultimate": 156
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1098,
+      "concealed": 369
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 108.8,
+      "gates": 21,
+      "breaks": 13,
+      "opened": 8577.449999999957,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 7,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 13,
+        "e": 1070,
+        "ultimate": 156
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 854,
+      "concealed": 287
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 63.43333333333333,
+      "gates": 12,
+      "breaks": 8,
+      "opened": 8755.5904218093,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 4,
+        "e": 5,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 13,
+        "e": 544,
+        "ultimate": 13
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 494,
+      "concealed": 164
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 43,
+      "breaks": 31,
+      "opened": 16017.660000000016,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 25,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 798,
+        "e": 1565,
+        "ultimate": 196
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1673,
+      "concealed": 477
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 215.1,
+      "gates": 34,
+      "breaks": 26,
+      "opened": 17450.280843618562,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 13,
+        "e": 18,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 525,
+        "e": 957,
+        "ultimate": 13
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1274,
+      "concealed": 403
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 121.03333333333333,
+      "gates": 19,
+      "breaks": 14,
+      "opened": 16849.439999999857,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 206,
+        "e": 471,
+        "ultimate": 13
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 783,
+      "concealed": 305
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 39,
+      "breaks": 31,
+      "opened": 15759.584999999954,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 22,
+        "ultimate": 4
+      },
+      "withheld": {
+        "q": 597,
+        "e": 1426,
+        "ultimate": 119
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1483,
+      "concealed": 342
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 266.43333333333334,
+      "gates": 38,
+      "breaks": 32,
+      "opened": 19996.38701234236,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 22,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 507,
+        "e": 1361,
+        "ultimate": 381
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1279,
+      "concealed": 315
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 146.86666666666667,
+      "gates": 21,
+      "breaks": 18,
+      "opened": 21044.737012341768,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 174,
+        "e": 433,
+        "ultimate": 34
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 710,
+      "concealed": 179
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 133.96666666666667,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 9980.279999999899,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 818,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 85.63333333333334,
+      "gates": 14,
+      "breaks": 14,
+      "opened": 10537.650000000127,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 9,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 501,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 106.2,
+      "gates": 18,
+      "breaks": 18,
+      "opened": 9669.94042180926,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 11,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 651,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 41,
+      "breaks": 39,
+      "opened": 17362.440000000362,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 27,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1679,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 177.43333333333334,
+      "gates": 27,
+      "breaks": 27,
+      "opened": 19145.530843618417,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 11,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1175,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 215,
+      "gates": 33,
+      "breaks": 32,
+      "opened": 19124.580843618627,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 22,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1357,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 174.03333333333333,
+      "gates": 24,
+      "breaks": 24,
+      "opened": 12502.800000000261,
+      "deadline": false,
+      "early": true,
+      "hurt": 170,
+      "sent": {
+        "q": 11,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 840,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 217.76666666666668,
+      "gates": 30,
+      "breaks": 30,
+      "opened": 21735.887012341984,
+      "deadline": false,
+      "early": false,
+      "hurt": 95.04,
+      "sent": {
+        "q": 14,
+        "e": 22,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1136,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 174.03333333333333,
+      "gates": 24,
+      "breaks": 24,
+      "opened": 15231.510000000038,
+      "deadline": false,
+      "early": true,
+      "hurt": 170,
+      "sent": {
+        "q": 11,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 949,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 129.6,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 9848.290421809192,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 13,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 761,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 87.63333333333334,
+      "gates": 15,
+      "breaks": 14,
+      "opened": 10237.500000000118,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 9,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 518,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 106.33333333333333,
+      "gates": 18,
+      "breaks": 18,
+      "opened": 9725.040421809257,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 11,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 637,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 269.3666666666667,
+      "gates": 41,
+      "breaks": 40,
+      "opened": 18920.180843619117,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 27,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1570,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 177.96666666666667,
+      "gates": 27,
+      "breaks": 27,
+      "opened": 19073.030843618424,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 11,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1160,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 216.76666666666668,
+      "gates": 33,
+      "breaks": 32,
+      "opened": 18684.45000000005,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 22,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1384,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 38,
+      "breaks": 36,
+      "opened": 17474.760000000104,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 27,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1598,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 134.3,
+      "gates": 19,
+      "breaks": 18,
+      "opened": 13157.99999999945,
+      "deadline": false,
+      "early": true,
+      "hurt": 170,
+      "sent": {
+        "q": 9,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 807,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 38,
+      "breaks": 34,
+      "opened": 20596.410000000054,
+      "deadline": true,
+      "early": false,
+      "hurt": 155.52,
+      "sent": {
+        "q": 17,
+        "e": 27,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1694,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 132.06666666666666,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 10666.690421809242,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 11,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 598,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 698,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 87.3,
+      "gates": 15,
+      "breaks": 15,
+      "opened": 10653.640421809316,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 418,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 476,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 103.46666666666667,
+      "gates": 17,
+      "breaks": 17,
+      "opened": 10579.230000000029,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 9,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 484,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 543,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 266.53333333333336,
+      "gates": 40,
+      "breaks": 40,
+      "opened": 19166.38084361917,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 611,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1530,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 176.26666666666668,
+      "gates": 27,
+      "breaks": 27,
+      "opened": 19953.03084361836,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 11,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 285,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 958,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 213.6,
+      "gates": 32,
+      "breaks": 32,
+      "opened": 19188.88084361863,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 21,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 286,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1128,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 38,
+      "breaks": 36,
+      "opened": 19215.000000000084,
+      "deadline": true,
+      "early": false,
+      "hurt": 12,
+      "sent": {
+        "q": 17,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 553,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1563,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 218.03333333333333,
+      "gates": 30,
+      "breaks": 30,
+      "opened": 22875.749999999265,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 451,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1229,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 254.2,
+      "gates": 35,
+      "breaks": 35,
+      "opened": 23542.47000000006,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 24,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 545,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1354,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 130.96666666666667,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 10614.49042180924,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 12,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 481,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 779,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 86.8,
+      "gates": 15,
+      "breaks": 14,
+      "opened": 11199.150000000132,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 303,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 499,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 104.1,
+      "gates": 17,
+      "breaks": 17,
+      "opened": 10628.820000000029,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 9,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 473,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 544,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 263.2,
+      "gates": 40,
+      "breaks": 39,
+      "opened": 19832.400000000394,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 24,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 556,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1447,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 175.9,
+      "gates": 27,
+      "breaks": 26,
+      "opened": 19253.24999999954,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 11,
+        "e": 16,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 584,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 991,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 211.86666666666667,
+      "gates": 32,
+      "breaks": 32,
+      "opened": 19486.830843618613,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 13,
+        "e": 19,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 584,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1150,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 270,
+      "gates": 38,
+      "breaks": 37,
+      "opened": 18864.000000000044,
+      "deadline": true,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 545,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1452,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 216.83333333333334,
+      "gates": 30,
+      "breaks": 29,
+      "opened": 22550.849999999235,
+      "deadline": false,
+      "early": false,
+      "hurt": 12,
+      "sent": {
+        "q": 14,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 393,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1222,
+      "concealed": 0
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 255.76666666666668,
+      "gates": 35,
+      "breaks": 35,
+      "opened": 23682.060000000063,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 24,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 541,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1380,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 89.2,
+      "gates": 15,
+      "breaks": 15,
+      "opened": 10627.290421809266,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 9,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 419,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 69.6,
+      "gates": 12,
+      "breaks": 12,
+      "opened": 10683.440421809262,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 351,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 63.833333333333336,
+      "gates": 11,
+      "breaks": 11,
+      "opened": 10110.690421809282,
+      "deadline": false,
+      "early": false,
+      "hurt": 26.4,
+      "sent": {
+        "q": 7,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 323,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 190.06666666666666,
+      "gates": 29,
+      "breaks": 28,
+      "opened": 18574.260843618562,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 19,
+        "e": 21,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 978,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 142.13333333333333,
+      "gates": 21,
+      "breaks": 21,
+      "opened": 20211.889500000056,
+      "deadline": false,
+      "early": false,
+      "hurt": 105.6,
+      "sent": {
+        "q": 14,
+        "e": 16,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 662,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 125.33333333333333,
+      "gates": 19,
+      "breaks": 19,
+      "opened": 19885.780843618602,
+      "deadline": false,
+      "early": false,
+      "hurt": 105.6,
+      "sent": {
+        "q": 13,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 580,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 235.1,
+      "gates": 33,
+      "breaks": 32,
+      "opened": 21684.817012342304,
+      "deadline": false,
+      "early": false,
+      "hurt": 95.04,
+      "sent": {
+        "q": 23,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 1077,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 186.43333333333334,
+      "gates": 26,
+      "breaks": 25,
+      "opened": 21163.09950000006,
+      "deadline": false,
+      "early": false,
+      "hurt": 95.04,
+      "sent": {
+        "q": 19,
+        "e": 21,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 889,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 164.43333333333334,
+      "gates": 23,
+      "breaks": 22,
+      "opened": 20804.737012342328,
+      "deadline": false,
+      "early": false,
+      "hurt": 95.04,
+      "sent": {
+        "q": 17,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 728,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 89.13333333333334,
+      "gates": 15,
+      "breaks": 15,
+      "opened": 10731.690421809268,
+      "deadline": false,
+      "early": false,
+      "hurt": 26.4,
+      "sent": {
+        "q": 9,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 446,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 73.26666666666667,
+      "gates": 12,
+      "breaks": 12,
+      "opened": 10446.578999999982,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 7,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 367,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 62.8,
+      "gates": 11,
+      "breaks": 10,
+      "opened": 10821.312000000027,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 333,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 189.8,
+      "gates": 29,
+      "breaks": 28,
+      "opened": 18901.38084361856,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 19,
+        "e": 21,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 963,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 150.5,
+      "gates": 23,
+      "breaks": 22,
+      "opened": 18880.280843618606,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 743,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 131.13333333333333,
+      "gates": 20,
+      "breaks": 20,
+      "opened": 19328.9808436186,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 13,
+        "e": 15,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 641,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 174.03333333333333,
+      "gates": 24,
+      "breaks": 24,
+      "opened": 16815.167999999918,
+      "deadline": false,
+      "early": true,
+      "hurt": 130,
+      "sent": {
+        "q": 18,
+        "e": 19,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 709,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 133.63333333333333,
+      "gates": 18,
+      "breaks": 18,
+      "opened": 15863.499000000014,
+      "deadline": false,
+      "early": true,
+      "hurt": 130,
+      "sent": {
+        "q": 14,
+        "e": 15,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 553,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 156.7,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 22346.73701234231,
+      "deadline": false,
+      "early": false,
+      "hurt": 95.04,
+      "sent": {
+        "q": 16,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 646,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 0,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 89.36666666666666,
+      "gates": 15,
+      "breaks": 15,
+      "opened": 10713.090421809267,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 361,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 443,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 1,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 70.26666666666667,
+      "gates": 12,
+      "breaks": 12,
+      "opened": 10833.440421809262,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 263,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 346,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 2,
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 63.733333333333334,
+      "gates": 11,
+      "breaks": 11,
+      "opened": 10028.690421809286,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 270,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 310,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 177.9,
+      "gates": 27,
+      "breaks": 27,
+      "opened": 20009.460843618555,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 442,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 820,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 148.1,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 19471.486500000054,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 17,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 229,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 662,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 126.93333333333334,
+      "gates": 19,
+      "breaks": 19,
+      "opened": 20104.416000000092,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 12,
+        "e": 14,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 227,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 578,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 222.6,
+      "gates": 31,
+      "breaks": 31,
+      "opened": 22664.4970123423,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 21,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 415,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 960,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 182.2,
+      "gates": 25,
+      "breaks": 25,
+      "opened": 21956.719500000054,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 346,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 817,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 159.13333333333333,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 22398.336000000098,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 324,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 667,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 0,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 88.9,
+      "gates": 15,
+      "breaks": 15,
+      "opened": 10747.890421809267,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 8,
+        "e": 10,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 340,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 423,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 1,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 72.56666666666666,
+      "gates": 12,
+      "breaks": 12,
+      "opened": 10831.35599999998,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 8,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 243,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 343,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 2,
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 63.7,
+      "gates": 11,
+      "breaks": 11,
+      "opened": 11049.490421809287,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 6,
+        "e": 7,
+        "ultimate": 1
+      },
+      "withheld": {
+        "q": 245,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 323,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 0,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 180.16666666666666,
+      "gates": 27,
+      "breaks": 27,
+      "opened": 19896.540843618564,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 16,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 451,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 777,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 1,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 147.56666666666666,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 19563.615000000056,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 14,
+        "e": 16,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 244,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 671,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 2,
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 130.2,
+      "gates": 20,
+      "breaks": 20,
+      "opened": 20521.38084361861,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 12,
+        "e": 15,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 234,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 596,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 0,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 222.83333333333334,
+      "gates": 31,
+      "breaks": 31,
+      "opened": 22381.057012342302,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 21,
+        "e": 25,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 428,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 938,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 1,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 180.46666666666667,
+      "gates": 25,
+      "breaks": 24,
+      "opened": 22595.05800000003,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 17,
+        "e": 20,
+        "ultimate": 3
+      },
+      "withheld": {
+        "q": 285,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 813,
+      "concealed": 0
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "tier": 2,
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 158.03333333333333,
+      "gates": 22,
+      "breaks": 22,
+      "opened": 22935.937012342314,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "sent": {
+        "q": 15,
+        "e": 18,
+        "ultimate": 2
+      },
+      "withheld": {
+        "q": 319,
+        "e": 0,
+        "ultimate": 0
+      },
+      "claimedWhileConcealed": 0,
+      "gated": 699,
+      "concealed": 0
+    }
+  ],
+  "summary": [
+    {
+      "id": "assassin",
+      "when": "ready",
+      "clears": 11,
+      "early": 5,
+      "timeouts": 2,
+      "gates": 474,
+      "breaks": 282,
+      "concealed": 12521,
+      "gated": 21811,
+      "hurt": 11
+    },
+    {
+      "id": "assassin",
+      "when": "travel",
+      "clears": 12,
+      "early": 0,
+      "timeouts": 6,
+      "gates": 539,
+      "breaks": 318,
+      "concealed": 13403,
+      "gated": 24540,
+      "hurt": 0
+    },
+    {
+      "id": "assassin",
+      "when": "cloak",
+      "clears": 11,
+      "early": 4,
+      "timeouts": 3,
+      "gates": 445,
+      "breaks": 331,
+      "concealed": 5299,
+      "gated": 17025,
+      "hurt": 10
+    },
+    {
+      "id": "assassin",
+      "when": "both",
+      "clears": 14,
+      "early": 0,
+      "timeouts": 4,
+      "gates": 510,
+      "breaks": 380,
+      "concealed": 5384,
+      "gated": 19296,
+      "hurt": 0
+    },
+    {
+      "id": "tank",
+      "when": "ready",
+      "clears": 12,
+      "early": 3,
+      "timeouts": 3,
+      "gates": 484,
+      "breaks": 471,
+      "concealed": 0,
+      "gated": 19235,
+      "hurt": 5
+    },
+    {
+      "id": "tank",
+      "when": "travel",
+      "clears": 16,
+      "early": 0,
+      "timeouts": 2,
+      "gates": 512,
+      "breaks": 505,
+      "concealed": 0,
+      "gated": 18943,
+      "hurt": 2
+    },
+    {
+      "id": "swordsman",
+      "when": "ready",
+      "clears": 16,
+      "early": 2,
+      "timeouts": 0,
+      "gates": 363,
+      "breaks": 356,
+      "concealed": 0,
+      "gated": 11408,
+      "hurt": 10
+    },
+    {
+      "id": "swordsman",
+      "when": "travel",
+      "clears": 18,
+      "early": 0,
+      "timeouts": 0,
+      "gates": 369,
+      "breaks": 368,
+      "concealed": 0,
+      "gated": 11186,
+      "hurt": 0
+    }
+  ],
+  "method": "Solo Raid on all three basic weapon budgets without upgrades. Every trial uses the same movement logic with outward steering on lava contact. The ready reference must reproduce all 54 previous traces. Travel reserves Rescue Charge, Measured Cut or Shadow Step for the opening. Cloak reserves Invisibility and Unwritten Passage. Both applies both restrictions. The opening must have been visible for nine ticks. Readiness counts refer to commands. Only public view data steers the player."
+}

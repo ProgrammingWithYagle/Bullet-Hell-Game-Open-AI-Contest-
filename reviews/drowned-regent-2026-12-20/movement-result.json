@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "source": "472cc6b9c4d3e23469d1dfeb4d76fc2bda16bb1c",
+  "protocol": 145,
+  "revision": "b032dca8571a7e8d72955525c36fbd0c4b4f29553c1131fad604c34b56b01995",
+  "driver": "4b43656ea8175a14f7a7b9d42dc17712d5b4852a7fc1ba5b065930b75e3ecb7d",
+  "retainedChecks": 11,
+  "firstFailure": "public-peer-ossuary-works-crazed.log",
+  "recovery": [
+    [
+      1,
+      "testing",
+      131,
+      487.8984375
+    ],
+    [
+      1,
+      "public",
+      "first offline update at lock"
+    ],
+    [
+      2,
+      "testing",
+      133,
+      474.30078125
+    ],
+    [
+      2,
+      "public",
+      "visitor down"
+    ],
+    [
+      3,
+      "testing",
+      "visitor down"
+    ],
+    [
+      3,
+      "public",
+      130,
+      447.1015625
+    ],
+    [
+      4,
+      "testing",
+      131,
+      447.1015625
+    ],
+    [
+      4,
+      "public",
+      "first offline update at lock"
+    ],
+    [
+      5,
+      "testing",
+      131,
+      447.1015625
+    ],
+    [
+      5,
+      "public",
+      132,
+      487.05078125
+    ]
+  ],
+  "trace": {
+    "first": 100,
+    "down": 235,
+    "gap": -0.21,
+    "movementSamples": 73,
+    "hits": 10
+  },
+  "before": {
+    "down": 55,
+    "lastLava": 44,
+    "escaped": 0
+  },
+  "after": {
+    "down": 17,
+    "lastLava": 0,
+    "escaped": 49
+  },
+  "pairs": 240,
+  "explanation": "The first two visitor losses have no full trace. The independent instrumented run found a stationary test controller after crossing a pit. A local simulation submits movement commands to leave contact. This is evidence for one failure mode, without attributing the original deaths to any single attack.",
+  "histories": {
+    "frozen01/frozen-verification.json": "6381f83ee2590edb0d8d36a46c38a1b765b62f7ff24210905d3179dea8152c82",
+    "frozen02/frozen-verification.json": "16fa4d8dded4ce0df1c47da50ab0891555a507e07d1ebf3c9ca3f1891f5904b0",
+    "frozen01/testing-worker-gatehouse-normal.log": "25ab33636914022634295520c4dc8697e59db89ec9491218c06fb39a94fb4d29",
+    "frozen01/testing-worker-bell-foundry-brutal.log": "31e685179c8da8e7d10fcd2c65f85a9241fe0c2e1cf9294b79bc0f9616e3e693",
+    "frozen01/testing-worker-ossuary-works-crazed.log": "b0a8d43a86a0e674a025e201afc31f594782499288d61ec726de00c2ed977c6b",
+    "frozen01/testing-peer-gatehouse-normal.log": "9be93ece452c79a6dbdc51b68d88b9d8746e58993793c182cc1aee95cfe9479a",
+    "frozen01/testing-peer-bell-foundry-brutal.log": "dcc7c9712521b8b5d290b918f6dd9df4055a78c69e112f212943a79513b4f2cd",
+    "frozen01/testing-peer-ossuary-works-crazed.log": "d479beacf3ed0cc9023262e2020e276b6505c6ff5d9f0c37418b834879003cf6",
+    "frozen01/public-worker-gatehouse-normal.log": "14951f1dc3daa84fb3feb7f9dca05bf693545648df84844d754bc646b918ed2d",
+    "frozen01/public-worker-bell-foundry-brutal.log": "09648716877b118c9aa9e36898aaf04166b2ccb0f8908a26301053a9afa1467d",
+    "frozen01/public-worker-ossuary-works-crazed.log": "db9308e147d1f0c9875fac3b312a84adb20aff11fac5d4b610dc6c7c262bef16",
+    "frozen01/public-peer-gatehouse-normal.log": "5b7dc835a5637b974b86733a25db08996c4e141c9c456de05a5a22fd03cfe840",
+    "frozen01/public-peer-bell-foundry-brutal.log": "ec212ca9d411131f87da46a7367e21cc4a3094d39bc3a38505ae95b1e6a25881",
+    "frozen01/public-peer-ossuary-works-crazed.log": "07feb3a7ab72c068c5e62d8064712fe4fbc86d91f75bb748fbf4ace989decf7f",
+    "native-link.mjs": "3c31baff3e95906983245bf1b45a95c579e77633b318c57604ce0e2d163c0ecd",
+    "link-verified.json": "af7c33b31e16b1cc91ea5305a538f57c5f17b9069d0309cfc59744f7ca2d91d6",
+    "rescue05/summary.json": "af7c33b31e16b1cc91ea5305a538f57c5f17b9069d0309cfc59744f7ca2d91d6",
+    "rescue04/summary.json": "61ac636c6225c779e3c53b2a80b02b821ac6958d05f3cd8adaac9002f478d284",
+    "link-continue.mjs": "324a77e41deea86ddb5246b2267d376a46fab1b0c41f4ae272e4ef83e505a1af",
+    "policy02.mjs": "e08b0000521612d9cedd918a6743c39bb9ca91249383914884294e15e5e9983c",
+    "rescue01/summary.json": "001f6ef6d868ac96550c834c31f3cdb9c01eb21ddd56ad74d4e262a96031db43",
+    "link-frozen.mjs": "7e2f6bb05871f424f8eacebc38d298bc25e87d6223e764f2fb3449fedc3b9df3",
+    "rescue01/testing.log": "bad71ecb36d831ceef9210938b07b4848b88a3b3bbc9520756a9a99750ff5f9a",
+    "rescue01/testing.json": "fc77e0e1d1c05def470a0e058e2be02a5fa21610d693decb0dd3a10b17de7f04",
+    "rescue01/public.log": "e4c4ff6baa4cf14a02e3f87106fd8166f89c425c988734c6ba483ff7fbf439bb",
+    "rescue02/summary.json": "fb0177bec852178eab8131671a4a8ce8d29be021d9036ec7a9e398262d2523fa",
+    "rescue02/testing.log": "129d36ed29ad49e0a6c64db81792d0fb7e35625dc18868950ebb17bbfb445b4f",
+    "rescue02/testing.json": "f3c4e46277810e5bb36adc0e0d1fca7611c9ed39a457a0a95f922e8cdfb78771",
+    "rescue02/public.log": "31ec5fbeba3cb4a6ebcaf6f9f63055b589520fa018e9c57ee12a76441536569a",
+    "rescue03/summary.json": "fea9805dd345f321ba08d4f5db42da91f95e15b62cdc913048a8ccc19c0965c7",
+    "link-watch.mjs": "5bb440d6a7c95e878035fbe50276f6b22e8f3434b09a5a9e728860abc09f6368",
+    "rescue03/testing.log": "80d8c45f21e41df5fc08053d6c79206391cc2d59ef136f3dddcaa328f86f5967",
+    "rescue03/public.log": "728d1e76951255a0aa3450bc28b26d37e32d1e9d18b51b8f071274618abe3fec",
+    "native-link-watch.mjs": "2318c2db8fe7ad4eaadb2b44b0696dbdbd9f36bca9ffa9f38dc9b0bd15fbe579",
+    "rescue03/public.json": "982353f9a8832534d495ffe9b02f45d0cf409aec585bceea75137792b62333e9",
+    "rescue04/testing.log": "fb61625d67420de0a36f5c57ff38079cd85561a6c83cf1bb1b7ae35fb82b71a8",
+    "rescue04/testing.json": "a741127f27c91c99f1b4d8e0c568696066336011ff43290993cb17ebda4f1002",
+    "rescue04/public.log": "69fbc37511dad34587a25f57887c2ad3b039be10afef71641a077f59e40e21c1",
+    "rescue05/public.log": "bf3e3f9101e4bdcb4d77289b09b8eaa868af92df7f1124d1d1667b0f00a63b04",
+    "rescue05/public.json": "39840ed350e0d2e95837966520e0788d99748442ee4c96b5ace72a9da807c3dc",
+    "rescue03/testing-late.json": "65a098cd94fbcff6530aa314c4c7dff14a16f7daf8050ee9e53dbdc8fc78dd7c",
+    "rescue03/testing-early.json": "3128eb591881c85de291a20c9a4ea777009cccfbf4f81de36d13e7633c0efb6a",
+    "rescue03/public-early.json": "911140e265e514d368eea1081cc66201d7902f8181cb16fcff0ebe14efd97959",
+    "rescue03/public-late.json": "85c3899d41a79e56bed25229c84b8112031c23a8ff765aa7775574d5c62c6a4a",
+    "gaps01.json": "c16671434a34d5215f01d98dd4cc1909fe4995e8bc89e590bd2dce580d9d9964",
+    "exits01.json": "bb9587050111301e115e9a353948106440310a1c11557003d45e7212e6e2f752",
+    "movement-gaps.mjs": "90fa01da821b8d36c2617e172b0b504ce213a6ce131670c7523d67fccbf1b380",
+    "movement-exits.mjs": "0d502f8949237e846f972057b4ba2aacd5e5444f2ef0889aaf7fd9c49df26fa0"
+  }
+}

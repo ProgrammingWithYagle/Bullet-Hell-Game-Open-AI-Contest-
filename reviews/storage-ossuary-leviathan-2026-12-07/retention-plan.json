@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-08T01:15:27.906367+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/ossuary-leviathan-2026-12-07",
+  "rollbackScope": "reviews/red-comet-2026-12-07",
+  "currentSourceCommit": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+  "rollbackSourceCommit": "91c71f39e12d5bb8e9975c700f4bb3ed36d5e766",
+  "keep": [
+    {
+      "path": "output/playtest-ossuary-leviathan-2026-12-07-testing-eaab133",
+      "sourceCommit": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+      "scope": "reviews/ossuary-leviathan-2026-12-07",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\ossuary-leviathan-2026-12-07-testing-files.json",
+      "manifestSha256": "6a53a5209018e0c37fa26f0ca78aff2e67b5acae1e4210bc33768ee6bb64a59c",
+      "files": 2239,
+      "bytes": 960485385,
+      "treeStatSha256": "c18a191ee4443b14797d890616d706c484c5ccaf6338dc59c29660401d248a4a"
+    },
+    {
+      "path": "output/playtest-ossuary-leviathan-2026-12-07-public-eaab133",
+      "sourceCommit": "eaab133a92220945e2407b70e9f298bbc7d8a010",
+      "scope": "reviews/ossuary-leviathan-2026-12-07",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\ossuary-leviathan-2026-12-07-public-files.json",
+      "manifestSha256": "52b5b974f127bb77ddabcd26c0a66a157afb9569a6b2991d2657e365615617df",
+      "files": 2239,
+      "bytes": 960480108,
+      "treeStatSha256": "8a740d8f65f34581ddd77b28adae7e5f81002638d2880361238c698dd6845342"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-ossuary-leviathan-2026-12-07-eaab133.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-red-comet-2026-12-07-public-91c71f3",
+      "files": 2239,
+      "bytes": 960456561,
+      "treeStatSha256": "ac36042d5c4a33eaf0ac8ca80c2d9ae478fe756f8f300da77a8fdf84eb3c7d5b",
+      "identity": {
+        "sourceCommit": "91c71f39e12d5bb8e9975c700f4bb3ed36d5e766",
+        "buildId": "2026.12.07-red-comet",
+        "protocol": 136,
+        "contentRevision": "2df3c079fa8dfc08a4ef814f38e71b9679f067ba34bfb4c01f09217bb143b270",
+        "audience": "public",
+        "runtimeSourceSha256": "188f0bbead81ca05029ca6e899565b893770614e23e2aefd838ab143661016a9",
+        "sourceSnapshotSha256": "eec7cf250983b3478da80e0eb05b5a16e46370719ab23b0ab99f71b8134d5ba1",
+        "endpoint": "http://127.0.0.1:2893"
+      },
+      "identitySha256": "8f61847c4cf62ba0605b9fc2809443a8f46998f999cd941df00db203e60457fe"
+    },
+    {
+      "path": "output/playtest-red-comet-2026-12-07-testing-91c71f3",
+      "files": 2239,
+      "bytes": 960461838,
+      "treeStatSha256": "072c682c1bcbf0f30d2b3d64f6a03afec90480ec9e420f45f3c5ff2290a2cdd6",
+      "identity": {
+        "sourceCommit": "91c71f39e12d5bb8e9975c700f4bb3ed36d5e766",
+        "buildId": "2026.12.07-red-comet",
+        "protocol": 136,
+        "contentRevision": "2df3c079fa8dfc08a4ef814f38e71b9679f067ba34bfb4c01f09217bb143b270",
+        "audience": "testing",
+        "runtimeSourceSha256": "188f0bbead81ca05029ca6e899565b893770614e23e2aefd838ab143661016a9",
+        "sourceSnapshotSha256": "eec7cf250983b3478da80e0eb05b5a16e46370719ab23b0ab99f71b8134d5ba1",
+        "endpoint": "http://127.0.0.1:2892"
+      },
+      "identitySha256": "06584f7c09ca1ae686c5b6fa9fa7771d61f4fc7a102d7a65e4ce038f822cd5bf"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-red-comet-2026-12-07-91c71f3.mjs",
+      "bytes": 5003647,
+      "sha256": "4d7e1613892871670ce31359ca21ea5c634eaa3820004ebe2ca42cea8c45229a"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1925922046,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "370af7459a58b3d95cf9b2ca9aade1e8df5c55f7df65c0d088b6176d13cdcf98",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}
