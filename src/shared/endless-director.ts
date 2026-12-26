@@ -1,3 +1,5 @@
+import { ZeroHourConductor, type ConductorCue } from './zero-hour-conductor.ts';
+import { prepareConductorFloor } from './conductor-floor.ts';
 import { UnlitAstronomer, type SkyCue } from './unlit-astronomer.ts';
 import { ChoirOfMoths, type MothCue } from './choir-of-moths.ts';
 import { MemoryTaxer, type TaxerCue } from './memory-taxer.ts';
@@ -24,7 +26,7 @@ export const finalBossIds = [...exclusiveBossIds, 'uncounted'] as const;
 type Life = { id: number; at: number; until: number };
 type Line = Life & {
   kind: 'endless-line';
-  style: 'replay' | 'beat' | 'echo';
+  style: 'replay' | 'echo';
   x1: number;
   y1: number;
   x2: number;
@@ -37,14 +39,13 @@ type Line = Life & {
 type State = Life &
   Vec & {
     kind: 'endless-state';
-    style: 'fan' | 'beat' | 'knock' | 'warp' | 'summon';
+    style: 'fan' | 'knock' | 'warp' | 'summon';
     index: number;
     progress: number;
     emitted: boolean;
     angle: number;
     endX: number;
     endY: number;
-    history: number[];
     damage: number;
   };
 type Echo = Life & Vec & { kind: 'endless-echo'; radius: number; damage: number; index: number };
@@ -75,7 +76,7 @@ export type EndlessProp = Life &
     settles: number;
     index: number;
   };
-export type EndlessCue = Line | State | SkyCue | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
+export type EndlessCue = Line | State | SkyCue | ConductorCue | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
 export function blockPosition(p: EndlessProp, now: number) {
   const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
@@ -135,6 +136,7 @@ export class EndlessDirector {
   readonly taxer = new MemoryTaxer();
   readonly moths = new ChoirOfMoths();
   readonly astronomer = new UnlitAstronomer();
+  readonly conductor = new ZeroHourConductor();
   private now = 0;
   private kind = '';
   private shapes: EndlessCue[] = [];
@@ -152,6 +154,7 @@ export class EndlessDirector {
     this.taxer.reset(encounter || kind !== this.kind);
     this.moths.reset(encounter || kind !== this.kind);
     this.astronomer.reset(encounter || kind !== this.kind);
+    this.conductor.reset(encounter || kind !== this.kind);
     this.shapes = [];
     this.contacts.clear();
     this.folded.reset(encounter || kind !== this.kind);
@@ -167,9 +170,11 @@ export class EndlessDirector {
     if (this.kind === 'memory-taxer') return this.taxer.cues(this.now);
     if (this.kind === 'choir-of-moths') return this.moths.cues(this.now);
     if (this.kind === 'unlit-astronomer') return this.astronomer.cues(this.now);
+    if (this.kind === 'zero-hour-conductor') return this.conductor.cues();
     return this.shapes;
   }
   prepare(c: SignatureContext) {
+    if (this.kind === 'zero-hour-conductor') prepareConductorFloor(c);
     if (this.kind === 'red-comet') this.comet.prepare(c);
     if (this.kind === 'memory-taxer') this.taxer.prepare(c);
     if (this.kind === 'choir-of-moths') this.moths.prepare(c);
@@ -282,7 +287,6 @@ export class EndlessDirector {
       angle: 0,
       endX: p.x,
       endY: p.y,
-      history: [],
       damage: 0,
     };
     this.shapes.push(s);
@@ -321,6 +325,12 @@ export class EndlessDirector {
       this.nextSignatureAt = this.astronomer.nextSignatureAt;
       return true;
     }
+    if (id === 'zero-hour-conductor') {
+      this.now = c.tick;
+      this.conductor.cast(c);
+      this.nextSignatureAt = this.conductor.nextSignatureAt;
+      return true;
+    }
     if (id === 'folded-man') {
       this.folded.cast(c, target);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -337,46 +347,18 @@ export class EndlessDirector {
     const point = (x: number, y: number, r = 45) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height }, r);
     const warning =
-        id === 'last-knocker' || id === 'zero-hour-conductor' || id === 'walking-district'
+        id === 'last-knocker' || id === 'walking-district'
           ? 1.8
           : 1.5,
       at = now + ticks(warning),
       aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
     let cycle =
-      id === 'last-knocker' || id === 'zero-hour-conductor'
+      id === 'last-knocker'
             ? 11
             : id === 'walking-district'
               ? 13
               : 10;
-    if (id === 'zero-hour-conductor') {
-      for (let beat = 0; beat < 4; beat++) {
-        const safe = (n + (beat % 2)) % 4,
-          s = this.state(
-            c,
-            'beat',
-            point(0.5, 0.25),
-            at + ticks(0.9 * beat),
-            at + ticks(0.9 * beat + 0.4),
-            beat,
-          );
-        s.history = [safe];
-        for (let lane = 0; lane < 4; lane++) {
-          if (lane === safe) continue;
-          const x = b.x + (b.width * (lane + 0.5)) / 4;
-          this.line(
-            c,
-            'beat',
-            { x, y: b.y + 30 },
-            { x, y: b.y + b.height - 30 },
-            b.width / 4 - 12,
-            14,
-            s.at,
-            s.until,
-            beat,
-          );
-        }
-      }
-    } else if (id === 'walking-district') {
+    if (id === 'walking-district') {
       let settle = at;
       for (let i = 0; i < 2; i++) {
         const p = point(0.32 + 0.36 * i, 0.35, 100),
@@ -536,6 +518,11 @@ export class EndlessDirector {
     if (this.kind === 'unlit-astronomer') {
       this.astronomer.step(c);
       this.nextSignatureAt = this.astronomer.nextSignatureAt;
+      return;
+    }
+    if (this.kind === 'zero-hour-conductor') {
+      this.conductor.step(c);
+      this.nextSignatureAt = this.conductor.nextSignatureAt;
       return;
     }
     if (this.kind === 'folded-man') {

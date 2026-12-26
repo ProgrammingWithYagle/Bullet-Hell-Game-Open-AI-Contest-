@@ -1,3 +1,4 @@
+import { conductorGuide } from '../conductor-text.ts';
 import { saltGuide } from '../salt-text.ts';
 import { regentGuide } from '../regent-text.ts';
 import { engineGuide } from '../engine-text.ts';
@@ -60,7 +61,7 @@ import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
 const customBossGuides = new Map([
-  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['ossuary-leviathan',leviathanGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['red-comet',cometGuide],['memory-taxer',taxerGuide],['choir-of-moths',mothGuide],['quarantine-heart',heartGuide],['unlit-astronomer',skyGuide],['ledger-leech',ledgerGuide],['engine',engineGuide],['regent',regentGuide],['salt-patriarch',saltGuide],['crown-procession',processionGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],['ink-notary',inkGuide],['spore-beekeeper',hiveGuide],['ice-custodian',freezerGuide],['bridge-ferryman',ferryGuide],['porcelain-mourner',porcelainGuide],['boiler-tender',boilerGuide],['mirror-undertaker',mirrorGuide],['chalk-magistrate',chalkGuide],['wire-harpist',harpGuide],['crow-shepherd',crowGuide],
+  ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['ossuary-leviathan',leviathanGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['red-comet',cometGuide],['memory-taxer',taxerGuide],['choir-of-moths',mothGuide],['quarantine-heart',heartGuide],['unlit-astronomer',skyGuide],['zero-hour-conductor',conductorGuide],['ledger-leech',ledgerGuide],['engine',engineGuide],['regent',regentGuide],['salt-patriarch',saltGuide],['crown-procession',processionGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],['ink-notary',inkGuide],['spore-beekeeper',hiveGuide],['ice-custodian',freezerGuide],['bridge-ferryman',ferryGuide],['porcelain-mourner',porcelainGuide],['boiler-tender',boilerGuide],['mirror-undertaker',mirrorGuide],['chalk-magistrate',chalkGuide],['wire-harpist',harpGuide],['crow-shepherd',crowGuide],
 ]);
 const bossDescription = (id: string) => customBossGuides.get(id)?.(locale) ?? t('boss.'+id+'.description');
 const hasBackup = () => {

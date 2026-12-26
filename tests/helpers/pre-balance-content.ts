@@ -909,7 +909,36 @@ const issuedSalt = {
   }
 };
 
-export function catalogBeforeSalt<T extends Catalog>(catalog: T) {
+const issuedConductor = {
+  "signature": {
+    "id": "zero-hour-conductor",
+    "behavior": "Count four visible beats and release one alternating lane pattern on each beat with a fixed safe syncopation.",
+    "counterplay": "Read the persistent beat pips and safe lane marker; audio rhythm is never required.",
+    "parameters": {
+      "beats": 4,
+      "beatSeconds": 0.9,
+      "lanes": 4,
+      "safeLanes": 1,
+      "warningSeconds": 1.8,
+      "cycleSeconds": 11
+    }
+  },
+  "mechanics": {
+    "beats": 4,
+    "beatSeconds": 0.9,
+    "lanes": 4,
+    "safeLanes": 1,
+    "warningSeconds": 1.8,
+    "cycleSeconds": 11
+  }
+};
+
+export function catalogBeforeConductor<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'zero-hour-conductor' ? { ...boss, ...issuedConductor } : boss) };
+}
+
+export function catalogBeforeSalt<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeConductor(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'salt-patriarch' ? { ...boss, ...issuedSalt } : boss) };
 }
 

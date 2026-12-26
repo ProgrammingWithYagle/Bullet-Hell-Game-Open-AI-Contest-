@@ -184,25 +184,23 @@ test('Moth ribbons contain real curved bodies, retain a 180px crossing and stop 
   assert(clipped && clipped.lanes.length === 3);
   for (let t = 0; t < 100; t++) for (const m of flockAt(clipped, t, false)) assert(m.x + 9 < wall.x);
 });
-test('Conductor counts four fixed beats, leaving one visually marked safe lane on every pulse', () => {
+test('Conductor commits one four-beat sequence with adjacent safe lanes and a team mark on each strike', () => {
   const f = fixture('zero-hour-conductor');
   f.cast();
-  const beats = of(f, 'endless-state');
-  assert.equal(beats.length, 4);
-  assert.deepEqual(
-    beats.map((s) => s.at - beats[0].at),
-    [0, 27, 54, 81],
-  );
-  for (const beat of beats) {
-    const lines = of(f, 'endless-line').filter((l) => l.at === beat.at);
-    assert.equal(lines.length, 3);
-    const x = (1600 * (beat.history[0] + 0.5)) / 4;
-    assert(lines.every((l) => Math.abs(x - l.x1) > l.width / 2 + 9));
+  const [q] = of(f, 'endless-count');
+  assert(q && q.first >= 54 && q.order.length === 4);
+  assert.equal(of(f,'endless-line').length,0);
+  const p=f.c.targets[0];
+  for (const [i,s] of q.order.entries()) {
+    if(i)assert.equal(Math.abs(s.lane-q.order[i-1].lane),1);
+    Object.assign(p,s.center,{oldX:s.center.x,oldY:s.center.y});
+    f.step(q.first+27*i-1);
+    assert.equal(of(f,'endless-count')[0].index,i);
+    f.step(q.first+27*i);
+    assert.equal(of(f,'endless-count')[0].mask,(1<<(i+1))-1);
   }
-  assert.deepEqual(
-    beats.map((s) => s.history[0]),
-    [0, 1, 0, 1],
-  );
+  assert(of(f,'endless-ovation')[0].perfect);
+  assert.equal(f.hurt.length,0);
 });
 test('Walking District blocks move exactly 55px/s, are actual shared solids and expose a timed core', () => {
   const f = fixture('walking-district');

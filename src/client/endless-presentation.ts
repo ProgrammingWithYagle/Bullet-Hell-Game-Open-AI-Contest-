@@ -1,3 +1,4 @@
+import { drawConductorCue } from './conductor-presentation.ts';
 import { drawSkyCue } from './sky-presentation.ts';
 import { drawMothCue } from './moth-presentation.ts';
 import { drawTaxerCue } from './memory-taxer-presentation.ts';
@@ -22,6 +23,7 @@ export class EndlessPresentation {
     hitboxes: boolean,
     variantTint=0xffffff,
     highContrast=false,
+    boss?:{x:number;y:number},
   ) {
     const alive = new Set<number>(),
       texts = new Set<number>();
@@ -88,6 +90,10 @@ export class EndlessPresentation {
       if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
       if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
       if (c.kind === 'endless-taxer') { drawTaxerCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
+      if (c.kind === 'endless-count' || c.kind === 'endless-spotlight' || c.kind === 'endless-ovation') {
+        drawConductorCue(h,f,c,now,reduced,hitboxes,highContrast,boss);
+        continue;
+      }
       if (c.kind === 'endless-sky') { drawSkyCue(h,f,c,now,reduced,hitboxes,highContrast); continue; }
       if (c.kind === 'endless-moths') {
         const clip = encounterArt.find(e => e.bossId === 'moth')!;
@@ -222,17 +228,6 @@ export class EndlessPresentation {
                 : String(Math.ceil((c.at - now) / 30)),
               c.x,
               c.y - 45,
-            );
-        } else if (c.style === 'beat') {
-          const safe = c.history[0];
-          label(c.id, String(c.index + 1) + ' / 4', c.x, c.y - 65);
-          for (let n = 0; n < 4; n++)
-            circle(
-              c.x + (n - 1.5) * 27,
-              c.y - 38,
-              6,
-              n === c.index ? 0xf0d4a1 : 0x9aac9e,
-              n === c.index ? 0.5 : 0.03,
             );
         } else if (c.style === 'knock') {
           const fraction = Math.min(1, Math.max(0, (now - c.at) / 42)),

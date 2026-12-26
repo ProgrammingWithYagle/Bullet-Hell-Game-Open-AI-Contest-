@@ -137,6 +137,10 @@ All sixty-six identities now execute. Native art and automated combat checks do 
 | Walking District | 10 |
 | The Last Knocker | 10++ |
 
+**Zero-Hour Conductor**
+
+The Conductor points to a podium beside four lanes. On each beat, only the three crossed lanes strike. A ring marks the scoring spot in the open lane. The next ring moves one lane at a time. Advanced forms also shift the ring along its lane. Stand in the ring as its rim fills, then follow the arrow. Anyone can score the beat. Three team marks cancel the spotlights and give everyone 1.9× damage for 3.6 seconds. Four add 1.2 seconds. Below three, dodge one freshly aimed spotlight per miss. Sound is optional.
+
 Numbered history, beat pips, safe lane markers and knock counts remain visible. Sound, color distinction and unaided memorization are not required.
 
 ## Hollow Constable motion

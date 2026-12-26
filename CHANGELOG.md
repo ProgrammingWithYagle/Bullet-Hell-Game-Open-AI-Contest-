@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.23-salt-patriarch**, protocol 146. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.25-zero-hour-conductor**, protocol 147. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-25 — Keep the beat
+
+### Zero-Hour Conductor
+
+- Stand inside the ring when its rim fills. Follow the arrow to the next ring. Anyone on the team can score each beat.
+- Three marks cancel the spotlights and give everyone 1.9× damage for 3.6 seconds. Four marks add 1.2 seconds.
+- Miss twice or more and a spotlight aims anew for each miss. Watch the cross and step out of the circle.
 
 ## 2026-12-23 — Break the salt walls
 

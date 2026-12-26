@@ -12,7 +12,7 @@ const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).
 const bossId = 'crown-procession';
 
 test('Crown Procession retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL,146);
+  assert.equal(PROTOCOL,147);
   const grade=bossThreat(bossId);
   assert.equal(threatCode(grade.level,grade.subtier),issued.grade);
   assert.equal(hash(data),CONTENT_REVISION);
