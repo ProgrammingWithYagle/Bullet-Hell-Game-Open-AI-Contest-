@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 146 Salt Patriarch review
+## Current exact protocol 147 Zero-Hour Conductor review
+
+Source **73971e73596a4558d30c6987a6bdff590f41f53d**, build **2026.12.25-zero-hour-conductor**, protocol **147**, catalog **158**. The full local gate and both exact-source workflows passed 3,544 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5542](http://127.0.0.1:5542/) with backend 2918. Local public-audience review uses [5543](http://127.0.0.1:5543/) with backend 2919. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51905687402) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51905704064) · [Frozen checks](../reviews/zero-hour-conductor-2026-12-25/frozen-verification.json).
+
+Protocol 146 Salt Patriarch is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `b4dd3c4571420418cb70195dee57274b663537171a74a6f9005aa90e7a401122`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-zero-hour-conductor-2026-12-25/retention-result.json).
+
+Zero-Hour Conductor brings the original encounters to 55 of 60 implemented and checked. Verify the push and pull request workflows on the metadata commit before starting Walking District at grade 10. Five original encounters remain. Human acceptance and final balance are open. Stand in the ring when the rim fills and follow the arrow to the next lane. Three marks give the team 1.9× damage for 3.6 seconds. Four give 4.8 seconds. Below three, dodge a spotlight for each miss. [Zero-Hour Conductor guide and evidence](../docs/ZERO_HOUR_CONDUCTOR.md).
+
+## Historical protocol 146 Salt Patriarch review
 
 Source **47bbc41ce8f2b75674f3adbede5effca9cf5cf9d**, build **2026.12.23-salt-patriarch**, protocol **146**, catalog **158**. The full local gate and both exact-source workflows passed 3,528 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5540](http://127.0.0.1:5540/) with backend 2916. Local public-audience review uses [5541](http://127.0.0.1:5541/) with backend 2917. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51520328263) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51520350419) · [Frozen checks](../reviews/salt-patriarch-2026-12-23/frozen-verification.json).
 
