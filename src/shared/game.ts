@@ -1320,6 +1320,17 @@ export class Game {
       return;
     }
     this.combatTick++;
+    if (this.boss.id === 'walking-district') {
+      this.director.endless.walking.sync(this.combatTick);
+      if (this.retinue.entities.size) {
+        const blocks = endlessSolids(this.director.endless.cues(), this.combatTick);
+        for (const unit of this.retinue.entities.values()) {
+          const q = leaveMovingBlocks(unit, blocks, this.arena.obstacles, unit.radius);
+          unit.x = q.x;
+          unit.y = q.y;
+        }
+      }
+    }
     for (const p of this.players.values()) {
       p.oldX = p.x;
       p.oldY = p.y;
@@ -1379,7 +1390,7 @@ export class Game {
           (boss.id==='chain-colossus' && (this.director.raids.colossus.busy(this.combatTick) ||
             this.director.raids.colossus.recovering(this.combatTick))),
         paused:boss.id==='lamplighter' || boss.id==='stationmaster' || boss.id==='sluice-keeper' ||
-          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='red-comet' || boss.id==='memory-taxer' || boss.id==='choir-of-moths' || boss.id==='unlit-astronomer' || boss.id==='zero-hour-conductor' || boss.id==='ossuary-leviathan' || boss.id==='quarantine-heart' || boss.id==='crown-procession' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' || boss.id==='boiler-tender' || boss.id==='mirror-undertaker' || boss.id==='chalk-magistrate' || boss.id==='wire-harpist' || boss.id==='crow-shepherd' || boss.id==='ledger-leech' || boss.id==='engine' || boss.id==='regent' || boss.id==='salt-patriarch' ||
+          boss.id==='ash-baker' || boss.id==='stitchwright' || boss.id==='bellringer' || boss.id==='alchemist' || boss.id==='anatomist' || boss.id==='plague-gardener' || boss.id==='folded-man' || boss.id==='red-comet' || boss.id==='memory-taxer' || boss.id==='choir-of-moths' || boss.id==='unlit-astronomer' || boss.id==='zero-hour-conductor' || boss.id==='walking-district' || boss.id==='ossuary-leviathan' || boss.id==='quarantine-heart' || boss.id==='crown-procession' || boss.id==='choir' || boss.id==='red-abbess' || boss.id==='vesper-judge' || boss.id==='pallbearer' || boss.id==='cinder-foreman' || boss.id==='canal-diver' || boss.id==='clockmender' || boss.id==='wire-seamstress' || boss.id==='gravedigger' || boss.id==='ink-notary' || boss.id==='spore-beekeeper' || boss.id==='ice-custodian' || boss.id==='bridge-ferryman' || boss.id==='porcelain-mourner' || boss.id==='boiler-tender' || boss.id==='mirror-undertaker' || boss.id==='chalk-magistrate' || boss.id==='wire-harpist' || boss.id==='crow-shepherd' || boss.id==='ledger-leech' || boss.id==='engine' || boss.id==='regent' || boss.id==='salt-patriarch' ||
           this.combatTick<boss.staggerUntil || (boss.id==='lantern-warden' && !this.wardenPatrol.canCastAuxiliary),
         id:()=>this.id(), damage:(id,amount)=>this.hurtTarget(id,amount),
       });
@@ -2203,7 +2214,7 @@ export class Game {
     const shot=this.emitShot('hostile',x,y,angle,speed,damage,radius);
     // These encounters already supply their own warned advanced-form repeats.
     if(shot && this.boss.variant!=='normal' && this.boss.id!=='bell-triplets' &&
-      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='red-comet' && this.boss.id!=='memory-taxer' && this.boss.id!=='choir-of-moths' && this.boss.id!=='unlit-astronomer' && this.boss.id!=='zero-hour-conductor' && this.boss.id!=='ossuary-leviathan' && this.boss.id!=='quarantine-heart' && this.boss.id!=='crown-procession' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger' && this.boss.id!=='ink-notary' && this.boss.id!=='spore-beekeeper' && this.boss.id!=='ice-custodian' && this.boss.id!=='bridge-ferryman' && this.boss.id!=='porcelain-mourner' && this.boss.id!=='boiler-tender' && this.boss.id!=='mirror-undertaker' && this.boss.id!=='chalk-magistrate' && this.boss.id!=='wire-harpist' && this.boss.id!=='crow-shepherd' && this.boss.id!=='ledger-leech')
+      this.boss.id!=='hourglass-widow' && this.boss.id!=='chain-colossus' && this.boss.id!=='anatomist' && this.boss.id!=='plague-gardener' && this.boss.id!=='folded-man' && this.boss.id!=='red-comet' && this.boss.id!=='memory-taxer' && this.boss.id!=='choir-of-moths' && this.boss.id!=='unlit-astronomer' && this.boss.id!=='zero-hour-conductor' && this.boss.id!=='walking-district' && this.boss.id!=='ossuary-leviathan' && this.boss.id!=='quarantine-heart' && this.boss.id!=='crown-procession' && this.boss.id!=='choir' && this.boss.id!=='red-abbess' && this.boss.id!=='vesper-judge' && this.boss.id!=='pallbearer' && this.boss.id!=='cinder-foreman' && this.boss.id!=='canal-diver' && this.boss.id!=='clockmender' && this.boss.id!=='wire-seamstress' && this.boss.id!=='gravedigger' && this.boss.id!=='ink-notary' && this.boss.id!=='spore-beekeeper' && this.boss.id!=='ice-custodian' && this.boss.id!=='bridge-ferryman' && this.boss.id!=='porcelain-mourner' && this.boss.id!=='boiler-tender' && this.boss.id!=='mirror-undertaker' && this.boss.id!=='chalk-magistrate' && this.boss.id!=='wire-harpist' && this.boss.id!=='crow-shepherd' && this.boss.id!=='ledger-leech')
       this.brutalVolley.capture(this.combatTick,{x,y},angle,speed,damage,radius,bossThreat(this.boss.id).level,()=>this.id(),this.boss.variant);
     return shot;
   }
@@ -2767,11 +2778,26 @@ export class Game {
   private alchemyPrimaryHit(shot:Shot,p:Player|undefined,actual:number){
     if(p&&this.alchemyPrimaryShots.has(shot.id))this.alchemy.primaryHit(p,actual,this.alchemyContext());
   }
+  // The intended building is a damage target at its near face. Every
+  // other building and all fixed masonry still intercept this attack.
+  private attackCover(target: Vec) {
+    if (this.boss.id === 'walking-district') {
+      const weak = 'kind' in target && target.kind === 'endless-prop' && 'role' in target &&
+        target.role === 'block' && 'id' in target ? target.id :
+        'key' in target && typeof target.key === 'string' && target.key.startsWith('weak:') ?
+          Number(target.key.slice(5)) : undefined;
+      if (typeof weak === 'number') {
+        const cues = this.director.endless.cues().filter(q => q.id !== weak);
+        return [...this.arena.obstacles, ...endlessSolids(cues, this.combatTick)];
+      }
+    }
+    return this.obstacles;
+  }
   private alchemyArea(a:AlchemyArea){
     const p=this.players.get(a.owner);
     if(!p?.connected||p.status!=='active'||p.classId!=='alchemist')return {damage:0,healing:0};
     const before=p.damageDealt, healed=p.healing;
-    const visible=(target:{x:number;y:number})=>!this.obstacles.some(w=>segmentRect(a,target,w));
+    const visible=(target:{x:number;y:number})=>!this.attackCover(target).some(w=>segmentRect(a,target,w));
     for(const actor of this.minions.actors.values())if(distance(a,actor)<=a.radius+actor.radius&&visible(actor)){
       const actual=this.minions.hit(actor.id,a.damage,this.combatTick,a.slowTicks,a.slowMultiplier);
       this.creditHit(p,actual);
@@ -2875,7 +2901,7 @@ export class Game {
   }
   private strikeDirect(ownerId: string, target: RangerTarget, amount: number, origin: Vec, slowTicks = 0, slowMultiplier = 1) {
     const p = this.players.get(ownerId);
-    if (!p?.connected || p.status !== 'active' || this.obstacles.some(wall => segmentRect(origin, target, wall))) return 0;
+    if (!p?.connected || p.status !== 'active' || this.attackCover(target).some(wall => segmentRect(origin, target, wall))) return 0;
     const before = p.damageDealt;
     if (target.kind === 'ordinary') {
       const actual = this.minions.hit(Number(target.key.slice(9)), amount, this.combatTick, slowTicks, slowMultiplier);
@@ -2946,14 +2972,20 @@ export class Game {
   private retinueEnemy(key:string):SummonTarget|undefined{
     if(key==='boss')return !this.skirmish&&!this.director.hasIndependentBodies()&&this.boss.health>0?{key,kind:'boss',x:this.boss.x,y:this.boss.y,radius:this.bossDefinition().radius,health:this.boss.health}:undefined;
     if(/^ordinary:\d+$/.test(key)){const a=this.minions.actors.get(Number(key.slice(9)));return a&&a.health>0?{key,kind:'ordinary',x:a.x,y:a.y,radius:a.radius,health:a.health}:undefined;}
-    if(/^weak:\d+$/.test(key)){const a=this.director.weakPoints().find(w=>w.id===Number(key.slice(5)));return a&&a.health>0?{key,kind:'weak',x:a.x,y:a.y,radius:a.radius,health:a.health}:undefined;}
+    if (/^weak:\d+$/.test(key)) {
+      const a = this.director.weakPoints().find(w => w.id === Number(key.slice(5)));
+      if (!a || a.health <= 0) return;
+      const building = a.kind === 'endless-prop' && a.role === 'block'
+        ? { x:a.x-a.width/2, y:a.y-a.height/2, width:a.width, height:a.height } : undefined;
+      return {key,kind:'weak',x:a.x,y:a.y,radius:a.radius,health:a.health,...(building ? {building} : {})};
+    }
   }
   private retinueContext():SummonerContext{
     const keys=['boss',...this.director.weakPoints().map(w=>'weak:'+w.id),...this.minions.actors.keys()].map(k=>typeof k==='number'?'ordinary:'+k:k);
     return {tick:this.combatTick,combat:this.phase==='combat',paused:false,owners:this.roster(),bounds:this.arena.bounds,obstacles:this.obstacles,lava:this.arena.lavaPits,enemies:keys.flatMap(key=>{const target=this.retinueEnemy(key);return target?[target]:[];}),target:key=>this.retinueEnemy(key),id:()=>this.id(),sound:(id,p)=>this.events.push({type:'sound',id,owner:p.id,x:p.x,y:p.y}),
       strike:(owner,unit,target,amount,marked)=>{
         const p=this.players.get(owner.id);if(!p?.connected||p.status!=='active')return 0;
-        if(this.obstacles.some(w=>segmentRect(unit,target,w)))return 0;
+        if(this.attackCover(target).some(w=>segmentRect(unit,target,w)))return 0;
         const before=p.damageDealt;
         if(target.kind==='ordinary'){const actual=this.minions.hit(Number(target.key.slice(9)),amount,this.combatTick);this.creditHit(p,actual);if(marked)this.observeTraining(p,'retinue-hit',actual);}
         else if(target.kind==='weak'){const weak=this.director.weakPoints().find(w=>w.id===Number(target.key.slice(5)));if(weak&&this.director.weakContact(unit,target,weak,0)!==null)this.hitWeak(p,amount,weak.id,unit);}
@@ -3086,7 +3118,7 @@ export class Game {
         if(weak.health<=0)return [];
         const tip=swordTrace(p,aim,reach,arc,weak),time=this.director.weakContact(p,tip,weak,0);
         if(time===null)return [];
-        for(const wall of this.obstacles){const block=segmentRect(p,tip,wall);if(block&&block.t<=time)return [];}
+        for(const wall of this.attackCover(weak)){const block=segmentRect(p,tip,wall);if(block&&block.t<=time)return [];}
         return [{id:weak.id,time,distance:distance(p,weak)}];
       }).sort((a,b)=>a.distance-b.distance||a.id-b.id);
       if(weakHits.length)this.hitWeak(p,amount,weakHits[0].id);
@@ -3191,7 +3223,7 @@ export class Game {
       stats: (p) => this.stats(p),
       id: () => this.id(),
       area: (source, point, radius, damage, slow = 1, slowTicks = 0, training, cover = false) => {
-        const visible=(target:{x:number;y:number})=>!cover||!this.obstacles.some(w=>segmentRect(point,target,w,0)!==null);
+        const visible=(target:{x:number;y:number})=>!cover||!this.attackCover(target).some(w=>segmentRect(point,target,w,0)!==null);
         if (
           !this.director.hasIndependentBodies() &&
           !this.director.coreContact(point, point, radius) &&
@@ -3214,7 +3246,7 @@ export class Game {
         const visible=(target:{x:number;y:number})=>{
           if(!cover)return true;
           const dx=to.x-from.x,dy=to.y-from.y,t=Math.max(0,Math.min(1,((target.x-from.x)*dx+(target.y-from.y)*dy)/(dx*dx+dy*dy||1)));
-          return !this.obstacles.some(w=>segmentRect({x:from.x+t*dx,y:from.y+t*dy},target,w,0)!==null);
+          return !this.attackCover(target).some(w=>segmentRect({x:from.x+t*dx,y:from.y+t*dy},target,w,0)!==null);
         };
         if (
           !this.director.hasIndependentBodies() &&
@@ -3433,7 +3465,7 @@ export class Game {
         this.warnings.length = 0;
         for (let i = this.fields.length - 1; i >= 0; i--)
           if (this.fields[i].owner === 'hostile') this.fields.splice(i, 1);
-        this.director.reset(this.boss.id, this.boss.variant !== 'normal',false,this.boss.id==='quarantine-clerk');
+        if (this.boss.id !== 'walking-district') this.director.reset(this.boss.id, this.boss.variant !== 'normal',false,this.boss.id==='quarantine-clerk');
         this.minions.clear();
         this.boss.castAt = this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         this.boss.staggerUntil = now + ticks(4);
@@ -3453,6 +3485,7 @@ export class Game {
       if (this.boss.id==='choir-of-moths') this.director.endless.moths.reset(false);
       if (this.boss.id==='unlit-astronomer') this.director.endless.astronomer.reset(false);
       if (this.boss.id==='zero-hour-conductor') this.director.endless.conductor.interrupt(now);
+      if (this.boss.id==='walking-district') this.director.endless.walking.interrupt(now);
       if (this.boss.id==='chain-colossus') this.director.raids.colossus.reset();
       if (this.boss.id==='ossuary-leviathan') this.director.raids.leviathan.reset(false);
       if (this.boss.id==='quarantine-heart') this.director.raids.heart.reset(false);
@@ -3548,6 +3581,7 @@ export class Game {
         (this.boss.id !== 'choir-of-moths' || index === 0 && !this.director.endless.moths.busy) &&
         (this.boss.id !== 'unlit-astronomer' || index === 0 && !this.director.endless.astronomer.busy) &&
         (this.boss.id !== 'zero-hour-conductor' || index === 0 && !this.director.endless.conductor.busy) &&
+        (this.boss.id !== 'walking-district' || index === 0 && !this.director.endless.walking.busy) &&
         (this.boss.id !== 'ossuary-leviathan' || index === 0 && !this.director.raids.leviathan.busy(now)) &&
         (this.boss.id !== 'quarantine-heart' || index === 0 && !this.director.raids.heart.busy) &&
         (this.boss.id !== 'crown-procession' || index === 0 && !this.director.raids.procession.busy) &&
@@ -3636,7 +3670,7 @@ export class Game {
           this.director.endless.cast(this.signatureContext(), target, { ...attack, speed, count })
         ) {
           this.attackAt[index] = this.director.endless.nextSignatureAt;
-          if (this.boss.id === 'folded-man' || this.boss.id === 'red-comet' || this.boss.id === 'memory-taxer' || this.boss.id === 'choir-of-moths' || this.boss.id === 'unlit-astronomer' || this.boss.id === 'zero-hour-conductor') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
+          if (this.boss.id === 'folded-man' || this.boss.id === 'red-comet' || this.boss.id === 'memory-taxer' || this.boss.id === 'choir-of-moths' || this.boss.id === 'unlit-astronomer' || this.boss.id === 'zero-hour-conductor' || this.boss.id === 'walking-district') this.boss.castReleaseAt = this.boss.castEndsAt = 0;
         } else if (
           index === 0 &&
           this.director.raids.cast(this.signatureContext(), target, { ...attack, speed, count })
@@ -4049,11 +4083,14 @@ export class Game {
   }
   private hitWeak(source: Player | undefined, amount: number, id: number, attackOrigin?: {x:number;y:number}) {
     const transfer = this.director.damageTransfer(id);
+    const street = this.boss.id === 'walking-district' ? this.director.endless.walking : undefined;
+    const beforeStreet = street?.multiplier();
     const engine = this.boss.id==='engine' ? this.director.district.engine : undefined;
     const jammed = engine?.jammed();
     const recovering = this.boss.id==='chain-colossus' && this.director.raids.colossus.recovering(this.combatTick);
     const actual = this.director.hitWeakPoint(this.boss.id === 'choir' && this.combatTick < this.boss.vulnerableUntil ? amount * 1.25 : amount, this.combatTick, id, this.boss,
       source?.connected && source.status==='active' ? source.id : undefined);
+    if (street && street.multiplier() !== beforeStreet) this.events.push({ type:'sound', id:'district-crack' });
     if (this.boss.id==='chain-colossus' && !recovering && this.director.raids.colossus.recovering(this.combatTick))
       this.events.push({type:'sound',id:'colossus-break',x:this.boss.x,y:this.boss.y});
     if (this.boss.id==='spore-beekeeper' && this.director.district.beekeeper.hasLostShots())

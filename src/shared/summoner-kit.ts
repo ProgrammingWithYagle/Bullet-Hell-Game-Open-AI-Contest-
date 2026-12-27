@@ -27,6 +27,7 @@ export type SummonerOwner = Vec & {
   connected: boolean;
 };
 export type SummonTarget = Vec & {
+  building?: Rect;
   key: string;
   kind: "boss" | "weak" | "ordinary";
   radius: number;
@@ -122,6 +123,17 @@ export const baseSummonerOptions = (): SummonerOptions => ({
   ultimatePotencyBonus: 0,
   talents: { runningPack: false, closedRanks: false, patientCompany: false },
 });
+// Stop at attack range from a moving facade. Pathfinding and line of
+// sight need a point on traversable floor, just outside that solid.
+function facadeApproach(e: SummonEntity, target?: SummonTarget) {
+  const b = target?.building;
+  if (!b) return;
+  const face = {x:clamp(e.x,b.x,b.x+b.width),y:clamp(e.y,b.y,b.y+b.height)};
+  const dx=e.x-face.x,dy=e.y-face.y;
+  const t=Math.min(1,(e.radius+.1)/Math.max(.1,Math.abs(dx),Math.abs(dy)));
+  const goal={x:face.x+dx*t,y:face.y+dy*t};
+  return {goal,stop:Math.max(0,e.range-distance(goal,face))};
+}
 export type SummonerContext = {
   tick: number;
   combat: boolean;
@@ -836,11 +848,12 @@ export class SummonerKit {
         e.target = target?.key ?? "";
         e.decisionAt = c.tick + rules.decisionTicks;
       }
+      const facade = facadeApproach(e, target);
       const destination = gathering || returning
           ? p
-          : (post ?? target ?? marching?.destination ?? this.formation(e, p, s, c)),
+          : (post ?? facade?.goal ?? target ?? marching?.destination ?? this.formation(e, p, s, c)),
         stop = target
-          ? e.range + target.radius
+          ? facade?.stop ?? e.range + target.radius
           : gathering
             ? rules.gatherArrivalRange - 2
             : returning ? bondRules.arrival - 2 : post ? formationRules.arrival - 2 : 8;
@@ -921,13 +934,14 @@ export class SummonerKit {
         e.decisionAt = 0;
       }
       if (returning) this.bond.arrive(p, e, c);
+      const contact = facade && facadeApproach(e, target);
       if (
         gathering || returning || post ||
         !target ||
         target.health <= 0 ||
         c.tick < e.attackAt ||
-        distance(e, target) > e.range + target.radius ||
-        !lineClear(e, target, c.obstacles)
+        distance(e, contact?.goal ?? target) > (contact?.stop ?? e.range + target.radius) ||
+        !lineClear(e, contact?.goal ?? target, c.obstacles)
       )
         continue;
       // Attack commitment consumes its interval even if the shared damage callback

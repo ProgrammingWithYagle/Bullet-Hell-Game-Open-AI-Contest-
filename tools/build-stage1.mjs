@@ -1,3 +1,4 @@
+import { applyWalkingDistrictWatch } from '../content/source/walking-district-watch.mjs';
 import { applyZeroHourConductorWatch } from '../content/source/zero-hour-conductor-watch.mjs';
 import { applySaltPatriarchWatch } from '../content/source/salt-patriarch-watch.mjs';
 import { applyDrownedRegentWatch } from '../content/source/drowned-regent-watch.mjs';
@@ -458,6 +459,7 @@ applyMortuaryEngineWatch(manifest);
 applyDrownedRegentWatch(manifest);
 applySaltPatriarchWatch(manifest);
 applyZeroHourConductorWatch(manifest);
+applyWalkingDistrictWatch(manifest);
 // Practice ownership is bound to the serialized catalog, including key order.
 // Restore the order in which the original releases introduced these tables.
 const clerk = bosses.find(boss => boss.id === 'quarantine-clerk');
@@ -680,5 +682,5 @@ if(!fs.existsSync(path.join(root,'docs/ACCEPTANCE.md')))write('docs/ACCEPTANCE.m
   ['Delivery','Windows + public URL + GitHub release + Wiki + Project + ruleset','Pending'],
 ])+'\n');
 const fingerprint=crypto.createHash('sha256').update(JSON.stringify(manifest)).digest('hex');
-json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:'2026-12-25'});
+json('content/revision.json',{version:rules.contentVersion,sha256:fingerprint,authoredDate:'2026-12-26'});
 console.log(JSON.stringify({classes:classes.length,skills:skills.length,weapons:weapons.length,bosses:bosses.length,mutations:mutations.length,arenas:arenas.length,locales:locales.length,revision:fingerprint}));

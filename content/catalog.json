@@ -40580,8 +40580,8 @@
       "artBrief": "A monumental corpse bent around three broad civic roof shapes and one central bell. Dry ink contour and matte gouache; one clear prop, broad quiet fabric shapes, three grouped value masses. No particle cloud or dense all-over filigree.",
       "signature": {
         "id": "walking-district",
-        "behavior": "Lift two temporary building blocks and shift them along outlined lanes, exposing one large central weak point.",
-        "counterplay": "Use the broad outer bypass or the cleared central path after the blocks settle.",
+        "behavior": "Two buildings rise from outlined foundations and move along the arrows. The District marches beside a bell. Crossed streets strike as their borders fill. A roof, twin windows or a bell marks the source. Later phases add intersections.",
+        "counterplay": "Leave the foundations and step off every marked arm. Break a building to cancel its pending strikes, or go around it. Six seconds in, the bell opens for four seconds at 1.5× damage. Each building destroyed adds 0.8 seconds and raises the multiplier by 0.5 for everyone. Bell strikes still land.",
         "parameters": {
           "blocks": 2,
           "blockWidthPx": 150,
@@ -40590,7 +40590,18 @@
           "outerBypassWidthPx": 200,
           "weakPointSeconds": 4,
           "warningSeconds": 1.8,
-          "cycleSeconds": 13
+          "cycleSeconds": 13,
+          "arrivalSeconds": 0.8,
+          "openAfterSeconds": 6,
+          "bellRadiusPx": 34,
+          "baseMultiplier": 1.5,
+          "bonusPerBuilding": 0.5,
+          "extraSecondsPerBuilding": 0.8,
+          "armoredDamageMultiplier": 0.6,
+          "streetDamage": 15,
+          "breakCancelsSource": true,
+          "genericPressure": false,
+          "genericProjectileEchoes": false
         }
       },
       "arenaIds": [
@@ -40609,7 +40620,18 @@
         "outerBypassWidthPx": 200,
         "weakPointSeconds": 4,
         "warningSeconds": 1.8,
-        "cycleSeconds": 13
+        "cycleSeconds": 13,
+        "arrivalSeconds": 0.8,
+        "openAfterSeconds": 6,
+        "bellRadiusPx": 34,
+        "baseMultiplier": 1.5,
+        "bonusPerBuilding": 0.5,
+        "extraSecondsPerBuilding": 0.8,
+        "armoredDamageMultiplier": 0.6,
+        "streetDamage": 15,
+        "breakCancelsSource": true,
+        "genericPressure": false,
+        "genericProjectileEchoes": false
       },
       "phases": [
         {

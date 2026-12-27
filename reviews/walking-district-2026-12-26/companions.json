@@ -1,0 +1,2220 @@
+{
+  "passed": true,
+  "protocol": 148,
+  "revision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "source": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "driver": "6a54d03aca984286f4c90ad5c4e4b297f10cbdc397d556288f94156b2bbc9f64",
+  "inputs": {
+    "companion-escort.json": "f7a124bfee1c6b4c13a36f3a6bfdbf3e99dd036fa8cc74473f80b3a7636fe703",
+    "companion-focus.json": "bb33d8e1f89d357143cd11195466105b6fd9c955be314e8b37d67d7da818e845",
+    "companion-hold.json": "cf89e6c4abeb205bab489bc095a57583aa508cdab5f6e133d53431fb55d2e1ad"
+  },
+  "runtime": "2092bab772f81c290ebeb89b0f9862a9bffafc5319d64b3bf5d3bdcc1d1fe2d3",
+  "floor": "7b64b4a05ea03be8355969ebd268aaf91ae95bc5911a91d63ee0b72344d3d745",
+  "game": "e038a524a41e95ec721448b31ad2004abbf111844e186c15f73257dd1d135a1f",
+  "kit": "373edee4e97458d2739dac5b0911f0638e5dff4cf9ff516751a6f7cdeff66541",
+  "observer": "68f8e75123cd44f201bf4c2841d46462fa438d8492e2e0443ab4039136642bbc",
+  "policy": "26c76fa7cf3ea761de6f2d4b04a5e5823316f6e7ff9989648d26b62671d03b11",
+  "nav": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+  "method": "54 solo, 48-second Raid samples with the same skill, weapon and upgrade purchases. Use the default Escort, request Focus when a mark exists or request Hold during a bell opening. Normal summon and muster inputs, no Gather. Observe strike and projectile identities and reconcile all breaks and bell damage. Actor includes any damage other than the three tracked companion species. Combat totals include time spent waiting for commands to become available.",
+  "orders": {
+    "escort": {
+      "samples": 18,
+      "commands": 0,
+      "ticks": 25920,
+      "contacts": {
+        "wing-block": {
+          "hits": 102,
+          "points": 1300.36,
+          "transfer": 0,
+          "finished": 14
+        },
+        "actor-block": {
+          "hits": 552,
+          "points": 9422.826399999909,
+          "transfer": 0,
+          "finished": 107
+        },
+        "actor-core": {
+          "hits": 680,
+          "points": 12899.040000001245,
+          "transfer": 30616.73999999969,
+          "finished": 0
+        },
+        "hound-core": {
+          "hits": 189,
+          "points": 3560.4575999997614,
+          "transfer": 8363.476800000011,
+          "finished": 0
+        },
+        "wing-core": {
+          "hits": 285,
+          "points": 3956.299199999583,
+          "transfer": 9458.920800000129,
+          "finished": 0
+        },
+        "hound-block": {
+          "hits": 24,
+          "points": 377.77119999999996,
+          "transfer": 0,
+          "finished": 4
+        }
+      },
+      "breaks": 125,
+      "unitBreaks": 18,
+      "unitBell": 17822,
+      "bell": 48439,
+      "lava": 0
+    },
+    "focus": {
+      "samples": 18,
+      "commands": 195,
+      "ticks": 21858,
+      "contacts": {
+        "actor-block": {
+          "hits": 465,
+          "points": 8195.627999999931,
+          "transfer": 0,
+          "finished": 73
+        },
+        "hound-block": {
+          "hits": 107,
+          "points": 1662.5352000000025,
+          "transfer": 0,
+          "finished": 34
+        },
+        "ward-block": {
+          "hits": 28,
+          "points": 450.7559999999997,
+          "transfer": 0,
+          "finished": 19
+        },
+        "actor-core": {
+          "hits": 735,
+          "points": 13924.680000001412,
+          "transfer": 34391.279999999446,
+          "finished": 0
+        },
+        "hound-core": {
+          "hits": 502,
+          "points": 9161.510399999243,
+          "transfer": 22692.09599999976,
+          "finished": 0
+        },
+        "ward-core": {
+          "hits": 119,
+          "points": 3148.739999999896,
+          "transfer": 7845.39000000011,
+          "finished": 0
+        },
+        "wing-core": {
+          "hits": 372,
+          "points": 5181.926399999407,
+          "transfer": 12886.549200000287,
+          "finished": 0
+        },
+        "wing-block": {
+          "hits": 86,
+          "points": 1105.9415999999992,
+          "transfer": 0,
+          "finished": 13
+        }
+      },
+      "breaks": 139,
+      "unitBreaks": 66,
+      "unitBell": 43424,
+      "bell": 77815,
+      "lava": 0
+    },
+    "hold": {
+      "samples": 18,
+      "commands": 18,
+      "ticks": 21397,
+      "contacts": {
+        "wing-block": {
+          "hits": 97,
+          "points": 1173.282399999999,
+          "transfer": 0,
+          "finished": 15
+        },
+        "actor-block": {
+          "hits": 434,
+          "points": 7424.9335999999485,
+          "transfer": 0,
+          "finished": 89
+        },
+        "actor-core": {
+          "hits": 694,
+          "points": 13157.760000001294,
+          "transfer": 31633.13999999933,
+          "finished": 0
+        },
+        "hound-core": {
+          "hits": 43,
+          "points": 855.1871999999166,
+          "transfer": 1949.5728000000163,
+          "finished": 0
+        },
+        "wing-core": {
+          "hits": 77,
+          "points": 1127.1959999999053,
+          "transfer": 2651.291999999994,
+          "finished": 0
+        },
+        "hound-block": {
+          "hits": 133,
+          "points": 2029.5552000000039,
+          "transfer": 0,
+          "finished": 24
+        },
+        "ward-core": {
+          "hits": 15,
+          "points": 396.8999999999869,
+          "transfer": 899.6399999999994,
+          "finished": 0
+        },
+        "ward-block": {
+          "hits": 20,
+          "points": 493.148,
+          "transfer": 0,
+          "finished": 2
+        }
+      },
+      "breaks": 130,
+      "unitBreaks": 41,
+      "unitBell": 5501,
+      "bell": 37134,
+      "lava": 0
+    }
+  },
+  "paired": [
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "gatehouse",
+      "form": "normal",
+      "difficulty": "normal",
+      "seed": 5520,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 17634.39809531891,
+      "timeLimit": 210,
+      "policy": "both",
+      "escort": {
+        "breaks": 8,
+        "unitBreaks": 1,
+        "unitBell": 749,
+        "bell": 2551,
+        "remainder": 11609.093215318899,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 16,
+            "points": 220.7271999999959,
+            "transfer": 325.45800000000054,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 8,
+            "points": 169.34400000001187,
+            "transfer": 423.3599999999951,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 5,
+        "unitBell": 3577,
+        "bell": 5379,
+        "remainder": 10032.203215318914,
+        "orderTicks": 1267,
+        "unitTypes": {
+          "hound": {
+            "hits": 55,
+            "points": 984.5151999999686,
+            "transfer": 2201.4719999999725,
+            "finished": 4
+          },
+          "ward": {
+            "hits": 11,
+            "points": 270.4719999999912,
+            "transfer": 661.5000000000036,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 23,
+            "points": 323.87039999998916,
+            "transfer": 714.4200000000037,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 93,
+        "bell": 1885,
+        "remainder": 13559.946175318899,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 5,
+            "points": 68.31760000000021,
+            "transfer": 39.68999999999869,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 4,
+            "points": 59.76640000000148,
+            "transfer": 52.919999999998254,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "gatehouse",
+      "form": "brutal",
+      "difficulty": "normal",
+      "seed": 5520,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 35268.79619063782,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 939,
+        "bell": 2547,
+        "remainder": 29467.976270638053,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 24,
+            "points": 324.7911999999686,
+            "transfer": 515.9700000000194,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 8,
+            "points": 169.34399999998277,
+            "transfer": 423.35999999998603,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 5,
+        "unitBell": 3268,
+        "bell": 5070,
+        "remainder": 28255.92347063789,
+        "orderTicks": 1282,
+        "unitTypes": {
+          "hound": {
+            "hits": 53,
+            "points": 945.8015999999159,
+            "transfer": 2063.8799999999537,
+            "finished": 3
+          },
+          "ward": {
+            "hits": 6,
+            "points": 154.17199999999562,
+            "transfer": 330.7500000000073,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 30,
+            "points": 406.1551999999463,
+            "transfer": 873.1800000000294,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 93,
+        "bell": 1700,
+        "remainder": 31479.020270637895,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 5,
+            "points": 71.61679999999657,
+            "transfer": 39.69000000000233,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 5,
+            "points": 88.46719999999783,
+            "transfer": 52.919999999998254,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "gatehouse",
+      "form": "crazed",
+      "difficulty": "hellish",
+      "seed": 5520,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 9,
+      "initial": 42322.55542876538,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 6,
+        "unitBreaks": 0,
+        "unitBell": 218,
+        "bell": 1456,
+        "remainder": 38626.53190876545,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 7,
+            "points": 107.95679999998154,
+            "transfer": 184.16159999999945,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 1,
+            "points": 16.934399999998277,
+            "transfer": 33.868799999996554,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 2029,
+        "bell": 4016,
+        "remainder": 36899.251668765435,
+        "orderTicks": 1292,
+        "unitTypes": {
+          "hound": {
+            "hits": 26,
+            "points": 512.2655999999586,
+            "transfer": 1016.0639999999839,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 8,
+            "points": 199.31999999999562,
+            "transfer": 330.7500000000073,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 25,
+            "points": 347.9831999999541,
+            "transfer": 682.668000000027,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 3,
+        "unitBell": 921,
+        "bell": 2418,
+        "remainder": 38620.57462876532,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 14,
+            "points": 177.18239999998286,
+            "transfer": 158.76000000000204,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 26,
+            "points": 481.2575999999718,
+            "transfer": 550.3680000000386,
+            "finished": 1
+          },
+          "ward": {
+            "hits": 4,
+            "points": 105.83999999999651,
+            "transfer": 211.67999999999302,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "triage-yard",
+      "form": "normal",
+      "difficulty": "normal",
+      "seed": 5521,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 17634.39809531891,
+      "timeLimit": 210,
+      "policy": "both",
+      "escort": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 1289,
+        "bell": 3275,
+        "remainder": 11360.957215318882,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 41,
+            "points": 552.0151999999748,
+            "transfer": 1024.0020000000059,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 5,
+            "points": 105.84000000000742,
+            "transfer": 264.5999999999967,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 4,
+        "unitBell": 2297,
+        "bell": 4283,
+        "remainder": 11393.873455318888,
+        "orderTicks": 1193,
+        "unitTypes": {
+          "hound": {
+            "hits": 25,
+            "points": 433.5583999999799,
+            "transfer": 941.975999999986,
+            "finished": 2
+          },
+          "wing": {
+            "hits": 36,
+            "points": 486.4783999999747,
+            "transfer": 1024.0020000000059,
+            "finished": 2
+          },
+          "ward": {
+            "hits": 5,
+            "points": 132.29999999999563,
+            "transfer": 330.75000000000364,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 1035,
+        "bell": 3021,
+        "remainder": 12336.20729531889,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 23,
+            "points": 311.16959999998426,
+            "transfer": 611.2260000000024,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 16,
+            "points": 262.9791999999828,
+            "transfer": 423.3599999999933,
+            "finished": 1
+          },
+          "ward": {
+            "hits": 2,
+            "points": 26.95599999999999,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "triage-yard",
+      "form": "brutal",
+      "difficulty": "normal",
+      "seed": 5521,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 35268.79619063782,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 1154,
+        "bell": 3103,
+        "remainder": 29392.955870638016,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 26,
+            "points": 332.5695999999669,
+            "transfer": 635.0400000000154,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 11,
+            "points": 207.4463999999789,
+            "transfer": 518.6159999999873,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 6,
+        "unitBell": 3305,
+        "bell": 5282,
+        "remainder": 28467.542990637885,
+        "orderTicks": 1166,
+        "unitTypes": {
+          "hound": {
+            "hits": 43,
+            "points": 769.8215999999327,
+            "transfer": 1651.103999999963,
+            "finished": 3
+          },
+          "ward": {
+            "hits": 11,
+            "points": 267.99199999999126,
+            "transfer": 661.5000000000146,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 36,
+            "points": 479.6031999999433,
+            "transfer": 992.2500000000255,
+            "finished": 2
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 4,
+        "unitBell": 0,
+        "bell": 1987,
+        "remainder": 32294.238590637873,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 5,
+            "points": 56.883199999999995,
+            "transfer": 0,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 10,
+            "points": 136.2768,
+            "transfer": 0,
+            "finished": 3
+          },
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "triage-yard",
+      "form": "crazed",
+      "difficulty": "hellish",
+      "seed": 5521,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 9,
+      "initial": 42322.55542876538,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 0,
+        "unitBell": 339,
+        "bell": 1720,
+        "remainder": 38299.67782876545,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "hound": {
+            "hits": 5,
+            "points": 105.83999999998923,
+            "transfer": 211.68000000001484,
+            "finished": 0
+          },
+          "wing": {
+            "hits": 4,
+            "points": 63.50399999998626,
+            "transfer": 127.00800000000163,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 950,
+        "bell": 2775,
+        "remainder": 38563.1068687654,
+        "orderTicks": 1222,
+        "unitTypes": {
+          "ward": {
+            "hits": 6,
+            "points": 146.3999999999965,
+            "transfer": 264.6000000000058,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 8,
+            "points": 117.48239999998025,
+            "transfer": 261.95400000001246,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 14,
+            "points": 232.61759999998276,
+            "transfer": 423.3600000000297,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 4,
+        "unitBell": 0,
+        "bell": 1705,
+        "remainder": 39476.89414876537,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 10,
+            "points": 100.66319999999996,
+            "transfer": 0,
+            "finished": 3
+          },
+          "hound": {
+            "hits": 14,
+            "points": 227.8968000000001,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "ossuary-works",
+      "form": "normal",
+      "difficulty": "normal",
+      "seed": 5522,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 17634.39809531891,
+      "timeLimit": 210,
+      "policy": "both",
+      "escort": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 1217,
+        "bell": 3296,
+        "remainder": 11443.110895318889,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 32,
+            "points": 423.2935999999927,
+            "transfer": 539.7839999999997,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 15,
+            "points": 270.950399999987,
+            "transfer": 677.3759999999911,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 3,
+        "unitBell": 2703,
+        "bell": 4713,
+        "remainder": 10750.020175318885,
+        "orderTicks": 1187,
+        "unitTypes": {
+          "hound": {
+            "hits": 37,
+            "points": 635.6287999999645,
+            "transfer": 1227.7439999999842,
+            "finished": 2
+          },
+          "wing": {
+            "hits": 34,
+            "points": 450.3999999999758,
+            "transfer": 946.2096000000056,
+            "finished": 1
+          },
+          "ward": {
+            "hits": 8,
+            "points": 211.67999999999302,
+            "transfer": 529.2000000000044,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 6,
+        "unitBreaks": 1,
+        "unitBell": 318,
+        "bell": 2207,
+        "remainder": 13848.19889531892,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 10,
+            "points": 158.76000000000164,
+            "transfer": 317.5199999999968,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 1,
+            "points": 21.168000000000006,
+            "transfer": 0,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 2,
+            "points": 42.831999999999994,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "ossuary-works",
+      "form": "brutal",
+      "difficulty": "normal",
+      "seed": 5522,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 35268.79619063782,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 8,
+        "unitBreaks": 3,
+        "unitBell": 1810,
+        "bell": 3880,
+        "remainder": 29265.18179063798,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 30,
+            "points": 413.7455999999636,
+            "transfer": 539.7840000000215,
+            "finished": 3
+          },
+          "hound": {
+            "hits": 29,
+            "points": 508.0319999999483,
+            "transfer": 1270.0799999999763,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 7,
+        "unitBreaks": 4,
+        "unitBell": 1859,
+        "bell": 3910,
+        "remainder": 29814.38051063788,
+        "orderTicks": 1130,
+        "unitTypes": {
+          "hound": {
+            "hits": 19,
+            "points": 325.0079999999776,
+            "transfer": 541.9007999999885,
+            "finished": 3
+          },
+          "wing": {
+            "hits": 28,
+            "points": 390.54959999995316,
+            "transfer": 787.4496000000254,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 9,
+            "points": 217.675999999993,
+            "transfer": 529.2000000000116,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 6,
+        "unitBreaks": 1,
+        "unitBell": 1429,
+        "bell": 3318,
+        "remainder": 31082.874590637886,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 11,
+            "points": 164.6719999999725,
+            "transfer": 317.5200000000186,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 12,
+            "points": 254.01599999997632,
+            "transfer": 582.1199999999808,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 10,
+            "points": 264.59999999999303,
+            "transfer": 529.2000000000116,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "ossuary-works",
+      "form": "crazed",
+      "difficulty": "hellish",
+      "seed": 5522,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 9,
+      "initial": 42322.55542876538,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 5,
+        "unitBreaks": 0,
+        "unitBell": 481,
+        "bell": 1733,
+        "remainder": 39166.86694876535,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "hound": {
+            "hits": 12,
+            "points": 220.14719999998627,
+            "transfer": 296.3520000000208,
+            "finished": 0
+          },
+          "wing": {
+            "hits": 7,
+            "points": 98.43119999998582,
+            "transfer": 184.16159999999945,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 1212,
+        "bell": 2977,
+        "remainder": 38454.80566876537,
+        "orderTicks": 1243,
+        "unitTypes": {
+          "wing": {
+            "hits": 16,
+            "points": 244.4903999999631,
+            "transfer": 460.4040000000241,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 22,
+            "points": 396.18239999996945,
+            "transfer": 751.4640000000145,
+            "finished": 1
+          },
+          "ward": {
+            "hits": 1,
+            "points": 3.5159999999999805,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 5,
+        "unitBreaks": 1,
+        "unitBell": 584,
+        "bell": 1591,
+        "remainder": 39340.23958876533,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "hound": {
+            "hits": 13,
+            "points": 223.00799999998972,
+            "transfer": 203.21280000000843,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 10,
+            "points": 136.53359999998324,
+            "transfer": 222.2639999999883,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 3,
+            "points": 79.37999999999738,
+            "transfer": 158.75999999999476,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "sunken-chapel",
+      "form": "normal",
+      "difficulty": "normal",
+      "seed": 5523,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 17634.39809531891,
+      "timeLimit": 210,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 1,
+        "unitBell": 1656,
+        "bell": 3306,
+        "remainder": 11518.24385531892,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 31,
+            "points": 421.3359999999814,
+            "transfer": 879.5303999999996,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 19,
+            "points": 351.3887999999897,
+            "transfer": 776.8655999999974,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 6,
+        "unitBell": 3270,
+        "bell": 5109,
+        "remainder": 10501.682575318913,
+        "orderTicks": 1308,
+        "unitTypes": {
+          "ward": {
+            "hits": 13,
+            "points": 315.99199999999126,
+            "transfer": 661.5000000000018,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 41,
+            "points": 718.7551999999587,
+            "transfer": 1640.5199999999768,
+            "finished": 2
+          },
+          "wing": {
+            "hits": 32,
+            "points": 426.4351999999788,
+            "transfer": 968.4360000000052,
+            "finished": 2
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 492,
+        "bell": 2141,
+        "remainder": 13821.957295318933,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 19,
+            "points": 256.22559999998833,
+            "transfer": 492.1559999999881,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 3,
+            "points": 38.5984,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "sunken-chapel",
+      "form": "brutal",
+      "difficulty": "normal",
+      "seed": 5523,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 35268.79619063782,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 6,
+        "unitBreaks": 1,
+        "unitBell": 1188,
+        "bell": 2638,
+        "remainder": 30433.3093106379,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 21,
+            "points": 272.51119999996945,
+            "transfer": 527.0832000000046,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 16,
+            "points": 296.35199999996985,
+            "transfer": 660.4416000000056,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 7,
+        "unitBreaks": 5,
+        "unitBell": 2290,
+        "bell": 3939,
+        "remainder": 29554.748270637858,
+        "orderTicks": 1287,
+        "unitTypes": {
+          "ward": {
+            "hits": 9,
+            "points": 215.69199999999563,
+            "transfer": 330.7500000000073,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 38,
+            "points": 661.3775999999418,
+            "transfer": 1352.6351999999788,
+            "finished": 3
+          },
+          "wing": {
+            "hits": 19,
+            "points": 273.06719999995664,
+            "transfer": 606.4632000000274,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 1,
+        "unitBell": 148,
+        "bell": 1798,
+        "remainder": 31863.936830637846,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 7,
+            "points": 92.08079999999742,
+            "transfer": 63.504000000000815,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 8,
+            "points": 122.33599999999657,
+            "transfer": 84.67199999999866,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "sunken-chapel",
+      "form": "crazed",
+      "difficulty": "hellish",
+      "seed": 5523,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 9,
+      "initial": 42322.55542876538,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 0,
+        "unitBell": 455,
+        "bell": 1994,
+        "remainder": 38386.21462876541,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "hound": {
+            "hits": 7,
+            "points": 135.47519999998622,
+            "transfer": 296.3520000000208,
+            "finished": 0
+          },
+          "wing": {
+            "hits": 6,
+            "points": 85.73039999998711,
+            "transfer": 158.76000000000204,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 3,
+        "unitBell": 900,
+        "bell": 2683,
+        "remainder": 38851.73254876537,
+        "orderTicks": 1125,
+        "unitTypes": {
+          "ward": {
+            "hits": 5,
+            "points": 97.07999999999822,
+            "transfer": 105.83999999999651,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 19,
+            "points": 334.2239999999724,
+            "transfer": 635.0400000000445,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 6,
+            "points": 85.73039999998711,
+            "transfer": 158.76000000000204,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 4,
+        "unitBell": 0,
+        "bell": 1700,
+        "remainder": 39523.27222876535,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "hound": {
+            "hits": 15,
+            "points": 229.3008,
+            "transfer": 0,
+            "finished": 3
+          },
+          "wing": {
+            "hits": 11,
+            "points": 136.2192,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "bell-foundry",
+      "form": "normal",
+      "difficulty": "normal",
+      "seed": 5524,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 17634.39809531891,
+      "timeLimit": 210,
+      "policy": "both",
+      "escort": {
+        "breaks": 8,
+        "unitBreaks": 0,
+        "unitBell": 1447,
+        "bell": 3434,
+        "remainder": 11111.648575318888,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 46,
+            "points": 619.163999999972,
+            "transfer": 1087.5060000000067,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 7,
+            "points": 143.94240000000718,
+            "transfer": 359.85599999999613,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 4,
+        "unitBell": 2710,
+        "bell": 4696,
+        "remainder": 11023.272175318896,
+        "orderTicks": 1213,
+        "unitTypes": {
+          "hound": {
+            "hits": 28,
+            "points": 482.82479999998134,
+            "transfer": 994.8959999999861,
+            "finished": 3
+          },
+          "ward": {
+            "hits": 10,
+            "points": 244.01199999999213,
+            "transfer": 595.3500000000022,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 41,
+            "points": 552.4847999999708,
+            "transfer": 1119.258000000009,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 1,
+        "unitBell": 357,
+        "bell": 2344,
+        "remainder": 13568.638495318906,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 14,
+            "points": 209.56320000000187,
+            "transfer": 357.2099999999955,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 5,
+            "points": 78.8176,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "bell-foundry",
+      "form": "brutal",
+      "difficulty": "normal",
+      "seed": 5524,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 35268.79619063782,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 6,
+        "unitBreaks": 1,
+        "unitBell": 1736,
+        "bell": 3367,
+        "remainder": 29549.854430637904,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 30,
+            "points": 412.77599999994845,
+            "transfer": 762.0480000000134,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 32,
+            "points": 549.9295999999548,
+            "transfer": 973.7280000000137,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 2341,
+        "bell": 4133,
+        "remainder": 29513.86715063786,
+        "orderTicks": 1241,
+        "unitTypes": {
+          "hound": {
+            "hits": 32,
+            "points": 575.7695999999509,
+            "transfer": 1155.7727999999806,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 9,
+            "points": 233.551999999993,
+            "transfer": 529.2000000000116,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 25,
+            "points": 344.19679999995617,
+            "transfer": 655.678800000027,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 3,
+        "unitBell": 32,
+        "bell": 1857,
+        "remainder": 32414.056190637835,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 7,
+            "points": 88.46719999999655,
+            "transfer": 31.752000000000407,
+            "finished": 1
+          },
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 9,
+            "points": 130.36480000000003,
+            "transfer": 0,
+            "finished": 2
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "bell-foundry",
+      "form": "crazed",
+      "difficulty": "hellish",
+      "seed": 5524,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 9,
+      "initial": 42322.55542876538,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 5,
+        "unitBreaks": 1,
+        "unitBell": 373,
+        "bell": 1625,
+        "remainder": 39325.63366876535,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "hound": {
+            "hits": 11,
+            "points": 197.60639999998838,
+            "transfer": 245.5488000000114,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 5,
+            "points": 69.85439999999055,
+            "transfer": 127.00800000000163,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 7,
+        "unitBreaks": 2,
+        "unitBell": 1691,
+        "bell": 3475,
+        "remainder": 37798.1272687654,
+        "orderTicks": 1260,
+        "unitTypes": {
+          "hound": {
+            "hits": 31,
+            "points": 588.4703999999496,
+            "transfer": 1204.4591999999902,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 7,
+            "points": 165.70799999999647,
+            "transfer": 264.6000000000058,
+            "finished": 2
+          },
+          "wing": {
+            "hits": 8,
+            "points": 117.48239999998368,
+            "transfer": 222.26400000001013,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 3,
+        "unitBell": 0,
+        "bell": 1529,
+        "remainder": 39817.10422876534,
+        "orderTicks": 1167,
+        "unitTypes": {
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 11,
+            "points": 168.7152,
+            "transfer": 0,
+            "finished": 2
+          },
+          "wing": {
+            "hits": 6,
+            "points": 66.36479999999997,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "crown-crypt",
+      "form": "normal",
+      "difficulty": "normal",
+      "seed": 5525,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 17634.39809531891,
+      "timeLimit": 210,
+      "policy": "both",
+      "escort": {
+        "breaks": 8,
+        "unitBreaks": 0,
+        "unitBell": 1037,
+        "bell": 3162,
+        "remainder": 11419.432975318878,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 26,
+            "points": 358.79759999998095,
+            "transfer": 825.5520000000033,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 4,
+            "points": 84.67200000000594,
+            "transfer": 211.67999999999847,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 5,
+        "unitBell": 3503,
+        "bell": 5629,
+        "remainder": 10020.681775318903,
+        "orderTicks": 1096,
+        "unitTypes": {
+          "wing": {
+            "hits": 38,
+            "points": 519.195999999972,
+            "transfer": 1047.816000000008,
+            "finished": 1
+          },
+          "hound": {
+            "hits": 49,
+            "points": 828.4431999999579,
+            "transfer": 1926.2879999999732,
+            "finished": 4
+          },
+          "ward": {
+            "hits": 8,
+            "points": 211.67999999999302,
+            "transfer": 529.2000000000007,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 0,
+        "bell": 2125,
+        "remainder": 14477.7116953189,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 5,
+            "points": 66.67920000000001,
+            "transfer": 0,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 6,
+            "points": 83.5472,
+            "transfer": 0,
+            "finished": 2
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "crown-crypt",
+      "form": "brutal",
+      "difficulty": "normal",
+      "seed": 5525,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 9,
+      "initial": 35268.79619063782,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 1,
+        "unitBell": 1270,
+        "bell": 3252,
+        "remainder": 29685.652190637975,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "wing": {
+            "hits": 25,
+            "points": 346.0967999999518,
+            "transfer": 762.0480000000316,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 13,
+            "points": 237.01279999997934,
+            "transfer": 508.03199999998833,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 5,
+        "unitBell": 3345,
+        "bell": 5470,
+        "remainder": 28204.85987063787,
+        "orderTicks": 1131,
+        "unitTypes": {
+          "wing": {
+            "hits": 39,
+            "points": 528.5751999999441,
+            "transfer": 1016.0640000000276,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 46,
+            "points": 806.0775999999267,
+            "transfer": 1799.2799999999625,
+            "finished": 2
+          },
+          "ward": {
+            "hits": 9,
+            "points": 217.675999999993,
+            "transfer": 529.2000000000116,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 8,
+        "unitBreaks": 2,
+        "unitBell": 0,
+        "bell": 2125,
+        "remainder": 32288.543390637868,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "wing": {
+            "hits": 5,
+            "points": 66.67920000000001,
+            "transfer": 0,
+            "finished": 0
+          },
+          "hound": {
+            "hits": 8,
+            "points": 115.5472,
+            "transfer": 0,
+            "finished": 2
+          },
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      }
+    },
+    {
+      "classId": "summoner",
+      "tier": 1,
+      "arenaId": "crown-crypt",
+      "form": "crazed",
+      "difficulty": "hellish",
+      "seed": 5525,
+      "party": 1,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 9,
+      "initial": 42322.55542876538,
+      "timeLimit": 315,
+      "policy": "both",
+      "escort": {
+        "breaks": 7,
+        "unitBreaks": 1,
+        "unitBell": 466,
+        "bell": 2101,
+        "remainder": 38300.43046876541,
+        "orderTicks": 1440,
+        "unitTypes": {
+          "hound": {
+            "hits": 10,
+            "points": 167.97119999999012,
+            "transfer": 211.68000000001484,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 10,
+            "points": 133.35839999998538,
+            "transfer": 254.01600000000326,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "focus": {
+        "breaks": 8,
+        "unitBreaks": 1,
+        "unitBell": 2175,
+        "bell": 4277,
+        "remainder": 37044.58342876539,
+        "orderTicks": 1215,
+        "unitTypes": {
+          "hound": {
+            "hits": 31,
+            "points": 592.7039999999525,
+            "transfer": 1164.2400000000052,
+            "finished": 0
+          },
+          "ward": {
+            "hits": 12,
+            "points": 294.57599999999127,
+            "transfer": 661.5000000000146,
+            "finished": 1
+          },
+          "wing": {
+            "hits": 14,
+            "points": 193.68719999997853,
+            "transfer": 349.27200000001176,
+            "finished": 0
+          }
+        },
+        "hurt": 0
+      },
+      "hold": {
+        "breaks": 7,
+        "unitBreaks": 3,
+        "unitBell": 0,
+        "bell": 1682,
+        "remainder": 39629.44822876535,
+        "orderTicks": 1190,
+        "unitTypes": {
+          "ward": {
+            "hits": 2,
+            "points": 52.920000000000016,
+            "transfer": 0,
+            "finished": 0
+          },
+          "wing": {
+            "hits": 7,
+            "points": 72.40079999999998,
+            "transfer": 0,
+            "finished": 2
+          },
+          "hound": {
+            "hits": 10,
+            "points": 162.67920000000004,
+            "transfer": 0,
+            "finished": 1
+          }
+        },
+        "hurt": 0
+      }
+    }
+  ]
+}

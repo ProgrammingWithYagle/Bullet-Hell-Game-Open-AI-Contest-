@@ -1,3 +1,4 @@
+import type { DistrictSound } from './walking-district.ts';
 import type { ConductorSound } from './zero-hour-conductor.ts';
 import type { SaltSound } from './salt-patriarch.ts';
 import type { RegentSound } from './drowned-regent.ts';
@@ -123,7 +124,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound | BoilerSound | MirrorSound | ChalkSound | HarpSound | CrowSound | LedgerSound | EngineSound | RegentSound | SaltSound | CometSound | LeviathanSound | TaxerSound | MothSound | HeartSound | ProcessionSound | AstronomerSound | ConductorSound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound | BoilerSound | MirrorSound | ChalkSound | HarpSound | CrowSound | LedgerSound | EngineSound | RegentSound | SaltSound | CometSound | LeviathanSound | TaxerSound | MothSound | HeartSound | ProcessionSound | AstronomerSound | ConductorSound | DistrictSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;
@@ -344,7 +345,7 @@ export class BossDirector {
     return this.kind === 'choir' || (this.kind === 'canal-diver' && this.district.diver.submerged) || this.raids.independentBodies();
   }
   damageTransfer(id: number) {
-    if (this.endless.transfersDamage(id)) return { multiplier: 1.5, bypassArmor: true };
+    if (this.endless.transfersDamage(id)) return { multiplier: this.endless.walking.multiplier(), bypassArmor: true };
     const raid = this.raids.transfer(id);
     if (raid) return { multiplier: raid, bypassArmor: true };
     if (this.district.transfersDamage(id)) return { multiplier: 1.6, bypassArmor: true };

@@ -1,3 +1,4 @@
+import type { DistrictSound } from '../shared/walking-district.ts';
 import type { ConductorSound } from '../shared/zero-hour-conductor.ts';
 import type { SaltSound } from '../shared/salt-patriarch.ts';
 export const bellSoundSpecs = {
@@ -459,7 +460,15 @@ export const conductorSignals = {
   'conductor-point': 'regent-lock',
   'conductor-drop': 'regent-splash',
 } as const satisfies Record<ConductorSound, keyof typeof bellSoundSpecs>;
-const aliases = { ...saltSignals, ...conductorSignals };
+export const districtSignals = {
+  'district-lift': 'regent-call',
+  'district-rise': 'regent-land',
+  'district-crack': 'engine-jam',
+  'district-mark': 'regent-lock',
+  'district-fall': 'regent-splash',
+  'district-bell': 'regent-drain',
+} as const satisfies Record<DistrictSound, keyof typeof bellSoundSpecs>;
+const aliases = { ...saltSignals, ...conductorSignals, ...districtSignals };
 type Bell = keyof typeof bellSoundSpecs | keyof typeof aliases;
 export function isBellSound(id: string): id is Bell {
   return Object.hasOwn(bellSoundSpecs, id) || Object.hasOwn(aliases, id);

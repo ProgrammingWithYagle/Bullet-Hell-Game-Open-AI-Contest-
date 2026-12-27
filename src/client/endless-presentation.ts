@@ -1,3 +1,4 @@
+import { drawStreet } from './walking-presentation.ts';
 import { drawConductorCue } from './conductor-presentation.ts';
 import { drawSkyCue } from './sky-presentation.ts';
 import { drawMothCue } from './moth-presentation.ts';
@@ -94,6 +95,10 @@ export class EndlessPresentation {
         drawConductorCue(h,f,c,now,reduced,hitboxes,highContrast,boss);
         continue;
       }
+      if (c.kind === 'endless-prop' || c.kind === 'endless-march' || c.kind === 'endless-paving') {
+        drawStreet(h,f,c,now,reduced,hitboxes,highContrast,image);
+        continue;
+      }
       if (c.kind === 'endless-sky') { drawSkyCue(h,f,c,now,reduced,hitboxes,highContrast); continue; }
       if (c.kind === 'endless-moths') {
         const clip = encounterArt.find(e => e.bossId === 'moth')!;
@@ -159,47 +164,6 @@ export class EndlessPresentation {
             .fillCircle(c.x2, c.y2, c.width / 2);
         }
         h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
-      } else if (c.kind === 'endless-prop') {
-        if (c.health <= 0) continue;
-        if (c.role === 'core' && !active) {
-          circle(c.x, c.y, 17, 0x8d9d91);
-          continue;
-        }
-        image(
-          c.id,
-          'endless-prop-' + (c.role === 'core' ? 2 : c.index),
-          c.x,
-          c.y,
-          c.role === 'block' ? c.width : c.radius * 2.8,
-          c.role === 'block' ? c.height : c.radius * 2.8,
-        );
-        if (c.role === 'block') {
-          h.lineStyle(2, active ? 0xc2ccb6 : color, 0.9).strokeRect(
-            c.x - c.width / 2,
-            c.y - c.height / 2,
-            c.width,
-            c.height,
-          );
-          h.lineStyle(2, 0xc3d1b7, 0.4).strokeRect(
-            c.endX - c.width / 2,
-            c.endY - c.height / 2,
-            c.width,
-            c.height,
-          );
-          arrow(c.endX, c.endY, Math.atan2(c.endY - c.startY, c.endX - c.startX), 0xb8d8c2);
-        } else circle(c.x, c.y, c.radius, 0xe8d59d, 0.04);
-        f.fillStyle(0x10281f, 1).fillRect(
-          c.x - 24,
-          c.y + (c.height || c.radius * 2) / 2 + 10,
-          48,
-          4,
-        );
-        f.fillStyle(0xc3dfb5, 1).fillRect(
-          c.x - 24,
-          c.y + (c.height || c.radius * 2) / 2 + 10,
-          (48 * c.health) / c.maxHealth,
-          4,
-        );
       } else if (c.kind === 'endless-echo') {
         circle(c.x, c.y, c.radius, color, active ? 0.2 : 0.025);
         label(c.id, String(c.index + 1), c.x, c.y);

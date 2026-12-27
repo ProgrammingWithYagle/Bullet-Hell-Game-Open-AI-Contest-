@@ -1,0 +1,282 @@
+{
+  "passed": true,
+  "protocol": 148,
+  "tests": 3561,
+  "checks": 7,
+  "contentRevision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "priorHead": "02070727dc4234ab08a4006e5c02be03be420e30",
+  "issuedPracticeFixtures": 26693,
+  "native": [
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "gatehouse",
+      "form": "normal",
+      "raw": "testing-worker-gatehouse-normal.json",
+      "rawSha256": "a6d5ce8fa309b011959a39229e44a000e937ce2fdcb179d3604997aef0ba5fb7",
+      "log": "testing-worker-gatehouse-normal.log",
+      "logSha256": "05646a65de3f94f439f58f4a80d518bedce7b341a56fcf6bc56b33f710004e81",
+      "folder": "native-source02",
+      "damage": 722.1600000000035,
+      "openingDamage": 722.1600000000035,
+      "drains": 2,
+      "courts": 2,
+      "physicalWarnings": 10,
+      "releases": 6
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "raw": "testing-worker-bell-foundry-brutal.json",
+      "rawSha256": "f64d3935188c0d2635d412bf2973cf56178957ee25a6ecd7079dedd727d9a65d",
+      "log": "testing-worker-bell-foundry-brutal.log",
+      "logSha256": "18b1458e55a8777bcd2934b671b9215d1dff2cf08ad92efc1aef25337a77dccb",
+      "folder": "native-source02",
+      "damage": 708.0000000000036,
+      "openingDamage": 708.0000000000036,
+      "drains": 2,
+      "courts": 2,
+      "physicalWarnings": 11,
+      "releases": 7
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "raw": "testing-worker-ossuary-works-crazed.json",
+      "rawSha256": "e984b39a31dad67d561d1acfa907345a09049119bb1014256a4fbb75a54c9e3e",
+      "log": "testing-worker-ossuary-works-crazed.log",
+      "logSha256": "66b6689b17a8d5d330c9b29ec00641c4d2639a111525078462c03b1c6295901d",
+      "folder": "native-source02",
+      "damage": 722.1599999999744,
+      "openingDamage": 722.1599999999744,
+      "drains": 2,
+      "courts": 2,
+      "physicalWarnings": 15,
+      "releases": 11
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "gatehouse",
+      "form": "normal",
+      "raw": "testing-peer-gatehouse-normal.json",
+      "rawSha256": "3cfd2e6d18d4358ba19c8d9c1bfeba2157cac57701a56a0ebd9477b4d7cbf071",
+      "log": "testing-peer-gatehouse-normal.log",
+      "logSha256": "2573b05bfc829d92221790ce242e54f11f2f876ce234f50b0fdbf74fe6e3f574",
+      "folder": "native-source02",
+      "damage": 731.599609375,
+      "openingDamage": 731.599609375,
+      "drains": 2,
+      "courts": 2,
+      "physicalWarnings": 10,
+      "releases": 6
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "raw": "testing-peer-bell-foundry-brutal.json",
+      "rawSha256": "631358b55f3f35c3c15ff830f4d05d9928c5a7ae1b0953caabf0cbde84f5ad13",
+      "log": "testing-peer-bell-foundry-brutal.log",
+      "logSha256": "812f47d49b04783010bf32b852cb2b42af3ffa77364ce4e35a4236cdf40f0e16",
+      "folder": "native-source02",
+      "damage": 674.9609375,
+      "openingDamage": 674.9609375,
+      "drains": 2,
+      "courts": 2,
+      "physicalWarnings": 11,
+      "releases": 7
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "raw": "testing-peer-ossuary-works-crazed.json",
+      "rawSha256": "117154ff52451d3148994a59ff3cdd567809f31aa944318ba7827c0ef1a607eb",
+      "log": "testing-peer-ossuary-works-crazed.log",
+      "logSha256": "ceadc4f9b0a68f4f7330124afccde96927417c41f2bbd74138d9093f954fe4c0",
+      "folder": "native-source02",
+      "damage": 698.55859375,
+      "openingDamage": 698.55859375,
+      "drains": 2,
+      "courts": 2,
+      "physicalWarnings": 15,
+      "releases": 11
+    }
+  ],
+  "runtimeSourceSha256": "540794977ab72f8037469cfb41e7a723dcca4ab52fd47a1ebc704c68f75df935",
+  "sourceSnapshotSha256": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "archivedReceipts": 703,
+  "files": [
+    {
+      "name": "signals.json",
+      "sha256": "f572c2ae82a02bef3530f8c539f351cb2a4e71b303c68f21b849de3592f73075"
+    },
+    {
+      "name": "signals.png",
+      "sha256": "4479cb8252d547d4b972896fea60bdc5e7d99ae054a7fb780ba00be664e7ee6d"
+    },
+    {
+      "name": "source-verification.json",
+      "sha256": "23db641d7009d843d7f4282734c34d510e4e7bf7411eaad4b522f18ef84f5ca7"
+    },
+    {
+      "name": "issued-practice-binding.json",
+      "sha256": "9b17eb6fcdb413f4a28eba746d2ef9b00b565fd5d34e3338032a7c7bfa283b03"
+    },
+    {
+      "name": "issued-terrain.json",
+      "sha256": "015cff0b9c378476f6a2ce2a80d72573af476f87fcc389abaa188e0bdb2e1482"
+    },
+    {
+      "name": "issued-pushes.json",
+      "sha256": "c689623fc279776f499383d37348c7fd8f80bc8959181630599169c670adca19"
+    },
+    {
+      "name": "issued-witnesses.json",
+      "sha256": "895380b12992587b5b0b4443137fe23819ccb5347891b63b21bca812b4c821bb"
+    },
+    {
+      "name": "previous-contact.json",
+      "sha256": "a546c9d742d4a3e25955695e7297630a9d83ffdfd9bb11f3a460b683feb108c0"
+    },
+    {
+      "name": "contact.json",
+      "sha256": "4aa1a3e4b1ea72e7d5f86ed9b9d24f8bc77c29bbb7ee0ae3e370135aeceeed1a"
+    },
+    {
+      "name": "terrain.json",
+      "sha256": "f51406c28e1b9ba254875639b032a3747ca23bbc458e6d4bb2b3bf217f8557d7"
+    },
+    {
+      "name": "entrypoints.json",
+      "sha256": "fd677a6ba9f5cc089a245a42c2c5598fae6a7d14e48da53abfce3610e2b29529"
+    },
+    {
+      "name": "free-play-openings.json",
+      "sha256": "1f33e3c3cd4baf19a03ec822070fb00b7f2b219cf401752533f0f1f547f0f94b"
+    },
+    {
+      "name": "presentation.json",
+      "sha256": "5430a20a4446e1b8c11944a655602e577fb5f15efeef3d9046a172cbc93bcf51"
+    },
+    {
+      "name": "rosters.json",
+      "sha256": "5c81c71a6cb8284ea43002ccb24d478791c806f6d65542c8e96761b7cf359e5e"
+    },
+    {
+      "name": "catalog-regeneration.json",
+      "sha256": "5fbe2d3c1595b77d05b4fe50ba012e9a0fde1362899f55964709d142c1e75f44"
+    },
+    {
+      "name": "approaches.json",
+      "sha256": "5b83c70ea521ee406125bd3fd95f69ba59b9efd343725b09cebf2dd8e850faeb"
+    },
+    {
+      "name": "ward.json",
+      "sha256": "a04197a82f5bd3fdb0576ff6c2a474f953949bbf1ac82a621fc80a7ec0e37377"
+    },
+    {
+      "name": "shove.json",
+      "sha256": "c5ec8359953ef358ed17150888106d05b0729dddfceeec8b225150fb5adfc49f"
+    },
+    {
+      "name": "street-warnings.json",
+      "sha256": "e6ce1d03aff279b81a025c635ee2501563134ac8c9a2c1e4f402a086658e92f6"
+    },
+    {
+      "name": "patterns.json",
+      "sha256": "e983f6f390f3bbf5a9ba925031cd5830cf6a77fef0e33b7458a8fe60e78512f0"
+    },
+    {
+      "name": "durability.json",
+      "sha256": "d2a457d5ebb4a65b4f7a839bf3ebfc5ec59f14dc9072fb5d926f1adfc161cd44"
+    },
+    {
+      "name": "combat.json",
+      "sha256": "c3ddc9263b77b212e9d22bd87b471982296811030840bf0b37eb79e063f6a5f5"
+    },
+    {
+      "name": "timers.json",
+      "sha256": "7bdd29728a512b91d2215862ecf6e66243c9afa4b8631107cb2f5abd50c2e3fd"
+    },
+    {
+      "name": "late-break.json",
+      "sha256": "2ce06eaa87bdd87684c6eb858343c440c94937d4c09736352afdaa2274453c07"
+    },
+    {
+      "name": "movement-risk.json",
+      "sha256": "b84f8f9e5d8e5ba54032216ab8d2ea576aacfa43869e7e7f3617befc70b9bd75"
+    },
+    {
+      "name": "abilities.json",
+      "sha256": "e09909fae3dfa6493a88fc63b9a5d3094a40acadc7379f2f394b28c37a77e3fb"
+    },
+    {
+      "name": "solo-starts.json",
+      "sha256": "3deb1b2399c4a60fe4f44d0015ef47351d8e6bf411d0d80b20a0612923032923"
+    },
+    {
+      "name": "reconnection.json",
+      "sha256": "3917f8b5bc4de919073d1f6ac592ef820b29e1f56dbb68243192c3b3790f8b9b"
+    },
+    {
+      "name": "companions.json",
+      "sha256": "0f359f5320ef1d9d46adbe27329beeec34165985bef0892c1f1a196e49c34717"
+    },
+    {
+      "name": "endless-baby.json",
+      "sha256": "6d468cfe14cad83f4c4608ab11d4d1e8af6dfabe3251550711d8560fce678959"
+    },
+    {
+      "name": "endless-easy.json",
+      "sha256": "64e7fdf556a2e14e2b62bcb823c757d4da9b88985e8e7e064444a79ba9e1dede"
+    },
+    {
+      "name": "endless-normal.json",
+      "sha256": "08bff0523a3cae68b1b6b22126197ecb677be68d144401cf75e00c0fd9438338"
+    },
+    {
+      "name": "first-native-attempt.json",
+      "sha256": "39c9c535cba9e098bec0e8242fd27ca0ba9fca82b6f8715f789f331506d0612a"
+    },
+    {
+      "name": "bell-foundry-trace.json",
+      "sha256": "3b39a8a2a2e6aa354953ca1aef8c0a648ce71cf480042d6009afcbb22e8af06d"
+    },
+    {
+      "name": "native.json",
+      "sha256": "ad4e2e3113f6702fb9beec19e2daa9476348e7aebc1f91a086a1cb61013fbc53"
+    },
+    {
+      "name": "comparison.json",
+      "sha256": "52a5cc68c266a9583db2539d098af91c4d78918f5406678fe16d9aae6a6b4baa"
+    },
+    {
+      "name": "source-receipts.zip",
+      "sha256": "ad9da84aa74b7ce76bca0d251a55cf4e5e582f269124ff940aea5a19164b7a4c"
+    },
+    {
+      "name": "source-receipt-index.json",
+      "sha256": "5bc62cc91ccb42db68b094a63605245a99572165e5e4fec1370141fc0d442f77"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { walkingGuide, walkingHint } from './walking-text.ts';
 import { conductorGuide, conductorHint } from './conductor-text.ts';
 import { saltGuide, saltHint } from './salt-text.ts';
 import { regentGuide, regentHint } from './regent-text.ts';
@@ -78,6 +79,7 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
   if (view.boss.id === 'regent') return view.phase === 'combat' ? regentHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : regentGuide(locale);
   if (view.boss.id === 'engine') return view.phase === 'combat' ? engineHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : engineGuide(locale);
   if (view.boss.id === 'ledger-leech') return view.phase === 'combat' ? ledgerHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : ledgerGuide(locale);
+  if (view.boss.id === 'walking-district') return view.phase === 'combat' ? walkingHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : walkingGuide(locale);
   if (view.boss.id === 'zero-hour-conductor') return view.phase === 'combat' ? conductorHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : conductorGuide(locale);
   if (view.boss.id === 'unlit-astronomer') return view.phase === 'combat' ? skyHint(locale, view.combatTick, view.bossCues) : skyGuide(locale);
   if (view.boss.id === 'choir-of-moths') return view.phase === 'combat' ? mothHint(locale, view.combatTick, view.bossCues) : mothGuide(locale);

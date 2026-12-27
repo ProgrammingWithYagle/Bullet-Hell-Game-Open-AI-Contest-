@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.25-zero-hour-conductor**, protocol 147. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.26-walking-district**, protocol 148. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-26 — Break the buildings
+
+### Walking District
+
+- Step clear of the foundations. The arrows show where the two buildings will move.
+- Leave the crossed streets before the borders fill. Break the building with the matching seal to stop a pending strike. Dodge strikes marked with a bell.
+- Hit the bell as soon as its ring lights up. It starts at 1.5× damage for four seconds. Break both buildings for 2.5× damage for 5.6 seconds across the team.
 
 ## 2026-12-25 — Keep the beat
 

@@ -933,7 +933,40 @@ const issuedConductor = {
   }
 };
 
-export function catalogBeforeConductor<T extends Catalog>(catalog: T) {
+const issuedWalking = {
+  "signature": {
+    "id": "walking-district",
+    "behavior": "Lift two temporary building blocks and shift them along outlined lanes, exposing one large central weak point.",
+    "counterplay": "Use the broad outer bypass or the cleared central path after the blocks settle.",
+    "parameters": {
+      "blocks": 2,
+      "blockWidthPx": 150,
+      "blockHeightPx": 130,
+      "blockSpeedPxPerSecond": 55,
+      "outerBypassWidthPx": 200,
+      "weakPointSeconds": 4,
+      "warningSeconds": 1.8,
+      "cycleSeconds": 13
+    }
+  },
+  "mechanics": {
+    "blocks": 2,
+    "blockWidthPx": 150,
+    "blockHeightPx": 130,
+    "blockSpeedPxPerSecond": 55,
+    "outerBypassWidthPx": 200,
+    "weakPointSeconds": 4,
+    "warningSeconds": 1.8,
+    "cycleSeconds": 13
+  }
+};
+
+export function catalogBeforeWalking<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'walking-district' ? { ...boss, ...issuedWalking } : boss) };
+}
+
+export function catalogBeforeConductor<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeWalking(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'zero-hour-conductor' ? { ...boss, ...issuedConductor } : boss) };
 }
 

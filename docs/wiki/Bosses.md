@@ -141,6 +141,10 @@ All sixty-six identities now execute. Native art and automated combat checks do 
 
 The Conductor points to a podium beside four lanes. On each beat, only the three crossed lanes strike. A ring marks the scoring spot in the open lane. The next ring moves one lane at a time. Advanced forms also shift the ring along its lane. Stand in the ring as its rim fills, then follow the arrow. Anyone can score the beat. Three team marks cancel the spotlights and give everyone 1.9× damage for 3.6 seconds. Four add 1.2 seconds. Below three, dodge one freshly aimed spotlight per miss. Sound is optional.
 
+**Walking District**
+
+Two buildings rise from outlined foundations and move along the arrows. The District marches beside a bell. Crossed streets strike as their borders fill. A roof, twin windows or a bell marks the source. Later phases add intersections. Leave the foundations and step off every marked arm. Break a building to cancel its pending strikes, or go around it. Six seconds in, the bell opens for four seconds at 1.5× damage. Each building destroyed adds 0.8 seconds and raises the multiplier by 0.5 for everyone. Bell strikes still land.
+
 Numbered history, beat pips, safe lane markers and knock counts remain visible. Sound, color distinction and unaided memorization are not required.
 
 ## Hollow Constable motion

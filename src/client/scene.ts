@@ -1,3 +1,4 @@
+import { walkingFrame } from './walking-presentation.ts';
 import { conductorFrame } from './conductor-presentation.ts';
 import { saltFrame } from './salt-presentation.ts';
 import { regentCrown, regentFrame } from './regent-presentation.ts';
@@ -1638,6 +1639,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='regent'?regentFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='engine'?engineFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='ledger-leech'?ledgerFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='walking-district'?walkingFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='zero-hour-conductor'?conductorFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='unlit-astronomer'?skyFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='quarantine-heart'?heartFrame(view.bossCues,now,this.reduceMotion):

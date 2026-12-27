@@ -203,7 +203,20 @@ test('Conductor commits one four-beat sequence with adjacent safe lanes and a te
   assert.equal(f.hurt.length,0);
 });
 test('Walking District blocks move exactly 55px/s, are actual shared solids and expose a timed core', () => {
+  const lower = fixture('walking-district');
+  lower.cast();
+  const moving = of(lower, 'endless-prop').filter(p => p.role === 'block');
+  assert.equal(moving.length, 2);
+  lower.step(moving[0].at + 30);
+  for (const p of moving) {
+    const length = Math.hypot(p.endX - p.startX, p.endY - p.startY);
+    assert(length > 55);
+    assert(Math.abs(p.x - p.startX - 55 * (p.endX - p.startX) / length) < 1e-8);
+    assert(Math.abs(p.y - p.startY - 55 * (p.endY - p.startY) / length) < 1e-8);
+  }
+  // The central plaza also exercises the original straight, southbound route.
   const f = fixture('walking-district');
+  f.c.targets[0].y = f.c.targets[0].oldY = 500;
   f.cast();
   const blocks = of(f, 'endless-prop').filter((p) => p.role === 'block'),
     core = of(f, 'endless-prop').find((p) => p.role === 'core')!;

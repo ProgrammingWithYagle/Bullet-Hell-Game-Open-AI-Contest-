@@ -1,0 +1,3867 @@
+{
+  "passed": true,
+  "protocol": 148,
+  "revision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "source": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "driver": "0ca71dfbdda501edaae7abb66ccf8f76b227ab3a99fa609b9943bbea47bd5c3d",
+  "inputs": {
+    "late-break01.json": "2ce06eaa87bdd87684c6eb858343c440c94937d4c09736352afdaa2274453c07",
+    "all-openings01.json": "1f33e3c3cd4baf19a03ec822070fb00b7f2b219cf401752533f0f1f547f0f94b",
+    "exact-base01-gatehouse.json": "85d509db7a8c00da8cbab935a17f76cd6eeb78df076bbca2654601502472f2c1",
+    "direct-step-starter-gatehouse.json": "05f13c253630ab5baaeaccdab6b8639aff1259e05434f772108d3a7f3e5a6c7a",
+    "exact-double-starter-gatehouse.json": "a3079fe241e8e58668bbe0185deec301308fe3d548c6a63c8faa0607d81807f4",
+    "direct-center-damage-gatehouse.json": "af8085b3d6832d872e7bfb2d4fd8062d04e9b8d5236d1d1da61ec95b4f0b7b39",
+    "direct-step-damage-gatehouse.json": "ed88ba7ee37fd1f1675a3202e77f010dca0075b136e1eef2b6a9312bbefcc944",
+    "exact-double-damage-gatehouse.json": "773b617567d8d3d55922ac8df03ff93b0e3ac4311aa57c3eeb586197c2ccfc5c",
+    "exact-base01-triage-yard.json": "fbfbe359c8f6b9864fca15e7439adebedfb47cfa19695374906cefe92b7c1950",
+    "direct-step-starter-triage-yard.json": "2cdde6f0761d8f59d0fd48ef2ccf9a8136460a2b66e06ee8ddc9950fceafc4df",
+    "exact-double-starter-triage-yard.json": "78dc64036baf93bb6cd137bc992c18a3bffe3dc2144a941d7b956a5462300daa",
+    "direct-center-damage-triage-yard.json": "56ea051d514636c0c9630cd8bba2b8be8279ed28228fdee743818aec8e785927",
+    "direct-step-damage-triage-yard.json": "39e796ef96433c23b4946ac3cdce1cbf0438fe07e78362246fde0828c8fbf330",
+    "exact-double-damage-triage-yard.json": "f31153e92a6cf2c17af09427f74ea90410a40d34c0f0623d52a1d2d68ba98f18",
+    "exact-base01-ossuary-works.json": "b919af1dabb5ff379d524b220469b3de97c2e2d742d76062b9a3fe8b0cfd67db",
+    "direct-step-starter-ossuary-works.json": "61d296ffc9c65e1f200faa7d105fed13da21ba99428c2021e4039f6c697bc642",
+    "exact-double-starter-ossuary-works.json": "693e7ea64cb97ef290f21c43314aaf609c56f53afa122703eaf3d6afff7cff49",
+    "direct-center-damage-ossuary-works.json": "5897e0a7ad62278bbe2fc5419d53d18a5d0c8c675a3eb47fcfb4f3d4480ba8a6",
+    "direct-step-damage-ossuary-works.json": "98d64934c6ef15c5d3c75f1483cb99a6c4df81080dc349e6512904c364a30b89",
+    "exact-double-damage-ossuary-works.json": "e5172a9781105c7f8ad6ba93d3cc7bce1296b6c22e44b90ab087cbd89e9ff9f9",
+    "exact-base01-sunken-chapel.json": "0a5e5be0e50c841bb83ef7e4fce9c3674844c11c37256bb28b586a2440d878f5",
+    "direct-step-starter-sunken-chapel.json": "58cb8f3a87ae82cfc03beaa7fa12dd13ee2a2df578018f84002636d8c44d807e",
+    "exact-double-starter-sunken-chapel.json": "4f01e8f648fea9495591961c43b60ee149460f0ca8e2e474a522e5f6b2d73b07",
+    "direct-center-damage-sunken-chapel.json": "82cfd83cc81ae89bc4caef2981a3f9039eb8b5623abe92040d57f2f668ebf17e",
+    "direct-step-damage-sunken-chapel.json": "99ed2b7f4cdfffca4757cf9103e75cf7dca2c5a5289516d11629880e5cb67229",
+    "exact-double-damage-sunken-chapel.json": "9963affb89e8648c81bf64825997ba119a3d39db2335e7340d018cc3646b9eac",
+    "exact-base01-bell-foundry.json": "e35ad939e40f58dd74c76637fd2a9e25bebcf4456b91cb67fb7f54bad1a53b3d",
+    "direct-step-starter-bell-foundry.json": "2cb64276954bea8b7fcbfbccfeef8529bc9f7816c0c19c3084292ad0199a2b3e",
+    "exact-double-starter-bell-foundry.json": "a5c2a56d7bc1a6b27982c8bbea04012ce3aa487295d5c20823acf3724233f6db",
+    "direct-center-damage-bell-foundry.json": "d649636d96fa39bec3806570568b592536fbe55312f69b2cefee157fe5634d10",
+    "direct-step-damage-bell-foundry.json": "4229cefb6e1da0710dec0085a63d7289688dccca23acf9b60f092c236d5fe137",
+    "exact-double-damage-bell-foundry.json": "6326def0af330a5d66a637d93cad8ad50ab9f97952621859f71fb49f004df3db",
+    "exact-base01-crown-crypt.json": "04e9883e8d07f20801c2f7f1ad635a4e001e62ea475fe357fff21d4807c13393",
+    "direct-step-starter-crown-crypt.json": "939b81b836a642ecaf98dfc8afc64e36de3a7e91292a86220209a59b0e3b0a24",
+    "exact-double-starter-crown-crypt.json": "a22184668986ba5e3a95a793245baf535bcea27a4bd61d02940000c866b467a9",
+    "direct-center-damage-crown-crypt.json": "47a1a11c0f627b6bfbadb3d6d6de069865a259310375130f150eb081f9e55ca4",
+    "direct-step-damage-crown-crypt.json": "1caec02ccb26765ffd1efddedab411ccfd8f04627d7626313c27b453c9aeeaeb",
+    "exact-double-damage-crown-crypt.json": "023ab964604f887175d34c98faa30ac8d4af0b8112afe23ec53c3530c7f77ebe"
+  },
+  "scripts": {
+    "direct": "2dbd76e918601b4f2a04c77eb0eee9871582372c1d8c1562fd9c967afee9f921",
+    "sidestep": "a6b40e404dcf146785963f95c12b8a81c80c4dc1de390609f1625f35a4d2ecb9",
+    "check-late-break": "361ae5db38c43a5a87e9b8021d80211b3283e0c0182474cec590b18474687cd2",
+    "check-all-openings": "e359620c7109797861bc05af9af23d630f6c43bffea7abb8734786be6deabe47",
+    "policy01": "26c76fa7cf3ea761de6f2d4b04a5e5823316f6e7ff9989648d26b62671d03b11",
+    "reply-policy": "7b05cbe735e8983a0edb6f2989db5012797263fdaa7b8d94e21db59a12466341",
+    "walk-street": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+    "match": "d6bf5e3e013e5f3cb2f90904d46c17a95ae0d9561ae64ac52b00ab2345104241",
+    "timer": "e787e43b209ebc6c14e1d6eea4eedfd15b49b861e7c83711e68d3937c3eec686"
+  },
+  "openings": {
+    "tested": 180,
+    "firstBoth": 130,
+    "secondBoth": 180,
+    "minHits": 3,
+    "maxDelay": 118
+  },
+  "matchedEarlyFinishes": 18,
+  "summary": {
+    "starter-center": {
+      "trials": 36,
+      "clears": 6,
+      "timeout": 30,
+      "hurt": 0,
+      "lava": 0,
+      "time": 277.5,
+      "maximum": 36,
+      "throughBell": 680387,
+      "two": 631261
+    },
+    "starter-step": {
+      "trials": 36,
+      "clears": 6,
+      "timeout": 30,
+      "hurt": 0,
+      "lava": 0,
+      "time": 277.5,
+      "maximum": 36,
+      "throughBell": 693173,
+      "two": 690568
+    },
+    "starter-long": {
+      "trials": 36,
+      "clears": 30,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 404.3,
+      "maximum": 36,
+      "throughBell": 947228,
+      "two": 871444
+    },
+    "damage-center": {
+      "trials": 36,
+      "clears": 12,
+      "timeout": 24,
+      "hurt": 0,
+      "lava": 0,
+      "time": 272.4,
+      "maximum": 36,
+      "throughBell": 783350,
+      "two": 774691
+    },
+    "damage-step": {
+      "trials": 36,
+      "clears": 12,
+      "timeout": 24,
+      "hurt": 0,
+      "lava": 0,
+      "time": 272.3,
+      "maximum": 36,
+      "throughBell": 784483,
+      "two": 784315
+    },
+    "damage-long": {
+      "trials": 36,
+      "clears": 36,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 342.6,
+      "maximum": 36,
+      "throughBell": 963284,
+      "two": 949725
+    }
+  },
+  "forms": {
+    "starter-center-normal": {
+      "trials": 12,
+      "clears": 6,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 202.5,
+      "maximum": 12,
+      "throughBell": 172776,
+      "two": 171870
+    },
+    "starter-center-brutal": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 262131,
+      "two": 242704
+    },
+    "starter-center-crazed": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 245479,
+      "two": 216687
+    },
+    "starter-step-normal": {
+      "trials": 12,
+      "clears": 6,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 202.5,
+      "maximum": 12,
+      "throughBell": 173002,
+      "two": 173002
+    },
+    "starter-step-brutal": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 263236,
+      "two": 262197
+    },
+    "starter-step-crazed": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 256935,
+      "two": 255368
+    },
+    "starter-long-normal": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 209.8,
+      "maximum": 12,
+      "throughBell": 176723,
+      "two": 175817
+    },
+    "starter-long-brutal": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 446.4,
+      "maximum": 12,
+      "throughBell": 360070,
+      "two": 335885
+    },
+    "starter-long-crazed": {
+      "trials": 12,
+      "clears": 6,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 556.6,
+      "maximum": 12,
+      "throughBell": 410435,
+      "two": 359743
+    },
+    "damage-center-normal": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 187.1,
+      "maximum": 12,
+      "throughBell": 175247,
+      "two": 174234
+    },
+    "damage-center-brutal": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 305592,
+      "two": 303164
+    },
+    "damage-center-crazed": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 302511,
+      "two": 297294
+    },
+    "damage-step-normal": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 187,
+      "maximum": 12,
+      "throughBell": 175171,
+      "two": 175171
+    },
+    "damage-step-brutal": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 306258,
+      "two": 306173
+    },
+    "damage-step-crazed": {
+      "trials": 12,
+      "clears": 0,
+      "timeout": 12,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 12,
+      "throughBell": 303054,
+      "two": 302970
+    },
+    "damage-long-normal": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 187.1,
+      "maximum": 12,
+      "throughBell": 175247,
+      "two": 174234
+    },
+    "damage-long-brutal": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 375.3,
+      "maximum": 12,
+      "throughBell": 354136,
+      "two": 350925
+    },
+    "damage-long-crazed": {
+      "trials": 12,
+      "clears": 12,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 465.4,
+      "maximum": 12,
+      "throughBell": 433901,
+      "two": 424566
+    }
+  },
+  "parties": {
+    "starter-center-normal-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 210,
+      "maximum": 6,
+      "throughBell": 64508,
+      "two": 63602
+    },
+    "starter-center-normal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 195,
+      "maximum": 6,
+      "throughBell": 108268,
+      "two": 108268
+    },
+    "starter-center-brutal-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 86617,
+      "two": 67189
+    },
+    "starter-center-brutal-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 175515,
+      "two": 175515
+    },
+    "starter-center-crazed-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 70234,
+      "two": 41442
+    },
+    "starter-center-crazed-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 175246,
+      "two": 175246
+    },
+    "starter-step-normal-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 210,
+      "maximum": 6,
+      "throughBell": 64735,
+      "two": 64735
+    },
+    "starter-step-normal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 195,
+      "maximum": 6,
+      "throughBell": 108268,
+      "two": 108268
+    },
+    "starter-step-brutal-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 87721,
+      "two": 86683
+    },
+    "starter-step-brutal-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 175515,
+      "two": 175515
+    },
+    "starter-step-crazed-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 81689,
+      "two": 80122
+    },
+    "starter-step-crazed-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 175246,
+      "two": 175246
+    },
+    "starter-long-normal-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 224.6,
+      "maximum": 6,
+      "throughBell": 68455,
+      "two": 67549
+    },
+    "starter-long-normal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 195,
+      "maximum": 6,
+      "throughBell": 108268,
+      "two": 108268
+    },
+    "starter-long-brutal-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 493,
+      "maximum": 6,
+      "throughBell": 138616,
+      "two": 114431
+    },
+    "starter-long-brutal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 399.8,
+      "maximum": 6,
+      "throughBell": 221454,
+      "two": 221454
+    },
+    "starter-long-crazed-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 630,
+      "maximum": 6,
+      "throughBell": 140514,
+      "two": 89822
+    },
+    "starter-long-crazed-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 483.2,
+      "maximum": 6,
+      "throughBell": 269921,
+      "two": 269921
+    },
+    "damage-center-normal-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 202.6,
+      "maximum": 6,
+      "throughBell": 68238,
+      "two": 67225
+    },
+    "damage-center-normal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 171.5,
+      "maximum": 6,
+      "throughBell": 107009,
+      "two": 107009
+    },
+    "damage-center-brutal-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 107580,
+      "two": 105151
+    },
+    "damage-center-brutal-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 198012,
+      "two": 198012
+    },
+    "damage-center-crazed-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 105880,
+      "two": 100663
+    },
+    "damage-center-crazed-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 196631,
+      "two": 196631
+    },
+    "damage-step-normal-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 202.5,
+      "maximum": 6,
+      "throughBell": 68162,
+      "two": 68162
+    },
+    "damage-step-normal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 171.5,
+      "maximum": 6,
+      "throughBell": 107009,
+      "two": 107009
+    },
+    "damage-step-brutal-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 108245,
+      "two": 108161
+    },
+    "damage-step-brutal-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 198012,
+      "two": 198012
+    },
+    "damage-step-crazed-1": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 106424,
+      "two": 106339
+    },
+    "damage-step-crazed-2": {
+      "trials": 6,
+      "clears": 0,
+      "timeout": 6,
+      "hurt": 0,
+      "lava": 0,
+      "time": 315,
+      "maximum": 6,
+      "throughBell": 196631,
+      "two": 196631
+    },
+    "damage-long-normal-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 202.6,
+      "maximum": 6,
+      "throughBell": 68238,
+      "two": 67225
+    },
+    "damage-long-normal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 171.5,
+      "maximum": 6,
+      "throughBell": 107009,
+      "two": 107009
+    },
+    "damage-long-brutal-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 403.3,
+      "maximum": 6,
+      "throughBell": 137679,
+      "two": 134469
+    },
+    "damage-long-brutal-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 347.4,
+      "maximum": 6,
+      "throughBell": 216457,
+      "two": 216457
+    },
+    "damage-long-crazed-1": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 506.9,
+      "maximum": 6,
+      "throughBell": 169523,
+      "two": 160188
+    },
+    "damage-long-crazed-2": {
+      "trials": 6,
+      "clears": 6,
+      "timeout": 0,
+      "hurt": 0,
+      "lava": 0,
+      "time": 424,
+      "maximum": 6,
+      "throughBell": 264378,
+      "two": 264378
+    }
+  },
+  "deadlines": [
+    {
+      "budget": "starter",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 641.3584762551071,
+        "bell": 10832,
+        "both": 10832,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 641.3584762551071,
+        "bell": 10832,
+        "both": 10832,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 220.93333333333334,
+        "remaining": 0,
+        "bell": 11404,
+        "both": 11404,
+        "breaks": 34,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 192.96666666666667,
+        "remaining": 0,
+        "bell": 17822,
+        "both": 17822,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 192.96666666666667,
+        "remaining": 0,
+        "bell": 17822,
+        "both": 17822,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 192.96666666666667,
+        "remaining": 0,
+        "bell": 17822,
+        "both": 17822,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10306.412952510063,
+        "bell": 14590,
+        "both": 11871,
+        "breaks": 44,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9896.716952509942,
+        "bell": 15430,
+        "both": 15316,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 493.23333333333335,
+        "remaining": 0,
+        "bell": 23153,
+        "both": 19132,
+        "breaks": 71,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9662.556819267696,
+        "bell": 29414,
+        "both": 29414,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9662.556819267696,
+        "bell": 29414,
+        "both": 29414,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 397.53333333333336,
+        "remaining": 0,
+        "bell": 36825,
+        "both": 36825,
+        "breaks": 62,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 17908.22034301213,
+        "bell": 11998,
+        "both": 7410,
+        "breaks": 36,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 16228.844343012035,
+        "bell": 14807,
+        "both": 14467,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": false,
+        "seconds": 630,
+        "remaining": 2604.0923430120956,
+        "bell": 23345,
+        "both": 14207,
+        "breaks": 73,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 19414.635383121524,
+        "bell": 29551,
+        "both": 29551,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 19414.635383121524,
+        "bell": 29551,
+        "both": 29551,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 477.8666666666667,
+        "remaining": 0,
+        "bell": 44623,
+        "both": 44623,
+        "breaks": 74,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": true,
+        "seconds": 197.23333333333332,
+        "remaining": 0,
+        "bell": 11405,
+        "both": 11405,
+        "breaks": 30,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 197.23333333333332,
+        "remaining": 0,
+        "bell": 11405,
+        "both": 11405,
+        "breaks": 30,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 197.23333333333332,
+        "remaining": 0,
+        "bell": 11405,
+        "both": 11405,
+        "breaks": 30,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 168.63333333333333,
+        "remaining": 0,
+        "bell": 17694,
+        "both": 17694,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 168.63333333333333,
+        "remaining": 0,
+        "bell": 17694,
+        "both": 17694,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 168.63333333333333,
+        "remaining": 0,
+        "bell": 17694,
+        "both": 17694,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 5923.932952510536,
+        "bell": 18084,
+        "both": 18084,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 5923.932952510536,
+        "bell": 18084,
+        "both": 18084,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 398.96666666666664,
+        "remaining": 0,
+        "bell": 22971,
+        "both": 22971,
+        "breaks": 62,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 3961.3858192673397,
+        "bell": 33104,
+        "both": 33104,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 3961.3858192673397,
+        "bell": 33104,
+        "both": 33104,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 346.4,
+        "remaining": 0,
+        "bell": 35989,
+        "both": 35989,
+        "breaks": 54,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12430.748343012585,
+        "bell": 17862,
+        "both": 17609,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12569.084343012584,
+        "bell": 17794,
+        "both": 17794,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 504.6333333333333,
+        "remaining": 0,
+        "bell": 28251,
+        "both": 27174,
+        "breaks": 78,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5141,
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14041.866383120563,
+        "bell": 33088,
+        "both": 33088,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14041.866383120563,
+        "bell": 33088,
+        "both": 33088,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 416.6666666666667,
+        "remaining": 0,
+        "bell": 44018,
+        "both": 44018,
+        "breaks": 64,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 786.7344762551156,
+        "bell": 10832,
+        "both": 10832,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 786.7344762551156,
+        "bell": 10832,
+        "both": 10832,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 222.93333333333334,
+        "remaining": 0,
+        "bell": 11493,
+        "both": 11493,
+        "breaks": 34,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 194.8,
+        "remaining": 0,
+        "bell": 18101,
+        "both": 18101,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 194.8,
+        "remaining": 0,
+        "bell": 18101,
+        "both": 18101,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 194.8,
+        "remaining": 0,
+        "bell": 18101,
+        "both": 18101,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9888.220952510072,
+        "bell": 15198,
+        "both": 12650,
+        "breaks": 45,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10956.828952509955,
+        "bell": 14556,
+        "both": 14349,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 489,
+        "remaining": 0,
+        "bell": 23435,
+        "both": 20036,
+        "breaks": 73,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9973.138819267693,
+        "bell": 29310,
+        "both": 29310,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9973.138819267693,
+        "bell": 29310,
+        "both": 29310,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 399.8,
+        "remaining": 0,
+        "bell": 36854,
+        "both": 36854,
+        "breaks": 62,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 17738.30034301214,
+        "bell": 12168,
+        "both": 8071,
+        "breaks": 37,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 16898.140343012037,
+        "bell": 14179,
+        "both": 13877,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": false,
+        "seconds": 630,
+        "remaining": 2460.604343012095,
+        "bell": 23562,
+        "both": 15670,
+        "breaks": 79,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20072.549383121514,
+        "bell": 29231,
+        "both": 29231,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20072.549383121514,
+        "bell": 29231,
+        "both": 29231,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 480.96666666666664,
+        "remaining": 0,
+        "bell": 45101,
+        "both": 45101,
+        "breaks": 74,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": true,
+        "seconds": 203.5,
+        "remaining": 0,
+        "bell": 11366,
+        "both": 11366,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 203.5,
+        "remaining": 0,
+        "bell": 11366,
+        "both": 11366,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 203.5,
+        "remaining": 0,
+        "bell": 11366,
+        "both": 11366,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 170.8,
+        "remaining": 0,
+        "bell": 17953,
+        "both": 17953,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 170.8,
+        "remaining": 0,
+        "bell": 17953,
+        "both": 17953,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 170.8,
+        "remaining": 0,
+        "bell": 17953,
+        "both": 17953,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6099.228952510516,
+        "bell": 18137,
+        "both": 18137,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6099.228952510516,
+        "bell": 18137,
+        "both": 18137,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 402.6333333333333,
+        "remaining": 0,
+        "bell": 23172,
+        "both": 23172,
+        "breaks": 62,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4247.966819267359,
+        "bell": 33067,
+        "both": 33067,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4247.966819267359,
+        "bell": 33067,
+        "both": 33067,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 347.5,
+        "remaining": 0,
+        "bell": 36093,
+        "both": 36093,
+        "breaks": 54,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12356.828343012545,
+        "bell": 18010,
+        "both": 16870,
+        "breaks": 46,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12253.340343012596,
+        "bell": 18242,
+        "both": 18242,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 502.1,
+        "remaining": 0,
+        "bell": 28276,
+        "both": 26354,
+        "breaks": 76,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5142,
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14870.094383120602,
+        "bell": 32435,
+        "both": 32435,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14870.094383120602,
+        "bell": 32435,
+        "both": 32435,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 426.96666666666664,
+        "remaining": 0,
+        "bell": 43774,
+        "both": 43774,
+        "breaks": 66,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 906.6224762551202,
+        "bell": 10601,
+        "both": 10148,
+        "breaks": 31,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 849.9824762551133,
+        "bell": 10714,
+        "both": 10714,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 229.1,
+        "remaining": 0,
+        "bell": 11311,
+        "both": 10858,
+        "breaks": 35,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 195.4,
+        "remaining": 0,
+        "bell": 18286,
+        "both": 18286,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 195.4,
+        "remaining": 0,
+        "bell": 18286,
+        "both": 18286,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 195.4,
+        "remaining": 0,
+        "bell": 18286,
+        "both": 18286,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 11442.044952510118,
+        "bell": 12555,
+        "both": 7458,
+        "breaks": 39,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 11596.860952509942,
+        "bell": 13405,
+        "both": 13216,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 508.5,
+        "remaining": 0,
+        "bell": 21887,
+        "both": 16260,
+        "breaks": 68,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10014.092819267658,
+        "bell": 29258,
+        "both": 29258,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10014.092819267658,
+        "bell": 29258,
+        "both": 29258,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 399.6333333333333,
+        "remaining": 0,
+        "bell": 36996,
+        "both": 36996,
+        "breaks": 62,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18374.556343012144,
+        "bell": 11649,
+        "both": 6797,
+        "breaks": 36,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18662.476343012026,
+        "bell": 12768,
+        "both": 12579,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": false,
+        "seconds": 630,
+        "remaining": 3324.364343012083,
+        "bell": 22887,
+        "both": 13806,
+        "breaks": 75,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20168.927383121492,
+        "bell": 29283,
+        "both": 29283,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20168.927383121492,
+        "bell": 29283,
+        "both": 29283,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 482.23333333333335,
+        "remaining": 0,
+        "bell": 45271,
+        "both": 45271,
+        "breaks": 74,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": true,
+        "seconds": 204.8,
+        "remaining": 0,
+        "bell": 11305,
+        "both": 10798,
+        "breaks": 31,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 206.4,
+        "remaining": 0,
+        "bell": 11294,
+        "both": 11294,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 204.8,
+        "remaining": 0,
+        "bell": 11305,
+        "both": 10798,
+        "breaks": 31,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 171.33333333333334,
+        "remaining": 0,
+        "bell": 18001,
+        "both": 18001,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 171.33333333333334,
+        "remaining": 0,
+        "bell": 18001,
+        "both": 18001,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 171.33333333333334,
+        "remaining": 0,
+        "bell": 18001,
+        "both": 18001,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6630.396952510488,
+        "bell": 17234,
+        "both": 15312,
+        "breaks": 45,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6493.116952510549,
+        "bell": 17667,
+        "both": 17582,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 413.6666666666667,
+        "remaining": 0,
+        "bell": 22335,
+        "both": 19632,
+        "breaks": 59,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4261.847819267377,
+        "bell": 33009,
+        "both": 33009,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4261.847819267377,
+        "bell": 33009,
+        "both": 33009,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 347.6333333333333,
+        "remaining": 0,
+        "bell": 36100,
+        "both": 36100,
+        "breaks": 54,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12999.93234301262,
+        "bell": 17435,
+        "both": 16526,
+        "breaks": 47,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 13129.820343012609,
+        "bell": 17376,
+        "both": 17292,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 515.9666666666667,
+        "remaining": 0,
+        "bell": 28179,
+        "both": 26299,
+        "breaks": 79,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5143,
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14683.023383120613,
+        "bell": 32876,
+        "both": 32876,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14683.023383120613,
+        "bell": 32876,
+        "both": 32876,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 424.43333333333334,
+        "remaining": 0,
+        "bell": 44164,
+        "both": 44164,
+        "breaks": 66,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 926.4464762551203,
+        "bell": 10530,
+        "both": 10077,
+        "breaks": 31,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 869.8064762551122,
+        "bell": 10644,
+        "both": 10644,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 229.93333333333334,
+        "remaining": 0,
+        "bell": 11213,
+        "both": 10760,
+        "breaks": 35,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 194.8,
+        "remaining": 0,
+        "bell": 17899,
+        "both": 17899,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 194.8,
+        "remaining": 0,
+        "bell": 17899,
+        "both": 17899,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 194.8,
+        "remaining": 0,
+        "bell": 17899,
+        "both": 17899,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10212.956952510052,
+        "bell": 14849,
+        "both": 12602,
+        "breaks": 45,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10430.076952509946,
+        "bell": 14934,
+        "both": 14821,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 491.96666666666664,
+        "remaining": 0,
+        "bell": 23410,
+        "both": 20352,
+        "breaks": 73,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9946.362819267695,
+        "bell": 29192,
+        "both": 29192,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 9946.362819267695,
+        "bell": 29192,
+        "both": 29192,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 399.6333333333333,
+        "remaining": 0,
+        "bell": 36844,
+        "both": 36844,
+        "breaks": 62,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18199.91634301215,
+        "bell": 11880,
+        "both": 7198,
+        "breaks": 37,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18071.532343012022,
+        "bell": 13372,
+        "both": 13145,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": false,
+        "seconds": 630,
+        "remaining": 3078.9243430121064,
+        "bell": 23038,
+        "both": 14656,
+        "breaks": 77,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20125.003383121548,
+        "bell": 29155,
+        "both": 29155,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20125.003383121548,
+        "bell": 29155,
+        "both": 29155,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 482.23333333333335,
+        "remaining": 0,
+        "bell": 45110,
+        "both": 45110,
+        "breaks": 74,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": true,
+        "seconds": 206.23333333333332,
+        "remaining": 0,
+        "bell": 11334,
+        "both": 10828,
+        "breaks": 31,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 203.66666666666666,
+        "remaining": 0,
+        "bell": 11269,
+        "both": 11269,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 206.23333333333332,
+        "remaining": 0,
+        "bell": 11334,
+        "both": 10828,
+        "breaks": 31,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 171.1,
+        "remaining": 0,
+        "bell": 17704,
+        "both": 17704,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 171.1,
+        "remaining": 0,
+        "bell": 17704,
+        "both": 17704,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 171.1,
+        "remaining": 0,
+        "bell": 17704,
+        "both": 17704,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6403.356952510517,
+        "bell": 17693,
+        "both": 17186,
+        "breaks": 47,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6234.396952510546,
+        "bell": 17926,
+        "both": 17926,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 403.8,
+        "remaining": 0,
+        "bell": 23000,
+        "both": 22493,
+        "breaks": 61,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4183.62281926736,
+        "bell": 32935,
+        "both": 32935,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4183.62281926736,
+        "bell": 32935,
+        "both": 32935,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 347.1,
+        "remaining": 0,
+        "bell": 36050,
+        "both": 36050,
+        "breaks": 54,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12783.452343012577,
+        "bell": 17630,
+        "both": 17081,
+        "breaks": 47,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12845.756343012605,
+        "bell": 17688,
+        "both": 17688,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 506.8333333333333,
+        "remaining": 0,
+        "bell": 28295,
+        "both": 26964,
+        "breaks": 77,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5144,
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14728.107383120585,
+        "bell": 32786,
+        "both": 32786,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14728.107383120585,
+        "bell": 32786,
+        "both": 32786,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 425.3666666666667,
+        "remaining": 0,
+        "bell": 44104,
+        "both": 44104,
+        "breaks": 66,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 729.1504762551073,
+        "bell": 10903,
+        "both": 10903,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 729.1504762551073,
+        "bell": 10903,
+        "both": 10903,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 222.8,
+        "remaining": 0,
+        "bell": 11470,
+        "both": 11470,
+        "breaks": 34,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 194.5,
+        "remaining": 0,
+        "bell": 18010,
+        "both": 18010,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 194.5,
+        "remaining": 0,
+        "bell": 18010,
+        "both": 18010,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 194.5,
+        "remaining": 0,
+        "bell": 18010,
+        "both": 18010,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10163.868952510096,
+        "bell": 14783,
+        "both": 11611,
+        "breaks": 42,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10890.748952509952,
+        "bell": 14594,
+        "both": 14443,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 482.6,
+        "remaining": 0,
+        "bell": 23274,
+        "both": 19612,
+        "breaks": 68,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10009.320819267683,
+        "bell": 29197,
+        "both": 29197,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10009.320819267683,
+        "bell": 29197,
+        "both": 29197,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 399.93333333333334,
+        "remaining": 0,
+        "bell": 36922,
+        "both": 36922,
+        "breaks": 62,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18696.46034301218,
+        "bell": 11087,
+        "both": 5310,
+        "breaks": 33,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 17469.260343012014,
+        "bell": 13664,
+        "both": 13381,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": false,
+        "seconds": 630,
+        "remaining": 2566.332343012099,
+        "bell": 23657,
+        "both": 15198,
+        "breaks": 76,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20327.8953831215,
+        "bell": 29004,
+        "both": 29004,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20327.8953831215,
+        "bell": 29004,
+        "both": 29004,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 488,
+        "remaining": 0,
+        "bell": 44756,
+        "both": 44756,
+        "breaks": 76,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": true,
+        "seconds": 198.93333333333334,
+        "remaining": 0,
+        "bell": 11405,
+        "both": 11405,
+        "breaks": 30,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 198.93333333333334,
+        "remaining": 0,
+        "bell": 11405,
+        "both": 11405,
+        "breaks": 30,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 198.93333333333334,
+        "remaining": 0,
+        "bell": 11405,
+        "both": 11405,
+        "breaks": 30,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 171.76666666666668,
+        "remaining": 0,
+        "bell": 17752,
+        "both": 17752,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 171.76666666666668,
+        "remaining": 0,
+        "bell": 17752,
+        "both": 17752,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 171.76666666666668,
+        "remaining": 0,
+        "bell": 17752,
+        "both": 17752,
+        "breaks": 26,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 5742.300952510522,
+        "bell": 18295,
+        "both": 18295,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 5742.300952510522,
+        "bell": 18295,
+        "both": 18295,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 398.8,
+        "remaining": 0,
+        "bell": 22920,
+        "both": 22920,
+        "breaks": 62,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4211.699819267371,
+        "bell": 32940,
+        "both": 32940,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4211.699819267371,
+        "bell": 32940,
+        "both": 32940,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 347.1,
+        "remaining": 0,
+        "bell": 35987,
+        "both": 35987,
+        "breaks": 54,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12705.30834301254,
+        "bell": 17651,
+        "both": 15708,
+        "breaks": 45,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12792.9563430126,
+        "bell": 17635,
+        "both": 17635,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 505.6333333333333,
+        "remaining": 0,
+        "bell": 28230,
+        "both": 25526,
+        "breaks": 75,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5145,
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14859.975383120636,
+        "bell": 32723,
+        "both": 32723,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14859.975383120636,
+        "bell": 32723,
+        "both": 32723,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 425.6333333333333,
+        "remaining": 0,
+        "bell": 44197,
+        "both": 44197,
+        "breaks": 66,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 834.8784762551114,
+        "bell": 10809,
+        "both": 10809,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 210,
+        "remaining": 834.8784762551114,
+        "bell": 10809,
+        "both": 10809,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 221.8,
+        "remaining": 0,
+        "bell": 11564,
+        "both": 11564,
+        "breaks": 34,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 197.43333333333334,
+        "remaining": 0,
+        "bell": 18149,
+        "both": 18149,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 197.43333333333334,
+        "remaining": 0,
+        "bell": 18149,
+        "both": 18149,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 197.43333333333334,
+        "remaining": 0,
+        "bell": 18149,
+        "both": 18149,
+        "breaks": 30,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10477.276952510121,
+        "bell": 14641,
+        "both": 10998,
+        "breaks": 43,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10734.044952509954,
+        "bell": 14802,
+        "both": 14538,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 492.8,
+        "remaining": 0,
+        "bell": 23457,
+        "both": 19039,
+        "breaks": 70,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10322.382819267665,
+        "bell": 29142,
+        "both": 29142,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 10322.382819267665,
+        "bell": 29142,
+        "both": 29142,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 401.96666666666664,
+        "remaining": 0,
+        "bell": 37013,
+        "both": 37013,
+        "breaks": 62,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18450.076343012133,
+        "bell": 11451,
+        "both": 6655,
+        "breaks": 36,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 18520.87634301201,
+        "bell": 12900,
+        "both": 12673,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": false,
+        "seconds": 630,
+        "remaining": 2454.940343012059,
+        "bell": 24025,
+        "both": 16284,
+        "breaks": 78,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "starter",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20466.17738312154,
+        "bell": 29024,
+        "both": 29024,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 20466.17738312154,
+        "bell": 29024,
+        "both": 29024,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 488.03333333333336,
+        "remaining": 0,
+        "bell": 45059,
+        "both": 45059,
+        "breaks": 76,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "limit": 210,
+      "initial": 14107.518476255127,
+      "control": {
+        "cleared": true,
+        "seconds": 205.1,
+        "remaining": 0,
+        "bell": 11423,
+        "both": 11423,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 205.1,
+        "remaining": 0,
+        "bell": 11423,
+        "both": 11423,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 205.1,
+        "remaining": 0,
+        "bell": 11423,
+        "both": 11423,
+        "breaks": 32,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "limit": 210,
+      "initial": 23982.781409633717,
+      "control": {
+        "cleared": true,
+        "seconds": 175.5,
+        "remaining": 0,
+        "bell": 17904,
+        "both": 17904,
+        "breaks": 28,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": true,
+        "seconds": 175.5,
+        "remaining": 0,
+        "bell": 17904,
+        "both": 17904,
+        "breaks": 28,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 175.5,
+        "remaining": 0,
+        "bell": 17904,
+        "both": 17904,
+        "breaks": 28,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "limit": 315,
+      "initial": 28215.036952510254,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6171.036952510526,
+        "bell": 18137,
+        "both": 18137,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 6171.036952510526,
+        "bell": 18137,
+        "both": 18137,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 401.6666666666667,
+        "remaining": 0,
+        "bell": 23281,
+        "both": 23281,
+        "breaks": 62,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "limit": 315,
+      "initial": 47965.562819267434,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4458.698819267383,
+        "bell": 32958,
+        "both": 32958,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 4458.698819267383,
+        "bell": 32958,
+        "both": 32958,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 348.56666666666666,
+        "remaining": 0,
+        "bell": 36238,
+        "both": 36238,
+        "breaks": 54,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "limit": 315,
+      "initial": 33858.044343012305,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 13036.892343012632,
+        "bell": 17292,
+        "both": 16870,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 12892.220343012626,
+        "bell": 17688,
+        "both": 17688,
+        "breaks": 48,
+        "damage": [
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 505.93333333333334,
+        "remaining": 0,
+        "bell": 28293,
+        "both": 27871,
+        "breaks": 78,
+        "damage": [
+          0
+        ]
+      }
+    },
+    {
+      "budget": "damage",
+      "seed": 5146,
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "limit": 315,
+      "initial": 57558.67538312091,
+      "control": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14846.568383120595,
+        "bell": 32722,
+        "both": 32722,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "sidestep": {
+        "cleared": false,
+        "seconds": 315,
+        "remaining": 14846.568383120595,
+        "bell": 32722,
+        "both": 32722,
+        "breaks": 48,
+        "damage": [
+          0,
+          0
+        ]
+      },
+      "double": {
+        "cleared": true,
+        "seconds": 425.2,
+        "remaining": 0,
+        "bell": 44120,
+        "both": 44120,
+        "breaks": 66,
+        "damage": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "method": "72 direct-start sets across 36 seed, room, form and party combinations. Both medkit and damage spending. Three controls within each budget. Hold the center except for strike warnings. Or step off the active bell toward an unfinished building. Or use the center with the double timer. Standalone late opening tests deliberately defer the second break. Opening checks are not full clears."
+}

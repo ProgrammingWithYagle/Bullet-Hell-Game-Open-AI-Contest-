@@ -1,3 +1,6 @@
+import { WalkingDistrict, blockPosition, type WalkingCue, type EndlessProp } from './walking-district.ts';
+import { prepareStreets } from './walking-floor.ts';
+export { blockPosition, type EndlessProp } from './walking-district.ts';
 import { ZeroHourConductor, type ConductorCue } from './zero-hour-conductor.ts';
 import { prepareConductorFloor } from './conductor-floor.ts';
 import { UnlitAstronomer, type SkyCue } from './unlit-astronomer.ts';
@@ -60,29 +63,8 @@ type Ring = Life &
     damage: number;
     speed: number;
   };
-export type EndlessProp = Life &
-  Vec & {
-    kind: 'endless-prop';
-    role: 'block' | 'core';
-    width: number;
-    height: number;
-    radius: number;
-    health: number;
-    maxHealth: number;
-    startX: number;
-    startY: number;
-    endX: number;
-    endY: number;
-    settles: number;
-    index: number;
-  };
-export type EndlessCue = Line | State | SkyCue | ConductorCue | Echo | Ring | EndlessProp | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
+export type EndlessCue = Line | State | SkyCue | ConductorCue | Echo | Ring | WalkingCue | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
 const ticks = (s: number) => Math.ceil(s * HZ);
-export function blockPosition(p: EndlessProp, now: number) {
-  const length = Math.hypot(p.endX - p.startX, p.endY - p.startY),
-    t = clamp(((now - p.at) * DT * 55) / Math.max(1e-9, length), 0, 1);
-  return { x: p.startX + (p.endX - p.startX) * t, y: p.startY + (p.endY - p.startY) * t };
-}
 export function endlessSolids(cues: readonly { kind: string }[], now: number): Rect[] {
   return (cues as EndlessCue[])
     .filter(
@@ -137,6 +119,7 @@ export class EndlessDirector {
   readonly moths = new ChoirOfMoths();
   readonly astronomer = new UnlitAstronomer();
   readonly conductor = new ZeroHourConductor();
+  readonly walking = new WalkingDistrict();
   private now = 0;
   private kind = '';
   private shapes: EndlessCue[] = [];
@@ -155,6 +138,7 @@ export class EndlessDirector {
     this.moths.reset(encounter || kind !== this.kind);
     this.astronomer.reset(encounter || kind !== this.kind);
     this.conductor.reset(encounter || kind !== this.kind);
+    this.walking.reset(encounter || kind !== this.kind);
     this.shapes = [];
     this.contacts.clear();
     this.folded.reset(encounter || kind !== this.kind);
@@ -171,20 +155,19 @@ export class EndlessDirector {
     if (this.kind === 'choir-of-moths') return this.moths.cues(this.now);
     if (this.kind === 'unlit-astronomer') return this.astronomer.cues(this.now);
     if (this.kind === 'zero-hour-conductor') return this.conductor.cues();
+    if (this.kind === 'walking-district') return this.walking.cues();
     return this.shapes;
   }
   prepare(c: SignatureContext) {
     if (this.kind === 'zero-hour-conductor') prepareConductorFloor(c);
+    if (this.kind === 'walking-district') prepareStreets(c);
     if (this.kind === 'red-comet') this.comet.prepare(c);
     if (this.kind === 'memory-taxer') this.taxer.prepare(c);
     if (this.kind === 'choir-of-moths') this.moths.prepare(c);
     if (this.kind === 'unlit-astronomer') this.astronomer.prepare(c);
   }
   weakPoints() {
-    return this.shapes.filter(
-      (c): c is EndlessProp =>
-        c.kind === 'endless-prop' && c.health > 0 && (c.role !== 'core' || this.now >= c.at),
-    );
+    return this.kind === 'walking-district' ? this.walking.weakPoints() : [];
   }
   transfersDamage(id: number) {
     return this.weakPoints().some((p) => p.id === id && p.role === 'core');
@@ -200,18 +183,11 @@ export class EndlessDirector {
       : segmentCircle(a, b, p, r + p.radius);
   }
   hit(id: number, amount: number) {
-    const p = this.weakPoints().find((p) => p.id === id);
-    if (!p) return 0;
-    const n = Math.min(p.health, Math.max(0, amount));
-    p.health -= n;
-    return n;
+    return this.kind === 'walking-district' ? this.walking.hit(id, amount) : 0;
   }
   bodyMultiplier(now: number) {
     if (now < this.openingUntil) return 1.5;
-    return this.kind === 'walking-district' &&
-      this.shapes.some((c) => c.kind === 'endless-prop' && c.role === 'block' && now < c.settles)
-      ? 0.6
-      : 1;
+    return this.kind === 'walking-district' ? this.walking.armor(now) : 1;
   }
   private safe(c: SignatureContext, p: Vec, r = 45) {
     const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
@@ -331,6 +307,12 @@ export class EndlessDirector {
       this.nextSignatureAt = this.conductor.nextSignatureAt;
       return true;
     }
+    if (id === 'walking-district') {
+      this.now = c.tick;
+      this.walking.cast(c);
+      this.nextSignatureAt = this.walking.nextSignatureAt;
+      return true;
+    }
     if (id === 'folded-man') {
       this.folded.cast(c, target);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -346,80 +328,11 @@ export class EndlessDirector {
       b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
     const point = (x: number, y: number, r = 45) =>
       this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height }, r);
-    const warning =
-        id === 'last-knocker' || id === 'walking-district'
-          ? 1.8
-          : 1.5,
+    const warning = id === 'last-knocker' ? 1.8 : 1.5,
       at = now + ticks(warning),
       aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
-    let cycle =
-      id === 'last-knocker'
-            ? 11
-            : id === 'walking-district'
-              ? 13
-              : 10;
-    if (id === 'walking-district') {
-      let settle = at;
-      for (let i = 0; i < 2; i++) {
-        const p = point(0.32 + 0.36 * i, 0.35, 100),
-          desired = point(0.32 + 0.36 * i, 0.64, 100);
-        let fraction = 1;
-        for (const o of c.obstacles) {
-          const hit = segmentRect(p, desired, {
-            x: o.x - 75,
-            y: o.y - 65,
-            width: o.width + 150,
-            height: o.height + 130,
-          });
-          if (hit) fraction = Math.min(fraction, Math.max(0, hit.t - 0.01));
-        }
-        const end = {
-            x: p.x + (desired.x - p.x) * fraction,
-            y: p.y + (desired.y - p.y) * fraction,
-          },
-          settles = at + ticks(distance(p, end) / 55);
-        settle = Math.max(settle, settles);
-        this.shapes.push({
-          kind: 'endless-prop',
-          id: c.id(),
-          role: 'block',
-          ...p,
-          width: 150,
-          height: 130,
-          radius: 0,
-          health: 180 * (c.brutal ? 2 : 1),
-          maxHealth: 180 * (c.brutal ? 2 : 1),
-          startX: p.x,
-          startY: p.y,
-          endX: end.x,
-          endY: end.y,
-          settles,
-          index: i,
-          at,
-          until: settles + ticks(4),
-        });
-      }
-      const p = this.safe(c, { x: c.boss.x, y: c.boss.y + 65 }, 35);
-      this.shapes.push({
-        kind: 'endless-prop',
-        id: c.id(),
-        role: 'core',
-        ...p,
-        width: 0,
-        height: 0,
-        radius: 30,
-        health: c.bossMaximumHealth ?? 3000,
-        maxHealth: c.bossMaximumHealth ?? 3000,
-        startX: p.x,
-        startY: p.y,
-        endX: p.x,
-        endY: p.y,
-        settles: settle,
-        index: 0,
-        at: settle,
-        until: settle + ticks(4),
-      });
-    } else if (id === 'last-knocker') {
+    const cycle = id === 'last-knocker' ? 11 : 10;
+    if (id === 'last-knocker') {
       const s = this.state(c, 'knock', c.boss, at, at + ticks(1.4));
       s.angle = aim;
       s.damage = 17;
@@ -525,6 +438,11 @@ export class EndlessDirector {
       this.nextSignatureAt = this.conductor.nextSignatureAt;
       return;
     }
+    if (this.kind === 'walking-district') {
+      this.walking.step(c);
+      this.nextSignatureAt = this.walking.nextSignatureAt;
+      return;
+    }
     if (this.kind === 'folded-man') {
       this.folded.step(c);
       this.nextSignatureAt = this.folded.nextSignatureAt;
@@ -589,12 +507,6 @@ export class EndlessDirector {
             );
             c.spawnOrdinary?.(p, 90, 40, s.damage * c.damageScale, 8);
           }
-        }
-      } else if (s.kind === 'endless-prop') {
-        if (s.role === 'block') {
-          const p = blockPosition(s, now);
-          s.x = p.x;
-          s.y = p.y;
         }
       } else if (s.kind === 'endless-line' && !s.disabled && s.damage > 0 && now >= s.at) {
         for (const p of c.targets)

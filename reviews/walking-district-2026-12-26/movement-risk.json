@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "protocol": 148,
+  "revision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "source": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "inputs": {
+    "solo-first-tank.json": "c11cc98dfb3abc167b1e4579b9c0b6e710d87ae699d9977111ae34d27db6ba84",
+    "lava-tank-free.json": "b114ffef987b4fc981db51071e3567520816b4e10a50d229326d2415276b6ca7",
+    "lava-tank-reserve.json": "575e8721c223bc3a86a4a09acc8beb79c21dad3f4faa2ad1b710e7115e0240be",
+    "solo-first-assassin.json": "641db3578cd3e9ec8fcf0acc13c0ab589f63d640784384b20c7644c353e0536c",
+    "lava-assassin-free.json": "e9b65464db7b466abbb979df8a8c0ea1e0cec36c21165603a65f57f2f42aa13f",
+    "lava-assassin-reserve.json": "6936c938b0d866b2e5f8177b3681e5c26ca12771c552e1336c3a98f33bb941ad"
+  },
+  "pairs": [
+    {
+      "id": "tank",
+      "arena": "gatehouse",
+      "seed": 5141,
+      "contacts": [
+        {
+          "tick": 2418,
+          "start": {
+            "x": 953.2153076184549,
+            "y": 448.4149014884268
+          },
+          "end": {
+            "x": 966.9640907189261,
+            "y": 433.8900619624218
+          },
+          "marginBefore": 15.421510467645767,
+          "marginAfter": -4.315149893427893,
+          "distance": 19.99999999999999,
+          "priorCooldownStart": 2409,
+          "onCooldownChange": false,
+          "dashing": true
+        }
+      ],
+      "hits": [
+        2433,
+        2448,
+        2463,
+        2478,
+        2493,
+        2508,
+        2523,
+        2538,
+        2553,
+        2568,
+        2583,
+        2598,
+        2613,
+        2628,
+        2643
+      ],
+      "buildingDisplacements": 0,
+      "heldBack": {
+        "buildingDisplacements": 0,
+        "contacts": 0,
+        "won": false,
+        "ticks": 9450,
+        "remaining": 7888.89234301158,
+        "earlierLoss": false
+      }
+    },
+    {
+      "id": "tank",
+      "arena": "ossuary-works",
+      "seed": 5143,
+      "contacts": [
+        {
+          "tick": 7864,
+          "start": {
+            "x": 663.7822259063631,
+            "y": 423.7358120052986
+          },
+          "end": {
+            "x": 654.0009108926203,
+            "y": 406.2908735817349
+          },
+          "marginBefore": 10.0565833699834,
+          "marginAfter": -6.655193331590866,
+          "distance": 20.000000000000032,
+          "priorCooldownStart": 7856,
+          "onCooldownChange": false,
+          "dashing": true
+        }
+      ],
+      "hits": [
+        7879,
+        7894,
+        7909,
+        7924
+      ],
+      "buildingDisplacements": 0,
+      "heldBack": {
+        "buildingDisplacements": 0,
+        "contacts": 0,
+        "won": false,
+        "ticks": 9450,
+        "remaining": 7498.172343011616,
+        "earlierLoss": false
+      }
+    },
+    {
+      "id": "assassin",
+      "arena": "gatehouse",
+      "seed": 5141,
+      "contacts": [],
+      "hits": [],
+      "buildingDisplacements": 0,
+      "heldBack": {
+        "buildingDisplacements": 0,
+        "contacts": 0,
+        "won": false,
+        "ticks": 9450,
+        "remaining": 9786.26034301198,
+        "earlierLoss": false
+      }
+    },
+    {
+      "id": "assassin",
+      "arena": "ossuary-works",
+      "seed": 5143,
+      "contacts": [
+        {
+          "tick": 5141,
+          "start": {
+            "x": 711.6373954693537,
+            "y": 492.8831209338168
+          },
+          "end": {
+            "x": 594.4514108441437,
+            "y": 624.3044439977241
+          },
+          "marginBefore": 90.48618600493248,
+          "marginAfter": -28.23873632116439,
+          "distance": 176.07986582357407,
+          "priorCooldownStart": null,
+          "onCooldownChange": false,
+          "dashing": false
+        },
+        {
+          "tick": 6346,
+          "start": {
+            "x": 823.1096115420958,
+            "y": 523.1098349000556
+          },
+          "end": {
+            "x": 950.4047974399527,
+            "y": 650.3730882264971
+          },
+          "marginBefore": 159.80521933702826,
+          "marginAfter": -13.152460824633671,
+          "distance": 179.99999999999997,
+          "priorCooldownStart": null,
+          "onCooldownChange": true,
+          "dashing": false
+        }
+      ],
+      "hits": [
+        6361,
+        6376
+      ],
+      "buildingDisplacements": 0,
+      "heldBack": {
+        "buildingDisplacements": 0,
+        "contacts": 0,
+        "won": false,
+        "ticks": 9450,
+        "remaining": 9843.944343011979,
+        "earlierLoss": false
+      }
+    }
+  ],
+  "game": "e038a524a41e95ec721448b31ad2004abbf111844e186c15f73257dd1d135a1f",
+  "kit": "7e950fdf07116cabae037570b498dc2aa9a2da329bda93e5868828ffbd421584",
+  "blocks": "9e225d07afcf68ae87adfe7de6c220844efa37ebdb89114ce5c6d92c068f51c7",
+  "observer": "abef15caa5b620df30710a54b7aea80056185f552275e254c94cf2be48b6a7b3",
+  "checker": "44715c7a499b3ccae082d182fad4a3c36eb79195b7dfb71438c0b23cc2f3ea72",
+  "method": "Repeat four Crazed solo runs, recording actual movement and calling the same moving-building exit rule on the same pre-movement position. Compare all original combat records. Observe entry separately from damage, since invulnerability and hit spacing differ. Repeat each seed and purchase plan withholding E, with the same feedback policy for all other decisions. Aimed charges and steps can cross lava. The policy has no recovery path once inside a pit. No blocks displaced the player in any of these eight runs. This does not prove every possible path safe."
+}
