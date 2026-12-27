@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 147 Zero-Hour Conductor review
+## Current exact protocol 148 Walking District review
+
+Source **1a714ffcdb7baad1404aa59f63a2c5a5e45af2dd**, build **2026.12.26-walking-district**, protocol **148**, catalog **158**. The full local gate and both exact-source workflows passed 3,561 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5544](http://127.0.0.1:5544/) with backend 2920. Local public-audience review uses [5545](http://127.0.0.1:5545/) with backend 2921. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52059556486) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52059570068) · [Frozen checks](../reviews/walking-district-2026-12-26/frozen-verification.json).
+
+Protocol 147 Zero-Hour Conductor is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `56345e76d8ab0712ffc2a4a44a5290c538995df5f727a271599d86590ec1ac17`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-walking-district-2026-12-26/retention-result.json).
+
+Walking District brings the original encounters to 56 of 60 implemented and checked. Verify the push and pull request workflows on the metadata commit before starting City Eater at grade 10+. Four original encounters remain. Human acceptance and final balance are open. Leave each crossed street. Destroying a building cancels its pending strikes. Each one adds 0.8 seconds and another 0.5× damage to the bell, even during the opening. [Walking District guide and evidence](../docs/WALKING_DISTRICT.md).
+
+## Historical protocol 147 Zero-Hour Conductor review
 
 Source **73971e73596a4558d30c6987a6bdff590f41f53d**, build **2026.12.25-zero-hour-conductor**, protocol **147**, catalog **158**. The full local gate and both exact-source workflows passed 3,544 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5542](http://127.0.0.1:5542/) with backend 2918. Local public-audience review uses [5543](http://127.0.0.1:5543/) with backend 2919. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51905687402) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/51905704064) · [Frozen checks](../reviews/zero-hour-conductor-2026-12-25/frozen-verification.json).
 

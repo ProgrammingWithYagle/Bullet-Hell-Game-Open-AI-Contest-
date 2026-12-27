@@ -140,3 +140,36 @@ One Brutal peer missed the second break in the [first run](../reviews/walking-di
 The [mode checks](../reviews/walking-district-2026-12-26/entrypoints.json) covered 18 entries. On the [Baby](../reviews/walking-district-2026-12-26/endless-baby.json), [Easy](../reviews/walking-district-2026-12-26/endless-easy.json) and [Normal](../reviews/walking-district-2026-12-26/endless-normal.json) routes, the Soldier earned gear between encounters and reached the District by voting. The [issued archive](../reviews/walking-district-2026-12-26/issued-practice-binding.json) supplies the separate ownership checks.
 
 All 3,561 tests passed in the [seven local checks](../reviews/walking-district-2026-12-26/source-verification.json). The [evidence index](../reviews/walking-district-2026-12-26/source-receipt-index.json) binds the recorded trials and earlier attempts. Human acceptance and final balance remain open.
+
+## Verified protocol 148 previews
+
+Source **1a714ffcdb7baad1404aa59f63a2c5a5e45af2dd**, build **2026.12.26-walking-district**, protocol **148**, catalog **158**. The full local gate and both exact-source workflows passed 3,561 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5544](http://127.0.0.1:5544/) with backend 2920. Local public-audience review uses [5545](http://127.0.0.1:5545/) with backend 2921. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52059556486) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52059570068) · [Frozen checks](../reviews/walking-district-2026-12-26/frozen-verification.json).
+
+Protocol 147 Zero-Hour Conductor is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `56345e76d8ab0712ffc2a4a44a5290c538995df5f727a271599d86590ec1ac17`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-walking-district-2026-12-26/retention-result.json).
+
+Each audience ran an HTTP check, three optimized Solo Worker cases and three two-client cases. The first opening started with neither building broken. The second started with one down. Breaking the other during the opening added 24 ticks and raised the multiplier from 2× to 2.5×. Both players saw the same shared cues. The tests recorded actual damage through both openings.
+
+In [four disconnect trials](../reviews/walking-district-2026-12-26/recovery-frozen.json), a guest rejoined after the first break or during the opening. The original clock kept running. Each run recorded a single opening, both breaks and damage after recovery. Matched active updates after the guest rejoined include testing (115 after the first break, 31 during the opening) and public (117 after the first break, 31 during the opening).
+
+### How should a pair choose targets?
+
+The [108 Raid trials](../reviews/walking-district-2026-12-26/party-targets.json) paired all twelve classes. Each team tried two maps with the order reversed on the second, three forms and three targeting plans. Both players used weapon skills, the first purchased weapon, abilities and eight-direction movement with a 0.4 second delay on street warnings. A player who cannot line up the preferred building may shoot the other. Abilities and companions can also hit an unintended target.
+
+| First priority | Clears | Mean time | Buildings broken | Both landed final hits | Hit at 2.5× | Runs with injury | Lava hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Same building | 33/36 | 164.5 s | 920 | 33/36 | 36/36 | 9 | 35 |
+| Opposite buildings | 34/36 | 163.9 s | 920 | 34/36 | 36/36 | 8 | 38 |
+| One player aims at buildings | 31/36 | 170.2 s | 878 | 6/36 | 36/36 | 7 | 42 |
+
+Each team entry shows clears and mean time for all six attempts, including any losses. Compare plans within a row. Different teams used different maps and seeds.
+
+| Team | Same building | Opposite buildings | One breaker |
+| --- | ---: | ---: | ---: |
+| Medic and Swordsman | 6/6 · 141.7 s | 6/6 · 142.1 s | 6/6 · 145.3 s |
+| Ranger and Summoner | 6/6 · 204.8 s | 6/6 · 204 s | 5/6 · 212.5 s |
+| Mage and Tank | 5/6 · 177.3 s | 4/6 · 193.8 s | 4/6 · 194.4 s |
+| Assassin and Soldier | 4/6 · 188.3 s | 6/6 · 169.2 s | 4/6 · 188.8 s |
+| Bard and Engineer | 6/6 · 145.9 s | 6/6 · 145.8 s | 6/6 · 149.4 s |
+| Alchemist and Heavy | 6/6 · 128.9 s | 6/6 · 128.6 s | 6/6 · 130.9 s |
+
+These scripts measure movement and damage in specific starting conditions. Human checks still include reading the two seals in a crowd, stepping out of the bell to aim at a building, distinguishing street and bell sounds, using physical controls and checking the translated prompts.
