@@ -961,7 +961,38 @@ const issuedWalking = {
   }
 };
 
-export function catalogBeforeWalking<T extends Catalog>(catalog: T) {
+const issuedCity = {
+  "signature": {
+    "id": "city-eater",
+    "behavior": "Mark two bite lanes and leave one broad escape corridor; destroyed temporary walls expose the core.",
+    "counterplay": "Use the unmarked corridor and the long recovery; static arena exits never disappear.",
+    "parameters": {
+      "biteLanes": 2,
+      "escapeWidthPx": 240,
+      "biteWarningSeconds": 1.8,
+      "recoverySeconds": 4,
+      "temporaryWalls": 2,
+      "wallHealthHP": 120,
+      "cycleSeconds": 13
+    }
+  },
+  "mechanics": {
+    "biteLanes": 2,
+    "escapeWidthPx": 240,
+    "biteWarningSeconds": 1.8,
+    "recoverySeconds": 4,
+    "temporaryWalls": 2,
+    "wallHealthHP": 120,
+    "cycleSeconds": 13
+  }
+};
+
+export function catalogBeforeCity<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'city-eater' ? { ...boss, ...issuedCity } : boss) };
+}
+
+export function catalogBeforeWalking<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeCity(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'walking-district' ? { ...boss, ...issuedWalking } : boss) };
 }
 

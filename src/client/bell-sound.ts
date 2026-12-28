@@ -2,6 +2,14 @@ import type { DistrictSound } from '../shared/walking-district.ts';
 import type { ConductorSound } from '../shared/zero-hour-conductor.ts';
 import type { SaltSound } from '../shared/salt-patriarch.ts';
 export const bellSoundSpecs = {
+  'city-draw': { frequency: 134, duration: .62, ratios: [1, 2.15, 3.58], levels: [.046, .024, .011] },
+  'city-door': { frequency: 606, duration: .21, ratios: [1, 1.5, 2.25], levels: [.031, .019, .009] },
+  'city-bite': { frequency: 89, duration: .34, ratios: [1, 1.73, 4.68], levels: [.057, .035, .014] },
+  'city-taste': { frequency: 303, duration: .37, ratios: [1, 1.08, 2.72], levels: [.032, .023, .012] },
+  'city-lock': { frequency: 571, duration: .19, ratios: [1, 1.36, 2.11], levels: [.041, .023, .015] },
+  'city-snap': { frequency: 167, duration: .16, ratios: [1, 1.82, 3.81], levels: [.046, .024, .016] },
+  'city-crack': { frequency: 728, duration: .47, ratios: [1, 1.25, 1.5], levels: [.039, .017, .013] },
+  'city-grind': { frequency: 113, duration: .55, ratios: [1, 1.12, 2.89], levels: [.042, .027, .016] },
   "bell-toll": {
     frequency: 196,
     duration: 0.75,

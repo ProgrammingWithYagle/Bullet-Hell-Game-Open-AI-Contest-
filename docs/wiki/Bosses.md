@@ -145,6 +145,10 @@ The Conductor points to a podium beside four lanes. On each beat, only the three
 
 Two buildings rise from outlined foundations and move along the arrows. The District marches beside a bell. Crossed streets strike as their borders fill. A roof, twin windows or a bell marks the source. Later phases add intersections. Leave the foundations and step off every marked arm. Break a building to cancel its pending strikes, or go around it. Six seconds in, the bell opens for four seconds at 1.5× damage. Each building destroyed adds 0.8 seconds and raises the multiplier by 0.5 for everyone. Bell strikes still land.
 
+**City Eater**
+
+The jaw takes an impression of each survivor and bites on both sides of a broad street. Tongues reach from the walls. Later jaws close across the street. Brutal can aim both tongues together. A missed Crazed tongue folds back on either side of its old line. Take the street or cross your dotted ring to raise an arch. Return under any raised arch before the bite to catch a tooth. Draw a tongue through the tooth until the check locks. The wall breaks and the whole team gets six seconds at 1.5× damage. Destroy a wall yourself for four seconds. Dodge solid bands and leave the closing jaws.
+
 Numbered history, beat pips, safe lane markers and knock counts remain visible. Sound, color distinction and unaided memorization are not required.
 
 ## Hollow Constable motion

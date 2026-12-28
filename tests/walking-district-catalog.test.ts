@@ -5,20 +5,20 @@ import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { districtRules } from '../src/shared/walking-district.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeWalking } from './helpers/pre-balance-content.ts';
+import { catalogBeforeWalking, catalogBeforeCity } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/walking-issued147.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const bossId = 'walking-district';
 
 test('Walking District retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL, 148);
+  assert.equal(PROTOCOL, 149);
   const grade = bossThreat(bossId);
   assert.equal(threatCode(grade.level, grade.subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeWalking(data)), issued.revision);
   for (const [id, digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find((row) => row.id === id)), digest, id);
+    assert.equal(hash(catalogBeforeCity(data).bosses.find((row) => row.id === id)), digest, id);
   }
   const boss = data.bosses.find((row) => row.id === bossId)!;
   assert.deepEqual(

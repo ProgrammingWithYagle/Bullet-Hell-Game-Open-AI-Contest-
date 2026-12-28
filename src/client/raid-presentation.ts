@@ -1,3 +1,4 @@
+import { drawBite, drawCityPart, drawCrush, drawDoors, drawTongue } from './city-presentation.ts';
 import { attendantFrame, drawCarpets, drawMarch, drawShoulder, processionSignals } from './procession-presentation.ts';
 import { drawHeart, drawHeartWheel, drawPumpLine } from './heart-presentation.ts';
 import { drawLeviathan, drawLeviathanRib } from './leviathan-presentation.ts';
@@ -42,6 +43,7 @@ export class RaidPresentation {
     variantTint=0xffffff,
     highContrast=false,
     boss={x:0,y:0},
+    localId='',
   ) {
     const alive = new Set<number>(),
       labelled = new Set<number>();
@@ -86,10 +88,25 @@ export class RaidPresentation {
     };
     const timer = (id:number, x:number, y:number, ticks:number) => caption(id, x, y, Math.ceil(ticks / HZ));
     const {walk,order}=processionSignals(cues,now);
+    const jaw = cues.find(q => q.kind === 'raid-jaw' && now < q.until);
+    if (jaw?.kind === 'raid-jaw') {
+      for (const q of cues)
+        if (q.kind === 'raid-lane' && q.style === 'bite' && now < q.until) drawBite(h,q,now,highContrast);
+      drawDoors(h,f,jaw,now,localId,highContrast);
+    }
     for (const c of cues) {
       if (now >= c.until || ((c.kind==='raid-lane' || c.kind==='raid-gap') && now<(c.warnAt??0))) continue;
       const active = now >= c.at,
         color = active ? 0xf0a07d : 0xe4d29c;
+      if (c.kind === 'raid-lane' && c.style === 'bite') continue;
+      if (c.kind === 'raid-tongue' && jaw?.kind === 'raid-jaw') {
+        drawTongue(h,f,c,jaw,now,highContrast,localId);
+        continue;
+      }
+      if (c.kind === 'raid-crush') {
+        drawCrush(h,c,now,highContrast);
+        continue;
+      }
       if (c.kind === 'raid-carpet') {
         drawCarpets(h,f,c,now,highContrast,hitboxes);
         continue;
@@ -146,6 +163,7 @@ export class RaidPresentation {
             c.role as 'pylon' | 'core' | 'wall'
           ];
           image(c.id, 'raid-prop-' + index, c.x, c.y, c.radius * 2.5);
+          if (jaw?.kind === 'raid-jaw') drawCityPart(f,c,jaw,now,highContrast);
         }
         const tint = c.role==='attendant' && highContrast ? 0xffffff :
           c.active && (c.role==='keeper' || c.role==='attendant') ? 0xf4dba6 : 0xc0dfc1;
@@ -157,7 +175,7 @@ export class RaidPresentation {
             .lineBetween(c.x-r,c.y,c.x,c.y-r).lineBetween(c.x,c.y-r,c.x+r,c.y)
             .lineBetween(c.x+r,c.y,c.x,c.y+r).lineBetween(c.x,c.y+r,c.x-r,c.y);
         }
-        if (c.role !== 'keeper') {
+        if (c.role !== 'keeper' && c.role !== 'core') {
           const barY=c.role==='attendant' ? c.y-73 : c.y+c.radius+10;
           f.fillStyle(0x0e231d, 1).fillRect(c.x - 25, barY, 50, 5);
           f.fillStyle(tint, 1).fillRect(

@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.26-walking-district**, protocol 148. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.27-city-eater**, protocol 149. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-27 — Steal a tooth
+
+### City Eater
+
+- Take the open street or cross the dotted ring at your feet. Return under any raised arch before the bite to catch a tooth.
+- Lead a tongue through the tooth until the check locks. The wall breaks and everyone gets six seconds at 1.5× damage. Break a wall directly for four seconds.
+- Dodge solid strips and leave the closing jaws. Brutal can aim both tongues at once. In Crazed, slip back between the returning bands.
 
 ## 2026-12-26 — Break the buildings
 

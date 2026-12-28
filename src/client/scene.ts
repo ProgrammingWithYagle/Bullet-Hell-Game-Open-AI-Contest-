@@ -1,3 +1,4 @@
+import { cityFrame } from './city-presentation.ts';
 import { walkingFrame } from './walking-presentation.ts';
 import { conductorFrame } from './conductor-presentation.ts';
 import { saltFrame } from './salt-presentation.ts';
@@ -1471,6 +1472,7 @@ export class CombatScene extends Phaser.Scene {
       partTint,
       this.highContrast,
       view.boss,
+      this.localId,
     );
     this.districtArt.draw(
       h,
@@ -1634,6 +1636,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='city-eater'?cityFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='crown-procession'?processionFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='salt-patriarch'?saltFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='regent'?regentFrame(view.bossCues,now,this.reduceMotion):

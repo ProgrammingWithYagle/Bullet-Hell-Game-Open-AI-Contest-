@@ -131,6 +131,35 @@ export async function sniperWithdrawalFlow(
     () => v().bossCues.some((c) => c.kind.startsWith("raid-")),
     "actual visible first raid warning before planning",
   );
+  const walk = async (target: Point, aim: number) => {
+    const end = Date.now() + 5500;
+    do {
+      while (distance(p(), target) > 1) {
+        assert(
+          Date.now() < end && v().phase === "combat",
+          "actual paired-position walk",
+        );
+        const d = distance(p(), target),
+          scale = Math.min(1, d / 12);
+        a.input({
+          moveX: ((target.x - p().x) / d) * scale,
+          moveY: ((target.y - p().y) / d) * scale,
+          aim,
+        });
+        await new Promise((r) => setTimeout(r, 25));
+      }
+      const at = v().combatTick,
+        sequence = a.input({ aim });
+      await restWait(
+        () => p().ack >= sequence && v().combatTick >= at + 2,
+        "actual paired-position planted stop",
+      );
+      assert(
+        Date.now() < end && v().phase === "combat",
+        "actual post-stop arrival remains inside existing walk bound",
+      );
+    } while (distance(p(), target) > 1.5);
+  };
   const announcedLanes = v().bossCues.filter(
     (c): c is Extract<RaidCue, { kind: "raid-lane" }> =>
       c.kind === "raid-lane" &&
@@ -144,14 +173,36 @@ export async function sniperWithdrawalFlow(
       q.y > arena.bounds.y + 24 &&
       q.x < arena.bounds.x + arena.bounds.width - 24 &&
       q.y < arena.bounds.y + arena.bounds.height - 24,
-    clear = (x: Point, y: Point) =>
+    dry = (x: Point, y: Point) =>
       inside(y) &&
-      !announcedLanes.some((lane) => serviceBeamContact(x, y, lane, 9)) &&
       !arena.obstacles.some((w) => segmentRect(x, y, w, 12) !== null) &&
       !arena.lavaPits.some(
         (l) => segmentCircle(x, y, l, l.radius + 18) !== null,
       ),
+    clear = (x: Point, y: Point) =>
+      dry(x, y) &&
+      !announcedLanes.some((lane) => serviceBeamContact(x, y, lane, 9)),
     candidates: { a: Point; b: Point; score: number }[] = [];
+  // The bite closes once, after its warning. If the Soldier starts in
+  // that warning, first walk out. The entire pair must still fit the street.
+  const jaw = v().bossCues.find((q) => q.kind === "raid-jaw");
+  if (jaw && announcedLanes.some((lane) => lane.style === "bite" && serviceBeamContact(p(), p(), lane, 9))) {
+    const start = { x: p().x, y: p().y };
+    const step = Math.sign(jaw.center - start[jaw.axis]);
+    let exit: Point | undefined;
+    for (let travel = 12; travel <= Math.abs(jaw.center - start[jaw.axis]); travel += 12) {
+      const q = { ...start };
+      q[jaw.axis] += travel * step;
+      if (dry(start, q) && clear(q, q) && Math.abs(jaw.center - q[jaw.axis]) <= 80) {
+        exit = q;
+        break;
+      }
+    }
+    assert(exit, "reachable street inside the two announced bite lanes");
+    await walk(exit, Math.atan2(v().boss.y - exit.y, v().boss.x - exit.x));
+    assert(v().combatTick < jaw.at && clear(p(), p()), "walked into the street before the bite");
+    console.log(JSON.stringify({ withdrawalStreet: true, start, exit, arrived: v().combatTick, bite: jaw.at }));
+  }
   for (let radius = 0; radius <= 400; radius += 40)
     for (let n = 0; n < 16; n++) {
       const first = {
@@ -199,35 +250,6 @@ export async function sniperWithdrawalFlow(
       actualBody: { x: p().x, y: p().y, health: p().health },
     }),
   );
-  const walk = async (target: Point, aim: number) => {
-    const end = Date.now() + 5500;
-    do {
-      while (distance(p(), target) > 1) {
-        assert(
-          Date.now() < end && v().phase === "combat",
-          "actual paired-position walk",
-        );
-        const d = distance(p(), target),
-          scale = Math.min(1, d / 12);
-        a.input({
-          moveX: ((target.x - p().x) / d) * scale,
-          moveY: ((target.y - p().y) / d) * scale,
-          aim,
-        });
-        await new Promise((r) => setTimeout(r, 25));
-      }
-      const at = v().combatTick,
-        sequence = a.input({ aim });
-      await restWait(
-        () => p().ack >= sequence && v().combatTick >= at + 2,
-        "actual paired-position planted stop",
-      );
-      assert(
-        Date.now() < end && v().phase === "combat",
-        "actual post-stop arrival remains inside existing walk bound",
-      );
-    } while (distance(p(), target) > 1.5);
-  };
   const sites = () =>
     v()
       .classCues.filter((c) => c.kind === "soldier-rest")
