@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 148 Walking District review
+## Current exact protocol 149 City Eater review
+
+Source **8f38c4f0915bbc0dff8cc1b3b3bff678283461e6**, build **2026.12.27-city-eater**, protocol **149**, catalog **158**. The local run and both exact source workflows each passed seven checks and 3,581 tests. Both local previews passed seven checks each. All 2,239 files matched for each audience. Testing uses [5546](http://127.0.0.1:5546/) with backend 2922. Local public-audience review uses [5547](http://127.0.0.1:5547/) with backend 2923. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52202765413) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52202782436) · [Frozen checks](../reviews/city-eater-2026-12-27/frozen-verification.json).
+
+Protocol 148 Walking District is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `3f70f475448130dbb3e00de67f3398e76e29c7e8bd12b15974e2e9e41babe093`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-city-eater-2026-12-27/retention-result.json).
+
+City Eater brings the original encounters to 57 of 60 implemented and checked. Verify both the push and pull request workflows on the metadata commit before starting Saint of the Last Breath at grade 10++. The Last Knocker and The Uncounted follow in order. Human acceptance and final balance remain open. [City Eater](../docs/CITY_EATER.md) lets any survivor use a raised arch to catch a tooth. Lead a tongue across that tooth to break its own wall. The street is a quick exit when there is no time to build an arch. Capture the issued protocol 149 Practice cases before the next runtime change.
+
+## Historical protocol 148 Walking District review
 
 Source **1a714ffcdb7baad1404aa59f63a2c5a5e45af2dd**, build **2026.12.26-walking-district**, protocol **148**, catalog **158**. The full local gate and both exact-source workflows passed 3,561 tests and seven checks. Both local previews verified 2,239 files and passed seven checks. Testing uses [5544](http://127.0.0.1:5544/) with backend 2920. Local public-audience review uses [5545](http://127.0.0.1:5545/) with backend 2921. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52059556486) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52059570068) · [Frozen checks](../reviews/walking-district-2026-12-26/frozen-verification.json).
 
