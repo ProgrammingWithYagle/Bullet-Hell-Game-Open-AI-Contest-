@@ -4,7 +4,15 @@ Development remains active. Only the user decides when a class or the game is fi
 
 Read [Interceptor](../docs/TANK_INTERCEPTOR_DESIGN.md), [Mobile Bulwark](../docs/TANK_MOBILE_BULWARK_DESIGN.md), [Tethered Traverse](../docs/HEAVY_TETHERED_TRAVERSE_DESIGN.md), [Heavy](../docs/HEAVY_SPECIALIZATIONS.md), [further studies](../docs/HEAVY_FURTHER_ROUTE_STUDIES.md), [Soldier](../docs/SOLDIER_SPECIALIZATIONS.md), [open Soldier routes](../docs/SOLDIER_ROUTE_CANDIDATES.md), [class plan](../docs/CLASS_SPECIALIZATION_PLAN.md), [Service Yard](../docs/SERVICE_YARD_WORKING.md) and [bounded storage](../docs/REVIEW_STORAGE_POLICY.md). Current source/accepted proof outranks historical study proposals.
 
-## Current exact protocol 150 Saint of the Last Breath review
+## Current exact protocol 151 The Last Knocker review
+
+Source **bbe4a6a6a945c8ffe332f42f37fd9b7edb487844**, build **2026.12.29-last-knocker**, protocol **151**, catalog **158**. The local run and both exact source workflows each passed seven checks and 3,632 tests. Both local previews passed seven checks each. All 2,239 files matched for each audience. Testing uses [5550](http://127.0.0.1:5550/) with backend 2926. Local public-audience review uses [5551](http://127.0.0.1:5551/) with backend 2927. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52591314231) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52591336969) · [Frozen checks](../reviews/last-knocker-2026-12-29/frozen-verification.json).
+
+Protocol 150 Saint of the Last Breath is the verified rollback in `output/review-rollback.zip`. All 4,481 restored files matched. The archive SHA-256 is `fd0646ab9af6700055fa3e4f193b595a7d9737cf33c8870e0c5d01471b69de33`. All 213 original private SQLite-related files and the Service Yard patch and log matched their inventories. [Rotation](../reviews/storage-last-knocker-2026-12-29/retention-result.json).
+
+The Last Knocker brings the original encounters to 59 of 60 implemented and checked. Verify the push and pull request workflows on the metadata commit before starting The Uncounted, the grade 11 secret. Human acceptance and final balance remain open. [The Last Knocker](../docs/LAST_KNOCKER.md) lets survivors brace behind the hinge or wedge a door, then run to the handle. The next slam goes the other way. Capture the issued protocol 151 Practice cases before the next runtime change.
+
+## Historical protocol 150 Saint of the Last Breath review
 
 Source **95424e415146a366d7f4772ee6e33087f42c5a68**, build **2026.12.28-last-breath-saint**, protocol **150**, catalog **158**. The local run and both exact source workflows each passed seven checks and 3,603 tests. Both local previews passed seven checks each. All 2,239 files matched for each audience. Testing uses [5548](http://127.0.0.1:5548/) with backend 2924. Local public-audience review uses [5549](http://127.0.0.1:5549/) with backend 2925. [Push workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52415913725) · [Draft PR workflow](https://github.com/ProgrammingWithYagle/Bullet-Hell-Game-Open-AI-Contest-/actions/runs/52415931087) · [Frozen checks](../reviews/last-breath-saint-2026-12-28/frozen-verification.json).
 
