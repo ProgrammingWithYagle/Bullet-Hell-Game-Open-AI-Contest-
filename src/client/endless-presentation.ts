@@ -1,3 +1,4 @@
+import { drawDoor } from './knocker-presentation.ts';
 import { drawStreet } from './walking-presentation.ts';
 import { drawConductorCue } from './conductor-presentation.ts';
 import { drawSkyCue } from './sky-presentation.ts';
@@ -25,6 +26,7 @@ export class EndlessPresentation {
     variantTint=0xffffff,
     highContrast=false,
     boss?:{x:number;y:number},
+    feet?:{x:number;y:number},
   ) {
     const alive = new Set<number>(),
       texts = new Set<number>();
@@ -194,24 +196,8 @@ export class EndlessPresentation {
               c.y - 45,
             );
         } else if (c.style === 'knock') {
-          const fraction = Math.min(1, Math.max(0, (now - c.at) / 42)),
-            angle = c.angle + ((fraction - 0.5) * 100 * Math.PI) / 180,
-            arc = active ? (12 * Math.PI) / 180 : (100 * Math.PI) / 180,
-            aim = active ? angle : c.angle;
-          h.fillStyle(color, active ? 0.15 : 0.035)
-            .slice(c.x, c.y, 420, aim - arc / 2, aim + arc / 2)
-            .fillPath();
-          h.lineStyle(3, color, 0.8)
-            .beginPath()
-            .arc(c.x, c.y, 420, aim - arc / 2, aim + arc / 2)
-            .strokePath();
-          arrow(
-            c.x + Math.cos(c.angle + Math.PI) * 150,
-            c.y + Math.sin(c.angle + Math.PI) * 150,
-            c.angle + Math.PI,
-            0xb9ddc6,
-          );
-          label(c.id, String(Math.min(3, Math.max(1, c.progress))) + ' / 3', c.x, c.y - 65);
+          drawDoor(h,f,c,now,reduced,hitboxes,highContrast,
+            (id,n,x,y)=>label(id,number(n)+' / '+number(3),x,y),feet);
         } else if (c.style === 'warp') {
           circle(c.endX, c.endY, 44, color);
           h.lineStyle(2, 0xc6d8bd, 0.6).lineBetween(c.x, c.y, c.endX, c.endY);

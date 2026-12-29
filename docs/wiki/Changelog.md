@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.28-last-breath-saint**, protocol 150. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.29-last-knocker**, protocol 151. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-29 — Answer the door
+
+### The Last Knocker
+
+- Brace behind the hinge as the door stops to break its spring. Step aside when the sliding bolt comes through.
+- Press Interact between the arcs before the third knock. Run along the stopped door to the brass ring. A wider opening lands a stronger slam.
+- A slam chains the next door. Stop it early, take the ring and pull it toward the hinge. A teammate can finish a run after you set the wedge.
 
 ## 2026-12-28 — Catch a breath
 

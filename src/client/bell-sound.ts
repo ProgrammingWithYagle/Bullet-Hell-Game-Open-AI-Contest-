@@ -2,6 +2,18 @@ import type { DistrictSound } from '../shared/walking-district.ts';
 import type { ConductorSound } from '../shared/zero-hour-conductor.ts';
 import type { SaltSound } from '../shared/salt-patriarch.ts';
 export const bellSoundSpecs = {
+  'door-first': { frequency: 136, duration: .14, ratios: [1, 2.61, 4.82], levels: [.05, .017, .009] },
+  'door-second': { frequency: 124, duration: .18, ratios: [1, 2.54, 4.77], levels: [.051, .022, .01] },
+  'door-third': { frequency: 103, duration: .25, ratios: [1, 2.38, 4.51], levels: [.054, .028, .015] },
+  'door-stop': { frequency: 480, duration: .11, ratios: [1, 1.14, 2.73], levels: [.032, .014, .007] },
+  'door-enter': { frequency: 168, duration: .44, ratios: [1, 1.06, 2.42], levels: [.042, .025, .01] },
+  'door-bolt': { frequency: 395, duration: .19, ratios: [1, 1.22, 3.72], levels: [.038, .014, .007] },
+  'door-catch': { frequency: 550, duration: .24, ratios: [1, 1.45, 2.34], levels: [.026, .018, .008] },
+  'door-slam': { frequency: 91, duration: .61, ratios: [1, 2.65, 4.19], levels: [.058, .028, .011] },
+  'door-close': { frequency: 229, duration: .42, ratios: [1, 1.07, 3.18], levels: [.033, .021, .012] },
+  'door-open': { frequency: 257, duration: .33, ratios: [1, 1.5, 2.43], levels: [.032, .016, .008] },
+  'door-chain': { frequency: 650, duration: .45, ratios: [1, 1.12, 2.38], levels: [.032, .018, .005] },
+  'door-brace': { frequency: 190, duration: .37, ratios: [1, 1.92, 3.47], levels: [.045, .022, .009] },
   'saint-inhale': { frequency: 169, duration: .74, ratios: [1, 1.04, 2.28], levels: [.038, .019, .012] },
   'saint-pull': { frequency: 119, duration: .68, ratios: [1, 2.12, 3.94], levels: [.042, .021, .01] },
   'saint-wave': { frequency: 209, duration: .31, ratios: [1, 1.12, 2.13], levels: [.039, .017, .009] },

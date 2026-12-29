@@ -1,3 +1,4 @@
+import { knockerHint } from './knocker-text.ts';
 import { saintHint } from './saint-text.ts';
 import { heartHint } from './heart-text.ts';
 import { leviathanHint } from './leviathan-text.ts';
@@ -777,6 +778,9 @@ function update(view: View) {
           bindingLabel(inputOptions.bindings.interact[0])+' / '+profileText(locale,'pad')+' '+inputOptions.gamepad.interact)
       : view.boss.id==='pallbearer'?pallbearerHint(locale,view.combatTick,view.bossCues)
       : view.boss.id==='vesper-judge'?judgeHint(locale,view.combatTick,view.bossCues)
+      : view.boss.id==='last-knocker'?knockerHint(locale,view.combatTick,view.bossCues,
+          bindingLabel(inputOptions.bindings.interact[0])+' / '+profileText(locale,'pad')+' '+inputOptions.gamepad.interact,
+          view.players.find(p=>p.id===session?.id))
       : view.boss.id==='last-breath-saint'?saintHint(locale,view.combatTick,view.bossCues,
           bindingLabel(inputOptions.bindings.interact[0])+' / '+profileText(locale,'pad')+' '+inputOptions.gamepad.interact,session?.id)
       : view.boss.id==='quarantine-heart'?heartHint(locale,view.combatTick,view.bossCues,
@@ -786,7 +790,7 @@ function update(view: View) {
           bindingLabel(inputOptions.bindings.interact[0])+' / '+profileText(locale,'pad')+' '+inputOptions.gamepad.interact)
       : view.boss.id==='bell-triplets'?tripletHint(view.boss.phase,view.boss.variant,locale)
       : view.boss.id==='glass-surgeon'?glassPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='stitchwright'?stitchPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='bellringer'?bellPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='alchemist'?moldPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='matron'?matronPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='black-ambulance'?ambulancePhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='gate-widow'?widowPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='chain-marshal'?marshalPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='tollkeeper'?tollkeeperPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='quarantine-clerk'?clerkPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='ratcatcher'?ratcatcherPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='courier'?courierPhaseHint(view.boss.phase,view.boss.variant,locale):view.boss.id==='lantern-warden'?wardenPhaseHint(view.boss.phase,view.boss.variant,locale):smallWakesPhaseHint(view.boss.id,view.boss.phase,view.boss.variant,locale);
-  const ownReplies=['last-breath-saint','city-eater','walking-district','zero-hour-conductor','salt-patriarch','regent','engine','crown-procession','ledger-leech','unlit-astronomer','quarantine-heart','choir-of-moths','memory-taxer','ossuary-leviathan','bell-triplets','hourglass-widow','chain-colossus','anatomist','plague-gardener','folded-man','choir','red-abbess','vesper-judge','pallbearer','cinder-foreman','canal-diver','clockmender','wire-seamstress','gravedigger','ink-notary','spore-beekeeper','ice-custodian','bridge-ferryman','porcelain-mourner','boiler-tender','mirror-undertaker','chalk-magistrate','wire-harpist','crow-shepherd'];
+  const ownReplies=['last-knocker','last-breath-saint','city-eater','walking-district','zero-hour-conductor','salt-patriarch','regent','engine','crown-procession','ledger-leech','unlit-astronomer','quarantine-heart','choir-of-moths','memory-taxer','ossuary-leviathan','bell-triplets','hourglass-widow','chain-colossus','anatomist','plague-gardener','folded-man','choir','red-abbess','vesper-judge','pallbearer','cinder-foreman','canal-diver','clockmender','wire-seamstress','gravedigger','ink-notary','spore-beekeeper','ice-custodian','bridge-ferryman','porcelain-mourner','boiler-tender','mirror-undertaker','chalk-magistrate','wire-harpist','crow-shepherd'];
   const formHint=view.boss.variant==='crazed' && !ownReplies.includes(view.boss.id)?t('ui.crazedHelp'):'';
   const completeNote=[noteText,formHint].filter(Boolean).join(' ');
   phaseNote.hidden = !completeNote;
@@ -887,7 +891,10 @@ function update(view: View) {
       view.bossCues.some(cue => cue.kind === 'raid-sail' && cue.owner === p.id && cue.state === 'rigged' &&
         cue.charge > 0 && cue.until > view.combatTick) &&
       view.bossCues.some(cue => cue.kind === 'raid-mask' && view.combatTick < cue.lastSend);
-    const label = t(vigil || sail ? 'ui.interact' : 'ui.revive');
+    const wedge = p.status === 'active' && view.phase === 'combat' && view.boss.id === 'last-knocker' &&
+      view.bossCues.some(cue => cue.kind === 'endless-state' && cue.style === 'knock' &&
+        !cue.wedge && view.combatTick < cue.lock);
+    const label = t(vigil || sail || wedge ? 'ui.interact' : 'ui.revive');
     if (touchInteract.textContent !== label) touchInteract.textContent = label;
   }
   $('squad').textContent =

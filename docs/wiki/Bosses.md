@@ -153,6 +153,10 @@ The jaw takes an impression of each survivor and bites on both sides of a broad 
 
 The iron mask draws survivors toward it, then releases three waves with a gap. Later the Saint recalls the middle wave and demands a second breath. Brutal starts with that gasp, then swings the gaps and suspends returning beads. Crazed recalls the outer waves and snatches a sail after two catches from different waves. Walk to fill your air gauge or enter a spool circle. Pull the cloth out to the hoop to catch beads. Keep the sail as cover or send it to the mask with Interact. A send during the second gasp gives everyone air. Attack through the opening or walk a quarter turn between the brass rims to vent the mask and clear loose beads.
 
+**The Last Knocker**
+
+The first knock marks a doorway. The third locks it. The Knocker steps through and swings the door. Later a spring pulls it shut and sliding bolts cross the floor. Brutal starts with the spring and ends with two returning bolts. In Crazed the wedge slot opens on knock two. Stand at the rear bar as the door stops to break the spring and hurt the Knocker. Sidestep bolts even after a brace. Or tap Interact between the arcs before the third knock. Run along the stopped door to the ring to slam it. A wider swing hits harder. The next door is chained. Stop it early and pull the ring back to the hinge. One survivor can set the wedge and another can run.
+
 Numbered history, beat pips, safe lane markers and knock counts remain visible. Sound, color distinction and unaided memorization are not required.
 
 ## Hollow Constable motion

@@ -1,3 +1,4 @@
+import { knockerGuide } from './knocker-text.ts';
 import { saintGuide } from './saint-text.ts';
 import { cityGuide, cityHint } from './city-text.ts';
 import { walkingGuide, walkingHint } from './walking-text.ts';
@@ -76,6 +77,7 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'last-knocker') return view.phase === 'combat' ? '' : knockerGuide(locale);
   if (view.boss.id === 'last-breath-saint') return view.phase === 'combat' ? '' : saintGuide(locale);
   if (view.boss.id === 'city-eater') return view.phase === 'combat' ?
     cityHint(locale,view.combatTick,view.bossCues,view.players.find(p=>p.id===actorId)) : cityGuide(locale);
@@ -128,14 +130,5 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
     const words = (earlyWatchHelp[locale as keyof typeof earlyWatchHelp] ?? earlyWatchHelp.en) as Record<string,string>;
     return words[`boss.${view.boss.id}.description`] + (view.boss.variant !== 'normal' ? ' ' + words[`boss.${view.boss.id}.brutalHelp`] : '');
   }
-  const now = view.combatTick,
-    number = (n: number) => new Intl.NumberFormat(locale).format(n);
-  const knock = view.bossCues.find(
-    (c) => c.kind === 'endless-state' && c.style === 'knock' && now < c.until,
-  );
-  if (knock?.kind === 'endless-state')
-    return extensionText(locale, 'knock', {
-      count: number(Math.min(3, Math.max(1, knock.progress))),
-    });
   return '';
 }

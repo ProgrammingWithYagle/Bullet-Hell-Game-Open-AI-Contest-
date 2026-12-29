@@ -1,3 +1,4 @@
+import { knockerFrame } from './knocker-presentation.ts';
 import { saintFrame } from './saint-presentation.ts';
 import { cityFrame } from './city-presentation.ts';
 import { walkingFrame } from './walking-presentation.ts';
@@ -1462,6 +1463,7 @@ export class CombatScene extends Phaser.Scene {
       partTint,
       this.highContrast,
       view.boss,
+      view.boss.id==='last-knocker' ? view.players.find(p=>p.id===this.localId) : undefined,
     );
     this.raidArt.draw(
       h,
@@ -1638,6 +1640,7 @@ export class CombatScene extends Phaser.Scene {
             view.boss.id==='plague-gardener'?gardenFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='folded-man'?foldedFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='red-comet'?cometFrame(view.bossCues,now,this.reduceMotion):
+            view.boss.id==='last-knocker'?knockerFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='last-breath-saint'?saintFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='city-eater'?cityFrame(view.bossCues,now,this.reduceMotion):
             view.boss.id==='crown-procession'?processionFrame(view.bossCues,now,this.reduceMotion):

@@ -1,0 +1,3508 @@
+{
+  "passed": true,
+  "epoch": {
+    "protocol": 151,
+    "contentRevision": "d70d807bf555bc8a45cd9cb7f6b78d9b96791a429a38a660e03b04cb5109d9e5",
+    "head": "89146c5b1630718c5a4a18aba874411b7b3b5977",
+    "runtimeSourceSha256": "c4fe26bf877599d8944a366ed931431361c4c5083cdf577e5e1456530dd8a7b7",
+    "sourceSnapshotSha256": "df32ef41383c07e12d9655570a742d29b08570346dd83c1ce99f39d9b6d8e24b",
+    "scripts": {
+      "trials.mjs": "d5276d41544d099f006c9ad9e4c4ea63776367229fe99f0384c98381756f2566",
+      "policy.mjs": "735bc465ba83ab95babbb195cc41792bf4e0215d27e600e8244141129f1620a0",
+      "way.mjs": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+      "game.mjs": "242662f92473893a7987ddbbf05f887b809e742b8dc8a6c13867993ef3ccbd3f",
+      "natural.mjs": "73c3308071cc4298472eaa30334ccac1520edb0a6e6f859d8f2cd011d3eeccac",
+      "road-policy.mjs": "f8750609a18d17ad4ee2f1e2b9e5d466cc802b6a5e510516a9aa4d7c73012771",
+      "arena-count.mjs": "3c26b5ef51937c096818c67a5fc8ec6fc5f5c20eee31addd5ee698ea24e71398",
+      "rosters.mjs": "0409f61a2ac3109f0c76383a381f52b9a463d6dd160c7aef37b149c9a011aa36",
+      "session03.mjs": "f6efd61abd52c8ad6e7f64fab901b7778a3ba627713a9a11aa6d349de4502239",
+      "run-native03.mjs": "b1e27041f5d97ae1825dff8397407ddb43ab7d53255d97624239f954229b83f5",
+      "render02.mjs": "093292959e49787e121838f9b551c5478b300d3862755bfaa8a8c9160cb12b30",
+      "approach.mjs": "307d303e7068537bb79612521b5f6096d74317fa103a1ecdc9e888e48295dac0",
+      "floor-study.mjs": "519e55fbb95ae732db212fa669bd0d9490e89d2e7da4dcec6a72ee1b21e76378",
+      "study-import.mjs": "0d4bd3a2639fb2c68d407be06d55de8ae3066997bfe323a4e5850ba86111d0aa",
+      "native-link06.mjs": "d30a192285c5d497ce86734c93cb474cee356b11983106c91411f078776578bd"
+    }
+  },
+  "arena": {
+    "ticks": 181128,
+    "doors": 624,
+    "entries": 624,
+    "swings": 46944,
+    "closures": 576,
+    "braces": 0,
+    "bolts": 768,
+    "backs": 300,
+    "retired": 624,
+    "pressure": 0,
+    "ordinary": 0,
+    "echo": 0,
+    "phases": 624,
+    "rooms": 168,
+    "modeStarts": 90,
+    "followUps": 456,
+    "sameBefore": 304,
+    "sameAfter": 39
+  },
+  "movement": 36,
+  "movementHits": 0,
+  "crowd": [
+    {
+      "mode": "standard",
+      "party": 8,
+      "variant": "normal",
+      "start": 60,
+      "full": 8,
+      "away": 7,
+      "back": 8,
+      "stopped": 87,
+      "slam": 152,
+      "departure": 87,
+      "returned": 152,
+      "open": 134,
+      "damage": 3116.0029561587,
+      "shots": 0,
+      "peakBytes": 538,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 1.7223999999996522,
+      "step95": 3.9163999999991574,
+      "stepMax": 45.451500000000124
+    },
+    {
+      "mode": "standard",
+      "party": 8,
+      "variant": "brutal",
+      "start": 60,
+      "full": 8,
+      "away": 7,
+      "back": 8,
+      "stopped": 87,
+      "slam": 152,
+      "departure": 87,
+      "returned": 152,
+      "open": 134,
+      "damage": 6232.0059123174,
+      "shots": 0,
+      "peakBytes": 542,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 1.3675999999995838,
+      "step95": 3.8697000000001935,
+      "stepMax": 5.0628999999999
+    },
+    {
+      "mode": "standard",
+      "party": 8,
+      "variant": "crazed",
+      "start": 60,
+      "full": 8,
+      "away": 7,
+      "back": 8,
+      "stopped": 87,
+      "slam": 152,
+      "departure": 87,
+      "returned": 152,
+      "open": 134,
+      "damage": 6232.0059123174,
+      "shots": 0,
+      "peakBytes": 677,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 1.1993000000002212,
+      "step95": 3.3077000000002954,
+      "stepMax": 5.399300000000039
+    },
+    {
+      "mode": "raid",
+      "party": 16,
+      "variant": "normal",
+      "start": 60,
+      "full": 16,
+      "away": 15,
+      "back": 16,
+      "stopped": 92,
+      "slam": 151,
+      "departure": 92,
+      "returned": 151,
+      "open": 133,
+      "damage": 7534.990692383377,
+      "shots": 0,
+      "peakBytes": 536,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 1.4609999999993306,
+      "step95": 3.253700000000208,
+      "stepMax": 8.038300000000163
+    },
+    {
+      "mode": "raid",
+      "party": 16,
+      "variant": "brutal",
+      "start": 60,
+      "full": 16,
+      "away": 15,
+      "back": 16,
+      "stopped": 92,
+      "slam": 151,
+      "departure": 92,
+      "returned": 151,
+      "open": 133,
+      "damage": 15069.981384766754,
+      "shots": 0,
+      "peakBytes": 540,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 1.3077000000002954,
+      "step95": 2.786699999999655,
+      "stepMax": 4.2534999999998035
+    },
+    {
+      "mode": "raid",
+      "party": 16,
+      "variant": "crazed",
+      "start": 60,
+      "full": 16,
+      "away": 15,
+      "back": 16,
+      "stopped": 92,
+      "slam": 151,
+      "departure": 92,
+      "returned": 151,
+      "open": 133,
+      "damage": 15069.981384766754,
+      "shots": 0,
+      "peakBytes": 675,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 1.3366000000005442,
+      "step95": 3.6744999999991705,
+      "stepMax": 4.86239999999998
+    },
+    {
+      "mode": "endless",
+      "party": 50,
+      "variant": "normal",
+      "start": 60,
+      "full": 50,
+      "away": 49,
+      "back": 50,
+      "stopped": 89,
+      "slam": 149,
+      "departure": 89,
+      "returned": 149,
+      "open": 133,
+      "damage": 18542.956398537848,
+      "shots": 0,
+      "peakBytes": 535,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 3.4271000000007916,
+      "step95": 6.382199999998193,
+      "stepMax": 8.476300000000265
+    },
+    {
+      "mode": "endless",
+      "party": 50,
+      "variant": "brutal",
+      "start": 60,
+      "full": 50,
+      "away": 49,
+      "back": 50,
+      "stopped": 89,
+      "slam": 149,
+      "departure": 89,
+      "returned": 149,
+      "open": 133,
+      "damage": 37085.912797075696,
+      "shots": 0,
+      "peakBytes": 539,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 2.363900000000285,
+      "step95": 3.2924999999995634,
+      "stepMax": 4.405400000001464
+    },
+    {
+      "mode": "endless",
+      "party": 50,
+      "variant": "crazed",
+      "start": 60,
+      "full": 50,
+      "away": 49,
+      "back": 50,
+      "stopped": 89,
+      "slam": 149,
+      "departure": 89,
+      "returned": 149,
+      "open": 133,
+      "damage": 37085.912797075696,
+      "shots": 0,
+      "peakBytes": 674,
+      "calls": 1,
+      "first": 1,
+      "runners": [
+        "reader6"
+      ],
+      "stepMedian": 2.3104999999995925,
+      "step95": 4.759099999999307,
+      "stepMax": 12.525800000001254
+    }
+  ],
+  "earned": [
+    {
+      "difficulty": "baby",
+      "seed": 5201,
+      "seconds": 20.533333333333335,
+      "damageTaken": 0,
+      "windowDamage": 8450.345668969358,
+      "windows": 2,
+      "arena": "crown-crypt",
+      "banked": 12,
+      "priorLosses": [],
+      "events": {
+        "door-first": 2,
+        "door-second": 2,
+        "door-stop": 2,
+        "door-third": 2,
+        "door-enter": 2,
+        "door-catch": 2,
+        "door-slam": 1,
+        "door-chain": 1
+      }
+    },
+    {
+      "difficulty": "easy",
+      "seed": 5201,
+      "seconds": 44.06666666666667,
+      "damageTaken": 0,
+      "windowDamage": 9451.782641523945,
+      "windows": 3,
+      "arena": "crown-crypt",
+      "banked": 12,
+      "priorLosses": [],
+      "events": {
+        "door-first": 3,
+        "door-second": 3,
+        "door-stop": 3,
+        "door-third": 3,
+        "door-enter": 3,
+        "door-catch": 3,
+        "door-slam": 2,
+        "door-chain": 1,
+        "door-bolt": 1
+      }
+    },
+    {
+      "difficulty": "normal",
+      "seed": 5205,
+      "seconds": 32.7,
+      "damageTaken": 0,
+      "windowDamage": 14598.576114948919,
+      "windows": 4,
+      "arena": "crown-crypt",
+      "banked": 12,
+      "priorLosses": [
+        "lantern-warden",
+        "unlit-astronomer",
+        "unlit-astronomer",
+        "unlit-astronomer"
+      ],
+      "events": {
+        "door-first": 4,
+        "door-second": 4,
+        "door-stop": 4,
+        "door-third": 4,
+        "door-enter": 4,
+        "door-catch": 4,
+        "door-slam": 2,
+        "door-chain": 1,
+        "door-bolt": 1
+      }
+    }
+  ],
+  "shared": 1075,
+  "reconnected": 168,
+  "trials": {
+    "journey": {
+      "all": {
+        "all": {
+          "n": 36,
+          "cleared": 36,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 35,
+          "taken": 100.98,
+          "medianSeconds": 166.88,
+          "minTicks": 3141,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 701,
+            "door-second": 701,
+            "door-stop": 289,
+            "door-third": 699,
+            "door-enter": 699,
+            "door-catch": 288,
+            "door-slam": 149,
+            "door-chain": 139,
+            "door-bolt": 705,
+            "door-brace": 409
+          },
+          "contacts": {
+            "out": 1
+          },
+          "bonus": 587531.119
+        },
+        "normal": {
+          "n": 12,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 12,
+          "taken": 0,
+          "medianSeconds": 133.68,
+          "minTicks": 3141,
+          "maxTicks": 4723,
+          "events": {
+            "door-first": 173,
+            "door-second": 173,
+            "door-stop": 71,
+            "door-third": 173,
+            "door-enter": 173,
+            "door-catch": 71,
+            "door-slam": 36,
+            "door-chain": 35,
+            "door-bolt": 67,
+            "door-brace": 101
+          },
+          "contacts": {},
+          "bonus": 112141.783
+        },
+        "brutal": {
+          "n": 12,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 12,
+          "taken": 0,
+          "medianSeconds": 196.37,
+          "minTicks": 4694,
+          "maxTicks": 6995,
+          "events": {
+            "door-first": 254,
+            "door-second": 254,
+            "door-stop": 105,
+            "door-third": 252,
+            "door-enter": 252,
+            "door-catch": 104,
+            "door-slam": 54,
+            "door-chain": 50,
+            "door-bolt": 250,
+            "door-brace": 147
+          },
+          "contacts": {},
+          "bonus": 217197.018
+        },
+        "crazed": {
+          "n": 12,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 11,
+          "taken": 100.98,
+          "medianSeconds": 212.18,
+          "minTicks": 5032,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 274,
+            "door-second": 274,
+            "door-stop": 113,
+            "door-third": 274,
+            "door-enter": 274,
+            "door-catch": 113,
+            "door-bolt": 388,
+            "door-slam": 59,
+            "door-chain": 54,
+            "door-brace": 161
+          },
+          "contacts": {
+            "out": 1
+          },
+          "bonus": 258192.318
+        }
+      },
+      "drag": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 17,
+          "taken": 100.98,
+          "medianSeconds": 162.45,
+          "minTicks": 3141,
+          "maxTicks": 5347,
+          "events": {
+            "door-first": 289,
+            "door-second": 289,
+            "door-stop": 289,
+            "door-third": 288,
+            "door-enter": 288,
+            "door-catch": 288,
+            "door-slam": 149,
+            "door-chain": 139,
+            "door-bolt": 214
+          },
+          "contacts": {
+            "out": 1
+          },
+          "bonus": 469808.525
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 109.92,
+          "minTicks": 3141,
+          "maxTicks": 3321,
+          "events": {
+            "door-first": 71,
+            "door-second": 71,
+            "door-stop": 71,
+            "door-third": 71,
+            "door-enter": 71,
+            "door-catch": 71,
+            "door-slam": 36,
+            "door-chain": 35,
+            "door-bolt": 26
+          },
+          "contacts": {},
+          "bonus": 83128.805
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 162.45,
+          "minTicks": 4694,
+          "maxTicks": 4981,
+          "events": {
+            "door-first": 105,
+            "door-second": 105,
+            "door-stop": 105,
+            "door-third": 104,
+            "door-enter": 104,
+            "door-catch": 104,
+            "door-slam": 54,
+            "door-chain": 50,
+            "door-bolt": 75
+          },
+          "contacts": {},
+          "bonus": 174679.795
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 5,
+          "taken": 100.98,
+          "medianSeconds": 175.7,
+          "minTicks": 5032,
+          "maxTicks": 5347,
+          "events": {
+            "door-first": 113,
+            "door-second": 113,
+            "door-stop": 113,
+            "door-third": 113,
+            "door-enter": 113,
+            "door-catch": 113,
+            "door-bolt": 113,
+            "door-slam": 59,
+            "door-chain": 54
+          },
+          "contacts": {
+            "out": 1
+          },
+          "bonus": 211999.925
+        }
+      },
+      "quiet": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 232.9,
+          "minTicks": 4700,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 412,
+            "door-second": 412,
+            "door-third": 411,
+            "door-enter": 411,
+            "door-brace": 409,
+            "door-bolt": 491
+          },
+          "contacts": {},
+          "bonus": 117722.594
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 157.17,
+          "minTicks": 4700,
+          "maxTicks": 4723,
+          "events": {
+            "door-first": 102,
+            "door-second": 102,
+            "door-third": 102,
+            "door-enter": 102,
+            "door-brace": 101,
+            "door-bolt": 41
+          },
+          "contacts": {},
+          "bonus": 29012.978
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 232.9,
+          "minTicks": 6801,
+          "maxTicks": 6995,
+          "events": {
+            "door-first": 149,
+            "door-second": 149,
+            "door-third": 148,
+            "door-enter": 148,
+            "door-brace": 147,
+            "door-bolt": 175
+          },
+          "contacts": {},
+          "bonus": 42517.223
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 252.17,
+          "minTicks": 7384,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 161,
+            "door-second": 161,
+            "door-third": 161,
+            "door-enter": 161,
+            "door-bolt": 275,
+            "door-brace": 161
+          },
+          "contacts": {},
+          "bonus": 46192.393
+        }
+      },
+      "total": {
+        "n": 36,
+        "cleared": 36,
+        "stillFighting": 0,
+        "defeats": 0,
+        "timedOut": 0,
+        "unhurt": 35,
+        "taken": 100.98,
+        "medianSeconds": 166.88,
+        "minTicks": 3141,
+        "maxTicks": 7565,
+        "events": {
+          "door-first": 701,
+          "door-second": 701,
+          "door-stop": 289,
+          "door-third": 699,
+          "door-enter": 699,
+          "door-catch": 288,
+          "door-slam": 149,
+          "door-chain": 139,
+          "door-bolt": 705,
+          "door-brace": 409
+        },
+        "contacts": {
+          "out": 1
+        },
+        "bonus": 587531.119
+      }
+    },
+    "edge": {
+      "all": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 126.72,
+          "minTicks": 2351,
+          "maxTicks": 4247,
+          "events": {
+            "door-first": 225,
+            "door-second": 223,
+            "door-stop": 223,
+            "door-third": 223,
+            "door-enter": 222,
+            "door-catch": 222,
+            "door-slam": 116,
+            "door-chain": 105,
+            "door-bolt": 173
+          },
+          "contacts": {},
+          "bonus": 461350.914
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 80.25,
+          "minTicks": 2351,
+          "maxTicks": 2477,
+          "events": {
+            "door-first": 53,
+            "door-second": 52,
+            "door-stop": 52,
+            "door-third": 52,
+            "door-enter": 51,
+            "door-catch": 51,
+            "door-slam": 26,
+            "door-chain": 24,
+            "door-bolt": 20
+          },
+          "contacts": {},
+          "bonus": 83093.938
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 126.72,
+          "minTicks": 3737,
+          "maxTicks": 3890,
+          "events": {
+            "door-first": 82,
+            "door-second": 81,
+            "door-stop": 81,
+            "door-third": 81,
+            "door-enter": 81,
+            "door-catch": 81,
+            "door-slam": 42,
+            "door-chain": 39,
+            "door-bolt": 59
+          },
+          "contacts": {},
+          "bonus": 170986.71
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 140.05,
+          "minTicks": 4124,
+          "maxTicks": 4247,
+          "events": {
+            "door-first": 90,
+            "door-second": 90,
+            "door-stop": 90,
+            "door-third": 90,
+            "door-enter": 90,
+            "door-catch": 90,
+            "door-bolt": 94,
+            "door-slam": 48,
+            "door-chain": 42
+          },
+          "contacts": {},
+          "bonus": 207270.265
+        }
+      },
+      "drag": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 126.72,
+          "minTicks": 2351,
+          "maxTicks": 4247,
+          "events": {
+            "door-first": 225,
+            "door-second": 223,
+            "door-stop": 223,
+            "door-third": 223,
+            "door-enter": 222,
+            "door-catch": 222,
+            "door-slam": 116,
+            "door-chain": 105,
+            "door-bolt": 173
+          },
+          "contacts": {},
+          "bonus": 461350.914
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 80.25,
+          "minTicks": 2351,
+          "maxTicks": 2477,
+          "events": {
+            "door-first": 53,
+            "door-second": 52,
+            "door-stop": 52,
+            "door-third": 52,
+            "door-enter": 51,
+            "door-catch": 51,
+            "door-slam": 26,
+            "door-chain": 24,
+            "door-bolt": 20
+          },
+          "contacts": {},
+          "bonus": 83093.938
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 126.72,
+          "minTicks": 3737,
+          "maxTicks": 3890,
+          "events": {
+            "door-first": 82,
+            "door-second": 81,
+            "door-stop": 81,
+            "door-third": 81,
+            "door-enter": 81,
+            "door-catch": 81,
+            "door-slam": 42,
+            "door-chain": 39,
+            "door-bolt": 59
+          },
+          "contacts": {},
+          "bonus": 170986.71
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 140.05,
+          "minTicks": 4124,
+          "maxTicks": 4247,
+          "events": {
+            "door-first": 90,
+            "door-second": 90,
+            "door-stop": 90,
+            "door-third": 90,
+            "door-enter": 90,
+            "door-catch": 90,
+            "door-bolt": 94,
+            "door-slam": 48,
+            "door-chain": 42
+          },
+          "contacts": {},
+          "bonus": 207270.265
+        }
+      },
+      "total": {
+        "n": 18,
+        "cleared": 18,
+        "stillFighting": 0,
+        "defeats": 0,
+        "timedOut": 0,
+        "unhurt": 18,
+        "taken": 0,
+        "medianSeconds": 126.72,
+        "minTicks": 2351,
+        "maxTicks": 4247,
+        "events": {
+          "door-first": 225,
+          "door-second": 223,
+          "door-stop": 223,
+          "door-third": 223,
+          "door-enter": 222,
+          "door-catch": 222,
+          "door-slam": 116,
+          "door-chain": 105,
+          "door-bolt": 173
+        },
+        "contacts": {},
+        "bonus": 461350.914
+      }
+    },
+    "crew": {
+      "all": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 16,
+          "taken": 201.96,
+          "medianSeconds": 113.78,
+          "minTicks": 2402,
+          "maxTicks": 3841,
+          "events": {
+            "door-first": 207,
+            "door-second": 206,
+            "door-stop": 206,
+            "door-third": 206,
+            "door-enter": 206,
+            "door-brace": 205,
+            "door-slam": 105,
+            "door-chain": 96,
+            "door-bolt": 154
+          },
+          "contacts": {
+            "out": 2
+          },
+          "bonus": 649480.814
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 80.52,
+          "minTicks": 2402,
+          "maxTicks": 2431,
+          "events": {
+            "door-first": 54,
+            "door-second": 54,
+            "door-stop": 54,
+            "door-third": 54,
+            "door-enter": 54,
+            "door-brace": 53,
+            "door-slam": 27,
+            "door-chain": 24,
+            "door-bolt": 21
+          },
+          "contacts": {},
+          "bonus": 120299.798
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 113.78,
+          "minTicks": 3279,
+          "maxTicks": 3546,
+          "events": {
+            "door-first": 74,
+            "door-second": 73,
+            "door-stop": 73,
+            "door-third": 73,
+            "door-enter": 73,
+            "door-brace": 73,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 55
+          },
+          "contacts": {},
+          "bonus": 241430.843
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 4,
+          "taken": 201.96,
+          "medianSeconds": 123.78,
+          "minTicks": 3562,
+          "maxTicks": 3841,
+          "events": {
+            "door-first": 79,
+            "door-second": 79,
+            "door-stop": 79,
+            "door-third": 79,
+            "door-enter": 79,
+            "door-bolt": 78,
+            "door-brace": 79,
+            "door-slam": 42,
+            "door-chain": 36
+          },
+          "contacts": {
+            "out": 2
+          },
+          "bonus": 287750.173
+        }
+      },
+      "pass": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 16,
+          "taken": 201.96,
+          "medianSeconds": 113.78,
+          "minTicks": 2402,
+          "maxTicks": 3841,
+          "events": {
+            "door-first": 207,
+            "door-second": 206,
+            "door-stop": 206,
+            "door-third": 206,
+            "door-enter": 206,
+            "door-brace": 205,
+            "door-slam": 105,
+            "door-chain": 96,
+            "door-bolt": 154
+          },
+          "contacts": {
+            "out": 2
+          },
+          "bonus": 649480.814
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 80.52,
+          "minTicks": 2402,
+          "maxTicks": 2431,
+          "events": {
+            "door-first": 54,
+            "door-second": 54,
+            "door-stop": 54,
+            "door-third": 54,
+            "door-enter": 54,
+            "door-brace": 53,
+            "door-slam": 27,
+            "door-chain": 24,
+            "door-bolt": 21
+          },
+          "contacts": {},
+          "bonus": 120299.798
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 113.78,
+          "minTicks": 3279,
+          "maxTicks": 3546,
+          "events": {
+            "door-first": 74,
+            "door-second": 73,
+            "door-stop": 73,
+            "door-third": 73,
+            "door-enter": 73,
+            "door-brace": 73,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 55
+          },
+          "contacts": {},
+          "bonus": 241430.843
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 4,
+          "taken": 201.96,
+          "medianSeconds": 123.78,
+          "minTicks": 3562,
+          "maxTicks": 3841,
+          "events": {
+            "door-first": 79,
+            "door-second": 79,
+            "door-stop": 79,
+            "door-third": 79,
+            "door-enter": 79,
+            "door-bolt": 78,
+            "door-brace": 79,
+            "door-slam": 42,
+            "door-chain": 36
+          },
+          "contacts": {
+            "out": 2
+          },
+          "bonus": 287750.173
+        }
+      },
+      "total": {
+        "n": 18,
+        "cleared": 18,
+        "stillFighting": 0,
+        "defeats": 0,
+        "timedOut": 0,
+        "unhurt": 16,
+        "taken": 201.96,
+        "medianSeconds": 113.78,
+        "minTicks": 2402,
+        "maxTicks": 3841,
+        "events": {
+          "door-first": 207,
+          "door-second": 206,
+          "door-stop": 206,
+          "door-third": 206,
+          "door-enter": 206,
+          "door-brace": 205,
+          "door-slam": 105,
+          "door-chain": 96,
+          "door-bolt": 154
+        },
+        "contacts": {
+          "out": 2
+        },
+        "bonus": 649480.814
+      }
+    },
+    "starter": {
+      "all": {
+        "all": {
+          "n": 108,
+          "cleared": 0,
+          "stillFighting": 83,
+          "defeats": 25,
+          "timedOut": 0,
+          "unhurt": 71,
+          "taken": 3904.4,
+          "medianSeconds": 40.0,
+          "minTicks": 142,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 478,
+            "door-second": 395,
+            "door-third": 395,
+            "door-enter": 395,
+            "door-open": 94,
+            "door-brace": 191,
+            "door-stop": 143,
+            "door-catch": 96,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-close": 36,
+            "door-bolt": 107
+          },
+          "contacts": {
+            "out": 84,
+            "back": 12,
+            "bolt0": 1
+          },
+          "bonus": 155513.875
+        },
+        "normal": {
+          "n": 36,
+          "cleared": 0,
+          "stillFighting": 36,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 24,
+          "taken": 1154.4,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 180,
+            "door-second": 144,
+            "door-third": 144,
+            "door-enter": 144,
+            "door-open": 48,
+            "door-brace": 48,
+            "door-stop": 48,
+            "door-catch": 48,
+            "door-slam": 12,
+            "door-chain": 12
+          },
+          "contacts": {
+            "out": 48
+          },
+          "bonus": 45015.912
+        },
+        "brutal": {
+          "n": 36,
+          "cleared": 0,
+          "stillFighting": 24,
+          "defeats": 12,
+          "timedOut": 0,
+          "unhurt": 24,
+          "taken": 1320,
+          "medianSeconds": 40.0,
+          "minTicks": 999,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 168,
+            "door-second": 144,
+            "door-third": 144,
+            "door-enter": 144,
+            "door-open": 46,
+            "door-close": 36,
+            "door-brace": 72,
+            "door-stop": 48,
+            "door-catch": 24,
+            "door-slam": 12,
+            "door-chain": 12
+          },
+          "contacts": {
+            "out": 24,
+            "back": 12
+          },
+          "bonus": 52879.825
+        },
+        "crazed": {
+          "n": 36,
+          "cleared": 0,
+          "stillFighting": 23,
+          "defeats": 13,
+          "timedOut": 0,
+          "unhurt": 23,
+          "taken": 1430,
+          "medianSeconds": 40.0,
+          "minTicks": 142,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 130,
+            "door-second": 107,
+            "door-third": 107,
+            "door-enter": 107,
+            "door-bolt": 107,
+            "door-brace": 71,
+            "door-stop": 47,
+            "door-catch": 24,
+            "door-slam": 12,
+            "door-chain": 12
+          },
+          "contacts": {
+            "out": 12,
+            "bolt0": 1
+          },
+          "bonus": 57618.139
+        }
+      },
+      "idle": {
+        "all": {
+          "n": 18,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 12,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 1897.2,
+          "medianSeconds": 33.67,
+          "minTicks": 142,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 60,
+            "door-second": 54,
+            "door-third": 54,
+            "door-enter": 54,
+            "door-open": 47,
+            "door-close": 18,
+            "door-bolt": 6
+          },
+          "contacts": {
+            "out": 42,
+            "back": 6
+          },
+          "bonus": 0
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 577.2,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-open": 24
+          },
+          "contacts": {
+            "out": 24
+          },
+          "bonus": 0
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 660,
+          "medianSeconds": 33.67,
+          "minTicks": 999,
+          "maxTicks": 1015,
+          "events": {
+            "door-first": 24,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-open": 23,
+            "door-close": 18
+          },
+          "contacts": {
+            "out": 12,
+            "back": 6
+          },
+          "bonus": 0
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 660,
+          "medianSeconds": 4.73,
+          "minTicks": 142,
+          "maxTicks": 142,
+          "events": {
+            "door-first": 6,
+            "door-second": 6,
+            "door-third": 6,
+            "door-enter": 6,
+            "door-bolt": 6
+          },
+          "contacts": {
+            "out": 6
+          },
+          "bonus": 0
+        }
+      },
+      "fire": {
+        "all": {
+          "n": 18,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 12,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 1897.2,
+          "medianSeconds": 33.67,
+          "minTicks": 142,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 60,
+            "door-second": 54,
+            "door-third": 54,
+            "door-enter": 54,
+            "door-open": 47,
+            "door-close": 18,
+            "door-bolt": 6
+          },
+          "contacts": {
+            "out": 42,
+            "back": 6
+          },
+          "bonus": 5596
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 577.2,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-open": 24
+          },
+          "contacts": {
+            "out": 24
+          },
+          "bonus": 4840
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 660,
+          "medianSeconds": 33.67,
+          "minTicks": 999,
+          "maxTicks": 1015,
+          "events": {
+            "door-first": 24,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-open": 23,
+            "door-close": 18
+          },
+          "contacts": {
+            "out": 12,
+            "back": 6
+          },
+          "bonus": 756
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 660,
+          "medianSeconds": 4.73,
+          "minTicks": 142,
+          "maxTicks": 142,
+          "events": {
+            "door-first": 6,
+            "door-second": 6,
+            "door-third": 6,
+            "door-enter": 6,
+            "door-bolt": 6
+          },
+          "contacts": {
+            "out": 6
+          },
+          "bonus": 0
+        }
+      },
+      "exit": {
+        "all": {
+          "n": 18,
+          "cleared": 0,
+          "stillFighting": 18,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 90,
+            "door-second": 72,
+            "door-third": 72,
+            "door-enter": 72,
+            "door-brace": 72,
+            "door-bolt": 24
+          },
+          "contacts": {},
+          "bonus": 14628
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 4876
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 4876
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-bolt": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 4876
+        }
+      },
+      "plant": {
+        "all": {
+          "n": 18,
+          "cleared": 0,
+          "stillFighting": 17,
+          "defeats": 1,
+          "timedOut": 0,
+          "unhurt": 17,
+          "taken": 110,
+          "medianSeconds": 40.0,
+          "minTicks": 713,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 88,
+            "door-stop": 71,
+            "door-second": 71,
+            "door-third": 71,
+            "door-enter": 71,
+            "door-catch": 24,
+            "door-brace": 47,
+            "door-bolt": 23
+          },
+          "contacts": {
+            "bolt0": 1
+          },
+          "bonus": 20990
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-stop": 24,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-catch": 24
+          },
+          "contacts": {},
+          "bonus": 7250
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-stop": 24,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 7234
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 5,
+          "defeats": 1,
+          "timedOut": 0,
+          "unhurt": 5,
+          "taken": 110,
+          "medianSeconds": 40.0,
+          "minTicks": 713,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 28,
+            "door-second": 23,
+            "door-stop": 23,
+            "door-third": 23,
+            "door-enter": 23,
+            "door-brace": 23,
+            "door-bolt": 23
+          },
+          "contacts": {
+            "bolt0": 1
+          },
+          "bonus": 6506
+        }
+      },
+      "drag": {
+        "all": {
+          "n": 18,
+          "cleared": 0,
+          "stillFighting": 18,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 90,
+            "door-second": 72,
+            "door-stop": 72,
+            "door-third": 72,
+            "door-enter": 72,
+            "door-catch": 72,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 24
+          },
+          "contacts": {},
+          "bonus": 99639.875
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-stop": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-catch": 24,
+            "door-slam": 12,
+            "door-chain": 12
+          },
+          "contacts": {},
+          "bonus": 23157.912
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-stop": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-catch": 24,
+            "door-slam": 12,
+            "door-chain": 12
+          },
+          "contacts": {},
+          "bonus": 35121.825
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-stop": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-catch": 24,
+            "door-bolt": 24,
+            "door-slam": 12,
+            "door-chain": 12
+          },
+          "contacts": {},
+          "bonus": 41360.139
+        }
+      },
+      "quiet": {
+        "all": {
+          "n": 18,
+          "cleared": 0,
+          "stillFighting": 18,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 90,
+            "door-second": 72,
+            "door-third": 72,
+            "door-enter": 72,
+            "door-brace": 72,
+            "door-bolt": 24
+          },
+          "contacts": {},
+          "bonus": 14660
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 4892
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 4892
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 6,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 40.0,
+          "minTicks": 1200,
+          "maxTicks": 1200,
+          "events": {
+            "door-first": 30,
+            "door-second": 24,
+            "door-third": 24,
+            "door-enter": 24,
+            "door-bolt": 24,
+            "door-brace": 24
+          },
+          "contacts": {},
+          "bonus": 4876
+        }
+      },
+      "total": {
+        "n": 108,
+        "cleared": 0,
+        "stillFighting": 83,
+        "defeats": 25,
+        "timedOut": 0,
+        "unhurt": 71,
+        "taken": 3904.4,
+        "medianSeconds": 40.0,
+        "minTicks": 142,
+        "maxTicks": 1200,
+        "events": {
+          "door-first": 478,
+          "door-second": 395,
+          "door-third": 395,
+          "door-enter": 395,
+          "door-open": 94,
+          "door-brace": 191,
+          "door-stop": 143,
+          "door-catch": 96,
+          "door-slam": 36,
+          "door-chain": 36,
+          "door-close": 36,
+          "door-bolt": 107
+        },
+        "contacts": {
+          "out": 84,
+          "back": 12,
+          "bolt0": 1
+        },
+        "bonus": 155513.875
+      }
+    },
+    "choice": {
+      "all": {
+        "all": {
+          "n": 54,
+          "cleared": 37,
+          "stillFighting": 0,
+          "defeats": 17,
+          "timedOut": 0,
+          "unhurt": 31,
+          "taken": 2852.35,
+          "medianSeconds": 157.17,
+          "minTicks": 2736,
+          "maxTicks": 5617,
+          "events": {
+            "door-first": 850,
+            "door-second": 848,
+            "door-stop": 568,
+            "door-third": 848,
+            "door-enter": 847,
+            "door-catch": 563,
+            "door-slam": 286,
+            "door-chain": 276,
+            "door-bolt": 649,
+            "door-brace": 267,
+            "door-open": 12,
+            "door-close": 6
+          },
+          "contacts": {
+            "bolt0": 21,
+            "bolt1": 42
+          },
+          "bonus": 956610.063
+        },
+        "normal": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 15,
+          "taken": 13.2,
+          "medianSeconds": 113.72,
+          "minTicks": 3269,
+          "maxTicks": 4723,
+          "events": {
+            "door-first": 248,
+            "door-second": 247,
+            "door-stop": 145,
+            "door-third": 247,
+            "door-enter": 246,
+            "door-catch": 144,
+            "door-slam": 72,
+            "door-chain": 72,
+            "door-bolt": 93,
+            "door-brace": 101
+          },
+          "contacts": {
+            "bolt0": 3
+          },
+          "bonus": 193216.515
+        },
+        "brutal": {
+          "n": 18,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 9,
+          "taken": 1208.4,
+          "medianSeconds": 166.53,
+          "minTicks": 4837,
+          "maxTicks": 5617,
+          "events": {
+            "door-first": 333,
+            "door-second": 332,
+            "door-stop": 214,
+            "door-third": 332,
+            "door-enter": 332,
+            "door-catch": 214,
+            "door-slam": 108,
+            "door-chain": 106,
+            "door-bolt": 255,
+            "door-brace": 106,
+            "door-open": 12,
+            "door-close": 6
+          },
+          "contacts": {
+            "bolt0": 8,
+            "bolt1": 30
+          },
+          "bonus": 376618.269
+        },
+        "crazed": {
+          "n": 18,
+          "cleared": 7,
+          "stillFighting": 0,
+          "defeats": 11,
+          "timedOut": 0,
+          "unhurt": 7,
+          "taken": 1630.75,
+          "medianSeconds": 147.1,
+          "minTicks": 2736,
+          "maxTicks": 5557,
+          "events": {
+            "door-first": 269,
+            "door-second": 269,
+            "door-stop": 209,
+            "door-third": 269,
+            "door-enter": 269,
+            "door-catch": 205,
+            "door-bolt": 301,
+            "door-slam": 106,
+            "door-chain": 98,
+            "door-brace": 60
+          },
+          "contacts": {
+            "bolt1": 12,
+            "bolt0": 10
+          },
+          "bonus": 386775.279
+        }
+      },
+      "short": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 18,
+          "taken": 0,
+          "medianSeconds": 165.97,
+          "minTicks": 3269,
+          "maxTicks": 5557,
+          "events": {
+            "door-first": 296,
+            "door-second": 295,
+            "door-stop": 295,
+            "door-third": 295,
+            "door-enter": 295,
+            "door-catch": 295,
+            "door-slam": 150,
+            "door-chain": 145,
+            "door-bolt": 220
+          },
+          "contacts": {},
+          "bonus": 469936.408
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 110.33,
+          "minTicks": 3269,
+          "maxTicks": 3408,
+          "events": {
+            "door-first": 72,
+            "door-second": 72,
+            "door-stop": 72,
+            "door-third": 72,
+            "door-enter": 72,
+            "door-catch": 72,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 27
+          },
+          "contacts": {},
+          "bonus": 83335.611
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 165.97,
+          "minTicks": 4837,
+          "maxTicks": 5062,
+          "events": {
+            "door-first": 107,
+            "door-second": 106,
+            "door-stop": 106,
+            "door-third": 106,
+            "door-enter": 106,
+            "door-catch": 106,
+            "door-slam": 54,
+            "door-chain": 52,
+            "door-bolt": 76
+          },
+          "contacts": {},
+          "bonus": 174853.187
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 182.78,
+          "minTicks": 5413,
+          "maxTicks": 5557,
+          "events": {
+            "door-first": 117,
+            "door-second": 117,
+            "door-stop": 117,
+            "door-third": 117,
+            "door-enter": 117,
+            "door-catch": 117,
+            "door-bolt": 117,
+            "door-slam": 60,
+            "door-chain": 57
+          },
+          "contacts": {},
+          "bonus": 211747.611
+        }
+      },
+      "wide": {
+        "all": {
+          "n": 18,
+          "cleared": 13,
+          "stillFighting": 0,
+          "defeats": 5,
+          "timedOut": 0,
+          "unhurt": 7,
+          "taken": 1032.85,
+          "medianSeconds": 147.1,
+          "minTicks": 3273,
+          "maxTicks": 5292,
+          "events": {
+            "door-first": 274,
+            "door-second": 273,
+            "door-stop": 273,
+            "door-third": 273,
+            "door-enter": 272,
+            "door-catch": 268,
+            "door-slam": 136,
+            "door-chain": 131,
+            "door-bolt": 215
+          },
+          "contacts": {
+            "bolt0": 21
+          },
+          "bonus": 411726.056
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 3,
+          "taken": 13.2,
+          "medianSeconds": 113.53,
+          "minTicks": 3296,
+          "maxTicks": 3526,
+          "events": {
+            "door-first": 74,
+            "door-second": 73,
+            "door-stop": 73,
+            "door-third": 73,
+            "door-enter": 72,
+            "door-catch": 72,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 25
+          },
+          "contacts": {
+            "bolt0": 3
+          },
+          "bonus": 80867.926
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 3,
+          "taken": 278.4,
+          "medianSeconds": 166.38,
+          "minTicks": 4987,
+          "maxTicks": 5062,
+          "events": {
+            "door-first": 108,
+            "door-second": 108,
+            "door-stop": 108,
+            "door-third": 108,
+            "door-enter": 108,
+            "door-catch": 108,
+            "door-slam": 54,
+            "door-chain": 54,
+            "door-bolt": 84
+          },
+          "contacts": {
+            "bolt0": 8
+          },
+          "bonus": 171540.077
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 1,
+          "stillFighting": 0,
+          "defeats": 5,
+          "timedOut": 0,
+          "unhurt": 1,
+          "taken": 741.25,
+          "medianSeconds": 147.1,
+          "minTicks": 3273,
+          "maxTicks": 5292,
+          "events": {
+            "door-first": 92,
+            "door-second": 92,
+            "door-stop": 92,
+            "door-third": 92,
+            "door-enter": 92,
+            "door-bolt": 106,
+            "door-catch": 88,
+            "door-slam": 46,
+            "door-chain": 41
+          },
+          "contacts": {
+            "bolt0": 10
+          },
+          "bonus": 159318.053
+        }
+      },
+      "exit": {
+        "all": {
+          "n": 18,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 12,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 1819.5,
+          "medianSeconds": 157.17,
+          "minTicks": 2736,
+          "maxTicks": 5617,
+          "events": {
+            "door-first": 280,
+            "door-second": 280,
+            "door-third": 280,
+            "door-enter": 280,
+            "door-brace": 267,
+            "door-bolt": 214,
+            "door-open": 12,
+            "door-close": 6
+          },
+          "contacts": {
+            "bolt1": 42
+          },
+          "bonus": 74947.598
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 157.17,
+          "minTicks": 4700,
+          "maxTicks": 4723,
+          "events": {
+            "door-first": 102,
+            "door-second": 102,
+            "door-third": 102,
+            "door-enter": 102,
+            "door-brace": 101,
+            "door-bolt": 41
+          },
+          "contacts": {},
+          "bonus": 29012.978
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 930,
+          "medianSeconds": 187.17,
+          "minTicks": 5328,
+          "maxTicks": 5617,
+          "events": {
+            "door-first": 118,
+            "door-second": 118,
+            "door-third": 118,
+            "door-enter": 118,
+            "door-brace": 106,
+            "door-bolt": 95,
+            "door-open": 12,
+            "door-close": 6
+          },
+          "contacts": {
+            "bolt1": 30
+          },
+          "bonus": 30225.004
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 889.5,
+          "medianSeconds": 91.2,
+          "minTicks": 2736,
+          "maxTicks": 2737,
+          "events": {
+            "door-first": 60,
+            "door-second": 60,
+            "door-third": 60,
+            "door-enter": 60,
+            "door-bolt": 78,
+            "door-brace": 60
+          },
+          "contacts": {
+            "bolt1": 12
+          },
+          "bonus": 15709.616
+        }
+      },
+      "total": {
+        "n": 54,
+        "cleared": 37,
+        "stillFighting": 0,
+        "defeats": 17,
+        "timedOut": 0,
+        "unhurt": 31,
+        "taken": 2852.35,
+        "medianSeconds": 157.17,
+        "minTicks": 2736,
+        "maxTicks": 5617,
+        "events": {
+          "door-first": 850,
+          "door-second": 848,
+          "door-stop": 568,
+          "door-third": 848,
+          "door-enter": 847,
+          "door-catch": 563,
+          "door-slam": 286,
+          "door-chain": 276,
+          "door-bolt": 649,
+          "door-brace": 267,
+          "door-open": 12,
+          "door-close": 6
+        },
+        "contacts": {
+          "bolt0": 21,
+          "bolt1": 42
+        },
+        "bonus": 956610.063
+      }
+    },
+    "delay": {
+      "all": {
+        "all": {
+          "n": 36,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 18,
+          "timedOut": 0,
+          "unhurt": 13,
+          "taken": 3186.23,
+          "medianSeconds": 157.17,
+          "minTicks": 1281,
+          "maxTicks": 6965,
+          "events": {
+            "door-first": 567,
+            "door-second": 567,
+            "door-stop": 243,
+            "door-third": 565,
+            "door-enter": 565,
+            "door-catch": 243,
+            "door-slam": 120,
+            "door-chain": 115,
+            "door-bolt": 465,
+            "door-brace": 308,
+            "door-close": 9,
+            "door-open": 14
+          },
+          "contacts": {
+            "bolt0": 30,
+            "bolt1": 41
+          },
+          "bonus": 458562.65
+        },
+        "normal": {
+          "n": 12,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 10,
+          "taken": 70.0,
+          "medianSeconds": 133.47,
+          "minTicks": 3271,
+          "maxTicks": 4716,
+          "events": {
+            "door-first": 174,
+            "door-second": 174,
+            "door-stop": 72,
+            "door-third": 173,
+            "door-enter": 173,
+            "door-catch": 72,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 67,
+            "door-brace": 101
+          },
+          "contacts": {
+            "bolt0": 5
+          },
+          "bonus": 111931.345
+        },
+        "brutal": {
+          "n": 12,
+          "cleared": 5,
+          "stillFighting": 0,
+          "defeats": 7,
+          "timedOut": 0,
+          "unhurt": 3,
+          "taken": 1338.6,
+          "medianSeconds": 181.92,
+          "minTicks": 4447,
+          "maxTicks": 6965,
+          "events": {
+            "door-first": 242,
+            "door-second": 242,
+            "door-stop": 102,
+            "door-third": 241,
+            "door-enter": 241,
+            "door-catch": 102,
+            "door-slam": 51,
+            "door-chain": 48,
+            "door-bolt": 207,
+            "door-close": 9,
+            "door-open": 14,
+            "door-brace": 125
+          },
+          "contacts": {
+            "bolt0": 13,
+            "bolt1": 29
+          },
+          "bonus": 202205.224
+        },
+        "crazed": {
+          "n": 12,
+          "cleared": 1,
+          "stillFighting": 0,
+          "defeats": 11,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 1777.63,
+          "medianSeconds": 95.6,
+          "minTicks": 1281,
+          "maxTicks": 6150,
+          "events": {
+            "door-first": 151,
+            "door-second": 151,
+            "door-stop": 69,
+            "door-third": 151,
+            "door-enter": 151,
+            "door-catch": 69,
+            "door-bolt": 191,
+            "door-slam": 33,
+            "door-chain": 31,
+            "door-brace": 82
+          },
+          "contacts": {
+            "bolt0": 12,
+            "bolt1": 12
+          },
+          "bonus": 144426.081
+        }
+      },
+      "drag": {
+        "all": {
+          "n": 18,
+          "cleared": 11,
+          "stillFighting": 0,
+          "defeats": 7,
+          "timedOut": 0,
+          "unhurt": 7,
+          "taken": 1374.53,
+          "medianSeconds": 111.48,
+          "minTicks": 1281,
+          "maxTicks": 5301,
+          "events": {
+            "door-first": 247,
+            "door-second": 247,
+            "door-stop": 243,
+            "door-third": 247,
+            "door-enter": 247,
+            "door-catch": 243,
+            "door-slam": 120,
+            "door-chain": 115,
+            "door-bolt": 171,
+            "door-close": 4,
+            "door-open": 4
+          },
+          "contacts": {
+            "bolt0": 30
+          },
+          "bonus": 371349.924
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 4,
+          "taken": 70.0,
+          "medianSeconds": 109.98,
+          "minTicks": 3271,
+          "maxTicks": 3368,
+          "events": {
+            "door-first": 72,
+            "door-second": 72,
+            "door-stop": 72,
+            "door-third": 72,
+            "door-enter": 72,
+            "door-catch": 72,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 27
+          },
+          "contacts": {
+            "bolt0": 5
+          },
+          "bonus": 82880.131
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 4,
+          "stillFighting": 0,
+          "defeats": 2,
+          "timedOut": 0,
+          "unhurt": 3,
+          "taken": 416.4,
+          "medianSeconds": 166.0,
+          "minTicks": 4447,
+          "maxTicks": 5301,
+          "events": {
+            "door-first": 106,
+            "door-second": 106,
+            "door-stop": 102,
+            "door-third": 106,
+            "door-enter": 106,
+            "door-catch": 102,
+            "door-slam": 51,
+            "door-chain": 48,
+            "door-bolt": 75,
+            "door-close": 4,
+            "door-open": 4
+          },
+          "contacts": {
+            "bolt0": 13
+          },
+          "bonus": 166309.836
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 1,
+          "stillFighting": 0,
+          "defeats": 5,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 888.13,
+          "medianSeconds": 95.2,
+          "minTicks": 1281,
+          "maxTicks": 5270,
+          "events": {
+            "door-first": 69,
+            "door-second": 69,
+            "door-stop": 69,
+            "door-third": 69,
+            "door-enter": 69,
+            "door-catch": 69,
+            "door-bolt": 69,
+            "door-slam": 33,
+            "door-chain": 31
+          },
+          "contacts": {
+            "bolt0": 12
+          },
+          "bonus": 122159.957
+        }
+      },
+      "quiet": {
+        "all": {
+          "n": 18,
+          "cleared": 7,
+          "stillFighting": 0,
+          "defeats": 11,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 1811.7,
+          "medianSeconds": 157.18,
+          "minTicks": 2731,
+          "maxTicks": 6965,
+          "events": {
+            "door-first": 320,
+            "door-second": 320,
+            "door-third": 318,
+            "door-enter": 318,
+            "door-brace": 308,
+            "door-bolt": 294,
+            "door-open": 10,
+            "door-close": 5
+          },
+          "contacts": {
+            "bolt1": 41
+          },
+          "bonus": 87212.726
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 157.17,
+          "minTicks": 4640,
+          "maxTicks": 4716,
+          "events": {
+            "door-first": 102,
+            "door-second": 102,
+            "door-third": 101,
+            "door-enter": 101,
+            "door-brace": 101,
+            "door-bolt": 40
+          },
+          "contacts": {},
+          "bonus": 29051.214
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 1,
+          "stillFighting": 0,
+          "defeats": 5,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 922.2,
+          "medianSeconds": 215.5,
+          "minTicks": 5614,
+          "maxTicks": 6965,
+          "events": {
+            "door-first": 136,
+            "door-second": 136,
+            "door-third": 135,
+            "door-enter": 135,
+            "door-brace": 125,
+            "door-bolt": 132,
+            "door-open": 10,
+            "door-close": 5
+          },
+          "contacts": {
+            "bolt1": 29
+          },
+          "bonus": 35895.388
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 0,
+          "stillFighting": 0,
+          "defeats": 6,
+          "timedOut": 0,
+          "unhurt": 0,
+          "taken": 889.5,
+          "medianSeconds": 100.62,
+          "minTicks": 2731,
+          "maxTicks": 6150,
+          "events": {
+            "door-first": 82,
+            "door-second": 82,
+            "door-third": 82,
+            "door-enter": 82,
+            "door-bolt": 122,
+            "door-brace": 82
+          },
+          "contacts": {
+            "bolt1": 12
+          },
+          "bonus": 22266.124
+        }
+      },
+      "total": {
+        "n": 36,
+        "cleared": 18,
+        "stillFighting": 0,
+        "defeats": 18,
+        "timedOut": 0,
+        "unhurt": 13,
+        "taken": 3186.23,
+        "medianSeconds": 157.17,
+        "minTicks": 1281,
+        "maxTicks": 6965,
+        "events": {
+          "door-first": 567,
+          "door-second": 567,
+          "door-stop": 243,
+          "door-third": 565,
+          "door-enter": 565,
+          "door-catch": 243,
+          "door-slam": 120,
+          "door-chain": 115,
+          "door-bolt": 465,
+          "door-brace": 308,
+          "door-close": 9,
+          "door-open": 14
+        },
+        "contacts": {
+          "bolt0": 30,
+          "bolt1": 41
+        },
+        "bonus": 458562.65
+      }
+    },
+    "forecast": {
+      "all": {
+        "all": {
+          "n": 36,
+          "cleared": 35,
+          "stillFighting": 0,
+          "defeats": 1,
+          "timedOut": 0,
+          "unhurt": 28,
+          "taken": 589.05,
+          "medianSeconds": 169.88,
+          "minTicks": 3276,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 706,
+            "door-second": 705,
+            "door-third": 704,
+            "door-enter": 703,
+            "door-brace": 408,
+            "door-bolt": 707,
+            "door-stop": 293,
+            "door-catch": 293,
+            "door-slam": 148,
+            "door-chain": 142
+          },
+          "contacts": {
+            "bolt0": 9
+          },
+          "bonus": 581592.428
+        },
+        "normal": {
+          "n": 12,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 12,
+          "taken": 0,
+          "medianSeconds": 136.37,
+          "minTicks": 3276,
+          "maxTicks": 4716,
+          "events": {
+            "door-first": 175,
+            "door-second": 175,
+            "door-third": 174,
+            "door-enter": 174,
+            "door-brace": 101,
+            "door-bolt": 67,
+            "door-stop": 73,
+            "door-catch": 73,
+            "door-slam": 36,
+            "door-chain": 36
+          },
+          "contacts": {},
+          "bonus": 112111.658
+        },
+        "brutal": {
+          "n": 12,
+          "cleared": 12,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 10,
+          "taken": 49.6,
+          "medianSeconds": 199.98,
+          "minTicks": 4700,
+          "maxTicks": 6995,
+          "events": {
+            "door-first": 256,
+            "door-second": 255,
+            "door-third": 255,
+            "door-enter": 255,
+            "door-brace": 147,
+            "door-bolt": 251,
+            "door-stop": 106,
+            "door-catch": 106,
+            "door-slam": 54,
+            "door-chain": 52
+          },
+          "contacts": {
+            "bolt0": 2
+          },
+          "bonus": 217277.323
+        },
+        "crazed": {
+          "n": 12,
+          "cleared": 11,
+          "stillFighting": 0,
+          "defeats": 1,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 539.45,
+          "medianSeconds": 215.6,
+          "minTicks": 4697,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 275,
+            "door-second": 275,
+            "door-third": 275,
+            "door-enter": 274,
+            "door-bolt": 389,
+            "door-brace": 160,
+            "door-stop": 114,
+            "door-catch": 114,
+            "door-slam": 58,
+            "door-chain": 54
+          },
+          "contacts": {
+            "bolt0": 7
+          },
+          "bonus": 252203.446
+        }
+      },
+      "side": {
+        "all": {
+          "n": 18,
+          "cleared": 18,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 17,
+          "taken": 24,
+          "medianSeconds": 232.88,
+          "minTicks": 4640,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 412,
+            "door-second": 412,
+            "door-third": 411,
+            "door-enter": 410,
+            "door-brace": 408,
+            "door-bolt": 489
+          },
+          "contacts": {},
+          "bonus": 117500.61
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 157.17,
+          "minTicks": 4640,
+          "maxTicks": 4716,
+          "events": {
+            "door-first": 102,
+            "door-second": 102,
+            "door-third": 101,
+            "door-enter": 101,
+            "door-brace": 101,
+            "door-bolt": 40
+          },
+          "contacts": {},
+          "bonus": 29051.214
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 232.88,
+          "minTicks": 6801,
+          "maxTicks": 6995,
+          "events": {
+            "door-first": 149,
+            "door-second": 149,
+            "door-third": 149,
+            "door-enter": 149,
+            "door-brace": 147,
+            "door-bolt": 175
+          },
+          "contacts": {},
+          "bonus": 42449.735
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 5,
+          "taken": 24,
+          "medianSeconds": 252.17,
+          "minTicks": 7384,
+          "maxTicks": 7565,
+          "events": {
+            "door-first": 161,
+            "door-second": 161,
+            "door-third": 161,
+            "door-enter": 160,
+            "door-bolt": 274,
+            "door-brace": 160
+          },
+          "contacts": {},
+          "bonus": 45999.661
+        }
+      },
+      "fast": {
+        "all": {
+          "n": 18,
+          "cleared": 17,
+          "stillFighting": 0,
+          "defeats": 1,
+          "timedOut": 0,
+          "unhurt": 11,
+          "taken": 565.05,
+          "medianSeconds": 163.03,
+          "minTicks": 3276,
+          "maxTicks": 5552,
+          "events": {
+            "door-first": 294,
+            "door-second": 293,
+            "door-stop": 293,
+            "door-third": 293,
+            "door-enter": 293,
+            "door-catch": 293,
+            "door-slam": 148,
+            "door-chain": 142,
+            "door-bolt": 218
+          },
+          "contacts": {
+            "bolt0": 9
+          },
+          "bonus": 464091.818
+        },
+        "normal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 6,
+          "taken": 0,
+          "medianSeconds": 110.85,
+          "minTicks": 3276,
+          "maxTicks": 3542,
+          "events": {
+            "door-first": 73,
+            "door-second": 73,
+            "door-stop": 73,
+            "door-third": 73,
+            "door-enter": 73,
+            "door-catch": 73,
+            "door-slam": 36,
+            "door-chain": 36,
+            "door-bolt": 27
+          },
+          "contacts": {},
+          "bonus": 83060.444
+        },
+        "brutal": {
+          "n": 6,
+          "cleared": 6,
+          "stillFighting": 0,
+          "defeats": 0,
+          "timedOut": 0,
+          "unhurt": 4,
+          "taken": 49.6,
+          "medianSeconds": 166.13,
+          "minTicks": 4700,
+          "maxTicks": 5198,
+          "events": {
+            "door-first": 107,
+            "door-second": 106,
+            "door-stop": 106,
+            "door-third": 106,
+            "door-enter": 106,
+            "door-catch": 106,
+            "door-slam": 54,
+            "door-chain": 52,
+            "door-bolt": 76
+          },
+          "contacts": {
+            "bolt0": 2
+          },
+          "bonus": 174827.589
+        },
+        "crazed": {
+          "n": 6,
+          "cleared": 5,
+          "stillFighting": 0,
+          "defeats": 1,
+          "timedOut": 0,
+          "unhurt": 1,
+          "taken": 515.45,
+          "medianSeconds": 178.58,
+          "minTicks": 4697,
+          "maxTicks": 5552,
+          "events": {
+            "door-first": 114,
+            "door-second": 114,
+            "door-stop": 114,
+            "door-third": 114,
+            "door-enter": 114,
+            "door-catch": 114,
+            "door-bolt": 115,
+            "door-slam": 58,
+            "door-chain": 54
+          },
+          "contacts": {
+            "bolt0": 7
+          },
+          "bonus": 206203.785
+        }
+      },
+      "total": {
+        "n": 36,
+        "cleared": 35,
+        "stillFighting": 0,
+        "defeats": 1,
+        "timedOut": 0,
+        "unhurt": 28,
+        "taken": 589.05,
+        "medianSeconds": 169.88,
+        "minTicks": 3276,
+        "maxTicks": 7565,
+        "events": {
+          "door-first": 706,
+          "door-second": 705,
+          "door-third": 704,
+          "door-enter": 703,
+          "door-brace": 408,
+          "door-bolt": 707,
+          "door-stop": 293,
+          "door-catch": 293,
+          "door-slam": 148,
+          "door-chain": 142
+        },
+        "contacts": {
+          "bolt0": 9
+        },
+        "bonus": 581592.428
+      }
+    }
+  },
+  "receipts": {
+    "floor-source01": "9643f618d8fba7a39da6bb647b6146ea8c4637fd0367b2f5d77e79f7fdbcce78",
+    "approach-source01": "fc51f4eef3b11ae47c179895a460332fca0a9deac73df47162f4620a4b641859",
+    "sheet-source01": "a05f5d1bd840000eecf4080bfe362f748ab6c1dd1dd192180c2c7ebce5acba2f",
+    "crowds-source01": "61cd6935886dca37120495901b81e592d9cd7853ff91a5acab685e20d4b1f550",
+    "earned-baby-source01": "6505a3d3a301d463ce551d461b9b779a9a17cec02e6279ffff97a85ef2f8ae2b",
+    "earned-easy-source01": "07390948470441a8b13ec2f1d21372ab7c092a473ede77535e6c1f474f2971cf",
+    "earned-normal-source01": "f1c5014922b631eb3779a1336fbcb61a2f43f7997b0c17b6beca53140c511d7e",
+    "native-source01/checks": "82f93188a302f185431707399388a6aa35d7143ca478ebcedf58f149dac14920",
+    "native-source01/testing-worker-gatehouse-normal": "538db4b8ecfb90cf4d68693542d81eb9851037e600cbebd17d4b81d14eab601c",
+    "native-source01/testing-worker-bell-foundry-brutal": "d53e2caac78238a8d176191f880fae24cedb33297a7f25f370f35faa6208d2ff",
+    "native-source01/testing-worker-ossuary-works-crazed": "e3b0639cf2c80f43538bd0103cc66c3af52824086df1cb15254bf29beab8f0d4",
+    "native-source01/testing-peer-gatehouse-normal": "ff3b7688eeac5ea5383b57528138158c965d27f0cc3bd8a32010edc708830713",
+    "native-source01/testing-peer-bell-foundry-brutal": "0ca6bce9c61eea20660f0ac3c996d1c990c61940b65372af4dfccf3725837800",
+    "native-source01/testing-peer-ossuary-works-crazed": "d45fab1dd6430e81afbbd3f1012f89ef721b066d382420482512ee671c4bfa25",
+    "link-source01": "c109257403bac4ceb443b57088b189b9e47f18eae4fdeeef63a0131c115554ab",
+    "arena-source01/gatehouse": "00ed05736f0732e2fd26c8bd9b74ab9ddcb008830a7fdfd5fe05ea22b5407fc6",
+    "arena-source01/triage-yard": "e7b5e8d6113691d0c3bba6aa6b0f217dd619a244ef5bc241881c01b1fdff9804",
+    "arena-source01/ossuary-works": "3af4a0fa566f92d22d2dc7177160748d85c89cafa7da3f1280df664e57cf8caa",
+    "arena-source01/sunken-chapel": "99f08cba0676174d25d140a557f916093b3a6a552ec849f649066976822e9ab2",
+    "arena-source01/bell-foundry": "aae0f15e3fa83526b92d2ab3c81dd5e3f0a977d02e4aa3bdf2b28ebc48ea325e",
+    "arena-source01/crown-crypt": "1e9dd349ee564280b66d906c06dae41ed39203df05b2cb6f4fe79b16fbbd0820",
+    "journey-source01/gatehouse": "fbaf851d0c576043bba4e48a8e3128a312fe5105cd6a014e54e43e1f9b23a671",
+    "journey-source01/triage-yard": "64e372762487d0baa89e5e2c67d18e5bf6b9b33b6d686b5656900ac5230c4729",
+    "journey-source01/ossuary-works": "9b5b4d5fb6fe140030a09aade0fa7d4a7f70b8a27f9749f51700044e0ca7eb37",
+    "journey-source01/sunken-chapel": "33495283d436d4cbb659621b4dc08e29b0de519cbc269cc58e009223e690c326",
+    "journey-source01/bell-foundry": "a2e93714ede7148c43761ac5b7791eda43e26db8a41d4ff6bc2ab95aa516e9d8",
+    "journey-source01/crown-crypt": "487e321f209d0a81d6ae18e0f111aafd0d69622886d8243eb5bf0f3b1f3d0bd0",
+    "edge-source01/gatehouse": "ce49921724a36646368562bdc6613274fac3407bd9e526f4361b53c8286638fc",
+    "edge-source01/triage-yard": "3e079cea88aa67aefffe29aef7fc37d1966969b92cf2fe468bb2b53e18a44c6f",
+    "edge-source01/ossuary-works": "96efd8ddbe47448ca55e0a4cb56367228828a0fd2a0c5fe26d3fc2bdb8667088",
+    "edge-source01/sunken-chapel": "f722a6702b7645b4f771ba8a0d89698ee54572b42bb8414898b36eba24f36b46",
+    "edge-source01/bell-foundry": "8fcaa3c585ee709e99faa291fd614d534b416f99dad8180a6abbb4d311189d28",
+    "edge-source01/crown-crypt": "22a9d56f443ada5b2616c8ceb94c7b407c94a3c865f8fd2bac03a41a55dad714",
+    "crew-source01/gatehouse": "205822ec956a07910134380925d80b4e85cbcb67192a497d29f361786217be0b",
+    "crew-source01/triage-yard": "5aeb3e7c3607139fca22a4b173f9fb3568e474c2a6f11dbc3b35f432e72f87df",
+    "crew-source01/ossuary-works": "85027f5d4079abda94cec2e22d722dbd332f6d7bb71eef9907f1a3f1861e4cc2",
+    "crew-source01/sunken-chapel": "69daf3e8ffafa0f5e917f24f60e306bece62614c6fdae1c16e504d4c479879b2",
+    "crew-source01/bell-foundry": "817f97b541235804e80a52f375ebf6925d3d2f20c11e5b960e7d474f9c48e4a0",
+    "crew-source01/crown-crypt": "de301643d8427240a4e081ba1fa156333d6de1d9a8a04705396ee6a0c738b5ef",
+    "starter-source01/gatehouse": "214276c0ca5720fa3198ad35dc247b9d478ca6ad1595ac3b5046965b98e63fd3",
+    "starter-source01/triage-yard": "429628d686908e5ec5c43493e352ba2f5b5d6a5f9db8c78ed91c87d673bce0ec",
+    "starter-source01/ossuary-works": "b48f9385261ef114cfa5700adf170b6c15ee323224fd9e6990076d7215494be0",
+    "starter-source01/sunken-chapel": "bd919c1eefb3c524ddf07164e77916eacf95d758d722749d57506164878569df",
+    "starter-source01/bell-foundry": "8922f6d496e9b7b9a15d32f5873727de2044168c8e7d094fce8f7ea0e320fa31",
+    "starter-source01/crown-crypt": "ccf92227061fbfb12c456abfd81f40f2779933bdbce4bc69d0cdcde6a1750672",
+    "choice-source01/gatehouse": "70c22d814d1f89a6654ead014559eda9f363b8f8e5bbaa53370900524645e630",
+    "choice-source01/triage-yard": "bddb135b99fe39d9bd80c866368b5af41e0c510855ceea4fad88c6aa4d2efb6b",
+    "choice-source01/ossuary-works": "75a7252539229a02b1c6b415cc140cb490b20b3d6d7cd7cce140eedcc8f1bb78",
+    "choice-source01/sunken-chapel": "7f20078902b2dd64d70abe06794893f7820270ccfcacb3c017adbee81a6ddb57",
+    "choice-source01/bell-foundry": "2d00fb6dab1323d33f087b2e6657a6207cad6c38c443a13d9019738e3d0e526d",
+    "choice-source01/crown-crypt": "441bde3b9b3915da4469cf7aa1363cf18d1c1f1d195f7ba1d4138d90935c9efa",
+    "delay-source01/gatehouse": "77f27fd24887e335ead1a6fe0bee3fb7d30331737aa2e5cc8a02b8e4d36c4b4b",
+    "delay-source01/triage-yard": "0e7ea6a3174afb75fb0b8d75583411dcc432755b6deac15ccf8646a7f7d8847d",
+    "delay-source01/ossuary-works": "31a2968a664dfb3a854a9b8677e815b43443f6b32d73ecce80e359faaf81fc9d",
+    "delay-source01/sunken-chapel": "0e4544a1886d54b7037318103ede60df374201f49eef3cc7f2160d84dcaf585d",
+    "delay-source01/bell-foundry": "5960acb9028d3ca28e4b824a46cb9ba9b4a958b255e82c12c2dd6fe4f54707c2",
+    "delay-source01/crown-crypt": "c96960342ce9e82a18768c2a60dafb6cdb3a73c7a335aeeb2be7bbe8ef99d8b1",
+    "forecast-gatehouse01": "dce889c4d7a744503afe38910cf8c81d34cdf379ec9e44495d3f75fb9cad852b",
+    "forecast-triage-yard01": "832794bcb0cbf1e5ec3f99c8e93212fce9562ee185322b443997beaf3ed4ea63",
+    "forecast-ossuary-works01": "af48e838104e4ad36c77f3c278b33b622c1166563982ef2009899b2bcfa0e178",
+    "forecast-sunken-chapel01": "0f5cee5786ec4de46fa967d5a69a9272635a1f35fdb1f479521f28434815e2ba",
+    "forecast-bell-foundry01": "1a3877ef42be58ce2b72d820bb324740dd904caad8957041118f2060f79481c2",
+    "forecast-crown-crypt01": "0f11d546cc5c50fabc9be635fa8405efd16f0c52aac72eb57ab49e0281f1cc0c"
+  },
+  "inputs": {
+    "trials.mjs": "d5276d41544d099f006c9ad9e4c4ea63776367229fe99f0384c98381756f2566",
+    "policy.mjs": "735bc465ba83ab95babbb195cc41792bf4e0215d27e600e8244141129f1620a0",
+    "way.mjs": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+    "game.mjs": "242662f92473893a7987ddbbf05f887b809e742b8dc8a6c13867993ef3ccbd3f",
+    "natural.mjs": "73c3308071cc4298472eaa30334ccac1520edb0a6e6f859d8f2cd011d3eeccac",
+    "road-policy.mjs": "f8750609a18d17ad4ee2f1e2b9e5d466cc802b6a5e510516a9aa4d7c73012771",
+    "arena-count.mjs": "3c26b5ef51937c096818c67a5fc8ec6fc5f5c20eee31addd5ee698ea24e71398",
+    "rosters.mjs": "0409f61a2ac3109f0c76383a381f52b9a463d6dd160c7aef37b149c9a011aa36",
+    "session03.mjs": "f6efd61abd52c8ad6e7f64fab901b7778a3ba627713a9a11aa6d349de4502239",
+    "run-native03.mjs": "b1e27041f5d97ae1825dff8397407ddb43ab7d53255d97624239f954229b83f5",
+    "render02.mjs": "093292959e49787e121838f9b551c5478b300d3862755bfaa8a8c9160cb12b30",
+    "approach.mjs": "307d303e7068537bb79612521b5f6096d74317fa103a1ecdc9e888e48295dac0",
+    "floor-study.mjs": "519e55fbb95ae732db212fa669bd0d9490e89d2e7da4dcec6a72ee1b21e76378",
+    "study-import.mjs": "0d4bd3a2639fb2c68d407be06d55de8ae3066997bfe323a4e5850ba86111d0aa",
+    "native-link06.mjs": "d30a192285c5d497ce86734c93cb474cee356b11983106c91411f078776578bd",
+    "floor-source.mjs": "0342142853eca0f906fe43c46c176a9ccf03a1aa8c90bab7c153989250835f16",
+    "delayed.mjs": "3f93e3e1eb61808ed4c9cb4e7adb97deff3f78172cf320dcc76ae3fcb1e8038f",
+    "first-look.mjs": "86c38d0cf8d5e50b26f53a1b46db22d4e0401a11d1582aec0173a8eea1990eac",
+    "forecast.mjs": "b9931d76574dc61fffcca0680b300e1cbc3907a0c69b857eea4652c74686f6b5",
+    "offset.mjs": "9182a2f1521ac2e9da3895f4a419f267dbb895d03670d452e07730f7157ac1fd"
+  },
+  "source": "df32ef41383c07e12d9655570a742d29b08570346dd83c1ce99f39d9b6d8e24b",
+  "runtime": "c4fe26bf877599d8944a366ed931431361c4c5083cdf577e5e1456530dd8a7b7",
+  "protocol": 151,
+  "revision": "d70d807bf555bc8a45cd9cb7f6b78d9b96791a429a38a660e03b04cb5109d9e5",
+  "preceding": "95424e415146a366d7f4772ee6e33087f42c5a68",
+  "native": {
+    "cases": 6,
+    "matching": 1075,
+    "reconnected": 168,
+    "separateDrops": 2
+  },
+  "pairs": [
+    {
+      "map": "gatehouse",
+      "variant": "normal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 3141,
+      "delayedTicks": 3271
+    },
+    {
+      "map": "gatehouse",
+      "variant": "normal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 4700,
+      "delayedTicks": 4640
+    },
+    {
+      "map": "gatehouse",
+      "variant": "brutal",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 4699,
+      "delayedTicks": 5301
+    },
+    {
+      "map": "gatehouse",
+      "variant": "brutal",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 6801,
+      "delayedTicks": 6183
+    },
+    {
+      "map": "gatehouse",
+      "variant": "crazed",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 5347,
+      "delayedTicks": 1281
+    },
+    {
+      "map": "gatehouse",
+      "variant": "crazed",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 7384,
+      "delayedTicks": 6150
+    },
+    {
+      "map": "triage-yard",
+      "variant": "normal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 3321,
+      "delayedTicks": 3368
+    },
+    {
+      "map": "triage-yard",
+      "variant": "normal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 4723,
+      "delayedTicks": 4716
+    },
+    {
+      "map": "triage-yard",
+      "variant": "brutal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 4973,
+      "delayedTicks": 4997
+    },
+    {
+      "map": "triage-yard",
+      "variant": "brutal",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 6995,
+      "delayedTicks": 6465
+    },
+    {
+      "map": "triage-yard",
+      "variant": "crazed",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 5265,
+      "delayedTicks": 4701
+    },
+    {
+      "map": "triage-yard",
+      "variant": "crazed",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 7565,
+      "delayedTicks": 2734
+    },
+    {
+      "map": "ossuary-works",
+      "variant": "normal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 3309,
+      "delayedTicks": 3276
+    },
+    {
+      "map": "ossuary-works",
+      "variant": "normal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 4715,
+      "delayedTicks": 4715
+    },
+    {
+      "map": "ossuary-works",
+      "variant": "brutal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 4811,
+      "delayedTicks": 4802
+    },
+    {
+      "map": "ossuary-works",
+      "variant": "brutal",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 6979,
+      "delayedTicks": 6467
+    },
+    {
+      "map": "ossuary-works",
+      "variant": "crazed",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 5264,
+      "delayedTicks": 5270
+    },
+    {
+      "map": "ossuary-works",
+      "variant": "crazed",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 7565,
+      "delayedTicks": 3303
+    },
+    {
+      "map": "sunken-chapel",
+      "variant": "normal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 3312,
+      "delayedTicks": 3321
+    },
+    {
+      "map": "sunken-chapel",
+      "variant": "normal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 4715,
+      "delayedTicks": 4715
+    },
+    {
+      "map": "sunken-chapel",
+      "variant": "brutal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 4981,
+      "delayedTicks": 4979
+    },
+    {
+      "map": "sunken-chapel",
+      "variant": "brutal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 6948,
+      "delayedTicks": 6965
+    },
+    {
+      "map": "sunken-chapel",
+      "variant": "crazed",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 5032,
+      "delayedTicks": 2710
+    },
+    {
+      "map": "sunken-chapel",
+      "variant": "crazed",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 7565,
+      "delayedTicks": 2734
+    },
+    {
+      "map": "bell-foundry",
+      "variant": "normal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 3286,
+      "delayedTicks": 3313
+    },
+    {
+      "map": "bell-foundry",
+      "variant": "normal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 4715,
+      "delayedTicks": 4715
+    },
+    {
+      "map": "bell-foundry",
+      "variant": "brutal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 4936,
+      "delayedTicks": 4981
+    },
+    {
+      "map": "bell-foundry",
+      "variant": "brutal",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 6995,
+      "delayedTicks": 5614
+    },
+    {
+      "map": "bell-foundry",
+      "variant": "crazed",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 5277,
+      "delayedTicks": 3002
+    },
+    {
+      "map": "bell-foundry",
+      "variant": "crazed",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 7565,
+      "delayedTicks": 2731
+    },
+    {
+      "map": "crown-crypt",
+      "variant": "normal",
+      "plan": "drag",
+      "early": true,
+      "later": true,
+      "baseTicks": 3275,
+      "delayedTicks": 3286
+    },
+    {
+      "map": "crown-crypt",
+      "variant": "normal",
+      "plan": "quiet",
+      "early": true,
+      "later": true,
+      "baseTicks": 4715,
+      "delayedTicks": 4715
+    },
+    {
+      "map": "crown-crypt",
+      "variant": "brutal",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 4694,
+      "delayedTicks": 4447
+    },
+    {
+      "map": "crown-crypt",
+      "variant": "brutal",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 6995,
+      "delayedTicks": 6465
+    },
+    {
+      "map": "crown-crypt",
+      "variant": "crazed",
+      "plan": "drag",
+      "early": true,
+      "later": false,
+      "baseTicks": 5305,
+      "delayedTicks": 1850
+    },
+    {
+      "map": "crown-crypt",
+      "variant": "crazed",
+      "plan": "quiet",
+      "early": true,
+      "later": false,
+      "baseTicks": 7565,
+      "delayedTicks": 5012
+    }
+  ],
+  "geometry": {
+    "first": {
+      "n": 36,
+      "bad": 0,
+      "hit": 36,
+      "fits": 32,
+      "far": 0,
+      "blocked": 0,
+      "max": 5.782999999999447,
+      "p95": 5.137500000000728,
+      "avg": 0.6662972222223087
+    },
+    "all": {
+      "n": 2448,
+      "bad": 0,
+      "hit": 2102,
+      "fits": 1440,
+      "far": 0,
+      "blocked": 45,
+      "max": 10.528999999999542,
+      "p95": 1.9148000000004686,
+      "avg": 0.47142263071896123
+    }
+  }
+}

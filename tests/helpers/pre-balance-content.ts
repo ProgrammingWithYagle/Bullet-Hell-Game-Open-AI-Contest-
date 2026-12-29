@@ -1013,7 +1013,38 @@ const issuedSaint = {
   }
 };
 
-export function catalogBeforeSaint<T extends Catalog>(catalog: T) {
+const issuedKnocker = {
+  "signature": {
+    "id": "last-knocker",
+    "behavior": "Knock three times before the door swings through a marked sector; the opposite sector remains open.",
+    "counterplay": "Follow the three visible knocks and move behind the hinge; attack during the open-door recovery.",
+    "parameters": {
+      "knocks": 3,
+      "knockSpacingSeconds": 0.65,
+      "swingDegrees": 100,
+      "swingSeconds": 1.4,
+      "warningSeconds": 1.8,
+      "recoverySeconds": 3.5,
+      "cycleSeconds": 11
+    }
+  },
+  "mechanics": {
+    "knocks": 3,
+    "knockSpacingSeconds": 0.65,
+    "swingDegrees": 100,
+    "swingSeconds": 1.4,
+    "warningSeconds": 1.8,
+    "recoverySeconds": 3.5,
+    "cycleSeconds": 11
+  }
+};
+
+export function catalogBeforeKnocker<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'last-knocker' ? { ...boss, ...issuedKnocker } : boss) };
+}
+
+export function catalogBeforeSaint<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeKnocker(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'last-breath-saint' ? { ...boss, ...issuedSaint } : boss) };
 }
 
