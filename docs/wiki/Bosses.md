@@ -149,6 +149,10 @@ Two buildings rise from outlined foundations and move along the arrows. The Dist
 
 The jaw takes an impression of each survivor and bites on both sides of a broad street. Tongues reach from the walls. Later jaws close across the street. Brutal can aim both tongues together. A missed Crazed tongue folds back on either side of its old line. Take the street or cross your dotted ring to raise an arch. Return under any raised arch before the bite to catch a tooth. Draw a tongue through the tooth until the check locks. The wall breaks and the whole team gets six seconds at 1.5× damage. Destroy a wall yourself for four seconds. Dodge solid bands and leave the closing jaws.
 
+**Saint of the Last Breath**
+
+The iron mask draws survivors toward it, then releases three waves with a gap. Later the Saint recalls the middle wave and demands a second breath. Brutal starts with that gasp, then swings the gaps and suspends returning beads. Crazed recalls the outer waves and snatches a sail after two catches from different waves. Walk to fill your air gauge or enter a spool circle. Pull the cloth out to the hoop to catch beads. Keep the sail as cover or send it to the mask with Interact. A send during the second gasp gives everyone air. Attack through the opening or walk a quarter turn between the brass rims to vent the mask and clear loose beads.
+
 Numbered history, beat pips, safe lane markers and knock counts remain visible. Sound, color distinction and unaided memorization are not required.
 
 ## Hollow Constable motion

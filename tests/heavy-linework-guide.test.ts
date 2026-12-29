@@ -13,7 +13,31 @@ import { HZ, idleInput, type InputFrame, type Vec } from '../src/shared/protocol
 import { viewOf } from '../src/shared/view.ts';
 import { Prediction } from '../src/client/prediction.ts';
 import { lineworkMenu } from './helpers/heavy-linework-menu-flow.ts';
+import { guideWalker } from './helpers/heavy-linework-earned-flow.ts';
 import { drawLinework, lineworkRenderPlan } from '../src/client/heavy-linework-presentation.ts';
+
+test('Corner Guide waits for a confirmed stop and corrects overshoot on a later update', () => {
+  const commands: Partial<InputFrame>[] = [];
+  const step = guideWalker({ x: 695, y: 732 }, (input) => commands.push(input));
+  const sample = (y: number, ack: number, tick: number) => step({ x: 695, y, ack }, tick);
+
+  assert(!sample(752, 0, 1));
+  assert.equal(commands[0].moveY, -1);
+  assert(!sample(733, 1, 4));
+  assert.deepEqual(commands[1], {});
+  assert(!sample(732, 1, 5));
+  assert(!sample(725, 1, 6));
+  assert.equal(commands.length, 2);
+  assert(!sample(725, 2, 7));
+  assert((commands[2].moveY ?? 0) > 0);
+  assert(!sample(725, 2, 7));
+  assert.equal(commands.length, 3);
+  assert(!sample(730, 3, 9));
+  assert.deepEqual(commands[3], {});
+  assert(!sample(732, 3, 10));
+  assert(sample(734, 4, 11));
+  assert.equal(commands.length, 4);
+});
 
 const point = ({ x, y }: Vec) => ({ x, y });
 const bearing = (from: Vec, to: Vec) => Math.atan2(to.y - from.y, to.x - from.x);

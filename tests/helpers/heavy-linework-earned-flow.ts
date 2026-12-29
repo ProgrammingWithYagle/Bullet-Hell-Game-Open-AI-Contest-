@@ -43,6 +43,32 @@ export type LineworkTransport = {
   checkObservers?(anchorId: number, until: number, reserveId?: number, guide?: Vec): Promise<void>;
 };
 
+// A sampled position can be inside the target while earlier movement is
+// still in flight. Wait for the neutral input to reach the server, then
+// correct any overshoot using ordinary inputs within the same deadline.
+export function guideWalker(target: Vec, send: LineworkTransport['input']) {
+  let commandedAt = -1;
+  let braking: number | undefined;
+  return (p: Vec & { ack: number }, tick: number) => {
+    const dx = target.x - p.x, dy = target.y - p.y;
+    const distance = Math.hypot(dx, dy);
+    if (braking !== undefined) {
+      if (p.ack < braking) return false;
+      if (distance <= 6) return true;
+      braking = undefined;
+    }
+    if (tick === commandedAt) return false;
+    commandedAt = tick;
+    if (distance <= 2.5) {
+      braking = send({});
+    } else {
+      const scale = Math.max(18, distance);
+      send({ moveX: dx / scale, moveY: dy / scale, aim: Math.atan2(dy, dx) });
+    }
+    return false;
+  };
+}
+
 // A two-leg Gatehouse Baby route from the ordinary third deployment.
 const guideRoute = {
   castFrom: { x: 695, y: 731.5999999999999 },
@@ -351,21 +377,15 @@ export async function earnedLineworkFlow(
     const observation = { target: { ...target }, startTick: view().combatTick,
       endTick: view().combatTick, commands: 0, elapsedMs: 0, completed: false };
     walkObservations.push(observation);
-    let commandedAt = -1;
+    const advance = guideWalker(target, (input) => {
+      observation.commands++;
+      return transport.input(input);
+    });
     try {
-      await restWait(() => {
-        const p = player(), dx = target.x - p.x, dy = target.y - p.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance <= 2.5) return true;
-        const now = view().combatTick;
-        if (now === commandedAt) return false;
-        commandedAt = now;
-        const scale = Math.max(18, distance);
-        transport.input({ moveX: dx / scale, moveY: dy / scale, aim: Math.atan2(dy, dx) });
-        observation.commands++;
-        return false;
-      }, 'Ordinary inputs reach the surveyed Gatehouse point');
-      await acknowledge({}, 'Braked and still at the surveyed point');
+      await restWait(
+        () => advance(player(), view().combatTick),
+        'Ordinary inputs reach the surveyed Gatehouse point and stop there',
+      );
       assert(Math.hypot(target.x - player().x, target.y - player().y) <= 6);
       observation.completed = true;
     } finally {

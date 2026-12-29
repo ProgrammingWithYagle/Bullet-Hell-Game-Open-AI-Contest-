@@ -82,7 +82,7 @@ export class Prediction {
       { x: mx, y: my },
       now < p.dashUntil,
     );
-    const raidForce = raidMovement(view.bossCues, p, now);
+    const raidForce = raidMovement(view.bossCues, p, now, runtimeArena(view.arenaId,view.run.difficulty).lavaPits);
     const earlyForce = earlyWatchMovement(view.bossCues, p, now, now < p.dashUntil);
     const rescue = p.kit.rapidResponse;
     const running = rescue?.phase === 'running' && now < (rescue.until ?? 0) && responseWalkAllowed(i);

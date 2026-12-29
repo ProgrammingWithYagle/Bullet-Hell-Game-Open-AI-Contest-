@@ -1,3 +1,4 @@
+import { saintGuide } from '../saint-text.ts';
 import { cityGuide } from '../city-text.ts';
 import { walkingGuide } from '../walking-text.ts';
 import { conductorGuide } from '../conductor-text.ts';
@@ -63,6 +64,7 @@ import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
 const customBossGuides = new Map([
+  ['last-breath-saint',saintGuide],
   ['city-eater',cityGuide],
   ['bell-triplets',tripletGuide],['hourglass-widow',hourglassGuide],['chain-colossus',colossusGuide],['ossuary-leviathan',leviathanGuide],['anatomist',anatomistGuide],['plague-gardener',gardenGuide],['folded-man',foldedGuide],['red-comet',cometGuide],['memory-taxer',taxerGuide],['choir-of-moths',mothGuide],['quarantine-heart',heartGuide],['unlit-astronomer',skyGuide],['zero-hour-conductor',conductorGuide],['walking-district',walkingGuide],['ledger-leech',ledgerGuide],['engine',engineGuide],['regent',regentGuide],['salt-patriarch',saltGuide],['crown-procession',processionGuide],['choir',choirGuide],['red-abbess',abbessGuide],['vesper-judge',judgeGuide],['pallbearer',pallbearerGuide],['cinder-foreman',foremanGuide],['canal-diver',canalGuide],['clockmender',clockGuide],['wire-seamstress',seamGuide],['gravedigger',gravediggerGuide],['ink-notary',inkGuide],['spore-beekeeper',hiveGuide],['ice-custodian',freezerGuide],['bridge-ferryman',ferryGuide],['porcelain-mourner',porcelainGuide],['boiler-tender',boilerGuide],['mirror-undertaker',mirrorGuide],['chalk-magistrate',chalkGuide],['wire-harpist',harpGuide],['crow-shepherd',crowGuide],
 ]);

@@ -1,3 +1,4 @@
+import { saintGuide } from './saint-text.ts';
 import { cityGuide, cityHint } from './city-text.ts';
 import { walkingGuide, walkingHint } from './walking-text.ts';
 import { conductorGuide, conductorHint } from './conductor-text.ts';
@@ -75,6 +76,7 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'last-breath-saint') return view.phase === 'combat' ? '' : saintGuide(locale);
   if (view.boss.id === 'city-eater') return view.phase === 'combat' ?
     cityHint(locale,view.combatTick,view.bossCues,view.players.find(p=>p.id===actorId)) : cityGuide(locale);
   if (view.boss.id === 'crown-procession') return view.phase === 'combat' ? processionHint(locale, view.combatTick, view.bossCues, view.players.find(p=>p.id===actorId)) : processionGuide(locale);

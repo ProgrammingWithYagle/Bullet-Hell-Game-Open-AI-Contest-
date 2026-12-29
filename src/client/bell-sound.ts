@@ -2,6 +2,17 @@ import type { DistrictSound } from '../shared/walking-district.ts';
 import type { ConductorSound } from '../shared/zero-hour-conductor.ts';
 import type { SaltSound } from '../shared/salt-patriarch.ts';
 export const bellSoundSpecs = {
+  'saint-inhale': { frequency: 169, duration: .74, ratios: [1, 1.04, 2.28], levels: [.038, .019, .012] },
+  'saint-pull': { frequency: 119, duration: .68, ratios: [1, 2.12, 3.94], levels: [.042, .021, .01] },
+  'saint-wave': { frequency: 209, duration: .31, ratios: [1, 1.12, 2.13], levels: [.039, .017, .009] },
+  'saint-rig': { frequency: 489, duration: .13, ratios: [1, 2.21, 3.7], levels: [.032, .011, .007] },
+  'saint-catch': { frequency: 727, duration: .15, ratios: [1, 1.54, 2.3], levels: [.027, .011, .005] },
+  'saint-send': { frequency: 365, duration: .35, ratios: [1, 2.01, 3.14], levels: [.035, .016, .009] },
+  'saint-open': { frequency: 565, duration: .58, ratios: [1, 1.5, 2.5], levels: [.032, .019, .012] },
+  'saint-turn': { frequency: 275, duration: .29, ratios: [1, 1.08, 3.56], levels: [.037, .016, .009] },
+  'saint-gasp': { frequency: 109, duration: .56, ratios: [1, 1.23, 4.2], levels: [.046, .025, .014] },
+  'saint-air': { frequency: 418, duration: .29, ratios: [1, 1.51, 2.22], levels: [.035, .015, .011] },
+  'saint-vent': { frequency: 322, duration: .54, ratios: [1, 2.52, 3.01], levels: [.042, .024, .012] },
   'city-draw': { frequency: 134, duration: .62, ratios: [1, 2.15, 3.58], levels: [.046, .024, .011] },
   'city-door': { frequency: 606, duration: .21, ratios: [1, 1.5, 2.25], levels: [.031, .019, .009] },
   'city-bite': { frequency: 89, duration: .34, ratios: [1, 1.73, 4.68], levels: [.057, .035, .014] },

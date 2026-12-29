@@ -124,7 +124,7 @@ type Stamp = Extract<BossCue, { kind: 'stamp' }>;
 export type SignatureContext = {
   warn?(): void;
   cueSound?(id: 'bell-toll' | 'bell-answer' | 'bell-clapper' | 'triplet-call' | 'triplet-answer' | 'triplet-third' |
-    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound | BoilerSound | MirrorSound | ChalkSound | HarpSound | CrowSound | LedgerSound | EngineSound | RegentSound | SaltSound | CometSound | LeviathanSound | TaxerSound | MothSound | HeartSound | ProcessionSound | AstronomerSound | ConductorSound | DistrictSound | import('./city-eater.ts').CitySound): void;
+    import('./hourglass-widow.ts').HourglassSound | ColossusSound | AnatomistSound | GardenSound | FoldedSound | ChoirSound | AbbessSound | JudgeSound | PallbearerSound | ForemanSound | CanalSound | ClockSound | SeamSound | GravediggerSound | InkSound | HiveSound | IceSound | FerrymanSound | PorcelainSound | BoilerSound | MirrorSound | ChalkSound | HarpSound | CrowSound | LedgerSound | EngineSound | RegentSound | SaltSound | CometSound | LeviathanSound | TaxerSound | MothSound | HeartSound | ProcessionSound | AstronomerSound | ConductorSound | DistrictSound | import('./city-eater.ts').CitySound | import('./last-breath-saint.ts').SaintSound): void;
   damageMaximumHealth?(id:string,fraction:number): boolean;
   paused?: boolean;
   auxiliaryBusy?: boolean;

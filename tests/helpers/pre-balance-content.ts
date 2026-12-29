@@ -987,7 +987,38 @@ const issuedCity = {
   }
 };
 
-export function catalogBeforeCity<T extends Catalog>(catalog: T) {
+const issuedSaint = {
+  "signature": {
+    "id": "last-breath-saint",
+    "behavior": "Alternate inhalation that gently pulls and exhalation that sends slow rings; two shelter pads cancel the pull.",
+    "counterplay": "Use either shelter or steer outward; solo needs only one pad and normal dodge remains available.",
+    "parameters": {
+      "pullSpeedPxPerSecond": 45,
+      "inhaleSeconds": 3,
+      "exhaleRings": 3,
+      "shelterPads": 2,
+      "shelterRadiusPx": 100,
+      "warningSeconds": 1.8,
+      "cycleSeconds": 14
+    }
+  },
+  "mechanics": {
+    "pullSpeedPxPerSecond": 45,
+    "inhaleSeconds": 3,
+    "exhaleRings": 3,
+    "shelterPads": 2,
+    "shelterRadiusPx": 100,
+    "warningSeconds": 1.8,
+    "cycleSeconds": 14
+  }
+};
+
+export function catalogBeforeSaint<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'last-breath-saint' ? { ...boss, ...issuedSaint } : boss) };
+}
+
+export function catalogBeforeCity<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeSaint(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'city-eater' ? { ...boss, ...issuedCity } : boss) };
 }
 

@@ -1,3 +1,4 @@
+import { drawSaint } from './saint-presentation.ts';
 import { drawBite, drawCityPart, drawCrush, drawDoors, drawTongue } from './city-presentation.ts';
 import { attendantFrame, drawCarpets, drawMarch, drawShoulder, processionSignals } from './procession-presentation.ts';
 import { drawHeart, drawHeartWheel, drawPumpLine } from './heart-presentation.ts';
@@ -44,6 +45,7 @@ export class RaidPresentation {
     highContrast=false,
     boss={x:0,y:0},
     localId='',
+    feet?: {x:number; y:number},
   ) {
     const alive = new Set<number>(),
       labelled = new Set<number>();
@@ -87,6 +89,8 @@ export class RaidPresentation {
       label.setPosition(x,y).setText(number(value)).setAlpha(1).setDepth(8);
     };
     const timer = (id:number, x:number, y:number, ticks:number) => caption(id, x, y, Math.ceil(ticks / HZ));
+    if (cues.some(q=>q.kind==='raid-mask'||q.kind==='raid-airway'))
+      drawSaint(h,f,cues,now,localId,feet,highContrast,reduced,timer);
     const {walk,order}=processionSignals(cues,now);
     const jaw = cues.find(q => q.kind === 'raid-jaw' && now < q.until);
     if (jaw?.kind === 'raid-jaw') {
@@ -270,38 +274,14 @@ export class RaidPresentation {
           }
           for (let bead=0;bead<=c.answer;bead++) h.fillStyle(mark,.9).fillCircle(c.x+(bead-c.answer/2)*9,c.y-17,2);
         }
-      } else if (c.kind === 'raid-pad') {
-        const tint = c.disabled ? 0x7aab92 : 0xafdcc3;
-        if (c.style === 'valve') {
-          if (!c.disabled) image(c.id, 'raid-prop-2', c.x, c.y, 1.45 * c.radius);
-          drawHeartWheel(h, f, c, highContrast);
-        } else {
-          circle(c.x, c.y, c.radius, tint, 0.04);
-          h.lineStyle(3, tint, 0.95)
-            .strokeRect(c.x - 16, c.y - 16, 32, 32)
-            .lineBetween(c.x - 10, c.y, c.x + 10, c.y)
-            .lineBetween(c.x, c.y - 10, c.x, c.y + 10);
-        }
+      } else if (c.kind === 'raid-pad' && c.style === 'valve') {
+        if (!c.disabled) image(c.id, 'raid-prop-2', c.x, c.y, 1.45 * c.radius);
+        drawHeartWheel(h, f, c, highContrast);
       } else if (c.kind === 'raid-state') {
         if (c.style === 'procession') {
           drawMarch(h,f,c,boss,now,highContrast);
           if (now>=c.restAt || now<c.stoppedUntil)
             timer(c.id,boss.x,boss.y+78,(now>=c.restAt || c.stoppedUntil>=c.restAt ? c.until : c.stoppedUntil)-now);
-        } else if (c.style === 'breath') {
-          circle(c.x, c.y, 72, active ? 0xa7c6ce : 0xe3d49f);
-          for (let i = 0; i < 6; i++) {
-            const a = (i * Math.PI) / 3,
-              x = c.x + Math.cos(a) * 110,
-              y = c.y + Math.sin(a) * 110;
-            h.lineStyle(2, 0xa7c6ce, 0.75).lineBetween(
-              x,
-              y,
-              c.x + Math.cos(a) * 80,
-              c.y + Math.sin(a) * 80,
-            );
-          }
-        } else if (c.style === 'exhale' && !active) {
-          circle(c.x, c.y, 82 + c.index * 12, 0xd5c8a1);
         }
       }
     }

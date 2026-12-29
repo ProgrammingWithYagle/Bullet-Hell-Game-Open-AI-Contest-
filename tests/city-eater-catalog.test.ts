@@ -5,20 +5,20 @@ import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { cityRules } from '../src/shared/city-eater.ts';
 import { CONTENT_REVISION, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeCity } from './helpers/pre-balance-content.ts';
+import { catalogBeforeCity, catalogBeforeSaint } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/city-issued148.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const bossId = 'city-eater';
 
 test('City Eater retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL, 149);
+  assert.equal(PROTOCOL, 150);
   const grade = bossThreat(bossId);
   assert.equal(threatCode(grade.level, grade.subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeCity(data)), issued.revision);
   for (const [id, digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find((row) => row.id === id)), digest, id);
+    assert.equal(hash(catalogBeforeSaint(data).bosses.find((row) => row.id === id)), digest, id);
   }
   const boss = data.bosses.find((row) => row.id === bossId)!;
   assert.deepEqual(

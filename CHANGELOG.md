@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.27-city-eater**, protocol 149. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.28-last-breath-saint**, protocol 150. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-28 — Catch a breath
+
+### Saint of the Last Breath
+
+- Walk to fill your air bar or step into a spool circle. Pull the cloth out to the hoop to catch the waves in a sail.
+- Leave it as cover or press Interact after a catch to send it to the mask. Attack for 1.6× damage or walk a quarter turn between the brass rims to vent the mask.
+- Send a sail during the second gasp to give the whole party air. Watch the arrows for returning beads. Crazed sends your sail after two different waves.
 
 ## 2026-12-27 — Steal a tooth
 
