@@ -1,3 +1,4 @@
+import { drawPage } from './uncounted-presentation.ts';
 import { drawDoor } from './knocker-presentation.ts';
 import { drawStreet } from './walking-presentation.ts';
 import { drawConductorCue } from './conductor-presentation.ts';
@@ -26,7 +27,7 @@ export class EndlessPresentation {
     variantTint=0xffffff,
     highContrast=false,
     boss?:{x:number;y:number},
-    feet?:{x:number;y:number},
+    feet?:{x:number;y:number;pen?:import('../shared/paper-cutout.ts').Pen},
   ) {
     const alive = new Set<number>(),
       texts = new Set<number>();
@@ -74,10 +75,6 @@ export class EndlessPresentation {
       }
       t.setText(text).setPosition(x, y).setDepth(8);
     };
-    const circle = (x: number, y: number, r: number, color: number, alpha = 0.02) => {
-      h.lineStyle(3, color, 0.9).strokeCircle(x, y, r);
-      h.fillStyle(color, alpha).fillCircle(x, y, r);
-    };
     const arrow = (x: number, y: number, a: number, color: number) => {
       const dx = Math.cos(a),
         dy = Math.sin(a);
@@ -88,8 +85,7 @@ export class EndlessPresentation {
     };
     for (const c of cues) {
       if (now >= c.until) continue;
-      const active = now >= c.at,
-        color = active ? 0xee9e7b : 0xe5d099;
+      const active = now >= c.at;
       if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
       if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
       if (c.kind === 'endless-taxer') { drawTaxerCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
@@ -141,67 +137,12 @@ export class EndlessPresentation {
           h.fillStyle(pigment,.94).fillCircle(c.x+(index-(beadCount-1)/2)*12,c.y-19,3);
         }
         if (!active) label(c.id,number(Math.ceil((c.at-now)/HZ)),c.x,c.y-46);
-      } else if (c.kind === 'endless-line') {
-        const tint = color;
-        if (c.style === 'replay') {
-          const dx = c.x2 - c.x1,
-            dy = c.y2 - c.y1,
-            d = Math.hypot(dx, dy);
-          h.lineStyle(1, c.index ? 0xb6d5c3 : tint, 0.45);
-          for (let i = 0; i < d; i += 28) {
-            const a = i / d,
-              z = Math.min(d, i + 13) / d;
-            h.lineBetween(c.x1 + dx * a, c.y1 + dy * a, c.x1 + dx * z, c.y1 + dy * z);
-          }
-          continue;
-        }
-        h.lineStyle(
-          c.width,
-          tint,
-          c.disabled ? 0.12 : active ? 0.3 : 0.09,
-        ).lineBetween(c.x1, c.y1, c.x2, c.y2);
-        if (!c.disabled) {
-          h.fillStyle(tint, active ? 0.3 : 0.09)
-            .fillCircle(c.x1, c.y1, c.width / 2)
-            .fillCircle(c.x2, c.y2, c.width / 2);
-        }
-        h.lineStyle(2, tint, 0.9).lineBetween(c.x1, c.y1, c.x2, c.y2);
-      } else if (c.kind === 'endless-echo') {
-        circle(c.x, c.y, c.radius, color, active ? 0.2 : 0.025);
-        label(c.id, String(c.index + 1), c.x, c.y);
-        if (!active) circle(c.x, c.y, Math.max(12, c.radius * (1 - (c.at - now) / 80)), 0xd4c9a4);
-      } else if (c.kind === 'endless-ring') {
-        const radius = c.radius,
-          start = c.gapAngle + c.gap / 2,
-          end = c.gapAngle + Math.PI * 2 - c.gap / 2;
-        h.lineStyle(c.width, color, active ? 0.35 : 0.1)
-          .beginPath()
-          .arc(c.x, c.y, radius, start, end)
-          .strokePath();
-        arrow(
-          c.x + Math.cos(c.gapAngle) * radius,
-          c.y + Math.sin(c.gapAngle) * radius,
-          c.gapAngle,
-          0xb7dfc5,
-        );
+      } else if (c.kind === 'endless-page') {
+        drawPage(h,f,c,now,reduced,hitboxes,highContrast,
+          (id,n,x,y)=>label(id,number(n),x,y),feet);
       } else if (c.kind === 'endless-state') {
-        if (c.style === 'fan') {
-          if (!active)
-            label(
-              c.id,
-              c.index === 1
-                ? '↺ ' + Math.ceil((c.at - now) / 30)
-                : String(Math.ceil((c.at - now) / 30)),
-              c.x,
-              c.y - 45,
-            );
-        } else if (c.style === 'knock') {
-          drawDoor(h,f,c,now,reduced,hitboxes,highContrast,
-            (id,n,x,y)=>label(id,number(n)+' / '+number(3),x,y),feet);
-        } else if (c.style === 'warp') {
-          circle(c.endX, c.endY, 44, color);
-          h.lineStyle(2, 0xc6d8bd, 0.6).lineBetween(c.x, c.y, c.endX, c.endY);
-        } else if (c.style === 'summon' && !active) circle(c.x, c.y, 95, color);
+        drawDoor(h,f,c,now,reduced,hitboxes,highContrast,
+          (id,n,x,y)=>label(id,number(n)+' / '+number(3),x,y),feet);
       }
     }
     for (const [id, im] of this.images)

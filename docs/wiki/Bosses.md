@@ -157,6 +157,12 @@ The iron mask draws survivors toward it, then releases three waves with a gap. L
 
 The first knock marks a doorway. The third locks it. The Knocker steps through and swings the door. Later a spring pulls it shut and sliding bolts cross the floor. Brutal starts with the spring and ends with two returning bolts. In Crazed the wedge slot opens on knock two. Stand at the rear bar as the door stops to break the spring and hurt the Knocker. Sidestep bolts even after a brace. Or tap Interact between the arcs before the third knock. Run along the stopped door to the ring to slam it. A wider swing hits harder. The next door is chained. Stop it early and pull the ring back to the hinge. One survivor can set the wedge and another can run.
 
+**The Uncounted**
+
+The secret offer follows a victory on Normal or higher with at least three cleared encounters and no timeouts. Each survivor chooses whether to continue. The earlier win stays banked.
+
+The Uncounted takes up to four footprints in turn, lands beside paper figures and sends two pairs of hands to cross them out. The bell sends out a wave with a gap. Later the boss stamps the very shelter you drew, or the first footprints on a blank page. Brutal starts with two figures, adds a black diamond and ends with the wave returning through a different opening. Crazed starts with the diamond and later copies fresh footprints at the landing. Leave the numbered prints, sidestep each stroke and pass through the gap. Or hold Interact and walk a closed loop around a figure. The rescue hurts the boss and anyone inside the outline can shelter from the hands and wave. Circle the diamond alone to cancel the second stroke and pending copies. Rescue two together to keep the shape against the next footprints. Leave the hatching before the stamp, then return for the inward wave.
+
 Numbered history, beat pips, safe lane markers and knock counts remain visible. Sound, color distinction and unaided memorization are not required.
 
 ## Hollow Constable motion

@@ -543,6 +543,7 @@ function networkView(s: WorldState): View {
     intermission = JSON.parse(s.intermission || '{}');
   const players: PlayerView[] = [...s.players.values()].map((p) => ({
     build: p.build,
+    ...(p.pen?{pen:JSON.parse(p.pen)}:{}),
     id: p.id,
     name: p.name,
     classId: p.classId as ClassId,

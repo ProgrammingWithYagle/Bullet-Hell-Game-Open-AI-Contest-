@@ -1,3 +1,4 @@
+import { Uncounted, type Page } from './uncounted.ts';
 import { LastKnocker, type Door } from './last-knocker.ts';
 import { WalkingDistrict, blockPosition, type WalkingCue, type EndlessProp } from './walking-district.ts';
 import { prepareStreets } from './walking-floor.ts';
@@ -9,9 +10,9 @@ import { ChoirOfMoths, type MothCue } from './choir-of-moths.ts';
 import { MemoryTaxer, type TaxerCue } from './memory-taxer.ts';
 import { RedComet, type CometCue } from './red-comet.ts';
 import { FoldedMan, type FoldedCue } from './folded-man.ts';
-import { DT, HZ, type Vec } from './protocol.ts';
-import { clamp, distance, segmentCircle, segmentRect, type Rect } from './geometry.ts';
-import { serviceBeamContact, serviceRingContact, type ServiceAttack } from './service-director.ts';
+import { type Vec } from './protocol.ts';
+import { distance, segmentCircle, segmentRect, type Rect } from './geometry.ts';
+import type { ServiceAttack } from './service-director.ts';
 import type { SignatureContext } from './boss-director.ts';
 import { HourglassWidow, type HourglassCue } from './hourglass-widow.ts';
 export const exclusiveBossIds = [
@@ -26,45 +27,7 @@ export const exclusiveBossIds = [
   'last-knocker',
 ] as const;
 export const finalBossIds = [...exclusiveBossIds, 'uncounted'] as const;
-type Life = { id: number; at: number; until: number };
-type Line = Life & {
-  kind: 'endless-line';
-  style: 'replay' | 'echo';
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  width: number;
-  damage: number;
-  index: number;
-  disabled: boolean;
-};
-type State = Life &
-  Vec & {
-    kind: 'endless-state';
-    style: 'fan' | 'warp' | 'summon';
-    index: number;
-    progress: number;
-    emitted: boolean;
-    angle: number;
-    endX: number;
-    endY: number;
-    damage: number;
-  };
-type Echo = Life & Vec & { kind: 'endless-echo'; radius: number; damage: number; index: number };
-type Ring = Life &
-  Vec & {
-    kind: 'endless-ring';
-    radius: number;
-    oldRadius: number;
-    gap: number;
-    gapAngle: number;
-    width: number;
-    damage: number;
-    speed: number;
-  };
-export type EndlessCue = Line | State | Door | SkyCue | ConductorCue | Echo | Ring | WalkingCue | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
-const ticks = (s: number) => Math.ceil(s * HZ);
+export type EndlessCue = Page | Door | SkyCue | ConductorCue | WalkingCue | HourglassCue | FoldedCue | CometCue | TaxerCue | MothCue;
 export function endlessSolids(cues: readonly { kind: string }[], now: number): Rect[] {
   return (cues as EndlessCue[])
     .filter(
@@ -122,9 +85,8 @@ export class EndlessDirector {
   readonly walking = new WalkingDistrict();
   private now = 0;
   private kind = '';
-  private shapes: EndlessCue[] = [];
+  readonly uncounted = new Uncounted();
   private castIndex = 0;
-  private contacts = new Map<string, number>();
   readonly folded = new FoldedMan();
   readonly knocker = new LastKnocker();
   nextSignatureAt = 0;
@@ -139,16 +101,15 @@ export class EndlessDirector {
     this.astronomer.reset(encounter || kind !== this.kind);
     this.conductor.reset(encounter || kind !== this.kind);
     this.walking.reset(encounter || kind !== this.kind);
-    this.shapes = [];
-    this.contacts.clear();
+    this.uncounted.reset(encounter || kind !== this.kind);
     this.folded.reset(encounter || kind !== this.kind);
     this.knocker.reset(encounter || kind !== this.kind);
     this.nextSignatureAt = 0;
     if (encounter || kind !== this.kind) this.castIndex = 0;
     this.kind = kind;
   }
-  cues() {
-    if (this.kind === 'hourglass-widow') return [...this.shapes,...this.hourglass.cues(this.now)];
+  cues(): EndlessCue[] {
+    if (this.kind === 'hourglass-widow') return this.hourglass.cues(this.now);
     if (this.kind === 'folded-man') return this.folded.cues();
     if (this.kind === 'red-comet') return this.comet.cues(this.now);
     if (this.kind === 'memory-taxer') return this.taxer.cues(this.now);
@@ -157,7 +118,8 @@ export class EndlessDirector {
     if (this.kind === 'zero-hour-conductor') return this.conductor.cues();
     if (this.kind === 'walking-district') return this.walking.cues();
     if (this.kind === 'last-knocker') return this.knocker.cues();
-    return this.shapes;
+    if (this.kind === 'uncounted') return this.uncounted.cues();
+    return [];
   }
   prepare(c: SignatureContext) {
     if (this.kind === 'zero-hour-conductor') prepareConductorFloor(c);
@@ -187,95 +149,11 @@ export class EndlessDirector {
     return this.kind === 'walking-district' ? this.walking.hit(id, amount) : 0;
   }
   bodyMultiplier(now: number) {
+    if (this.kind === 'uncounted') return this.uncounted.multiplier(now);
     if (this.kind === 'last-knocker') return this.knocker.multiplier(now);
     return this.kind === 'walking-district' ? this.walking.armor(now) : 1;
   }
-  private safe(c: SignatureContext, p: Vec, r = 45) {
-    const b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
-    const fit = (q: Vec) =>
-      !c.obstacles.some(
-        (o) =>
-          q.x > o.x - r && q.x < o.x + o.width + r && q.y > o.y - r && q.y < o.y + o.height + r,
-      );
-    const bound = (q: Vec) => ({
-      x: clamp(q.x, b.x + r, b.x + b.width - r),
-      y: clamp(q.y, b.y + r, b.y + b.height - r),
-    });
-    const start = bound(p);
-    if (fit(start)) return start;
-    for (let d = 40; d <= 640; d += 40)
-      for (let n = 0; n < 16; n++) {
-        const q = bound({
-          x: start.x + Math.cos((n * Math.PI) / 8) * d,
-          y: start.y + Math.sin((n * Math.PI) / 8) * d,
-        });
-        if (fit(q)) return q;
-      }
-    return start;
-  }
-  private line(
-    c: SignatureContext,
-    style: Line['style'],
-    a: Vec,
-    b: Vec,
-    width: number,
-    damage: number,
-    at: number,
-    until: number,
-    index = 0,
-  ) {
-    const l: Line = {
-      kind: 'endless-line',
-      id: c.id(),
-      style,
-      x1: a.x,
-      y1: a.y,
-      x2: b.x,
-      y2: b.y,
-      width,
-      damage,
-      at,
-      until,
-      index,
-      disabled: false,
-    };
-    this.shapes.push(l);
-    return l;
-  }
-  private state(
-    c: SignatureContext,
-    style: State['style'],
-    p: Vec,
-    at: number,
-    until: number,
-    index = 0,
-  ) {
-    const s: State = {
-      kind: 'endless-state',
-      id: c.id(),
-      style,
-      x: p.x,
-      y: p.y,
-      at,
-      until,
-      index,
-      progress: 0,
-      emitted: false,
-      angle: 0,
-      endX: p.x,
-      endY: p.y,
-      damage: 0,
-    };
-    this.shapes.push(s);
-    return s;
-  }
-  private touch(c: SignatureContext, key: number, p: { id: string }, amount: number) {
-    const k = key + ':' + p.id;
-    if (c.tick < (this.contacts.get(k) ?? 0)) return;
-    this.contacts.set(k, c.tick + ticks(0.5));
-    c.damage(p.id, amount * c.damageScale);
-  }
-  cast(c: SignatureContext, target: Vec, attack: ServiceAttack) {
+  cast(c: SignatureContext, target: Vec, _attack: ServiceAttack) {
     const id = String(c.bossId);
     if (!this.handles(id)) return false;
     if (id === 'red-comet') {
@@ -329,83 +207,8 @@ export class EndlessDirector {
       this.nextSignatureAt = this.knocker.nextSignatureAt;
       return true;
     }
-    const n = this.castIndex++,
-      now = c.tick,
-      b = c.bounds ?? { x: 0, y: 0, width: 1600, height: 1000 };
-    const point = (x: number, y: number, r = 45) =>
-      this.safe(c, { x: b.x + x * b.width, y: b.y + y * b.height }, r);
-    const at = now + ticks(1.5),
-      aim = Math.atan2(target.y - c.boss.y, target.x - c.boss.x);
-    const cycle = 10;
-    if (id === 'uncounted') {
-      const places = c.targets.slice(0, 4);
-      for (let i = 0; i < Math.max(1, places.length); i++) {
-        const p = places[i] ?? target;
-        this.shapes.push({
-          kind: 'endless-echo',
-          id: c.id(),
-          x: p.x,
-          y: p.y,
-          radius: 65,
-          damage: 17,
-          index: i,
-          at: at + ticks(i * 0.4),
-          until: at + ticks(i * 0.4 + 0.5),
-        });
-      }
-      const destination = point(n % 2 ? 0.3 : 0.7, 0.28, 65),
-        warp = this.state(c, 'warp', c.boss, at + ticks(1), at + ticks(1) + 1);
-      warp.endX = destination.x;
-      warp.endY = destination.y;
-      for (let i = 0; i < 2; i++) {
-        const y = b.y + b.height * (0.45 + i * 0.2),
-          gap = clamp(target.x, b.x + 180, b.x + b.width - 180);
-        this.line(
-          c,
-          'echo',
-          { x: b.x + 40, y },
-          { x: gap - 115, y },
-          26,
-          18,
-          at + ticks(2 + i * 0.6),
-          at + ticks(2.5 + i * 0.6),
-          i,
-        );
-        this.line(
-          c,
-          'echo',
-          { x: gap + 115, y },
-          { x: b.x + b.width - 40, y },
-          26,
-          18,
-          at + ticks(2 + i * 0.6),
-          at + ticks(2.5 + i * 0.6),
-          i,
-        );
-      }
-      this.shapes.push({
-        kind: 'endless-ring',
-        id: c.id(),
-        x: destination.x,
-        y: destination.y,
-        radius: 60,
-        oldRadius: 60,
-        gap: (40 * Math.PI) / 180,
-        gapAngle: aim,
-        width: 20,
-        damage: 16,
-        speed: 115,
-        at: at + ticks(3.4),
-        until: at + ticks(8),
-      });
-      const summon = this.state(c, 'summon', destination, at + ticks(1.5), at + ticks(1.5) + 1);
-      summon.index = Math.min(8, 4 + c.phase);
-      summon.damage = 10;
-    }
-    this.nextSignatureAt = Math.max(
-      now + ticks(cycle),
-      ...this.shapes.map((c) => c.until + ticks(0.5)),
-    );
+    this.uncounted.cast(c);
+    this.nextSignatureAt = this.uncounted.nextSignatureAt;
     return true;
   }
   step(c: SignatureContext) {
@@ -452,59 +255,9 @@ export class EndlessDirector {
       return;
     }
     if (this.kind==='hourglass-widow') this.hourglass.step(c);
-    for (const s of this.shapes) {
-      if (now >= s.until) continue;
-      if (s.kind === 'endless-state') {
-        if (s.style === 'fan' && now >= s.at && !s.emitted) {
-          s.emitted = true;
-          const count = 11,
-            arc = s.index === 2 ? 0.7 : Math.PI * 0.7;
-          for (let i = 0; i < count; i++)
-            c.emitHostile?.(
-              s,
-              s.angle + (i / (count - 1) - 0.5) * arc,
-              140,
-              s.damage * c.damageScale,
-              5,
-            );
-        }
-        if (s.style === 'warp' && now >= s.at && !s.emitted) {
-          s.emitted = true;
-          c.relocateBoss?.({ x: s.endX, y: s.endY });
-        }
-        if (s.style === 'summon' && now >= s.at && !s.emitted) {
-          s.emitted = true;
-          for (let i = 0; i < s.index; i++) {
-            const p = this.safe(
-              c,
-              {
-                x: s.x + Math.cos((i * Math.PI * 2) / s.index) * 90,
-                y: s.y + Math.sin((i * Math.PI * 2) / s.index) * 90,
-              },
-              20,
-            );
-            c.spawnOrdinary?.(p, 90, 40, s.damage * c.damageScale, 8);
-          }
-        }
-      } else if (s.kind === 'endless-line' && !s.disabled && s.damage > 0 && now >= s.at) {
-        for (const p of c.targets)
-          if (serviceBeamContact({ x: p.oldX, y: p.oldY }, p, s)) this.touch(c, s.id, p, s.damage);
-      } else if (s.kind === 'endless-echo' && now >= s.at) {
-        for (const p of c.targets)
-          if (segmentCircle({ x: p.oldX, y: p.oldY }, p, s, s.radius + 9) !== null)
-            this.touch(c, s.id, p, s.damage);
-      } else if (s.kind === 'endless-ring' && now >= s.at) {
-        s.oldRadius = s.radius;
-        s.radius += s.speed * DT;
-        for (const p of c.targets)
-          if (serviceRingContact({ x: p.oldX, y: p.oldY }, p, s)) this.touch(c, s.id, p, s.damage);
-      }
-    }
-    this.shapes = this.shapes.filter((s) => now < s.until);
-    if (now % HZ === 0) {
-      const ids = new Set(this.shapes.map((s) => String(s.id)));
-      for (const key of this.contacts.keys())
-        if (!ids.has(key.split(':')[0])) this.contacts.delete(key);
+    if (this.kind === 'uncounted') {
+      this.uncounted.step(c);
+      this.nextSignatureAt = this.uncounted.nextSignatureAt;
     }
   }
 }

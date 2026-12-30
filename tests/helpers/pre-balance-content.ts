@@ -1039,7 +1039,30 @@ const issuedKnocker = {
   }
 };
 
-export function catalogBeforeKnocker<T extends Catalog>(catalog: T) {
+const issuedUncounted = {
+  "signature": {
+    "id": "uncounted",
+    "behavior": "Combine ledger echoes, announced relocations, offset beams and bounded summons after the campaign victory is banked.",
+    "counterplay": "Use the persistent echo warnings and wide final ring gap, clear nearby summons and treat the extension as a separate challenge.",
+    "parameters": {
+      "ledgerEchoInterval": 10,
+      "echoMaximum": 4,
+      "finalRingGapDegrees": 40
+    }
+  },
+  "mechanics": {
+    "ledgerEchoInterval": 10,
+    "echoMaximum": 4,
+    "finalRingGapDegrees": 40
+  }
+};
+
+export function catalogBeforeUncounted<T extends Catalog>(catalog: T) {
+  return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'uncounted' ? { ...boss, ...issuedUncounted } : boss) };
+}
+
+export function catalogBeforeKnocker<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeUncounted(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'last-knocker' ? { ...boss, ...issuedKnocker } : boss) };
 }
 

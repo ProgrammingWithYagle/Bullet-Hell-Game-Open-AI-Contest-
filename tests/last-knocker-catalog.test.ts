@@ -5,20 +5,20 @@ import { bossThreat, threatCode } from '../src/shared/boss-threat.ts';
 import { Game, data } from '../src/shared/game.ts';
 import { doorRules as r } from '../src/shared/last-knocker.ts';
 import { CONTENT_REVISION, HZ, PROTOCOL } from '../src/shared/protocol.ts';
-import { catalogBeforeKnocker } from './helpers/pre-balance-content.ts';
+import { catalogBeforeKnocker, catalogBeforeUncounted } from './helpers/pre-balance-content.ts';
 import issued from './fixtures/knocker-issued150.json';
 
 const hash = (row: unknown) => createHash('sha256').update(JSON.stringify(row)).digest('hex');
 const bossId = 'last-knocker';
 
 test('The Last Knocker retains its original grade, route, timer, health phases and the rest of the catalog', () => {
-  assert.equal(PROTOCOL, 151);
+  assert.equal(PROTOCOL, 152);
   const grade = bossThreat(bossId);
   assert.equal(threatCode(grade.level, grade.subtier), issued.grade);
   assert.equal(hash(data), CONTENT_REVISION);
   assert.equal(hash(catalogBeforeKnocker(data)), issued.revision);
   for (const [id, digest] of Object.entries(issued.allOtherBosses)) {
-    assert.equal(hash(data.bosses.find((row) => row.id === id)), digest, id);
+    assert.equal(hash(catalogBeforeUncounted(data).bosses.find((row) => row.id === id)), digest, id);
   }
   const boss = data.bosses.find((row) => row.id === bossId)!;
   assert.deepEqual(

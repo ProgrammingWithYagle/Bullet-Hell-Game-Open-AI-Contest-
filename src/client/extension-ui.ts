@@ -1,3 +1,4 @@
+import { pageGuide } from './uncounted-text.ts';
 import { knockerGuide } from './knocker-text.ts';
 import { saintGuide } from './saint-text.ts';
 import { cityGuide, cityHint } from './city-text.ts';
@@ -77,6 +78,7 @@ export function signatureHelp(view: View, locale: string, actorId?:string) {
   if(view.boss.id==='plague-gardener')return view.phase==='combat'?'':gardenGuide(locale);
   if(view.boss.id==='folded-man')return view.phase==='combat'?'':foldedGuide(locale);
   if(view.boss.id==='red-comet')return view.phase==='combat'?'':cometGuide(locale);
+  if (view.boss.id === 'uncounted') return view.phase === 'combat' ? '' : pageGuide(locale);
   if (view.boss.id === 'last-knocker') return view.phase === 'combat' ? '' : knockerGuide(locale);
   if (view.boss.id === 'last-breath-saint') return view.phase === 'combat' ? '' : saintGuide(locale);
   if (view.boss.id === 'city-eater') return view.phase === 'combat' ?

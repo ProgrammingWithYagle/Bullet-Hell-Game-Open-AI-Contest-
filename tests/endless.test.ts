@@ -189,7 +189,7 @@ test('Conductor commits one four-beat sequence with adjacent safe lanes and a te
   f.cast();
   const [q] = of(f, 'endless-count');
   assert(q && q.first >= 54 && q.order.length === 4);
-  assert.equal(of(f,'endless-line').length,0);
+  assert(!f.d.cues().some(c => String(c.kind) === 'endless-line'));
   const p=f.c.targets[0];
   for (const [i,s] of q.order.entries()) {
     if(i)assert.equal(Math.abs(s.lane-q.order[i-1].lane),1);
@@ -248,23 +248,28 @@ test('Knocker announces three harmless counts, swings a bounded door sector and 
   assert.equal(f.d.bodyMultiplier(f.c.tick), 1.5);
   assert.equal(f.d.bodyMultiplier(f.c.tick + 105), 1);
 });
-test('Uncounted bounds four ledger echoes, warns its relocation, creates offset beams, a wide ring gap and capped summons', () => {
+test('Uncounted locks four footprints, warns its warp and sends four hands in two pairs across a page with a forty degree exit', () => {
   const f = fixture('uncounted', false, 16);
   f.cast();
-  assert.equal(of(f, 'endless-echo').length, 4);
-  const warp = of(f, 'endless-state').find((s) => s.style === 'warp')!,
-    ring = of(f, 'endless-ring')[0];
-  assert.equal(Math.round((ring.gap * 180) / Math.PI), 40);
-  assert.equal(of(f, 'endless-line').filter((l) => l.style === 'echo').length, 4);
+  const [q] = of(f,'endless-page');
+  assert.equal(q.prints.length,4);
+  assert.equal(Math.round(q.gap*180/Math.PI),40);
+  assert.equal(q.hands.length,4);
+  assert.equal(q.hands.filter(h => h.second).length,2);
+  assert(q.hands[2].at > q.hands[0].at && q.hands[0].at > q.arrive);
   const before = { ...f.c.boss };
-  f.step(warp.at - 1);
-  assert.deepEqual(f.c.boss, before);
-  f.step(warp.at);
-  assert.equal(f.c.boss.x, warp.endX);
-  assert.equal(f.c.boss.y, warp.endY);
-  f.step(warp.at + 20);
-  assert.equal(f.summons.length, 4);
-  assert(f.summons.every((cap) => cap === 8));
+  f.step(q.arrive - 1);
+  assert.deepEqual(f.c.boss,before);
+  assert.equal(f.hurt.length,16);
+  f.step(q.arrive);
+  assert.deepEqual(f.c.boss,q.landing);
+  f.step(q.hands[0].at - 1);
+  assert.equal(f.summons.length,0);
+  Object.assign(f.c.targets[0],q.left,{oldX:q.left.x,oldY:q.left.y});
+  const count=f.hurt.length;
+  f.step(q.hands[0].at);
+  assert(f.hurt.length > count);
+  assert(f.hurt.slice(count).every(amount=>amount===19));
 });
 test('seeded bags guarantee exclusive fights every fourth slot, readable openings and twelve-completion repeat protection', () => {
   assert.equal(routeBossIds.length, 56);

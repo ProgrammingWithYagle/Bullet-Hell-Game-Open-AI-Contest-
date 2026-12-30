@@ -11,6 +11,7 @@ import type { BossCue } from './boss-director.ts';
 import type { WardenSample } from './warden-signature.ts';
 import type { ClassId, Phase, Warning, Field, Contract, SupplySlot } from './protocol.ts';
 export type PlayerView = {
+  pen?: import('./paper-cutout.ts').Pen;
   training?:StoryTrainingState;
   progress: RunProgress;
   eligible: boolean;
@@ -147,6 +148,7 @@ export function viewOf(g: Game, owner: string): View {
       id: p.id,
       progress: structuredClone(p.progress),
       eligible: p.eligible,
+      ...(p.id === owner && g.boss.id === 'uncounted' ? {pen:g.director.endless.uncounted.pen(p.id)} : {}),
       kit: p.id === owner ? g.kitStatus(p.id) : splitLineworkKit(g.kitStatus(p.id)).shared,
       terrain: structuredClone(p.terrain),
       name: p.name,

@@ -2,6 +2,16 @@ import type { DistrictSound } from '../shared/walking-district.ts';
 import type { ConductorSound } from '../shared/zero-hour-conductor.ts';
 import type { SaltSound } from '../shared/salt-patriarch.ts';
 export const bellSoundSpecs = {
+  'page-call': { frequency: 388, duration: .24, ratios: [1, 1.13, 2.51], levels: [.039, .023, .009] },
+  'page-stamp': { frequency: 153, duration: .14, ratios: [1, 2.7, 4.36], levels: [.047, .021, .01] },
+  'page-fall': { frequency: 222, duration: .38, ratios: [1, 1.09, 2.87], levels: [.036, .016, .013] },
+  'page-cut': { frequency: 530, duration: .19, ratios: [1, 1.61, 2.87], levels: [.027, .013, .005] },
+  'page-pair': { frequency: 490, duration: .42, ratios: [1, 1.04, 2.37], levels: [.038, .016, .007] },
+  'page-blot': { frequency: 701, duration: .17, ratios: [1, 1.28, 1.77], levels: [.024, .016, .004] },
+  'page-cross': { frequency: 366, duration: .21, ratios: [1, 2.19, 3.87], levels: [.039, .022, .007] },
+  'page-wave': { frequency: 228, duration: .69, ratios: [1, 2.67, 4.64], levels: [.05, .022, .013] },
+  'page-return': { frequency: 544, duration: .51, ratios: [1, 1.05, 2.16], levels: [.03, .019, .006] },
+  'page-copy': { frequency: 647, duration: .25, ratios: [1, 1.24, 2.91], levels: [.028, .016, .007] },
   'door-first': { frequency: 136, duration: .14, ratios: [1, 2.61, 4.82], levels: [.05, .017, .009] },
   'door-second': { frequency: 124, duration: .18, ratios: [1, 2.54, 4.77], levels: [.051, .022, .01] },
   'door-third': { frequency: 103, duration: .25, ratios: [1, 2.38, 4.51], levels: [.054, .028, .015] },

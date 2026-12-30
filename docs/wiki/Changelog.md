@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.29-last-knocker**, protocol 151. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.30-uncounted**, protocol 152. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-30 — Room for two
+
+### Beyond the last bell
+
+- After a qualifying victory, each survivor can leave with the win or choose one extra fight. Your answer survives a save during the last fall.
+- Leave the numbered footprints. Hold Interact and walk a loop around a paper figure. The closed outline shelters your team from the hands and wave.
+- Rescue two at once and the shape can catch the next footprints. Get out when stripes fill your shelter. The stamp is coming.
 
 ## 2026-12-29 — Answer the door
 

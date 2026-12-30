@@ -1,3 +1,4 @@
+import { pageGuide } from '../uncounted-text.ts';
 import { knockerGuide } from '../knocker-text.ts';
 import { saintGuide } from '../saint-text.ts';
 import { cityGuide } from '../city-text.ts';
@@ -65,6 +66,7 @@ import './profile.css';
 const p = (key: Parameters<typeof profileText>[1], values: Record<string, string | number> = {}) =>
   profileText(locale, key, values);
 const customBossGuides = new Map([
+  ['uncounted',pageGuide],
   ['last-knocker',knockerGuide],
   ['last-breath-saint',saintGuide],
   ['city-eater',cityGuide],

@@ -1,0 +1,433 @@
+{
+  "passed": true,
+  "revision": "14cb5ba6553bc0199a145eedde113aba76e459e81b9093de43a4f7492c362d34",
+  "epoch": {
+    "protocol": 152,
+    "contentRevision": "14cb5ba6553bc0199a145eedde113aba76e459e81b9093de43a4f7492c362d34",
+    "head": "2195e0c9276ee15ca894ea61564921721d954cde",
+    "runtimeSourceSha256": "451f8ee95dd6461cbb40f057dadb9a65f0bc33996649562483797bdfa4bdac67",
+    "sourceSnapshotSha256": "60dffaa2f068d9ddaba938aaf7ad3869a2ea99116bce2e527e4b8278137165d4",
+    "scripts": {
+      "trials.mjs": "38083086e050d599eb83f5c33c0dd6d82a4729bf01ee00f1de8b2da27f47fd60",
+      "policy.mjs": "0a8f870b87c46dba68855797d5eb706760066eee748c145e1c4f25992468127a",
+      "way.mjs": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+      "game.mjs": "841430d765329748ecdc0eda7eab885dcadf7a9e2cead4c051f2c41a30da4862",
+      "natural.mjs": "a3b73655076bc64129dfd7c524bdb23b94bbc10d39729fe732625c92657aab11",
+      "journey.mjs": "6f91e50e9fea63ccf93ba1cdf78eb3ef72ff8e81845d5309c693bbb49e066446",
+      "lead-in.mjs": "d03f2daa8366f6c3be74312c23ce189e9fdfff253fed3c3da70b90a7d4ff29b4",
+      "saint.mjs": "0226662ef87161f7b4d674ba731442931734e9531127b3e82de0429ce6e1bfb6",
+      "arena-count.mjs": "b30074f3d911456ce2db3c2689a663fb8ecf84e80fada2653b44f56191868747",
+      "crowds.mjs": "03596f33c51ab61bb0629d5cd5671884cbbc63945b743fc7782bd3aa3ab24db9",
+      "session.mjs": "cdf1cf04f6d386874c2c6f0fa79971770fb28041705bb6e197388e5d79e07d47",
+      "run-native03.mjs": "25169f7806adc256e480eece9bca2f217e71b7513faa8564c9270aad64751e1a",
+      "render03.mjs": "7ca96a55d565ed642a2ef5bda1d36c1a3b277c2c33e6f3e0c12eba7697fc91da",
+      "exact-paper.mjs": "8128f63cdbcf956d05111e88c2b7ac7f287c13713b3de9edbba0d004e6f7b3fc",
+      "session-long.mjs": "568f7edfc872947120412989b66a1a83f21c3ed0733fc6ce5bdf5e064d96523b",
+      "run-native04.mjs": "3330ed44f1ef663c43aed4d662d6c2151ea084c75a4246ab92aa003c9512f01a",
+      "public-probe.mjs": "3c4784ac4149c685814cb6cb92107065e54aa4970c2ab801df6ac8ece2287d02",
+      "public-probe02.mjs": "d9715efceb6aebbc1994de936e8c679b9242ba35293c2a17deb2514daec56b6c"
+    }
+  },
+  "source": "60dffaa2f068d9ddaba938aaf7ad3869a2ea99116bce2e527e4b8278137165d4",
+  "runtime": "451f8ee95dd6461cbb40f057dadb9a65f0bc33996649562483797bdfa4bdac67",
+  "preceding": "bbe4a6a6a945c8ffe332f42f37fd9b7edb487844",
+  "protocol": 152,
+  "arena": {
+    "rooms": 168,
+    "phases": 624,
+    "modeStarts": 90
+  },
+  "trials": {
+    "soldier": {
+      "total": {
+        "n": 36,
+        "cleared": 36,
+        "shortestTicks": 2418,
+        "longestTicks": 4907,
+        "hitFree": 35,
+        "minWindowDamage": 6559.574454451911,
+        "minTimeLeft": 3293
+      },
+      "plans": {
+        "cut": {
+          "n": 18,
+          "cleared": 18,
+          "shortestTicks": 2915,
+          "longestTicks": 4907,
+          "hitFree": 18,
+          "minWindowDamage": 7008.505500000022,
+          "minTimeLeft": 3293
+        },
+        "pair": {
+          "n": 18,
+          "cleared": 18,
+          "shortestTicks": 2418,
+          "longestTicks": 3220,
+          "hitFree": 17,
+          "minWindowDamage": 6559.574454451911,
+          "minTimeLeft": 3858
+        }
+      }
+    },
+    "blade": {
+      "total": {
+        "n": 18,
+        "cleared": 18,
+        "shortestTicks": 1809,
+        "longestTicks": 2905,
+        "hitFree": 16,
+        "minWindowDamage": 4636.025999999991,
+        "minTimeLeft": 3395
+      },
+      "plans": {
+        "pair": {
+          "n": 18,
+          "cleared": 18,
+          "shortestTicks": 1809,
+          "longestTicks": 2905,
+          "hitFree": 16,
+          "minWindowDamage": 4636.025999999991,
+          "minTimeLeft": 3395
+        }
+      }
+    },
+    "friends": {
+      "total": {
+        "n": 18,
+        "cleared": 18,
+        "shortestTicks": 2162,
+        "longestTicks": 4910,
+        "hitFree": 0,
+        "minWindowDamage": 11860.461300000055,
+        "minTimeLeft": 4096
+      },
+      "plans": {
+        "duo": {
+          "n": 18,
+          "cleared": 18,
+          "shortestTicks": 2162,
+          "longestTicks": 4910,
+          "hitFree": 0,
+          "minWindowDamage": 11860.461300000055,
+          "minTimeLeft": 4096
+        }
+      }
+    },
+    "delayed": {
+      "total": {
+        "n": 18,
+        "cleared": 18,
+        "shortestTicks": 2418,
+        "longestTicks": 3195,
+        "hitFree": 18,
+        "minWindowDamage": 6538.904454451911,
+        "minTimeLeft": 3853
+      },
+      "plans": {
+        "pair": {
+          "n": 18,
+          "cleared": 18,
+          "shortestTicks": 2418,
+          "longestTicks": 3195,
+          "hitFree": 18,
+          "minWindowDamage": 6538.904454451911,
+          "minTimeLeft": 3853
+        }
+      }
+    }
+  },
+  "inputs": {
+    "trials.mjs": "38083086e050d599eb83f5c33c0dd6d82a4729bf01ee00f1de8b2da27f47fd60",
+    "policy.mjs": "0a8f870b87c46dba68855797d5eb706760066eee748c145e1c4f25992468127a",
+    "way.mjs": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+    "game.mjs": "841430d765329748ecdc0eda7eab885dcadf7a9e2cead4c051f2c41a30da4862",
+    "natural.mjs": "a3b73655076bc64129dfd7c524bdb23b94bbc10d39729fe732625c92657aab11",
+    "journey.mjs": "6f91e50e9fea63ccf93ba1cdf78eb3ef72ff8e81845d5309c693bbb49e066446",
+    "lead-in.mjs": "d03f2daa8366f6c3be74312c23ce189e9fdfff253fed3c3da70b90a7d4ff29b4",
+    "saint.mjs": "0226662ef87161f7b4d674ba731442931734e9531127b3e82de0429ce6e1bfb6",
+    "arena-count.mjs": "b30074f3d911456ce2db3c2689a663fb8ecf84e80fada2653b44f56191868747",
+    "crowds.mjs": "03596f33c51ab61bb0629d5cd5671884cbbc63945b743fc7782bd3aa3ab24db9",
+    "session.mjs": "cdf1cf04f6d386874c2c6f0fa79971770fb28041705bb6e197388e5d79e07d47",
+    "run-native03.mjs": "25169f7806adc256e480eece9bca2f217e71b7513faa8564c9270aad64751e1a",
+    "render03.mjs": "7ca96a55d565ed642a2ef5bda1d36c1a3b277c2c33e6f3e0c12eba7697fc91da",
+    "exact-paper.mjs": "8128f63cdbcf956d05111e88c2b7ac7f287c13713b3de9edbba0d004e6f7b3fc",
+    "session-long.mjs": "568f7edfc872947120412989b66a1a83f21c3ed0733fc6ce5bdf5e064d96523b",
+    "run-native04.mjs": "3330ed44f1ef663c43aed4d662d6c2151ea084c75a4246ab92aa003c9512f01a",
+    "public-probe.mjs": "3c4784ac4149c685814cb6cb92107065e54aa4970c2ab801df6ac8ece2287d02",
+    "public-probe02.mjs": "d9715efceb6aebbc1994de936e8c679b9242ba35293c2a17deb2514daec56b6c",
+    "confirm-transport02.mjs": "dad9f66f6bc30d46c808dcc40cb81e1160a02621df99ac8ac0cd44e5776b8b1e",
+    "validate02.py": "6ecb40626bf45ae1fbd6981653026ff7e5840fc9e4813d38f92eafb5b90a50c8",
+    "bind05.mjs": "c3afd1b78cba78bf8be76700edbdc8372d2de58a30671a466acc52feed9730e7"
+  },
+  "receipts": {
+    "arena-source-gatehouse02": "54be8c632b3674715919f8680def45bc564f80bb33d464b629436241c429be38",
+    "soldier-source-gatehouse02": "a9188b637bebc16bc63a0d35dedcb66ba9b15a2936bcdd8188ef476c2a9e7c6b",
+    "blade-source-gatehouse02": "7f09987dd0ec963a558b5b9b28f36bbbf97f6e1ca42675cf1b9adbe9d60794f5",
+    "friends-source-gatehouse02": "214c58119503db5bbc07d11767f990d1563e8f23b472f6792e3962de8134375e",
+    "delayed-source-gatehouse02": "a13f4bb2b708fcd5e5ccd99bee505bb5fc97adfd6f4fd3f1a5267bc2b6732f89",
+    "arena-source-triage-yard02": "9513a476035dc51634b0acaceb0ed177f6e9277f0696be5695efa59f084d743d",
+    "soldier-source-triage-yard02": "fc652ac1732e0b7b90fb10a75b90863cac024baf63c0013a95291aacaeda453e",
+    "blade-source-triage-yard02": "9cc2d7da938e200bf5259ed8db07ec01599f277e85254ddb01c0d8fded3b2366",
+    "friends-source-triage-yard02": "51ca845766d0d4e86c0c2a922616f1caade3cc54e18f47626e9cbba7f63964c4",
+    "delayed-source-triage-yard02": "f3db4d6a76a7ec932cc1d184ddf5b1cbbeafffa0b00fcb7d7b41387279dc9870",
+    "arena-source-ossuary-works02": "8fafada49f837c07a0b51411f092b28f92546f39d6bd8019690afe970f31393f",
+    "soldier-source-ossuary-works02": "45a4ededbf6434ae00d14ae61750d2a496bea989f8964e90aaa0d20539b37b83",
+    "blade-source-ossuary-works02": "77895f2e2c33e4e011954c883b11c0f388c0ed4ef0c88dcb43d5646fdef84322",
+    "friends-source-ossuary-works02": "0218d39c0fd84131a88b495f546a0eedbff1280ea4a1a8e74082c310d8c24046",
+    "delayed-source-ossuary-works02": "7e4d4cabcf1e397a716f665343565d872ec5e0d2bb07d249fe2b98bba41aacf1",
+    "arena-source-sunken-chapel02": "761e69262445db87e5b9b4ab699040e98b56305b2247be5a028ef2065ef134fc",
+    "soldier-source-sunken-chapel02": "67f33f2fd7ed0ee65374ee3487019a90336123fa1fe482e74c792e567319cca6",
+    "blade-source-sunken-chapel02": "8fe5871e5ca10b027ac4fee7c25a6c875e6f7df51954177db58f7c0e83e4bb25",
+    "friends-source-sunken-chapel02": "a5e9db5e1ce487d4c2db872c0e0b215044804a809a395f1a206c18f5a3d99ad1",
+    "delayed-source-sunken-chapel02": "c265056f4453d0ffc050397ccde4329b8cd6a85640c12c463c53658d76dcafde",
+    "arena-source-bell-foundry02": "110a49f3d09726fd2567d84fe3b2d65aac270e0d2f0e97bb40dd7198955ff4fc",
+    "soldier-source-bell-foundry02": "8328642bca5e49c8a91beba058ec055d0edc81af8641084980e39027c0caf222",
+    "blade-source-bell-foundry02": "5e9aa64da190566cc7332a041d803d74f7ddff0fd5d443839816c24280a0f597",
+    "friends-source-bell-foundry02": "3bbb30fbf6677129e3a99f3393ddd343108a9a7961d9aeef86b6984204802723",
+    "delayed-source-bell-foundry02": "956c1188038e7dea206d81d9e51ef5d760d28b090d3e6aa811c70845c08c4940",
+    "arena-source-crown-crypt02": "a723118dcb91e6a3cf677f423dfcad55918b1771e64e058487de72bb5efef049",
+    "soldier-source-crown-crypt02": "7597ce0465fe13ef5c5b6b4de46874a0709e7ea4f10c92b9d5ceb6f6568d1de2",
+    "blade-source-crown-crypt02": "419d3c5156273fc8276bfe87bc664240bcf6071dd276409def5bf091f86859b0",
+    "friends-source-crown-crypt02": "10d976d158950adefd95108bf57b91817da467b7af13d114c435b9d90a7ef9f7",
+    "delayed-source-crown-crypt02": "18b8da29e76f13f85a0b1543b6a5bf3648bd1efe11be23f3932b428749c77a4f",
+    "paper-source02": "f2bb3974b153e11cb2d3ffa521baa4707b3049c7417d2ab535127c375f9ad650",
+    "crowds-source02": "ec7d09f236c83e82c689283b421f1a29818b89af815fc13fd278db975340254d",
+    "sheet-source02": "458f17a02ccc558984f141afe45e5da06fda0ae26963bfde288114e286f0fa55",
+    "earned-normal-source02": "fd1295b3f0f9b0aecc3dab792cba805b803f0082e791fca1fa4ef322dad3c0c8",
+    "earned-cut-source02": "83d97bdddc65b5be5a6835fe5264c59a62449ca21417d9710de082b1ac48bbf1",
+    "earned-dodge-source02": "8d63f119335d5965a93c3b6a9d206524e257ef86d1fb7a08ede70ec554bc2b45",
+    "issued151-source01": "f2263c5232e868b70661484898fc42042079e07146173fc24a88ec32cbbc6f5b",
+    "link-source02": "ff19f190c5360ea1d73a1a9d2613d2cda15f1dbad9204ff299af241bc4a74433"
+  },
+  "earned": [
+    {
+      "seed": 2853,
+      "plan": "pair",
+      "ticks": 1712,
+      "damageTaken": 103.92500000000001,
+      "pages": 6,
+      "bank": 3,
+      "rescued": 10,
+      "offer": "a487bbd370038cdd409a3594dccd6b4b8ec0e916e4a78a9169c648e4b6658072"
+    },
+    {
+      "seed": 2853,
+      "plan": "cut",
+      "ticks": 2099,
+      "damageTaken": 103.92500000000001,
+      "pages": 7,
+      "bank": 3,
+      "rescued": 7,
+      "offer": "a487bbd370038cdd409a3594dccd6b4b8ec0e916e4a78a9169c648e4b6658072"
+    },
+    {
+      "seed": 2853,
+      "plan": "avoid",
+      "ticks": 3097,
+      "damageTaken": 154.75000000000003,
+      "pages": 11,
+      "bank": 3,
+      "rescued": 0,
+      "offer": "a487bbd370038cdd409a3594dccd6b4b8ec0e916e4a78a9169c648e4b6658072"
+    }
+  ],
+  "crowds": [
+    {
+      "party": 8,
+      "variant": "normal",
+      "mode": "standard",
+      "private": 1,
+      "checks": 32,
+      "held": 86,
+      "closed": 104,
+      "away": 104,
+      "back": 209,
+      "shared": 7,
+      "peak": 1541,
+      "tones": 1,
+      "damage": 4406.524888759683,
+      "median": 1.5399999999999636,
+      "p95": 3.6674000000002707,
+      "max": 44.58640000000014
+    },
+    {
+      "party": 8,
+      "variant": "brutal",
+      "mode": "standard",
+      "private": 1,
+      "checks": 32,
+      "held": 86,
+      "closed": 104,
+      "away": 104,
+      "back": 209,
+      "shared": 7,
+      "peak": 1604,
+      "tones": 1,
+      "damage": 11016.312221899221,
+      "median": 1.0842000000002372,
+      "p95": 3.1926000000003114,
+      "max": 4.866300000000592
+    },
+    {
+      "party": 8,
+      "variant": "crazed",
+      "mode": "standard",
+      "private": 1,
+      "checks": 32,
+      "held": 85,
+      "closed": 106,
+      "away": 106,
+      "back": 209,
+      "shared": 7,
+      "peak": 1618,
+      "tones": 1,
+      "damage": 10575.659733023262,
+      "median": 1.033900000000358,
+      "p95": 2.7603999999992084,
+      "max": 11.394599999999627
+    },
+    {
+      "party": 16,
+      "variant": "normal",
+      "mode": "raid",
+      "private": 1,
+      "checks": 64,
+      "held": 86,
+      "closed": 104,
+      "away": 104,
+      "back": 209,
+      "shared": 15,
+      "peak": 1541,
+      "tones": 1,
+      "damage": 8588.989189955319,
+      "median": 1.5397999999986496,
+      "p95": 3.1257000000005064,
+      "max": 5.476300000000265
+    },
+    {
+      "party": 16,
+      "variant": "brutal",
+      "mode": "raid",
+      "private": 1,
+      "checks": 64,
+      "held": 86,
+      "closed": 104,
+      "away": 104,
+      "back": 209,
+      "shared": 15,
+      "peak": 1604,
+      "tones": 1,
+      "damage": 21472.472974888282,
+      "median": 1.1930000000011205,
+      "p95": 1.85779999999977,
+      "max": 2.898300000000745
+    },
+    {
+      "party": 16,
+      "variant": "crazed",
+      "mode": "raid",
+      "private": 1,
+      "checks": 64,
+      "held": 85,
+      "closed": 106,
+      "away": 106,
+      "back": 209,
+      "shared": 15,
+      "peak": 1618,
+      "tones": 1,
+      "damage": 20613.574055892765,
+      "median": 1.0954000000001543,
+      "p95": 2.293199999998251,
+      "max": 3.5103999999992084
+    },
+    {
+      "party": 50,
+      "variant": "normal",
+      "mode": "endless",
+      "private": 1,
+      "checks": 200,
+      "held": 86,
+      "closed": 104,
+      "away": 104,
+      "back": 209,
+      "shared": 49,
+      "peak": 1541,
+      "tones": 1,
+      "damage": 26364.462470036815,
+      "median": 2.6975000000002183,
+      "p95": 3.8667999999997846,
+      "max": 8.045499999998356
+    },
+    {
+      "party": 50,
+      "variant": "brutal",
+      "mode": "endless",
+      "private": 1,
+      "checks": 200,
+      "held": 86,
+      "closed": 104,
+      "away": 104,
+      "back": 209,
+      "shared": 49,
+      "peak": 1604,
+      "tones": 1,
+      "damage": 65911.15617509186,
+      "median": 2.596400000000358,
+      "p95": 4.18999999999869,
+      "max": 6.129100000000108
+    },
+    {
+      "party": 50,
+      "variant": "crazed",
+      "mode": "endless",
+      "private": 1,
+      "checks": 200,
+      "held": 85,
+      "closed": 106,
+      "away": 106,
+      "back": 209,
+      "shared": 49,
+      "peak": 1618,
+      "tones": 1,
+      "damage": 63274.709928088356,
+      "median": 2.27599999999984,
+      "p95": 3.5354000000006636,
+      "max": 5.775100000000748
+    }
+  ],
+  "native": {
+    "cases": 6,
+    "matching": 1451,
+    "publicWorkers": 3,
+    "publicEarned": 469,
+    "reconnected": 476,
+    "separateDrops": 4
+  },
+  "geometry": {
+    "all": {
+      "n": 6480,
+      "bad": 0,
+      "far": 6,
+      "veryFar": 3,
+      "maxWalk": 385,
+      "maxMelee": 121.65525060596461,
+      "same": 0,
+      "avg": 0.02852481481481579,
+      "p95": 0.04830000000038126,
+      "max": 11.817900000000009
+    },
+    "start": {
+      "n": 36,
+      "bad": 0,
+      "far": 0,
+      "veryFar": 0,
+      "maxWalk": 117.00000000000003,
+      "maxMelee": 121.65525060596441,
+      "same": 0,
+      "avg": 0.19710277777769786,
+      "p95": 2.0898000000006505,
+      "max": 2.3951999999999316
+    }
+  },
+  "sourceOnly": true
+}
