@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "protocol": 152,
+  "revision": "14cb5ba6553bc0199a145eedde113aba76e459e81b9093de43a4f7492c362d34",
+  "source": "5b8caefbaea98e689b27e7c4d6440f6aadc29dc5",
+  "frozen": "938224073b805cd74108d054f895b2bcc1f4853f1e131726ad16cf04ff79de6e",
+  "driver": "0b74e54f764130240e0642afaf72b4be763c0fbf3140c003eb6b0a85f3180c64",
+  "folders": {
+    "testing": "rescue02",
+    "public": "rescue01"
+  },
+  "runs": [
+    {
+      "passed": true,
+      "audience": "testing",
+      "endpoint": "http://127.0.0.1:2928",
+      "backendStartedAt": "2026-12-31T05:53:03.587Z",
+      "driverSha256": "568f7edfc872947120412989b66a1a83f21c3ed0733fc6ce5bdf5e064d96523b",
+      "policySha256": "0a8f870b87c46dba68855797d5eb706760066eee748c145e1c4f25992468127a",
+      "file": "rescue02/testing-peer-ossuary-works-crazed-rejoin",
+      "jsonSha256": "792bb0fcdff5c7d0420fd36b89087874337c6f3e0ed576369468ce36ecbc8669",
+      "logSha256": "a4eecbf15a1b2f6dee24a0a3ecf144a9985926d7607b90d93e06108a66a46b9e",
+      "paired": 467,
+      "before": 134,
+      "after": 82,
+      "damage": 2482.1796875,
+      "remainingRooms": 0,
+      "remainingConnections": 0
+    },
+    {
+      "passed": true,
+      "audience": "public",
+      "endpoint": "http://127.0.0.1:2929",
+      "backendStartedAt": "2026-12-31T05:53:03.581Z",
+      "driverSha256": "568f7edfc872947120412989b66a1a83f21c3ed0733fc6ce5bdf5e064d96523b",
+      "policySha256": "0a8f870b87c46dba68855797d5eb706760066eee748c145e1c4f25992468127a",
+      "file": "rescue01/public-peer-triage-yard-normal-rejoin",
+      "jsonSha256": "2eec33dd6114242ca2279ac3709c57f4a3a57ad80bc5fbbb4b353c07baaa77a2",
+      "logSha256": "1a95d628ea28595c6986c135c28ef35aa8c106207879845fb4b501352d6b1c9a",
+      "paired": 465,
+      "before": 18,
+      "after": 115,
+      "damage": 4487.373046875,
+      "remainingRooms": 0,
+      "remainingConnections": 0
+    }
+  ],
+  "attempts": [
+    {
+      "folder": "rescue01",
+      "passed": false,
+      "sha256": "1d23f3fe9890034a1371ca6f5b60fa82810142ef0f648f26965dde869a8594db",
+      "driver": "a5d1d065ba4fc2a5c48dc4bdbbbb77f4e3d171207be7e03534b41be93ed66b7f"
+    },
+    {
+      "folder": "rescue02",
+      "passed": true,
+      "sha256": "0cfbaef63e5aab797b926e951ef26ff0dc1153c7f53419cbedf7d92bdebc601c",
+      "driver": "2bb05a712cf050701f718203faef368f53fdde036adaf1f2cee95b22adae9d7e"
+    }
+  ],
+  "firstAttempt": {
+    "passed": true,
+    "source": "5b8caefbaea98e689b27e7c4d6440f6aadc29dc5",
+    "attemptPassed": false,
+    "priorContact": [
+      [
+        206,
+        26.200000762939453,
+        83.79999923706055
+      ]
+    ],
+    "firstRecovered": 105,
+    "cutTick": 500,
+    "announcedHit": 505,
+    "firstDowned": 506,
+    "poses": [
+      {
+        "tick": 500,
+        "x": 946.5,
+        "y": 812.75,
+        "ack": 265,
+        "hp": 26.200000762939453,
+        "inRefuge": false,
+        "inAnnouncedStrike": true
+      },
+      {
+        "tick": 503,
+        "x": 956.75,
+        "y": 823.5,
+        "ack": 265,
+        "hp": 26.200000762939453,
+        "inRefuge": false,
+        "inAnnouncedStrike": true
+      },
+      {
+        "tick": 504,
+        "x": 956.75,
+        "y": 823.5,
+        "ack": 265,
+        "hp": 26.200000762939453,
+        "inRefuge": false,
+        "inAnnouncedStrike": true
+      }
+    ],
+    "caveat": "The last two observed positions were outside the refuge and in the warned strike. No guest position sampled at the exact impact tick. The second return was not observed before the downed assertion.",
+    "log": "2f1a91747c6e97724d3fc048adbcf25ee4945ce9065daf0273af549a2e056767",
+    "raw": "a67fbe212d4964773400b1c6461b2b1f197193b0bb16f612f156ab8e93c099d7",
+    "driver": "0f3ecb22c18876d398f618a256ecf1043e183854cbc01453c92efcc559427a14",
+    "analysis": "f59fb92579acfacc4fd0972002b83ead82154ffd07bd633d87117fcbffead92a"
+  }
+}
