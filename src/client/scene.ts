@@ -38,7 +38,7 @@ import { gardenFrame } from './garden-presentation.ts';
 import { anatomistFrame } from './anatomist-presentation.ts';
 import { drawFormationCue } from './summoner-formation-presentation.ts';
 import { hourglassFrame } from './hourglass-widow-text.ts';
-import { drawBondCue } from './summoner-bond-presentation.ts';
+import { drawBondCue, drawBondTarget } from './summoner-bond-presentation.ts';
 import { drawCohortCue } from './summoner-cohort-presentation.ts';
 import { drawPursuit } from './sword-pursuit-presentation.ts';
 import { drawCounterstroke } from './sword-counterstroke-presentation.ts';
@@ -1846,6 +1846,7 @@ export class CombatScene extends Phaser.Scene {
         this.people.delete(id);
         this.nameLabels.get(id)?.destroy();this.nameLabels.delete(id);
       }
+    const caller=view.players.find(p=>p.id===this.localId&&p.classId==='summoner');
     const companionIds=new Set<number>();
     for(const entity of view.retinue??[]){
       const pose=retinuePose(entity,animationTime.combatTick,this.reduceMotion);if(!pose)continue;companionIds.add(entity.id);
@@ -1854,13 +1855,13 @@ export class CombatScene extends Phaser.Scene {
       const blend=1-Math.exp(-20*dt);sprite.x+=(entity.x-sprite.x)*blend;sprite.y+=(entity.y-sprite.y)*blend;
       sprite.setTexture(pose.texture,pose.frame).setOrigin(pose.origin[0],pose.origin[1]).setDisplaySize(pose.displayCell,pose.displayCell).setDepth(4.8+sprite.y/1000).setAlpha(entity.health<=0?.35:entity.owner===this.localId?.95:.65).setTint(now<entity.poisonUntil?0xd3a9e7:0xffffff);
       if(entity.health>0&&entity.owner===this.localId){
+        drawBondTarget(f,caller,entity,sprite.x,sprite.y,this.highContrast);
         f.lineStyle(1,entity.temporary?0xe0c88c:0xa4c4a1,.7).strokeCircle(sprite.x,sprite.y,entity.radius);
         f.fillStyle(0x10221b,.9).fillRect(sprite.x-13,sprite.y+entity.radius+3,26,2);
         f.fillStyle(now<entity.poisonUntil?0xd3a9e7:0xb7cea8,1).fillRect(sprite.x-13,sprite.y+entity.radius+3,26*Math.max(0,entity.health/entity.maxHealth),2);
       }
     }
     for(const [id,sprite]of this.companions)if(!companionIds.has(id)){sprite.destroy();this.companions.delete(id);}
-    const caller=view.players.find(p=>p.id===this.localId&&p.classId==='summoner');
     if(caller?.kit.retinueOrder==='hold'&&caller.kit.retinueCount){const x=caller.kit.retinueHoldX??caller.x,y=caller.kit.retinueHoldY??caller.y;f.lineStyle(1,0xb7cea8,.7).strokeCircle(x,y,7).lineBetween(x-10,y,x+10,y).lineBetween(x,y-10,x,y+10);}
     const mark=caller?.kit.retinueMarkKey;
     if(mark&&(caller?.kit.retinueMarkUntil??0)>now){

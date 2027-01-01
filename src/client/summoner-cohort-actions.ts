@@ -4,6 +4,11 @@ import { cohortIds } from '../shared/summoner-cohort.ts';
 import type { PlayerView } from '../shared/view.ts';
 import { t } from './i18n.ts';
 
+export function summonerBlocked(player: PlayerView, key: string) {
+  if (player.classId !== 'summoner' || (key !== 'q' && key !== 'e' && key !== 'ultimate')) return false;
+  return !player.kit.retinueCommands?.[key];
+}
+
 export function summonerActions(player: PlayerView, now: number) {
   const state = player.kit.cohort;
   const owned = player.classId === 'summoner' && !player.training && player.skills.includes(cohortIds.entry);
@@ -31,7 +36,7 @@ export function summonerActions(player: PlayerView, now: number) {
     at: formation?.stage === 'setting' || formation?.stage === 'set' ? 0 : formation?.recoveryAt ?? 0,
     blocked: !formation?.canCommand,
   }] : [];
-  return { command: false, qNameKey: null, qAt: player.qAt, qBlocked: false, extras: [...extras, ...bondAction, ...formationAction] };
+  return { command: false, qNameKey: null, qAt: player.qAt, qBlocked: summonerBlocked(player, 'q'), extras: [...extras, ...bondAction, ...formationAction] };
 }
 
 export function summonerCohortLabel(player: PlayerView, now: number) {
@@ -50,6 +55,8 @@ export function summonerCohortLabel(player: PlayerView, now: number) {
 export function summonerBondLabel(player: PlayerView) {
   const state = player.kit.bond;
   if (state?.stage === 'ready') return t('skill.' + (state.fitting ? bondIds[state.fitting] : bondIds.entry) + '.name');
+  if (state?.stage === 'linked') return t(state.fitting === 'close' ? 'ui.retinue.stitch' : 'ui.retinue.watch');
+  if (state?.stage === 'returning') return t('ui.retinue.returning');
   return t('ui.bond.' + (state?.stage ?? 'busy'));
 }
 

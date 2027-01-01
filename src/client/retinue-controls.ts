@@ -62,23 +62,32 @@ export class RetinueControls {
       view.phase === "combat" &&
       p?.status === "active";
     this.activeOrder = (p?.kit.retinueOrder ?? "escort") as RetinueOrder;
-    this.summary.textContent = this.t("ui.retinueSummary", {
+    const bond = p?.kit.bond;
+    const target = live.find((e) => !e.temporary && e.id === bond?.unit);
+    const linked = target && (bond?.stage === "linked" || bond?.stage === "returning");
+    const summary = this.t("ui.retinueSummary", {
       permanent: this.format(p?.kit.retinuePermanent ?? 0),
       capacity: this.format(p?.kit.retinueCapacity ?? 4),
       temporary: this.format(live.filter((e) => e.temporary).length),
     });
+    const hint = linked ? this.t("ui.retinue.sever", { gather: this.t("ability.summoner-e.name") }) :
+      target ? "+ " + this.t("ui.retinue.target") + " · " + this.t("ui.retinue." + target.kind) :
+      available && p && p.qAt <= view.combatTick && p.kit.retinueCommands?.q === false
+        ? this.t((p.kit.retinuePermanent ?? 0) >= (p.kit.retinueCapacity ?? 4) ? "ui.retinue.full" : "ui.retinue.space")
+        : "";
+    const text = hint ? summary + " · " + hint : summary;
+    if (this.summary.textContent !== text) this.summary.textContent = text;
     this.summary.title = this.t("ui.retinueCycleHint", { binding });
     for (const [order, button] of this.buttons) {
       button.disabled =
         !available ||
         !live.length ||
-        (order === "focus" &&
-          (p?.kit.retinueMarkUntil ?? 0) <= view.combatTick);
+        !p?.kit.retinueCommands?.[order];
       button.setAttribute("aria-pressed", String(order === this.activeOrder));
     }
     const key = live
       .map((e) =>
-        [e.id, e.kind, Math.ceil(e.health), Math.ceil(e.maxHealth)].join(":"),
+        [e.id, e.kind, Math.ceil(e.health), Math.ceil(e.maxHealth), e === target].join(":"),
       )
       .join("|");
     if (key !== this.healthKey) {
@@ -91,6 +100,10 @@ export class RetinueControls {
           health: this.format(Math.ceil(e.health)),
           maximum: this.format(Math.ceil(e.maxHealth)),
         });
+        if (e === target) {
+          row.setAttribute("data-bond-target", "");
+          row.textContent = "+ " + this.t("ui.retinue.target") + " · " + row.textContent;
+        }
         this.health.append(row);
       }
     }
@@ -98,7 +111,7 @@ export class RetinueControls {
   cycle() {
     if (this.disposed || this.root.hidden) return;
     const start = retinueOrders.indexOf(this.activeOrder);
-    for (let step = 1; step <= retinueOrders.length; step++) {
+    for (let step = 1; step < retinueOrders.length; step++) {
       const button = this.buttons.get(
         retinueOrders[(start + step) % retinueOrders.length],
       )!;

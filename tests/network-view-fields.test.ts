@@ -59,6 +59,9 @@ test(
     for (const p of live.game.players.values()) p.invulnerableUntil = 1e9;
     host.setMatchPaused(true);
     await until(() => peers.every((s) => s.view?.matchPaused === true));
+    // Raid's starting coins already exceed 301. Require a genuinely new
+    // snapshot from each peer before comparing the private and public fields.
+    const targets = new Map<string, { coins: number; qAt: number; eAt: number }>();
     for (const [index, p] of [...live.game.players.values()].entries()) {
       p.coins = 301 + index;
       p.skills = [
@@ -69,14 +72,31 @@ test(
       p.qAt = 14 + index;
       p.eAt = 27 + index;
       p.selfRevives = 1;
+      targets.set(p.id, { coins: p.coins, qAt: p.qAt, eAt: p.eAt });
     }
     await until(() =>
-      peers.every((s) => s.view!.players.every((p) => p.coins >= 301)),
+      peers.every((s) => s.view!.players.length === targets.size && s.view!.players.every((p) => {
+        const target = targets.get(p.id);
+        return target && p.coins === target.coins && p.qAt === target.qAt && p.eAt === target.eAt;
+      })),
     );
     for (const s of peers)
       for (const wire of s.room!.state.players.values()) {
         const { lineworkOwner, pen, ...expected } = original.call(wire) as Record<string, unknown>;
-        assert(!lineworkOwner, 'The fixture has no owned Lineworker geometry');
+        const shared = JSON.parse(wire.build);
+        assert(!Object.hasOwn(shared.kit, 'retinueCommands'), 'Commands must never travel in the shared build');
+        const ownsCommands = wire.classId === 'summoner' && wire.id === s.id;
+        if (ownsCommands) {
+          const expectedCommands = live.game.kitStatus(s.id).retinueCommands!;
+          assert.deepEqual(Object.keys(expectedCommands).sort(), ['e','escort','focus','hold','q','ultimate']);
+          assert(Object.values(expectedCommands).every(value => typeof value === 'boolean'));
+          assert.equal(expectedCommands.e, false, 'No companion is present for Gather');
+          assert.equal(expectedCommands.focus, false, 'No mark is present for Focus');
+          assert.deepEqual(JSON.parse(String(lineworkOwner)), { retinueCommands: expectedCommands });
+          shared.kit = { ...shared.kit, retinueCommands: expectedCommands };
+        } else {
+          assert.equal(lineworkOwner, wire.id === s.id ? '' : undefined, 'No other peer receives these commands');
+        }
         const view = s.view!.players.find(
           (p) => p.id === wire.id,
         )! as unknown as Record<string, unknown>;
@@ -96,7 +116,8 @@ test(
             'Wire field ' + key + ' differs for ' + wire.classId,
           );
         }
-        for (const [key, value] of Object.entries(JSON.parse(wire.build)))
+        assert.equal(Object.hasOwn(view.kit as object, 'retinueCommands'), ownsCommands);
+        for (const [key, value] of Object.entries(shared))
           assert.deepEqual(view[key], value, 'Decoded build field ' + key);
       }
     assert.equal(

@@ -1,3 +1,4 @@
+import { messagesBeforeOrders } from './helpers/pre-balance-content.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ test('the verified protocol 123 Practice profiles and run boundaries survive Wir
   assert(existsSync(fixture) && existsSync(receipt));
   const packed=readFileSync(fixture), raw=gunzipSync(packed);
   const issued=JSON.parse(raw.toString('utf8')), binding=JSON.parse(readFileSync(receipt,'utf8'));
-  assert.equal(PROTOCOL,152);
+  assert.equal(PROTOCOL,153);
   assert.equal(issued.protocol,123);
   assert(binding.passed && /^[0-9a-f]{40}$/.test(issued.source));
   assert.equal(binding.source,issued.source);
@@ -48,12 +49,12 @@ test('the verified protocol 123 Practice profiles and run boundaries survive Wir
     assert.deepEqual(current.controls,profile.controls);
     assert.deepEqual(current.runs,profile.runs);
     assert.deepEqual(current.runs.map(row=>row.classId),implementedClassIds);
-    const invalid=profile.legacyCampaigns.map((row:{id:string})=>({...row,id:'wrong-'+row.id,protocol:152}));
+    const invalid=profile.legacyCampaigns.map((row:{id:string})=>({...row,id:'wrong-'+row.id,protocol:153}));
     assert.deepEqual(practiceRecords({getItem:()=>JSON.stringify([...invalid,...profile.legacyCampaigns]),setItem:()=>assert.fail()}),profile.legacyCampaigns);
   }
   assert.equal(Object.keys(issued.dictionaries).length,15);
   for (const [language,oldHash] of Object.entries(issued.dictionaries)) {
     const {messages}=JSON.parse(readFileSync(new URL('../locales/'+language+'.json',import.meta.url),'utf8'));
-    assert.equal(hash(JSON.stringify(messages)),oldHash,language);
+    assert.equal(hash(JSON.stringify(messagesBeforeOrders(messages))),oldHash,language);
   }
 });

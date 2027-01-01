@@ -44,6 +44,12 @@ test("Retinue controls expose actual owned health/order, skip unavailable Focus 
   view = viewOf(g, p.id);
   panel.update(view, p.id, false, "V");
   panel.cycle();
+  assert.deepEqual(commands, ["hold"], "The six-tick order recovery also blocks cycling");
+  assert(!g.orderRetinue(p.id, "escort"));
+  for (let i = 0; i < 6; i++) g.step();
+  view = viewOf(g, p.id);
+  panel.update(view, p.id, false, "V");
+  panel.cycle();
   assert.deepEqual(
     commands,
     ["hold", "escort"],

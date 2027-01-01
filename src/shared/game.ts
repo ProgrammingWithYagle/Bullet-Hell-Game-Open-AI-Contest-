@@ -2920,12 +2920,16 @@ export class Game {
   private summonerStatus(id: string) {
     const player = this.players.get(id);
     if (player?.classId !== 'summoner') return {};
-    const status = this.retinue.status(player, this.combatTick, this.summonerOptions(player));
+    const options = this.summonerOptions(player);
+    const context = this.retinueContext(false);
+    const status = {
+      ...this.retinue.status(player, this.combatTick, options),
+      retinueCommands: this.retinue.commands(player, context, options),
+    };
     const ownsCohort = player.skills.includes(cohortIds.entry);
     const ownsBond = player.skills.includes(bondIds.entry);
     const ownsFormation = player.skills.includes(formationIds.entry);
     if (!ownsCohort && !ownsBond && !ownsFormation) return status;
-    const context = this.retinueContext();
     const busy = this.retinueBusy(player);
     return {
       ...status,
@@ -2985,8 +2989,9 @@ export class Game {
       return {key,kind:'weak',x:a.x,y:a.y,radius:a.radius,health:a.health,...(building ? {building} : {})};
     }
   }
-  private retinueContext():SummonerContext{
-    const keys=['boss',...this.director.weakPoints().map(w=>'weak:'+w.id),...this.minions.actors.keys()].map(k=>typeof k==='number'?'ordinary:'+k:k);
+  private retinueContext(listEnemies = true):SummonerContext{
+    // HUD checks only look up the current mark. Reserve the full target scan for combat.
+    const keys=!listEnemies ? [] : ['boss',...this.director.weakPoints().map(w=>'weak:'+w.id),...this.minions.actors.keys()].map(k=>typeof k==='number'?'ordinary:'+k:k);
     return {tick:this.combatTick,combat:this.phase==='combat',paused:false,owners:this.roster(),bounds:this.arena.bounds,obstacles:this.obstacles,lava:this.arena.lavaPits,enemies:keys.flatMap(key=>{const target=this.retinueEnemy(key);return target?[target]:[];}),target:key=>this.retinueEnemy(key),id:()=>this.id(),sound:(id,p)=>this.events.push({type:'sound',id,owner:p.id,x:p.x,y:p.y}),
       strike:(owner,unit,target,amount,marked)=>{
         const p=this.players.get(owner.id);if(!p?.connected||p.status!=='active')return 0;

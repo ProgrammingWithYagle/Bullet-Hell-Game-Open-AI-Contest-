@@ -14,6 +14,7 @@ import { CohortDrive, cohortRules, type CohortFitting } from "./summoner-cohort.
 
 export const retinueOrders = ["escort", "hold", "focus"] as const;
 export type RetinueOrder = (typeof retinueOrders)[number];
+export type RetinueCommands = Record<RetinueOrder | "q" | "e" | "ultimate", boolean>;
 export const validRetinueOrder = (value: unknown): value is RetinueOrder =>
   typeof value === "string" &&
   (retinueOrders as readonly string[]).includes(value);
@@ -348,20 +349,36 @@ export class SummonerKit {
       }
     return true;
   }
+  // Preview and execution share the order checks. Reading a view must not
+  // create owner state, change an anchor, spend a cooldown or break a bond.
+  private planOrder(p: SummonerOwner, value: RetinueOrder, c: SummonerContext) {
+    const s = this.states.get(p.id);
+    if (!controlled(p, c) || c.tick < (s?.orderAt ?? 0)) return;
+    if (value === "focus" && (!s?.mark || c.tick >= s.markUntil || !c.target(s.mark))) return;
+    const anchor = value === "hold" ? this.holdPoint(p, c) : undefined;
+    if (value === "hold" && !anchor) return;
+    return { anchor };
+  }
+  commands(
+    p: SummonerOwner & { qAt: number; eAt: number; ultimateAt: number },
+    c: SummonerContext,
+    o: SummonerOptions,
+  ): RetinueCommands {
+    return {
+      q: c.tick >= p.qAt && this.canCast(p, "q", c, o),
+      e: c.tick >= p.eAt && this.canCast(p, "e", c, o),
+      ultimate: c.tick >= p.ultimateAt && this.canCast(p, "ultimate", c, o),
+      escort: !!this.planOrder(p, "escort", c),
+      hold: !!this.planOrder(p, "hold", c),
+      focus: !!this.planOrder(p, "focus", c),
+    };
+  }
   order(p: SummonerOwner, value: unknown, c: SummonerContext) {
-    if (!controlled(p, c) || !validRetinueOrder(value)) return false;
+    if (!validRetinueOrder(value)) return false;
+    const plan = this.planOrder(p, value, c);
+    if (!plan) return false;
     const s = this.state(p);
-    if (c.tick < s.orderAt) return false;
-    if (
-      value === "focus" &&
-      (!this.marked(p.id, s.mark, c.tick) || !c.target(s.mark))
-    )
-      return false;
-    if (value === "hold") {
-      const point = this.holdPoint(p, c);
-      if (!point) return false;
-      s.anchor = point;
-    }
+    if (plan.anchor) s.anchor = plan.anchor;
     s.order = value;
     s.orderAt = c.tick + rules.orderCooldownTicks;
     this.cohort.cancel(p.id);
@@ -401,7 +418,8 @@ export class SummonerKit {
     kind: SummonKind,
     slot: number,
     c: SummonerContext,
-    reserved: Vec[] = [],
+    own: SummonEntity[],
+    reserved: Vec[],
   ) {
     const radius = rules.kinds[kind].radius;
     for (const ring of [32, 50, 68])
@@ -415,15 +433,15 @@ export class SummonerKit {
           this.legal(point, radius, c) &&
           lineClear(p, point, c.obstacles, radius) &&
           reserved.every((other) => distance(point, other) >= radius * 2 + 2) &&
-          this.owned(p.id).every(
+          own.every(
             (e) => distance(point, e) >= radius + e.radius + 2,
           )
         )
           return point;
       }
   }
-  private availableSlots(p: SummonerOwner) {
-    const used = new Set(this.owned(p.id).map((e) => e.slot));
+  private availableSlots(own: SummonEntity[]) {
+    const used = new Set(own.map((e) => e.slot));
     return Array.from(
       { length: rules.maximumOwnerCapacity },
       (_, i) => i,
@@ -434,6 +452,7 @@ export class SummonerKit {
     c: SummonerContext,
     o: SummonerOptions,
     ultimate = false,
+    firstOnly = false,
   ) {
     if (!controlled(p, c)) return [];
     const own = this.owned(p.id),
@@ -454,7 +473,8 @@ export class SummonerKit {
         : this.capacity(o) - permanent,
       ultimate ? rules.maximumUltimateWarders : rules.musterCount,
     );
-    const slots = this.availableSlots(p),
+    if (count <= 0) return [];
+    const slots = this.availableSlots(own),
       result: { kind: SummonKind; slot: number; point: Vec }[] = [];
     for (let i = 0; i < count; i++) {
       const hounds =
@@ -475,9 +495,13 @@ export class SummonerKit {
         kind,
         slots[i],
         c,
+        own,
         result.map((e) => e.point),
       );
-      if (point) result.push({ kind, slot: slots[i], point });
+      if (point) {
+        result.push({ kind, slot: slots[i], point });
+        if (firstOnly) break;
+      }
     }
     return result;
   }
@@ -495,7 +519,7 @@ export class SummonerKit {
       return false;
     return slot === "e"
       ? this.owned(p.id).length > 0
-      : this.plan(p, c, o, slot === "ultimate").length > 0;
+      : this.plan(p, c, o, slot === "ultimate", true).length > 0;
   }
   cast(
     p: SummonerOwner,

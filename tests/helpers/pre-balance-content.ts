@@ -1057,7 +1057,22 @@ const issuedUncounted = {
   }
 };
 
-export function catalogBeforeUncounted<T extends Catalog>(catalog: T) {
+const oldMendingDescription = "Give up two permanent retinue slots. Keep a wounded permanent companion within 190 units and in sight. Mark an enemy with your beacon, then press Action 2 to spend two Focus on the bond. The companion’s next damaging hit on that mark restores up to 20 health.";
+const mendingCopyKeys = new Set(["skill.summoner-mending-bond-1.description","pathway.summoner-mending-bond-1.summary"]);
+const orderHints = new Set(["ui.retinue.target","ui.retinue.watch","ui.retinue.stitch","ui.retinue.returning","ui.retinue.sever","ui.retinue.full","ui.retinue.space"]);
+
+export function catalogBeforeOrders<T extends Catalog>(catalog: T) {
+  return { ...catalog, specializationSkills: catalog.specializationSkills.map(card => card.id === 'summoner-mending-bond-1'
+    ? {...card, description:oldMendingDescription} : card) };
+}
+
+export function messagesBeforeOrders<T>(messages: Record<string,T>) {
+  return Object.fromEntries(Object.entries(messages).filter(([key]) => !orderHints.has(key))
+    .map(([key,value]) => [key,mendingCopyKeys.has(key) ? oldMendingDescription : value]));
+}
+
+export function catalogBeforeUncounted<T extends Catalog>(current: T) {
+  const catalog = catalogBeforeOrders(current);
   return { ...catalog, bosses: catalog.bosses.map(boss => boss.id === 'uncounted' ? { ...boss, ...issuedUncounted } : boss) };
 }
 
@@ -1276,7 +1291,7 @@ export function catalogBeforeCloseStitch<T extends Catalog>(current: T) {
 }
 
 export function messagesBeforeCloseStitch<T>(messages: Record<string,T>) {
-  return Object.fromEntries(Object.entries(messages).map(([key,value]) => [key,closeCopyKeys.has(key) ? oldCloseDescription : value]));
+  return Object.fromEntries(Object.entries(messagesBeforeOrders(messages)).map(([key,value]) => [key,closeCopyKeys.has(key) ? oldCloseDescription : value]));
 }
 
 export function catalogBeforeBardFanFeint<T extends Catalog>(current: T) {

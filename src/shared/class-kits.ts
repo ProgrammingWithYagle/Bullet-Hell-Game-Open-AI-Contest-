@@ -32,7 +32,7 @@ import {EngineerMachinery,type MachineryOrder,type MachineryCue} from './enginee
 import { engineerRules as er, chargeLegal, type EngineerCharge } from './engineer-pathways.ts';
 import { hasTalent, type TalentId } from './class-talents.ts';
 import type { BardCue, ConductorCue, ConductorStatus } from './bard-kit.ts';
-import type {RetinueOrder} from './summoner-kit.ts';
+import type {RetinueCommands,RetinueOrder} from './summoner-kit.ts';
 import type { SwordCue } from './swordsman-kit.ts';
 import type { AlchemyCue, Recipe } from './alchemist-kit.ts';
 import type { RangerCue } from './ranger-kit.ts';
@@ -87,6 +87,7 @@ export type KitStatus = Partial<InterceptorStatus> & Partial<BastionStatus> & Pa
   alchemyDressing?:import('./alchemist-restorative.ts').AlchemyDressingStatus;
   rangerDrawUntil?:number;rangerDrawId?:number;rangerDrawMovement?:number;rangerTraps?:number;rangerTrapCapacity?:number;rangerSurveyCharges?:number;rangerSurveyUntil?:number;rangerQuiverCapacity?:number;
   retinueHoldX?:number;retinueHoldY?:number;retinueMarkKey?:string;
+  retinueCommands?:RetinueCommands;
   retinueCount?:number;retinuePermanent?:number;retinueCapacity?:number;retinueOrder?:RetinueOrder;retinueMarkUntil?:number;retinueGatherUntil?:number;retinueUltimateUntil?:number;
   cohort?: CohortStatus;
   bond?: BondStatus;

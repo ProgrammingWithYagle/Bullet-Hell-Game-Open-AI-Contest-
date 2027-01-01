@@ -332,3 +332,66 @@ test("A temporary muster expires without removing permanent companions; incapaci
   f.kit.step(f.c);
   assert.equal(f.kit.snapshot().length, 0);
 });
+
+test("Orders preview the same target, anchor, pause and six-tick recovery as execution", () => {
+  const {kit, owner, c, options, enemies, add} = fixture();
+  const caller = Object.assign(owner, {qAt:0,eAt:0,ultimateAt:0});
+  const current = () => kit.commands(caller,c,options);
+  assert.deepEqual(current(),{q:true,e:false,ultimate:true,escort:true,hold:true,focus:false});
+  const mark = add("ordinary:1", 315, 200);
+  assert(kit.mark(caller,mark.key,1,c));
+  assert(current().focus);
+  enemies.delete(mark.key);
+  assert(kit.status(caller,c.tick).retinueMarkUntil > c.tick);
+  assert(!current().focus);
+  assert(!kit.order(caller,"focus",c));
+  enemies.set(mark.key,mark);
+  assert(kit.order(caller,"hold",c));
+  const state = kit.status(caller,c.tick);
+  for (; c.tick<rules.orderCooldownTicks; c.tick++) {
+    assert(!current().hold && !current().escort && !current().focus);
+    assert(!kit.order(caller,"escort",c));
+  }
+  assert(current().hold && current().escort && current().focus);
+  c.obstacles = [{x:190,y:180,width:30,height:40}];
+  assert(!current().hold);
+  assert(!kit.order(caller,"hold",c));
+  assert.deepEqual(kit.status(caller,c.tick),state);
+  c.paused = true;
+  assert(Object.values(current()).every(v=>!v));
+  c.paused = false;
+  c.combat = false;
+  assert(Object.values(current()).every(v=>!v));
+  c.combat = true;
+  c.tick = state.retinueMarkUntil;
+  assert(!current().focus);
+  assert(!kit.order(caller,"focus",c));
+  assert(current().escort && kit.order(caller,"escort",c));
+});
+
+test("Call and Muster check legal floor and total body capacity even with ability timers reset", () => {
+  const {kit, owner, c, options, sounds} = fixture();
+  const caller = Object.assign(owner, {qAt:0,eAt:0,ultimateAt:0});
+  const current = () => kit.commands(caller,c,options);
+  c.lava = [{x:owner.x,y:owner.y,radius:170}];
+  assert(!current().q && !current().ultimate && !current().hold);
+  assert(!kit.cast(caller,"q",c,options) && !kit.cast(caller,"ultimate",c,options));
+  assert(!sounds.length && !kit.entities.size);
+  c.lava = [];
+  options.capacityBonus = 2;
+  options.ultimateExtraWarders = 2;
+  for (const slot of ["q","q","ultimate"] as const) {
+    assert(current()[slot]);
+    assert(kit.cast(caller,slot,c,options));
+  }
+  assert.equal(kit.status(caller,c.tick,options).retinuePermanent,4);
+  assert.equal(kit.status(caller,c.tick,options).retinueCapacity,6);
+  assert.equal(kit.owned(caller.id).length,8);
+  assert(current().e && !current().q && !current().ultimate);
+  const ward = kit.owned(caller.id).find(e=>e.temporary)!;
+  kit.hit(ward.id,ward.health,c.tick);
+  assert(current().q && current().e && !current().ultimate);
+  assert(kit.cast(caller,"q",c,options));
+  assert.equal(kit.owned(caller.id).length,8);
+  assert(!current().q);
+});

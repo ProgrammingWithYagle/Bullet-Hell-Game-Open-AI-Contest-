@@ -37,6 +37,10 @@ test('a joined Summoner buys and uses Action 2 while peers receive only the publ
     assert(!host.room!.state.players.get(joined.id)!.lineworkOwner);
     host.start();
     await waitUntil(() => joined.view?.phase === 'combat', 'combat');
+    await waitUntil(() => actorIn(joined)?.kit.retinueCommands?.q === true, 'private call availability');
+    assert.equal(actorIn(joined)?.kit.retinueCommands?.e,false);
+    assert.equal(actorIn(host)?.kit.retinueCommands,undefined);
+    assert(!host.room!.state.players.get(joined.id)!.build.includes('retinueCommands'));
     const game = liveRooms.get(roomId)!.game;
     const player = game.players.get(joined.id)!;
     Object.defineProperty(game, 'obstacles', { value: [] });
@@ -48,6 +52,10 @@ test('a joined Summoner buys and uses Action 2 while peers receive only the publ
     Object.assign(hound, { x: 669, y: 500, attackAt: 10000, speed: 78 });
     assert.equal(game.retinue.hit(hound.id, 27, game.combatTick), 27);
     await waitUntil(() => actorIn(joined)?.kit.bond?.stage === 'ready', 'eligible wound');
+    assert.equal(actorIn(joined)?.kit.bond?.unit,hound.id);
+    assert.equal(actorIn(joined)?.kit.retinueCommands?.q,false);
+    assert.equal(actorIn(joined)?.kit.retinueCommands?.e,true);
+    assert.equal(actorIn(host)?.kit.retinueCommands,undefined);
     const ammo = player.ammo, health = hound.health;
     host.setMatchPaused(true);
     await waitUntil(() => joined.view?.matchPaused === true, 'pause');
@@ -72,6 +80,8 @@ test('a joined Summoner buys and uses Action 2 while peers receive only the publ
     await waitUntil(() => !!tether(late), 'late shared tether');
     assert.equal(tether(late)?.id, tether(host)?.id);
     assert.equal(actorIn(late)?.kit.bond, undefined);
+    assert.equal(actorIn(late)?.kit.retinueCommands,undefined);
+    assert(!late.room!.state.players.get(joined.id)!.build.includes('retinueCommands'));
     assert(!late.room!.state.players.get(joined.id)!.lineworkOwner);
     await waitUntil(() => hound.health > health, 'physical return');
     assert.equal(hound.health, health + 18);

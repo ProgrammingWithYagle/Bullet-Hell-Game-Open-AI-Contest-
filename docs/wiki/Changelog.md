@@ -1,6 +1,14 @@
 # Changelog
 
-Development build **2026.12.30-uncounted**, protocol 152. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+Development build **2026.12.31-summoner-orders**, protocol 153. The recorded contest Site publication uses protocol43; the older Site under the other account is a separate historical publication.
+
+## 2026-12-31 — Watch the retinue
+
+### Summoner orders
+
+- Call Retinue and Open Muster check for space before showing ready. Gather needs at least one living companion. A temporary Warder counts.
+- A plus marks the companion Mending Bond will choose. Let that companion hit your mark, or hit it yourself with a beacon if you bought Close Stitch.
+- A new order or Gather breaks a bond. Cycling skips unavailable orders and keeps the current order when there is no alternative.
 
 ## 2026-12-30 — Room for two
 

@@ -29,7 +29,7 @@ import { anatomistHint } from './anatomist-text.ts';
 import { tripletHint } from './bell-triplets-text.ts';
 import { hourglassHint } from './hourglass-widow-text.ts';
 import { colossusHint } from './chain-colossus-text.ts';
-import { summonerActions, summonerCohortLabel, summonerBondLabel, summonerFormationLabel } from './summoner-cohort-actions.ts';
+import { summonerBlocked, summonerActions, summonerCohortLabel, summonerBondLabel, summonerFormationLabel } from './summoner-cohort-actions.ts';
 import { swordsmanActions, swordsmanHudLabel } from './sword-measured-actions.ts';
 import { bardActions, bardHudLabel, bardLamentLabel, bardMisdirectionLabel } from './bard-actions.ts';
 import { assassinActions, assassinDuelLabel, assassinSlipLabel, assassinWritLabel } from './assassin-actions.ts';
@@ -861,17 +861,18 @@ function update(view: View) {
       e.dataset.ability = key;
       abilityList.append(e);
     }
-    const rangerBlocked=(key==='q'&&machineryActions.qBlocked)||!!machineryActions.extras.find(a=>a.key===key)?.blocked||rangerCommitBlocked(p,key,view.combatTick)||alchemyCommitBlocked(p,key,view.combatTick)||tankCommitBlocked(p,key)||(key==='q'&&!machineryActions.command&&p.skills.includes('engineer-traps-1')&&view.classCues.filter(c=>c.kind==='engineer-charge'&&c.owner===p.id&&c.state!=='spent'&&view.combatTick<c.until).length>=data.rules.engineerPathways.chargeCapacity);
+    const rangerBlocked=(key==='q'&&machineryActions.qBlocked)||!!machineryActions.extras.find(a=>a.key===key)?.blocked||(key!=='q'&&summonerBlocked(p,key))||rangerCommitBlocked(p,key,view.combatTick)||alchemyCommitBlocked(p,key,view.combatTick)||tankCommitBlocked(p,key)||(key==='q'&&!machineryActions.command&&p.skills.includes('engineer-traps-1')&&view.classCues.filter(c=>c.kind==='engineer-charge'&&c.owner===p.id&&c.state!=='spent'&&view.combatTick<c.until).length>=data.rules.engineerPathways.chargeCapacity);
     e.className = at <= view.combatTick && !(key==='sprint'&&p.sprintExhausted) && !rangerBlocked ? 'ability ready' : 'ability';
     e.title = name || label;
     const misdirection = key === 'technique3' ? p.kit.misdirecting : undefined;
     const localizedFeint = misdirection?.phase === 'feint' || (misdirection?.phase === 'waiting' && misdirection.feintAvailable);
-    if (localizedFeint) e.lang = locale;
+    const localizedBond = key === 'technique2' && (p.kit.bond?.stage === 'linked' || p.kit.bond?.stage === 'returning');
+    if (localizedFeint || localizedBond) e.lang = locale;
     else if ((engineerQ && key === 'q') || key === 'technique1' || key === 'technique2' || key === 'technique3') e.lang = 'en';
     else e.removeAttribute('lang');
     const touch = document.querySelector<HTMLElement>('.touch-buttons [data-action="' + key + '"]');
     if (touch && touch.textContent !== label) touch.textContent = label;
-    if (localizedFeint && touch) touch.lang = locale;
+    if ((localizedFeint || localizedBond) && touch) touch.lang = locale;
     else touch?.removeAttribute('lang');
     const value =
       bindingLabel(inputOptions.bindings[key][0]) +
@@ -884,8 +885,15 @@ function update(view: View) {
   for(const action of ['q','e','ultimate','dodge','reload','fire','technique1','technique2']){
     const button=document.querySelector<HTMLButtonElement>('.touch-buttons [data-action="'+action+'"]');
     if(!button)continue;
-    if(tankCommitBlocked(p,action)){button.dataset.bulwarkDisabled='';button.disabled=true;}
-    else if(button.dataset.bulwarkDisabled!==undefined){delete button.dataset.bulwarkDisabled;button.disabled=false;}
+    const retinueLock = summonerBlocked(p,action);
+    const wallLock = tankCommitBlocked(p,action);
+    if (retinueLock || wallLock || button.dataset.retinueDisabled !== undefined || button.dataset.bulwarkDisabled !== undefined) {
+      button.disabled = retinueLock || wallLock;
+      if (retinueLock) button.dataset.retinueDisabled = '';
+      else delete button.dataset.retinueDisabled;
+      if (wallLock) button.dataset.bulwarkDisabled = '';
+      else delete button.dataset.bulwarkDisabled;
+    }
   }
   const touchInteract = app.querySelector<HTMLButtonElement>('.touch-buttons [data-action="interact"]');
   if (touchInteract) {

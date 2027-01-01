@@ -1,6 +1,6 @@
 # Development progress
 
-Updated 2026-12-30 for **2026.12.30-uncounted**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
+Updated 2026-12-31 for **2026.12.31-summoner-orders**. These counts track specific requested passes; they do not imply that earlier playable content is absent. The game is still in development.
 
 66 playable identities: 65 ordinary and 1 secret. Three ordinary bosses in every one of fifty subtiers requires 150 ordinary identities, plus secrets; 85 additional ordinary bosses remain.
 
@@ -9,7 +9,7 @@ Updated 2026-12-30 for **2026.12.30-uncounted**. These counts track specific req
 | New ordinary bosses | 65 / 150 | 85 new identities | 0 unintegrated art-only concepts; Early Watch and Small Wakes integrations are implemented |
 | Existing-boss phase / mobility / Brutal quality passes | 60 / 60 | 0 | All sixty original encounters have received an implementation pass. In The Uncounted, a loop drawn around a survivor becomes shelter for the party. Free Play review, human play, rendered presentation, physical controls, listening, native-language review and final balance remain open. |
 | Ability-changing class-upgrade revamps | 12 / 12 | 0 | Three ability-changing upgrades per class (36 total) execute under shared authority. Alchemist adds Split Pour, Settled Batch and Second Extraction with finite stock, real landings and useful-effect refunds. Fifteen-language help is drafted. Rendered/device/native-language/listening/human/final balance review remains open. |
-| Classes with at least three developed specialization routes | 12 / 12 | 0 | All twelve classes have at least three implemented specialization routes. The balance passes adjusted Iron Rain and Short Wick. False Entrance can divert an eligible aimed fan after a paid follow-up. Human acceptance remains open. |
+| Classes with at least three developed specialization routes | 12 / 12 | 0 | All twelve classes have at least three implemented specialization routes. The balance passes adjusted Iron Rain and Short Wick. False Entrance can divert an eligible aimed fan after a paid follow-up. Summoner checks space and orders before showing readiness. The owner sees the next bond target and which attack completes the repair. Human acceptance remains open. |
 | Optional large branching skill-tree view | 1 / 1 | 0 | All twelve issued54-node General maps remain. General now uses a field-manual workbook with a shared-technique subtab, reading view and35%–200%zoom. Engineer has a separate dynamic three-route specialization tree, closer route views and20%–200%zoom. Rendered/human/device/native-language review remains open. |
 | Secondary-map topology revamps | 5 / 5 | 0 | Five distinct secondary layouts installed. Four spacious maps now have compact real geometry; Ossuary/Crown routes retain their size. Difficulty cover/lava, movement and prediction remain shared. Human 5185 feedback motivated the compact pass; its rendered/human/device comparison remains open. |
 | Map ground-art deliveries | 6 / 6 | 0 | Six ground deliveries installed. Limited Normal/Constable readability feedback is positive. |
