@@ -1,0 +1,410 @@
+{
+  "passed": true,
+  "identity": {
+    "sourceCommit": "5b8caefbaea98e689b27e7c4d6440f6aadc29dc5",
+    "protocol": 152,
+    "runtimeSourceSha256": "451f8ee95dd6461cbb40f057dadb9a65f0bc33996649562483797bdfa4bdac67",
+    "contentRevision": "14cb5ba6553bc0199a145eedde113aba76e459e81b9093de43a4f7492c362d34",
+    "sourceSnapshot": "60dffaa2f068d9ddaba938aaf7ad3869a2ea99116bce2e527e4b8278137165d4",
+    "policyArchive": "bb08ac2a39c1e7c1125d51afdc283e321a9f6e791e692ebbebda160a4ca918f4"
+  },
+  "inputs": {
+    "advanced-trial01/summoner-hard-solo.json": "a8e7a6a5870c93f418fd9aff428aee91620bcc8705c69f776c784a6022edd76e",
+    "reference/class-balance/./measure152.mts": "f0976565553ecce36996e10f1c4f1b53113230048f28a48fda02d00a13e7aa34",
+    "reference/class-balance/../bonded/study-paths.mjs": "a5d4cf9c3d3aadbeb932febcb3d9e5a8b5d52a36664c7752ac770d9a01182515",
+    "reference/class-balance/./sword-tactics.mjs": "c15f1831c11dfc562a416abb7cf4c32d947e494b02e9b48b2e78c42bc28fa08f",
+    "reference/class-balance/./builds.mjs": "d292cd64918d5fd50db2075a269a0f1e5fccea253bdc23ecf1136bae63c87bf8",
+    "reference/class-balance/./combat-policy.mjs": "fb6f1fea2149a444892e99ae0d8369f2e2affafbf2d67f40bf2880a0048bfaec",
+    "reference/class-balance/../summoner-whole/situational-input.mjs": "2be23735a086467843c4f49df844a716fe8b61533f39617f7873787ce00c158e",
+    "reference/class-balance/../summoner-whole/whole-policy.mjs": "dfd1cb06b91211294cae445a05464ae505f1f49447b3c94a5156d612cd24e4bb",
+    "reference/class-balance/../ranger-whole/navigation-policy.mjs": "2b99d13c04b750f87c4b25509da2b9352715961b0a820ee0fea1e42d8010df56",
+    "reference/class-balance/../ranger-whole/whole-policy.mjs": "699c3c68f2c0d55b98bb861e5b78ae540fc6f5e3919dba4ab7248f3b56434cf4",
+    "reference/class-balance/../alchemist-whole/whole-policy.mjs": "aa02419763f9e83826565a65396b83d557fd9488a4069ea09168c5d7adb1a4ae",
+    "reference/class-balance/../bonded/bond-policy.mjs": "91e4f70c50637b47ce91aca7f90ac79dea4fd013676e0d93210f2870655aa779",
+    "reference/class-balance/../formation/formation-policy.mjs": "5f4e933d574c06495dbfc37db627d60c622fff7181949fa8acf15f18dd766e52",
+    "reference/class-balance/../ranger-marksman/sight-policy.mjs": "6906939aa0b4df1d7d5b9f5678b5208fb2c3bb6b02cef2f4742cfb5297f7ca18",
+    "reference/class-balance/../ranger-tracker/tracker-policy.mjs": "b9bffa3c90d316c22601cfc252418030a1e10aa0d20321f94a934cb18603f99a",
+    "reference/class-balance/../alchemist-restorative/dressing-policy.mjs": "539c15350753f23003d4c34d49e7bcaefe3a39d06ba8648dd2d7f6fa5ac41a22",
+    "light-summoner-hard-trail-issued01.json": "2b01946eb7bb857947868ceefcda5af5e19f30b12b06edaac3a496dfa49261dd",
+    "reference/class-balance/./compare-light.mts": "df43f2416e9cea0824f2fdcd5464b83940df2e65caa5c4737c7f57c64be6ea50",
+    "reference/class-balance/./light-control.mjs": "b35da9633d5122883b4664ca09f27e0e472fe1cb192993bad2315810ad370ce7",
+    "advanced-trial01/swordsman-hard-solo.json": "07b7e93c096cf1e29829252b44d305f109d42713b1ddd7e037f0792966cf63a5",
+    "light-swordsman-hard-trail-issued01.json": "7ea158075e26299f864f43065543279c73c680bd411eea0829dc279f2e02c41e",
+    "check-lantern.mjs": "29b09b9cae82555a4add296b1de0466e13773b6e369b728e4cef767c2828c9c8"
+  },
+  "method": "Standard Solo. Same original history through the opening of Lantern Warden. Change only movement during the current warning and active cone. Compare the same reached fights. Later encounters can diverge.",
+  "tables": [
+    {
+      "totals": {
+        "name": "summoner-hard",
+        "reached": 6,
+        "old": {
+          "wins": 1,
+          "incoming": 664.625,
+          "fullWins": 0
+        },
+        "steered": {
+          "wins": 6,
+          "incoming": 176.71875,
+          "fullWins": 0
+        }
+      },
+      "rows": [
+        {
+          "key": "summoner,hard,solo,gatehouse,73,arms,high,defense",
+          "light": {
+            "samples": 469,
+            "active": 360,
+            "inLight": 5,
+            "trailing": 358,
+            "guided": 469
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 864,
+            "incoming": 111,
+            "remaining": 513.4636800000029,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 829,
+            "incoming": 21.9375,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 2,
+            "lastBoss": "bellringer"
+          }
+        },
+        {
+          "key": "summoner,hard,solo,gatehouse,73,role,high,defense",
+          "light": {
+            "samples": 780,
+            "active": 600,
+            "inLight": 5,
+            "trailing": 598,
+            "guided": 778
+          },
+          "old": {
+            "clear": true,
+            "elapsed": 1193,
+            "incoming": 101.62499999999999,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 2,
+            "lastBoss": "bellringer"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 1323,
+            "incoming": 0,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 2,
+            "lastBoss": "bellringer"
+          }
+        },
+        {
+          "key": "summoner,hard,solo,sunken-chapel,67,arms,high,defense",
+          "light": {
+            "samples": 714,
+            "active": 534,
+            "inLight": 0,
+            "trailing": 450,
+            "guided": 713
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 1109,
+            "incoming": 110.99999999999999,
+            "remaining": 262.11168000000293,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 1194,
+            "incoming": 10.968749999999998,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 2,
+            "lastBoss": "bellringer"
+          }
+        },
+        {
+          "key": "summoner,hard,solo,sunken-chapel,67,role,high,defense",
+          "light": {
+            "samples": 780,
+            "active": 600,
+            "inLight": 23,
+            "trailing": 347,
+            "guided": 776
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 879,
+            "incoming": 115,
+            "remaining": 917.0956799999988,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 1353,
+            "incoming": 70.6875,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 3,
+            "lastBoss": "anatomist"
+          }
+        },
+        {
+          "key": "summoner,hard,solo,ossuary-works,103,arms,high,defense",
+          "light": {
+            "samples": 624,
+            "active": 480,
+            "inLight": 0,
+            "trailing": 450,
+            "guided": 624
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 1155,
+            "incoming": 110.99999999999999,
+            "remaining": 114.16968000000307,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 1099,
+            "incoming": 21.937499999999996,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 2,
+            "lastBoss": "bellringer"
+          }
+        },
+        {
+          "key": "summoner,hard,solo,ossuary-works,103,role,high,defense",
+          "light": {
+            "samples": 936,
+            "active": 720,
+            "inLight": 0,
+            "trailing": 690,
+            "guided": 935
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 1140,
+            "incoming": 115,
+            "remaining": 1019.1363840000004,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 1644,
+            "incoming": 51.1875,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 3,
+            "lastBoss": "anatomist"
+          }
+        }
+      ]
+    },
+    {
+      "totals": {
+        "name": "swordsman-hard",
+        "reached": 6,
+        "old": {
+          "wins": 4,
+          "incoming": 594.19375,
+          "fullWins": 1
+        },
+        "steered": {
+          "wins": 6,
+          "incoming": 214.8046875,
+          "fullWins": 4
+        }
+      },
+      "rows": [
+        {
+          "key": "swordsman,hard,solo,gatehouse,73,arms,high,defense",
+          "light": {
+            "samples": 468,
+            "active": 360,
+            "inLight": 5,
+            "trailing": 346,
+            "guided": 467
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 568,
+            "incoming": 140,
+            "remaining": 63.07967999999883,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 800,
+            "incoming": 57.28125,
+            "remaining": 0,
+            "runOutcome": "clear",
+            "clearCount": 10,
+            "lastBoss": "last-breath-saint"
+          }
+        },
+        {
+          "key": "swordsman,hard,solo,gatehouse,73,role,high,defense",
+          "light": {
+            "samples": 355,
+            "active": 247,
+            "inLight": 5,
+            "trailing": 245,
+            "guided": 355
+          },
+          "old": {
+            "clear": true,
+            "elapsed": 495,
+            "incoming": 123.09375,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 4,
+            "lastBoss": "cinder-foreman"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 595,
+            "incoming": 57.28125,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 6,
+            "lastBoss": "porcelain-mourner"
+          }
+        },
+        {
+          "key": "swordsman,hard,solo,sunken-chapel,67,arms,high,defense",
+          "light": {
+            "samples": 312,
+            "active": 240,
+            "inLight": 4,
+            "trailing": 200,
+            "guided": 312
+          },
+          "old": {
+            "clear": true,
+            "elapsed": 494,
+            "incoming": 83.91093750000005,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 4,
+            "lastBoss": "cinder-foreman"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 501,
+            "incoming": 37.29374999999999,
+            "remaining": 0,
+            "runOutcome": "clear",
+            "clearCount": 10,
+            "lastBoss": "last-breath-saint"
+          }
+        },
+        {
+          "key": "swordsman,hard,solo,sunken-chapel,67,role,high,defense",
+          "light": {
+            "samples": 591,
+            "active": 447,
+            "inLight": 0,
+            "trailing": 411,
+            "guided": 591
+          },
+          "old": {
+            "clear": false,
+            "elapsed": 675,
+            "incoming": 140,
+            "remaining": 568.0756799999988,
+            "runOutcome": "partyDown",
+            "clearCount": 1,
+            "lastBoss": "lantern-warden"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 951,
+            "incoming": 26.8125,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 4,
+            "lastBoss": "cinder-foreman"
+          }
+        },
+        {
+          "key": "swordsman,hard,solo,ossuary-works,103,arms,high,defense",
+          "light": {
+            "samples": 468,
+            "active": 360,
+            "inLight": 6,
+            "trailing": 326,
+            "guided": 468
+          },
+          "old": {
+            "clear": true,
+            "elapsed": 529,
+            "incoming": 27.97031249999999,
+            "remaining": 0,
+            "runOutcome": "clear",
+            "clearCount": 10,
+            "lastBoss": "last-breath-saint"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 817,
+            "incoming": 9.323437499999997,
+            "remaining": 0,
+            "runOutcome": "clear",
+            "clearCount": 10,
+            "lastBoss": "last-breath-saint"
+          }
+        },
+        {
+          "key": "swordsman,hard,solo,ossuary-works,103,role,high,defense",
+          "light": {
+            "samples": 624,
+            "active": 480,
+            "inLight": 0,
+            "trailing": 449,
+            "guided": 623
+          },
+          "old": {
+            "clear": true,
+            "elapsed": 651,
+            "incoming": 79.21875,
+            "remaining": 0,
+            "runOutcome": "partyDown",
+            "clearCount": 4,
+            "lastBoss": "cinder-foreman"
+          },
+          "steered": {
+            "clear": true,
+            "elapsed": 998,
+            "incoming": 26.8125,
+            "remaining": 0,
+            "runOutcome": "clear",
+            "clearCount": 10,
+            "lastBoss": "last-breath-saint"
+          }
+        }
+      ]
+    }
+  ]
+}

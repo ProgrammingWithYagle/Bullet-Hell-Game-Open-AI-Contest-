@@ -1,0 +1,194 @@
+{
+  "passed": true,
+  "protocol": 138,
+  "tests": 3363,
+  "checks": 7,
+  "contentRevision": "071d274f07b6ed2800c6b11119d6182aa027126ef61fc440fa390d9dd53b96a4",
+  "priorHead": "8dd245c02da7156ecbfecfd6d09646cf5fcab867",
+  "issuedPracticeFixtures": 26693,
+  "native": [
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "gatehouse",
+      "form": "normal",
+      "raw": "testing-worker-gatehouse-normal.json",
+      "rawSha256": "1b7201e37f007e99a19071edf4c89d6543fdd40af028db08c1b8de56b9e49568",
+      "log": "testing-worker-gatehouse-normal.log",
+      "logSha256": "7229ea763c56954262ad2a81f29cb4533bba4ea3ecf30b13fc65aa4a30c61842",
+      "folder": "native-source01",
+      "damage": 396.99920000000384,
+      "openingDamage": 21.169200000000274,
+      "bypasses": 1,
+      "windows": 1,
+      "physicalWarnings": 2,
+      "releasedBlanks": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "raw": "testing-worker-bell-foundry-brutal.json",
+      "rawSha256": "be54e89ca1c774cf84970334c5253ba15186bd5cfec065e812c8fb8101f9705d",
+      "log": "testing-worker-bell-foundry-brutal.log",
+      "logSha256": "e5cfe30437613791068866a7083fe0f69ed9ba02e84ba83cb1d1cdb36fe2d33e",
+      "folder": "native-source01",
+      "damage": 143.88920000000144,
+      "openingDamage": 21.169200000000274,
+      "bypasses": 1,
+      "windows": 1,
+      "physicalWarnings": 2,
+      "releasedBlanks": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "raw": "testing-worker-ossuary-works-crazed.json",
+      "rawSha256": "e70998ccfb163b60f67ac1aa5b5f9341b019de242e68be6f152344f862ec2071",
+      "log": "testing-worker-ossuary-works-crazed.log",
+      "logSha256": "990d3673f880e007b939c99ca57504b4c8c65dc796643177a6a26157d7b65b3e",
+      "folder": "native-source01",
+      "damage": 265.07520000000295,
+      "openingDamage": 127.01520000000164,
+      "bypasses": 2,
+      "windows": 1,
+      "physicalWarnings": 3,
+      "releasedBlanks": 1
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "gatehouse",
+      "form": "normal",
+      "raw": "testing-peer-gatehouse-normal.json",
+      "rawSha256": "5dde215d715e188023440ecd3b583adc93a9e70a5c288558c1a322d80180cacd",
+      "log": "testing-peer-gatehouse-normal.log",
+      "logSha256": "7511badcd073fde223cb3de920e065ec1f0f65650115188511bba12aa7c3ae66",
+      "folder": "native-source01",
+      "damage": 381.6591796875,
+      "openingDamage": 21.1689453125,
+      "bypasses": 1,
+      "windows": 1,
+      "physicalWarnings": 2,
+      "releasedBlanks": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "raw": "testing-peer-bell-foundry-brutal.json",
+      "rawSha256": "9d9d6f64fb480008eea49a2d019ad16a003ee4f243f0b05c4bb6e8bcb5b63482",
+      "log": "testing-peer-bell-foundry-brutal.log",
+      "logSha256": "4b411cc1b458e86e0d632e433b85d5d8c7325320c242d6b016e87cc02d75cbd6",
+      "folder": "native-source01",
+      "damage": 128.548828125,
+      "openingDamage": 21.169921875,
+      "bypasses": 1,
+      "windows": 1,
+      "physicalWarnings": 2,
+      "releasedBlanks": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "raw": "testing-peer-ossuary-works-crazed.json",
+      "rawSha256": "52ffec9bde483f8d3353a2521c8f5d3737bc4710e2e77ef66e9bc97c0aafc4ed",
+      "log": "testing-peer-ossuary-works-crazed.log",
+      "logSha256": "d21c41881cca444be7d1b7e3deef33bcd9927b6ac761ee0e027f28865c6d69fd",
+      "folder": "native-source01",
+      "damage": 213.2265625,
+      "openingDamage": 105.84765625,
+      "bypasses": 2,
+      "windows": 1,
+      "physicalWarnings": 3,
+      "releasedBlanks": 1
+    }
+  ],
+  "runtimeSourceSha256": "5cfb64aa22ee0edc1b702ccc806e692ca45f0a16ac74bf95a7bfbd5131b07ce7",
+  "sourceSnapshotSha256": "9bbda2d7cc7aa47c7290071fd78a45f82b93a4f2767052d7cc4746b02f33dd4b",
+  "archivedReceipts": 57,
+  "files": [
+    {
+      "name": "source-verification.json",
+      "sha256": "123fe2b9e99eb7570a215126ebb5a5fe6e9cbd91442d9411ca0997cddc153fd5"
+    },
+    {
+      "name": "issued-practice-binding.json",
+      "sha256": "1535838dba6ebd87442b439bba23072faaab1659edb9225e43f4994034124648"
+    },
+    {
+      "name": "issued-terrain.json",
+      "sha256": "457b97dbb04a9e49eabfa2260925d3249a8a84618540aee2099f179080a259cb"
+    },
+    {
+      "name": "terrain.json",
+      "sha256": "8b8aaffd69df689f27b8c079f15f32cc2fbf3fba237cb586ac54dc8061436101"
+    },
+    {
+      "name": "entrypoints.json",
+      "sha256": "4f55840578371ccffb3bffdd1c921b57f88251525496adfd72c8fb0430d72f29"
+    },
+    {
+      "name": "edges.json",
+      "sha256": "a64ac3e3042a9ec8e3168df4160ce4fc7b8deb33a3383ab817500b046c8d628a"
+    },
+    {
+      "name": "rosters.json",
+      "sha256": "c4f753c7e84f561144ecfede55d2a2de0e9933d2007efb778f42fff26c446160"
+    },
+    {
+      "name": "catalog-regeneration.json",
+      "sha256": "b4fdfa0e87da5105e159be6f5aecffe3945b5c7b82740959e7f4c9f052a73eb5"
+    },
+    {
+      "name": "endless-baby.json",
+      "sha256": "a19345185974fd9ecedceb692e97bc2c7c90bb6f7f279db616e5f3d5da83bd94"
+    },
+    {
+      "name": "endless-normal.json",
+      "sha256": "737b6179823b3be886a041a7c78184a095eec4ce4558565b579d2efe3f064cc4"
+    },
+    {
+      "name": "seeded.json",
+      "sha256": "aa20afa5cb8d42393d8fce7c8e58eb75fb7a264d92c893e3870e38ef920f6117"
+    },
+    {
+      "name": "holdout.json",
+      "sha256": "c70b54a8961fc754bf92398277db2451f6982f7a636ee09e0a01a60fe7534d4d"
+    },
+    {
+      "name": "assisted.json",
+      "sha256": "0b0e295e94fe0efb6c8e5a2e41d5b047dc6dc5cca9e90a76262fca180de99853"
+    },
+    {
+      "name": "native.json",
+      "sha256": "f6cbac71dc67d2c11d29b074852bec8989dc28215027c03c18f600e3ff938c30"
+    },
+    {
+      "name": "source-receipts.zip",
+      "sha256": "83dbd2c51ec216c769d03ec5ada7b31157db2853a16367e91c917dafaf086b03"
+    },
+    {
+      "name": "source-receipt-index.json",
+      "sha256": "107da58e136ece5182fde7b589a6d57737f39691cf6ec0ff51f59dca202c0a85"
+    }
+  ]
+}

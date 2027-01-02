@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "protocol": 143,
+  "revision": "5d84b8188ab6dbfbe4a6e6d11ff7007039582ebccab29dcfd3b7ee37f97fd60d",
+  "input": "crypt-replay01.json",
+  "inputSha256": "c9cf1474dddda011a1332eeea91e18f3f3b465c203abca7ad1ab9680d72b8f00",
+  "driver": "516ef0ae88f9ab45045e19dc6a2599c58832031175f12ba66b16865c3906d97f",
+  "policy": "99759285be21e7aad3e610558cf6aaaece5b55e6ab5b787106f0b2253086d07a",
+  "traces": [
+    {
+      "policy": "marked",
+      "sameBefore": true,
+      "waitTicks": 17,
+      "style": "last-word",
+      "id": 593,
+      "attack": 3279,
+      "originalContact": 3279,
+      "start": {
+        "x": 285.5523619451401,
+        "y": 822.2440795189328
+      },
+      "exit": {
+        "x": 401.5997660522549,
+        "y": 889.2440795189328
+      },
+      "distance": 134.00000000000003,
+      "arrived": 3264,
+      "damage": 0,
+      "cleared": true
+    },
+    {
+      "policy": "marked",
+      "sameBefore": true,
+      "waitTicks": 17,
+      "style": "order",
+      "id": 1641,
+      "attack": 8988,
+      "originalContact": 8988,
+      "start": {
+        "x": 369.7530276944167,
+        "y": 781.3836882874144
+      },
+      "exit": {
+        "x": 522.3693082480895,
+        "y": 822.2770974136128
+      },
+      "distance": 158.00000000000006,
+      "arrived": 8976,
+      "damage": 0,
+      "cleared": true
+    },
+    {
+      "policy": "nearest",
+      "sameBefore": true,
+      "waitTicks": 17,
+      "style": "order",
+      "id": 865,
+      "attack": 4788,
+      "originalContact": 4788,
+      "start": {
+        "x": 302.57682408620207,
+        "y": 697.4152097740259
+      },
+      "exit": {
+        "x": 390.9114152722148,
+        "y": 748.4152097740259
+      },
+      "distance": 102,
+      "arrived": 4768,
+      "damage": 0,
+      "cleared": true
+    }
+  ]
+}

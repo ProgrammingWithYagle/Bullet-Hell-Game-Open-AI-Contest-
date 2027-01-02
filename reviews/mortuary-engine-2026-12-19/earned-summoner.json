@@ -1,0 +1,643 @@
+{
+  "passed": true,
+  "source": "338c5ba56d8305b0c8cde666ae47981a3e63d180",
+  "protocol": 144,
+  "revision": "84bdef1868fdb0ef1a777f3a9c92c60b3ad4ba3e13317beeb9e3fae6f0af8fdc",
+  "planSha256": "deb2efadea82dfc0d02c17f15abd8aacb9fd34d71d29e49fa3a504fa3ca18388",
+  "drivers": {
+    "earned-check.mjs": "5401dc4a4b31c22d6dcded35d9c0ec339e753700c4deee1967946f74312d1e93",
+    "earned-retinue.mjs": "c2fa78f6d322c099cd30e114d38015085a5aa8a3842971517c3852eb0e977b7c",
+    "earned-route.mjs": "250599e123c86696edc6df88bdb9a0620447eeb90bbb910d17168401adf067cd",
+    "policy01.mjs": "9e8812f37ea4f4463ffb7f783a62eb80bc48f805aaae76d320af47011e1c7b77",
+    "lead-in.mjs": "f600e3f4e7d0fef39da9cc395e457e7b1f766417bd1496695f0118d794416e40"
+  },
+  "counts": {
+    "loss": 12,
+    "no match through slot 16": 2,
+    "earned clear": 1
+  },
+  "rows": [
+    {
+      "file": "earned-retinue-normal01.json",
+      "sha256": "84321fb67ba4dca34329932d72b21f8337a0cb8e9550c589d7203d14e928f496",
+      "logSha256": "bf4a59860c9f5c708ffa8c5e432d7a8236f112d7846b1afcee2d5112cbeba703",
+      "traceSha256": "69da064782dd50f722ff1033dc160c174515be0f709d252f2a1b86cfc7ba1c60",
+      "difficulty": "normal",
+      "seed": 2874,
+      "result": "loss",
+      "last": {
+        "id": "courier",
+        "orders": 0,
+        "number": 2,
+        "arena": "triage-yard",
+        "variant": "normal",
+        "start": 1418,
+        "weapon": "summoner-0",
+        "deadline": 4118,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1"
+        ],
+        "upgrades": {
+          "damage": 2
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 41.733333333333334,
+        "hp": 73.21849999999924,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 182.89999999999998,
+        "banked": 1
+      }
+    },
+    {
+      "file": "earned-retinue-easy01.json",
+      "sha256": "05007cf5f93c7dfedcbc9aa9d9230dfab74795c9950052001bb3d6e75869576a",
+      "logSha256": "57051b6dd287a0485ad393904a5eeaf7640eba413b2ab03b1e1dd8133b999109",
+      "traceSha256": "d0bd879b80aa41046b7bf48b867b8a7fc1b5a0df7c2269e64b050295d61f1fe8",
+      "difficulty": "easy",
+      "seed": 2868,
+      "result": "no match through slot 16",
+      "last": {
+        "id": "boiler-tender",
+        "orders": 0,
+        "number": 15,
+        "arena": "bell-foundry",
+        "variant": "normal",
+        "start": 14694,
+        "weapon": "summoner-1",
+        "deadline": 19194,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1",
+          "summoner-beaconwork-path-2-2",
+          "summoner-beaconwork-path-1-2",
+          "summoner-beaconwork-3",
+          "summoner-bonds-2",
+          "summoner-bonds-3"
+        ],
+        "upgrades": {
+          "damage": 5,
+          "magazine": 4,
+          "fire-rate": 5,
+          "reload": 4,
+          "health": 3
+        },
+        "afterCombat": "mutationVote",
+        "outcome": "mutationVote",
+        "cleared": true,
+        "seconds": 24.2,
+        "hp": 0,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 497.64749999999987,
+        "banked": 15
+      }
+    },
+    {
+      "file": "earned-retinue-baby01.json",
+      "sha256": "dcb077bd73cd059cd21cd28b691167fa2f9e93512931d69e9d48ebaf3f61bd31",
+      "logSha256": "c00d347f5e5bbeb804be963e9f5cb46688b0097b3ac5190f15fde5323924c443",
+      "traceSha256": "17ecbac43107eb51c4c446732aa2f90486c3b7971c5eea0f137a7211113a9656",
+      "difficulty": "baby",
+      "seed": 2867,
+      "result": "no match through slot 16",
+      "last": {
+        "id": "boiler-tender",
+        "orders": 0,
+        "number": 15,
+        "arena": "bell-foundry",
+        "variant": "normal",
+        "start": 11857,
+        "weapon": "summoner-1",
+        "deadline": 16357,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1",
+          "summoner-beaconwork-path-2-2",
+          "summoner-beaconwork-path-1-2",
+          "summoner-beaconwork-3",
+          "summoner-bonds-2",
+          "summoner-bonds-3"
+        ],
+        "upgrades": {
+          "damage": 5,
+          "fire-rate": 5,
+          "reload": 4,
+          "magazine": 4,
+          "health": 3
+        },
+        "afterCombat": "mutationVote",
+        "outcome": "mutationVote",
+        "cleared": true,
+        "seconds": 18.9,
+        "hp": 0,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 89.48624999999998,
+        "banked": 15
+      }
+    },
+    {
+      "file": "earned-route-normal01.json",
+      "sha256": "1fd2998ba6dbdd2bd18f6d8d1005c1bc16f44b1d73be740a96a3de889bac3d0b",
+      "logSha256": "cfe3c675631fd2afc9a5eda8eb0354590f66a108a2d52f93bdc1f53f8b02109d",
+      "traceSha256": "4491a6f7a64f51f4df84654bf6851a742cd70ee7097ed4c49e9d94a632d613d1",
+      "difficulty": "normal",
+      "seed": 2869,
+      "result": "loss",
+      "last": {
+        "id": "constable",
+        "orders": 0,
+        "number": 1,
+        "arena": "gatehouse",
+        "variant": "normal",
+        "start": 0,
+        "weapon": "summoner-0",
+        "deadline": 3600,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2"
+        ],
+        "upgrades": {
+          "damage": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 47,
+        "hp": 1165.1000000000029,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 105,
+        "banked": 0
+      }
+    },
+    {
+      "file": "earned-route-normal02.json",
+      "sha256": "a275e7e1ee18cd0e33929519db369da42319d561a1934c8ead3c3d5a1374b6c9",
+      "logSha256": "8e1a37f9006fffdb23782c67b001dacd3bd7d52f690aabe1c829afe18e412980",
+      "traceSha256": "e506105600ecaf54832006305204040632b5bbe510db56052a555398e5e247af",
+      "difficulty": "normal",
+      "seed": 2870,
+      "result": "loss",
+      "last": {
+        "id": "constable",
+        "orders": 0,
+        "number": 1,
+        "arena": "gatehouse",
+        "variant": "normal",
+        "start": 0,
+        "weapon": "summoner-0",
+        "deadline": 3600,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2"
+        ],
+        "upgrades": {
+          "damage": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 48,
+        "hp": 1083.3500000000026,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 105,
+        "banked": 0
+      }
+    },
+    {
+      "file": "earned-route-normal03.json",
+      "sha256": "96120961fe336922086023af0b346c3934fd222a664f65607904f3036eeee681",
+      "logSha256": "62f5dbfb4f864e08c07fbb5c84feb37834c45f7fa6eac39b55d830ecb9efafa9",
+      "traceSha256": "9ae7f00657e28a96806a8d4903388557e02acad9f7977e36baf5d6ab1660e78b",
+      "difficulty": "normal",
+      "seed": 2871,
+      "result": "loss",
+      "last": {
+        "id": "constable",
+        "orders": 0,
+        "number": 1,
+        "arena": "gatehouse",
+        "variant": "normal",
+        "start": 0,
+        "weapon": "summoner-0",
+        "deadline": 3600,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2"
+        ],
+        "upgrades": {
+          "damage": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 54,
+        "hp": 862.2000000000039,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 105,
+        "banked": 0
+      }
+    },
+    {
+      "file": "earned-route-normal04.json",
+      "sha256": "8813bbd507c33f4a58130969d5346789d75d48e9b7e928871b7f0af622e0f51e",
+      "logSha256": "b6a507d7ba0e20be8c0d2b4a4fcc2342df6434eb83d5b9613867a81e323fb689",
+      "traceSha256": "95e26fe571f67194e43440603ec6a0fc79a70aee3a0d25f40f260c4cd0d02a9f",
+      "difficulty": "normal",
+      "seed": 2872,
+      "result": "loss",
+      "last": {
+        "id": "lantern-warden",
+        "orders": 0,
+        "number": 3,
+        "arena": "gatehouse",
+        "variant": "normal",
+        "start": 2071,
+        "weapon": "summoner-0",
+        "deadline": 5671,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1"
+        ],
+        "upgrades": {
+          "damage": 2,
+          "fire-rate": 1,
+          "reload": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 59,
+        "hp": 132.28319999999985,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 229.10000000000002,
+        "banked": 2
+      }
+    },
+    {
+      "file": "earned-route-normal05.json",
+      "sha256": "a59e10c567f93a9044d13bb828ee44f6c29d177183f32aede6940c5be451762c",
+      "logSha256": "4edfd2af7d389c0ae23690b14dde3abe524ae8eb3fb39a385eb73b89a4aac375",
+      "traceSha256": "e18a41078c802e3a291774e84d7e2ec596cbeadaa280cc18ccf126fb9382ea49",
+      "difficulty": "normal",
+      "seed": 2873,
+      "result": "loss",
+      "last": {
+        "id": "lantern-warden",
+        "orders": 0,
+        "number": 3,
+        "arena": "gatehouse",
+        "variant": "normal",
+        "start": 2628,
+        "weapon": "summoner-0",
+        "deadline": 6228,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1"
+        ],
+        "upgrades": {
+          "damage": 2,
+          "fire-rate": 1,
+          "reload": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 58,
+        "hp": 572.4831999999969,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 184.05000000000004,
+        "banked": 2
+      }
+    },
+    {
+      "file": "earned-route-normal06.json",
+      "sha256": "a5a04aae85042ea2d12cc287474b155691ac261f4fb80f3ad78b9515197f4463",
+      "logSha256": "edaaeed28a78f5a1ddb31fbf08738dad12d8ecfffe366d4246a7a388bda2b6b8",
+      "traceSha256": "f3669490af6f4b611fd46532550774f5894ca21fffba313a6928fc89bf9451cf",
+      "difficulty": "normal",
+      "seed": 2875,
+      "result": "loss",
+      "last": {
+        "id": "constable",
+        "orders": 0,
+        "number": 1,
+        "arena": "gatehouse",
+        "variant": "normal",
+        "start": 0,
+        "weapon": "summoner-0",
+        "deadline": 3600,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2"
+        ],
+        "upgrades": {
+          "damage": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 48,
+        "hp": 1161.7000000000025,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 105,
+        "banked": 0
+      }
+    },
+    {
+      "file": "earned-route-easy01.json",
+      "sha256": "277531cbc365fa04a088adba56c45572816f99273aa265adbdff6668e1f01b9d",
+      "logSha256": "49c7c95ca072d56a6732bb5af4b00079242a159ec1c2abe43f19806ede1cb131",
+      "traceSha256": "59dec761087929ed6bf20735ad47f324b99650b856aca858af92cc3ecef357dd",
+      "difficulty": "easy",
+      "seed": 2869,
+      "result": "loss",
+      "last": {
+        "id": "alchemist",
+        "orders": 0,
+        "number": 6,
+        "arena": "sunken-chapel",
+        "variant": "normal",
+        "start": 5824,
+        "weapon": "summoner-1",
+        "deadline": 10324,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1"
+        ],
+        "upgrades": {
+          "damage": 4,
+          "magazine": 1,
+          "fire-rate": 1,
+          "reload": 1,
+          "health": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 33,
+        "hp": 1275.0771599999994,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 338.6500000000001,
+        "banked": 5
+      }
+    },
+    {
+      "file": "earned-route-easy02.json",
+      "sha256": "70a3d6aae2e77a444f7030584f682641149737ac8468d0d5a48abeb5f2c5139e",
+      "logSha256": "e9be91660a8c673dd9cebc95976dcba4b8f9f4ab51c34f86e20e1d7132901685",
+      "traceSha256": "d361692dfd61e35065964184396b70f19fc24c99afb2638ce17d2cc80cc54d48",
+      "difficulty": "easy",
+      "seed": 2870,
+      "result": "loss",
+      "last": {
+        "id": "alchemist",
+        "orders": 0,
+        "number": 6,
+        "arena": "sunken-chapel",
+        "variant": "normal",
+        "start": 4718,
+        "weapon": "summoner-1",
+        "deadline": 8768,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1"
+        ],
+        "upgrades": {
+          "damage": 3,
+          "magazine": 1,
+          "fire-rate": 2,
+          "reload": 2
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 32.13333333333333,
+        "hp": 1035.9151199999974,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 198.43999999999983,
+        "banked": 5
+      }
+    },
+    {
+      "file": "earned-route-easy03.json",
+      "sha256": "2931ee0da0ce392a4d2c597401d5ace400f526e28dd5ca16d832a63e2148e837",
+      "logSha256": "093f60d671ddaff5c9cab452f9b032c539743ec35c28151744da938f469e0288",
+      "traceSha256": "64d2e4f07372854cdeb6525ed5bfa53f6019c2421c4c2e07d968a1829917a385",
+      "difficulty": "easy",
+      "seed": 2871,
+      "result": "earned clear",
+      "last": {
+        "id": "engine",
+        "orders": 2,
+        "number": 16,
+        "arena": "crown-crypt",
+        "variant": "normal",
+        "start": 16727,
+        "weapon": "summoner-1",
+        "deadline": 21587,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1",
+          "summoner-beaconwork-path-2-2",
+          "summoner-beaconwork-path-1-2",
+          "summoner-beaconwork-3",
+          "summoner-bonds-2",
+          "summoner-bonds-3",
+          "summoner-beaconwork-4"
+        ],
+        "upgrades": {
+          "damage": 5,
+          "magazine": 3,
+          "fire-rate": 5,
+          "reload": 4,
+          "health": 3
+        },
+        "afterCombat": "victory",
+        "outcome": "victory",
+        "cleared": true,
+        "seconds": 32.233333333333334,
+        "hp": 0,
+        "windows": 2,
+        "windowDamage": 7991.217529794738,
+        "damageTaken": 356.6509999999999,
+        "banked": 16
+      }
+    },
+    {
+      "file": "earned-route-easy04.json",
+      "sha256": "1728912f373114f3a7ec2b6a1c6723571f5b52fb3db1ddbd92b17ea66fa4ee6e",
+      "logSha256": "b4308d04c4cab8aaf06d7f7035fd85c112905a5d54b683bbe3761fe2a7c19969",
+      "traceSha256": "3c235e48bdc6e64e0697836e5223439625b092e43f4de4343242d8a9781aa3b4",
+      "difficulty": "easy",
+      "seed": 2872,
+      "result": "loss",
+      "last": {
+        "id": "anatomist",
+        "orders": 0,
+        "number": 7,
+        "arena": "ossuary-works",
+        "variant": "normal",
+        "start": 6104,
+        "weapon": "summoner-1",
+        "deadline": 10604,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1",
+          "summoner-beaconwork-path-2-2"
+        ],
+        "upgrades": {
+          "damage": 5,
+          "magazine": 1,
+          "fire-rate": 2,
+          "reload": 2
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 79.6,
+        "hp": 737.602690560009,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 248.52499999999998,
+        "banked": 6
+      }
+    },
+    {
+      "file": "earned-route-easy05.json",
+      "sha256": "0956585d2085748f580f17ef251db32798baf836e94ffb681afcd0ad7202e6ff",
+      "logSha256": "70fc3a195dbc30adfd1f4aa33a6aa5311e2ff7121d53207981dba5591e1ea4ba",
+      "traceSha256": "47f5ef631f92b5684092ef6c0e9d35105b11e0f8749013d76bfd1ab948884b49",
+      "difficulty": "easy",
+      "seed": 2873,
+      "result": "loss",
+      "last": {
+        "id": "anatomist",
+        "orders": 0,
+        "number": 7,
+        "arena": "ossuary-works",
+        "variant": "normal",
+        "start": 5722,
+        "weapon": "summoner-1",
+        "deadline": 10222,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1",
+          "summoner-beaconwork-path-2-2"
+        ],
+        "upgrades": {
+          "damage": 4,
+          "magazine": 1,
+          "fire-rate": 2,
+          "reload": 1,
+          "health": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 78.3,
+        "hp": 380.0584905599983,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 249.4475,
+        "banked": 6
+      }
+    },
+    {
+      "file": "earned-route-easy06.json",
+      "sha256": "b2f05f7b62a84f490d86c7bcc3bec3dfa801dcc3dbda60745b8fd0e434a9a74d",
+      "logSha256": "445229c0c257285d3c77ffd001f12f399d4212abb5b198733a34ec37cab18e7a",
+      "traceSha256": "aedcd559c81e33bcbda9e00b9071d11a0b96c259237d671700676ed9b2f8a264",
+      "difficulty": "easy",
+      "seed": 2875,
+      "result": "loss",
+      "last": {
+        "id": "alchemist",
+        "orders": 0,
+        "number": 6,
+        "arena": "sunken-chapel",
+        "variant": "normal",
+        "start": 4782,
+        "weapon": "summoner-1",
+        "deadline": 9282,
+        "skills": [
+          "summoner-beaconwork-1",
+          "summoner-beaconwork-2",
+          "summoner-bonds-1",
+          "summoner-cohort-drive-1",
+          "summoner-beaconwork-path-1-1",
+          "summoner-cohort-cross-orders-1",
+          "summoner-beaconwork-path-2-1"
+        ],
+        "upgrades": {
+          "damage": 3,
+          "magazine": 1,
+          "fire-rate": 2,
+          "reload": 1
+        },
+        "afterCombat": "defeat",
+        "outcome": "defeat",
+        "cleared": false,
+        "seconds": 32,
+        "hp": 1738.8091439999985,
+        "windows": 0,
+        "windowDamage": 0,
+        "damageTaken": 288.4175,
+        "banked": 5
+      }
+    }
+  ],
+  "method": "Start Long as Summoner with the three prior Soldier success seeds, then play a fixed set of six more seeds on Easy and Normal. Restore each intermission, use only earned funds, favor the Engine when offered and record every outcome. The lead-in script approaches a clear firing position and often stands still. It is a limited test of reaching the encounter, with no estimate of human success rates."
+}

@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "protocol": 144,
+  "revision": "84bdef1868fdb0ef1a777f3a9c92c60b3ad4ba3e13317beeb9e3fae6f0af8fdc",
+  "driver": "cb9001dfd79e6fba2691877b025974dc425bf49110f32263bbcdee17b5ee7e00",
+  "assets": [
+    {
+      "path": "assets/production/generated/pilgrimage-2026-10-24/native/engine-action.png",
+      "sha256": "f56c617f482bf08617dee97ae3843c7261259c9553e2b954b45789d0af16a7c7"
+    },
+    {
+      "path": "assets/production/motion/engine-action-v1-atlas.png",
+      "sha256": "2c3c26fca994f0f61abc59a45c5ecd5561aa60465ed3c60b46c794ef66ec007f"
+    },
+    {
+      "path": "assets/production/audio/boss-themes/mortuary-drive.wav",
+      "sha256": "ef44f6e1fc644a04f0f2238142501cb2da7e36ab29ef265299f835405290a96b"
+    },
+    {
+      "path": "assets/production/audio/delivery/mortuary-drive.mp3",
+      "sha256": "581f706071db03e40e0b7bccc5c69cb03a7e1de82140e51dd2841202830c4d0f"
+    }
+  ],
+  "gameplay": [
+    [
+      60,
+      "engine-ratchet"
+    ],
+    [
+      102,
+      "engine-strike"
+    ],
+    [
+      113,
+      "engine-slide"
+    ],
+    [
+      155,
+      "engine-strike"
+    ],
+    [
+      164,
+      "engine-slide"
+    ],
+    [
+      206,
+      "engine-strike"
+    ],
+    [
+      210,
+      "engine-wheel"
+    ],
+    [
+      273,
+      "engine-vent"
+    ],
+    [
+      307,
+      "engine-jam"
+    ],
+    [
+      362,
+      "engine-slide"
+    ],
+    [
+      404,
+      "engine-strike"
+    ]
+  ],
+  "client": "6d1e394ccf648ad5c551f31cc05d14afda6def71cced88aa21893310f6b975a1",
+  "motion": [
+    "Idle",
+    "Prepare",
+    "Lift",
+    "Anticipation",
+    "Release",
+    "Channel",
+    "Recovery",
+    "Defeat"
+  ],
+  "poses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "sounds": [
+    "engine-jam",
+    "engine-ratchet",
+    "engine-slide",
+    "engine-strike",
+    "engine-vent",
+    "engine-wheel"
+  ],
+  "styles": [
+    "armor",
+    "core",
+    "cross",
+    "district-engine-drive",
+    "fan",
+    "lane"
+  ],
+  "snapshots": 69264,
+  "commands": 14431692,
+  "scope": "Recorded source and delivery hashes, PNG atlas dimensions, shared cue processing and finite graphics command arguments across variants, phases, ignored, partial and complete gauges, contrast and motion settings. The eighth pose stays reserved for defeat. No rendering, human listening or device acceptance."
+}

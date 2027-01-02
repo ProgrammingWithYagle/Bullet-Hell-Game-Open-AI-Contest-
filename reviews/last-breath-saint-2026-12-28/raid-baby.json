@@ -1,0 +1,291 @@
+{
+  "passed": true,
+  "protocol": 150,
+  "revision": "cf3bf870cb39c84753ce6f62da1063148c1519f24e347410aa7cd7f4413688a5",
+  "difficulty": "baby",
+  "driver": "c4d5860b6b65e020983f95a4750913c59ff5e7351f77809ef06f6484f751f88e",
+  "way": "221e444ab933378a6f41065016deb908fbbcee512d90070fba0714133b7c8a4d",
+  "policy": "15f5ead833dd80d3632738e1277a431d920c4bd4666415ce2e95e13a5837d5fb",
+  "leadIn": "499a5e4c7cef9b3c0cba0ebc8aff38429bdf3f23f30c0ec572aeecf60b44134e",
+  "runtime": "498bdf4e11aa3f03873a92b164bcd8da7b650152dd68a99a774c8e3a90053605",
+  "method": "No opening selection or forced phases. Start a Raid at Chain Colossus, use ordinary inputs and shop requests, restore earned intermissions, vote for the Heart in the second slot and Saint of the Last Breath in the finale. Decline any secret extension through the real vote, verify banked victory and stop at an earned clear of the Saint.",
+  "trials": [
+    {
+      "seed": 2851,
+      "route": [
+        {
+          "id": "chain-colossus",
+          "number": 1,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "soldier-1",
+          "deadline": 6300,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1,
+            "reload": 1,
+            "health": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 27.666666666666668,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 0,
+          "banked": 1
+        },
+        {
+          "id": "quarantine-heart",
+          "number": 2,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 830,
+          "weapon": "soldier-1",
+          "deadline": 7130,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 3,
+            "reload": 2,
+            "health": 2,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 41.2,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 0,
+          "banked": 2
+        },
+        {
+          "id": "last-breath-saint",
+          "number": 3,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 2066,
+          "weapon": "soldier-1",
+          "deadline": 9266,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 3,
+            "health": 3,
+            "magazine": 2
+          },
+          "breaths": [
+            {
+              "id": 546,
+              "at": 2126,
+              "release": 2270,
+              "gasp": 0,
+              "rig": 2165,
+              "charge": 3,
+              "caught": 7,
+              "send": 2363,
+              "vent": 2432
+            },
+            {
+              "id": 695,
+              "at": 2547,
+              "release": 2691,
+              "gasp": 0,
+              "rig": 2592,
+              "charge": 3,
+              "caught": 14,
+              "send": 2778,
+              "vent": 2844
+            },
+            {
+              "id": 847,
+              "at": 2968,
+              "release": 3112,
+              "gasp": 0,
+              "rig": 3039,
+              "charge": 3,
+              "caught": 14,
+              "send": 3199,
+              "vent": 3261
+            },
+            {
+              "id": 1013,
+              "at": 3441,
+              "release": 3585,
+              "gasp": 3681,
+              "rig": 3509,
+              "charge": 3,
+              "caught": 11,
+              "send": 3688,
+              "rescued": true,
+              "vent": 3751
+            },
+            {
+              "id": 1163,
+              "at": 3862,
+              "release": 4006,
+              "gasp": 4102,
+              "rig": 3930,
+              "charge": 3,
+              "caught": 11,
+              "send": 4109,
+              "rescued": true
+            }
+          ],
+          "afterCombat": "victory",
+          "outcome": "victory",
+          "cleared": true,
+          "seconds": 69.16666666666667,
+          "hp": 0,
+          "windows": 5,
+          "windowDamage": 6857.220099955577,
+          "damageTaken": 0,
+          "banked": 3
+        }
+      ],
+      "offers": [
+        [
+          "quarantine-heart",
+          "ossuary-leviathan",
+          "bell-triplets"
+        ],
+        [
+          "city-eater",
+          "last-breath-saint",
+          "crown-procession"
+        ]
+      ],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-2",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-3",
+          "at": 0
+        },
+        {
+          "kind": "weapon",
+          "item": "soldier-1",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 1880
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 5066
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 5066
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 5066
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 5066
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 5066
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 5066
+        }
+      ],
+      "result": "earned clear"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+import { drawPage } from './uncounted-presentation.ts';
+import { drawDoor } from './knocker-presentation.ts';
+import { drawStreet } from './walking-presentation.ts';
+import { drawConductorCue } from './conductor-presentation.ts';
+import { drawSkyCue } from './sky-presentation.ts';
+import { drawMothCue } from './moth-presentation.ts';
+import { drawTaxerCue } from './memory-taxer-presentation.ts';
+import { drawCometCue } from './red-comet-presentation.ts';
+import { drawFoldedCue } from './folded-presentation.ts';
+import Phaser from 'phaser';
+import type { EndlessCue } from '../shared/endless-director.ts';
+import { HZ } from '../shared/protocol.ts';
+import { encounterArt } from './encounter-presentation.ts';
+import { number } from './i18n.ts';
+/** Draw the actual signature shapes, including harmless history and route markers. */
+export class EndlessPresentation {
+  private images = new Map<number, Phaser.GameObjects.Image>();
+  private labels = new Map<number, Phaser.GameObjects.Text>();
+  constructor(private scene: Phaser.Scene) {}
+  draw(
+    h: Phaser.GameObjects.Graphics,
+    f: Phaser.GameObjects.Graphics,
+    cues: EndlessCue[],
+    now: number,
+    reduced: boolean,
+    hitboxes: boolean,
+    variantTint=0xffffff,
+    highContrast=false,
+    boss?:{x:number;y:number},
+    feet?:{x:number;y:number;pen?:import('../shared/paper-cutout.ts').Pen},
+  ) {
+    const alive = new Set<number>(),
+      texts = new Set<number>();
+    const image = (
+      id: number,
+      key: string,
+      x: number,
+      y: number,
+      w: number,
+      height = w,
+      frame = 0,
+      originY = 0.5,
+      rotation = 0,
+    ) => {
+      if (!this.scene.textures.exists(key)) return;
+      alive.add(id);
+      let im = this.images.get(id);
+      if (!im) {
+        im = this.scene.add.image(x, y, key, frame);
+        this.images.set(id, im);
+      }
+      im.setTexture(key, frame)
+        .setTint(variantTint)
+        .setPosition(x, y)
+        .setOrigin(0.5, originY)
+        .setDisplaySize(w, height)
+        .setDepth(5 + y / 1000)
+        .setRotation(rotation);
+    };
+    const label = (id: number, text: string, x: number, y: number) => {
+      texts.add(id);
+      let t = this.labels.get(id);
+      if (!t) {
+        t = this.scene.add
+          .text(x, y, text, {
+            fontFamily: 'sans-serif',
+            fontSize: '19px',
+            fontStyle: 'bold',
+            color: '#f2dfad',
+            backgroundColor: '#16352d',
+            padding: { x: 5, y: 3 },
+          })
+          .setOrigin(0.5);
+        this.labels.set(id, t);
+      }
+      t.setText(text).setPosition(x, y).setDepth(8);
+    };
+    const arrow = (x: number, y: number, a: number, color: number) => {
+      const dx = Math.cos(a),
+        dy = Math.sin(a);
+      h.lineStyle(2, color, 0.9)
+        .lineBetween(x - dx * 16, y - dy * 16, x + dx * 16, y + dy * 16)
+        .lineBetween(x + dx * 16, y + dy * 16, x + dx * 5 - dy * 8, y + dy * 5 + dx * 8)
+        .lineBetween(x + dx * 16, y + dy * 16, x + dx * 5 + dy * 8, y + dy * 5 - dx * 8);
+    };
+    for (const c of cues) {
+      if (now >= c.until) continue;
+      const active = now >= c.at;
+      if (c.kind === 'endless-folded') { drawFoldedCue(h, c, now, hitboxes); continue; }
+      if (c.kind === 'endless-comet') { drawCometCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
+      if (c.kind === 'endless-taxer') { drawTaxerCue(h, f, c, now, highContrast, (id, value, x, y) => label(id, number(value), x, y)); continue; }
+      if (c.kind === 'endless-count' || c.kind === 'endless-spotlight' || c.kind === 'endless-ovation') {
+        drawConductorCue(h,f,c,now,reduced,hitboxes,highContrast,boss);
+        continue;
+      }
+      if (c.kind === 'endless-prop' || c.kind === 'endless-march' || c.kind === 'endless-paving') {
+        drawStreet(h,f,c,now,reduced,hitboxes,highContrast,image);
+        continue;
+      }
+      if (c.kind === 'endless-sky') { drawSkyCue(h,f,c,now,reduced,hitboxes,highContrast); continue; }
+      if (c.kind === 'endless-moths') {
+        const clip = encounterArt.find(e => e.bossId === 'moth')!;
+        drawMothCue(h, f, c, now, reduced, hitboxes, highContrast, (id, p, frame, angle) =>
+          image(id, 'moth-action', p.x, p.y, clip.displayCell, clip.displayCell, frame, .5, angle));
+        continue;
+      }
+      if (c.kind === 'endless-hourglass') {
+        if (c.style==='recovery') {
+          const mark=highContrast?0xffffff:0xfbe4a0;
+          h.lineStyle(2,mark,.9).lineBetween(c.x-16,c.y-26,c.x,c.y-17)
+            .lineBetween(c.x,c.y-17,c.x+16,c.y-26);
+          h.lineBetween(c.x-12,c.y-18,c.x,c.y-9).lineBetween(c.x,c.y-9,c.x+12,c.y-18);
+          label(c.id,number(Math.ceil((c.until-now)/HZ)),c.x,c.y-48);
+          continue;
+        }
+        if (c.style==='stride') {
+          const route=highContrast?0xffffff:0xb9c7b2;
+          h.lineStyle(2,route,.54).lineBetween(c.from.x,c.from.y,c.to.x,c.to.y);
+          h.strokeCircle(c.to.x,c.to.y,12);
+          arrow(c.to.x,c.to.y,Math.atan2(c.to.y-c.from.y,c.to.x-c.from.x),route);
+          continue;
+        }
+        if (now<c.warnAt) continue;
+        const pigment=highContrast?0xffffff:c.beat==='replay'?0x9ed1cc:c.beat==='answer'?0xddb5df:0xe9ce98;
+        h.lineStyle(active?3:2,pigment,active?.74:.63);
+        for (const {from,to} of c.spokes) {
+          const dx=to.x-from.x, dy=to.y-from.y, length=Math.hypot(dx,dy);
+          if (length<1) continue;
+          if (c.beat==='first') h.lineBetween(from.x,from.y,to.x,to.y);
+          else for (let next=0;next<length;next+=c.beat==='answer'?18:29) {
+            const a=next/length, b=Math.min(length,next+(c.beat==='answer'?5:13))/length;
+            h.lineBetween(from.x+dx*a,from.y+dy*a,from.x+dx*b,from.y+dy*b);
+          }
+        }
+        const beadCount=c.beat==='first'?1:c.beat==='replay'?2:3;
+        for (let index=0; index<beadCount; index++) {
+          h.fillStyle(pigment,.94).fillCircle(c.x+(index-(beadCount-1)/2)*12,c.y-19,3);
+        }
+        if (!active) label(c.id,number(Math.ceil((c.at-now)/HZ)),c.x,c.y-46);
+      } else if (c.kind === 'endless-page') {
+        drawPage(h,f,c,now,reduced,hitboxes,highContrast,
+          (id,n,x,y)=>label(id,number(n),x,y),feet);
+      } else if (c.kind === 'endless-state') {
+        drawDoor(h,f,c,now,reduced,hitboxes,highContrast,
+          (id,n,x,y)=>label(id,number(n)+' / '+number(3),x,y),feet);
+      }
+    }
+    for (const [id, im] of this.images)
+      if (!alive.has(id)) {
+        im.destroy();
+        this.images.delete(id);
+      }
+    for (const [id, t] of this.labels)
+      if (!texts.has(id)) {
+        t.destroy();
+        this.labels.delete(id);
+      }
+  }
+}

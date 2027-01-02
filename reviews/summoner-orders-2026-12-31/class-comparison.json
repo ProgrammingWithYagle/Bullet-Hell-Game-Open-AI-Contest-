@@ -1,0 +1,3048 @@
+{
+  "passed": true,
+  "baseline": {
+    "sourceCommit": "5b8caefbaea98e689b27e7c4d6440f6aadc29dc5",
+    "protocol": 152,
+    "runtimeSourceSha256": "451f8ee95dd6461cbb40f057dadb9a65f0bc33996649562483797bdfa4bdac67",
+    "contentRevision": "14cb5ba6553bc0199a145eedde113aba76e459e81b9093de43a4f7492c362d34",
+    "sourceSnapshot": "60dffaa2f068d9ddaba938aaf7ad3869a2ea99116bce2e527e4b8278137165d4",
+    "policyArchive": "bb08ac2a39c1e7c1125d51afdc283e321a9f6e791e692ebbebda160a4ca918f4"
+  },
+  "matrix": "ea2ee002aaf0735aba669e1133beb21c57ac2943d46710df8223e2d1183a8f8f",
+  "analysis": "b7452f0257a4d19df1197f5401393c2585eb6c175edd83ec61ff7bb9eb2666ea",
+  "scope": "Standard with three fixed arena and seed pairs. An arms or selected role plan. Solo or reference Soldier as second player. Cross both weapon ceilings and card preferences on Normal. High ceiling and defensive preference on Hard and Insane. Count exact repeated traces separately.",
+  "units": "Full ten-encounter victories per started run. Comparison wins and additional encounters cleared are separate. Distinct traces are deterministic observations, not independent player samples.",
+  "axes": {
+    "build": [
+      "arms",
+      "role"
+    ],
+    "gear": [
+      "mid",
+      "high"
+    ],
+    "mutation": [
+      "offense",
+      "defense"
+    ]
+  },
+  "totals": {
+    "normal": {
+      "runs": 576,
+      "clears": 533,
+      "distinct": 513,
+      "distinctWins": 484,
+      "fights": 5616,
+      "causes": {
+        "clear": 533,
+        "partyDown": 35,
+        "timeout": 8
+      },
+      "losses": {
+        "anatomist": 2,
+        "last-breath-saint": 17,
+        "crow-shepherd": 2,
+        "cinder-foreman": 14,
+        "lantern-warden": 2,
+        "bellringer": 6
+      }
+    },
+    "hard": {
+      "runs": 144,
+      "clears": 71,
+      "distinct": 144,
+      "distinctWins": 71,
+      "fights": 995,
+      "causes": {
+        "partyDown": 73,
+        "clear": 71
+      },
+      "losses": {
+        "lantern-warden": 11,
+        "cinder-foreman": 19,
+        "bellringer": 32,
+        "anatomist": 5,
+        "crow-shepherd": 5,
+        "last-breath-saint": 1
+      }
+    },
+    "insane": {
+      "runs": 144,
+      "clears": 0,
+      "distinct": 144,
+      "distinctWins": 0,
+      "fights": 144,
+      "causes": {
+        "partyDown": 144
+      },
+      "losses": {
+        "constable": 144
+      }
+    }
+  },
+  "normal": {
+    "build": {
+      "pairs": 288,
+      "identical": 0,
+      "differentPlay": 288,
+      "differentChoice": 288,
+      "leftMoreClears": 28,
+      "rightMoreClears": 12,
+      "leftOnlyWon": 27,
+      "rightOnlyWon": 12,
+      "bothWon": 247,
+      "neitherWon": 2
+    },
+    "gear": {
+      "pairs": 288,
+      "identical": 63,
+      "differentPlay": 225,
+      "differentChoice": 205,
+      "leftMoreClears": 5,
+      "rightMoreClears": 3,
+      "leftOnlyWon": 4,
+      "rightOnlyWon": 3,
+      "bothWon": 263,
+      "neitherWon": 18
+    },
+    "mutation": {
+      "pairs": 288,
+      "identical": 0,
+      "differentPlay": 288,
+      "differentChoice": 288,
+      "leftMoreClears": 21,
+      "rightMoreClears": 10,
+      "leftOnlyWon": 17,
+      "rightOnlyWon": 10,
+      "bothWon": 253,
+      "neitherWon": 8
+    }
+  },
+  "profiles": {
+    "soldier": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 8,
+          "distinct": 10,
+          "distinctWins": 8,
+          "fights": 108,
+          "causes": {
+            "clear": 8,
+            "partyDown": 2,
+            "timeout": 2
+          },
+          "losses": {
+            "anatomist": 2,
+            "last-breath-saint": 2
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 4,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 4,
+            "rightOnlyWon": 0,
+            "bothWon": 8,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 4,
+            "differentPlay": 8,
+            "differentChoice": 8,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 10,
+            "neitherWon": 2
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 2,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 2,
+            "bothWon": 8,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 18,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "bellringer": 1,
+            "cinder-foreman": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 11,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 2,
+            "cinder-foreman": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 11,
+          "distinct": 10,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 11,
+            "timeout": 1
+          },
+          "losses": {
+            "last-breath-saint": 1
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 9,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 1,
+            "bothWon": 11,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 5,
+            "differentPlay": 7,
+            "differentChoice": 7,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 0,
+            "bothWon": 11,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 0,
+            "bothWon": 11,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 28,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "crow-shepherd": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "heavy": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 9,
+          "distinct": 11,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 9,
+            "timeout": 3
+          },
+          "losses": {
+            "last-breath-saint": 3
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 3,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 3,
+            "rightOnlyWon": 0,
+            "bothWon": 9,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 1,
+            "differentPlay": 11,
+            "differentChoice": 10,
+            "leftMoreClears": 0,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 1,
+            "bothWon": 10,
+            "neitherWon": 1
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 0,
+            "bothWon": 10,
+            "neitherWon": 1
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 10,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 25,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "cinder-foreman": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "tank": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 11,
+          "distinct": 12,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 11,
+            "timeout": 1
+          },
+          "losses": {
+            "last-breath-saint": 1
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 1,
+            "bothWon": 11,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 2,
+            "differentPlay": 10,
+            "differentChoice": 10,
+            "leftMoreClears": 0,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 1,
+            "bothWon": 11,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 0,
+            "bothWon": 11,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 9,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 5,
+            "differentPlay": 7,
+            "differentChoice": 6,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "medic": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 1,
+            "differentPlay": 11,
+            "differentChoice": 11,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 2,
+            "differentPlay": 10,
+            "differentChoice": 9,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "mage": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 10,
+          "distinct": 9,
+          "distinctWins": 8,
+          "fights": 110,
+          "causes": {
+            "clear": 10,
+            "partyDown": 2
+          },
+          "losses": {
+            "cinder-foreman": 2
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 8,
+          "distinct": 11,
+          "distinctWins": 8,
+          "fights": 103,
+          "causes": {
+            "clear": 8,
+            "partyDown": 4
+          },
+          "losses": {
+            "cinder-foreman": 3,
+            "crow-shepherd": 1
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 4,
+            "rightMoreClears": 2,
+            "leftOnlyWon": 4,
+            "rightOnlyWon": 2,
+            "bothWon": 6,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 4,
+            "differentPlay": 8,
+            "differentChoice": 7,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 9,
+            "neitherWon": 3
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 4,
+            "rightMoreClears": 2,
+            "leftOnlyWon": 4,
+            "rightOnlyWon": 2,
+            "bothWon": 6,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 17,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "lantern-warden": 1,
+            "cinder-foreman": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 13,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 1,
+            "lantern-warden": 1,
+            "crow-shepherd": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 10,
+          "distinct": 10,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 10,
+            "partyDown": 2
+          },
+          "losses": {
+            "last-breath-saint": 2
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 0,
+            "bothWon": 10,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 3,
+            "differentPlay": 9,
+            "differentChoice": 9,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 11,
+            "neitherWon": 1
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 0,
+            "bothWon": 10,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 16,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 1,
+            "cinder-foreman": 1,
+            "crow-shepherd": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "partyDown": 1,
+            "clear": 2
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "engineer": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 7,
+          "distinct": 11,
+          "distinctWins": 7,
+          "fights": 91,
+          "causes": {
+            "clear": 7,
+            "partyDown": 5
+          },
+          "losses": {
+            "bellringer": 2,
+            "cinder-foreman": 3
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 5,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 5,
+            "rightOnlyWon": 0,
+            "bothWon": 7,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 3,
+            "differentPlay": 9,
+            "differentChoice": 7,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 0,
+            "bothWon": 9,
+            "neitherWon": 2
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 1,
+            "bothWon": 8,
+            "neitherWon": 1
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 9,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 16,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "anatomist": 1,
+            "bellringer": 1,
+            "crow-shepherd": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 3,
+            "differentPlay": 9,
+            "differentChoice": 8,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 11,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 2,
+            "cinder-foreman": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 18,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 1,
+            "cinder-foreman": 1,
+            "last-breath-saint": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "assassin": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 1,
+            "differentPlay": 11,
+            "differentChoice": 7,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 25,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "cinder-foreman": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 9,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 4,
+            "differentPlay": 8,
+            "differentChoice": 7,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 9,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 18,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "bellringer": 1,
+            "cinder-foreman": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "bard": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 1,
+            "differentPlay": 11,
+            "differentChoice": 9,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 15,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "lantern-warden": 1,
+            "bellringer": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 17,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "anatomist": 1,
+            "bellringer": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 2,
+            "differentPlay": 10,
+            "differentChoice": 9,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 10,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "anatomist": 1,
+            "bellringer": 2
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "swordsman": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 10,
+          "distinct": 10,
+          "distinctWins": 8,
+          "fights": 120,
+          "causes": {
+            "clear": 10,
+            "partyDown": 2
+          },
+          "losses": {
+            "last-breath-saint": 2
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 2,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 2,
+            "bothWon": 10,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 2,
+            "differentPlay": 10,
+            "differentChoice": 9,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 11,
+            "neitherWon": 1
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 0,
+            "bothWon": 10,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 17,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "lantern-warden": 1,
+            "cinder-foreman": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 12,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "cinder-foreman": 2,
+            "lantern-warden": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 4,
+            "differentPlay": 8,
+            "differentChoice": 8,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 25,
+          "causes": {
+            "partyDown": 1,
+            "clear": 2
+          },
+          "losses": {
+            "cinder-foreman": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "summoner": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 9,
+          "distinct": 12,
+          "distinctWins": 9,
+          "fights": 118,
+          "causes": {
+            "clear": 9,
+            "partyDown": 3
+          },
+          "losses": {
+            "crow-shepherd": 1,
+            "last-breath-saint": 2
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 3,
+          "distinct": 8,
+          "distinctWins": 3,
+          "fights": 74,
+          "causes": {
+            "partyDown": 9,
+            "clear": 3
+          },
+          "losses": {
+            "cinder-foreman": 6,
+            "lantern-warden": 2,
+            "last-breath-saint": 1
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 8,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 7,
+            "rightOnlyWon": 1,
+            "bothWon": 2,
+            "neitherWon": 2
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 4,
+            "differentPlay": 8,
+            "differentChoice": 7,
+            "leftMoreClears": 1,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 1,
+            "bothWon": 5,
+            "neitherWon": 5
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 4,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 4,
+            "bothWon": 4,
+            "neitherWon": 4
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 6,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "lantern-warden": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 7,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "bellringer": 1,
+            "lantern-warden": 2
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 11,
+          "distinct": 12,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 11,
+            "timeout": 1
+          },
+          "losses": {
+            "last-breath-saint": 1
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 1,
+            "bothWon": 11,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 1,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 1,
+            "rightOnlyWon": 0,
+            "bothWon": 11,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 1,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 1,
+            "bothWon": 11,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 18,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "bellringer": 1,
+            "cinder-foreman": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 18,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "cinder-foreman": 1,
+            "anatomist": 1,
+            "crow-shepherd": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "ranger": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 8,
+          "distinct": 10,
+          "distinctWins": 8,
+          "fights": 106,
+          "causes": {
+            "clear": 8,
+            "partyDown": 4
+          },
+          "losses": {
+            "last-breath-saint": 2,
+            "bellringer": 2
+          }
+        },
+        "role": {
+          "runs": 12,
+          "clears": 10,
+          "distinct": 11,
+          "distinctWins": 10,
+          "fights": 106,
+          "causes": {
+            "clear": 10,
+            "partyDown": 2
+          },
+          "losses": {
+            "bellringer": 2
+          }
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 2,
+            "rightMoreClears": 4,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 4,
+            "bothWon": 6,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 3,
+            "differentPlay": 9,
+            "differentChoice": 8,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 9,
+            "neitherWon": 3
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 4,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 2,
+            "rightOnlyWon": 0,
+            "bothWon": 8,
+            "neitherWon": 2
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 14,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "cinder-foreman": 2,
+            "anatomist": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 11,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "cinder-foreman": 1,
+            "bellringer": 2
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 3,
+            "differentPlay": 9,
+            "differentChoice": 9,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 1,
+          "distinct": 3,
+          "distinctWins": 1,
+          "fights": 18,
+          "causes": {
+            "partyDown": 2,
+            "clear": 1
+          },
+          "losses": {
+            "cinder-foreman": 1,
+            "bellringer": 1
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "partyDown": 1,
+            "clear": 2
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    },
+    "alchemist": {
+      "normal-solo": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 9,
+          "distinctWins": 9,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 10,
+          "distinctWins": 10,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 5,
+            "differentPlay": 7,
+            "differentChoice": 7,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 22,
+          "causes": {
+            "partyDown": 1,
+            "clear": 2
+          },
+          "losses": {
+            "lantern-warden": 1
+          }
+        }
+      },
+      "insane-solo": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      },
+      "normal-pair": {
+        "arms": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 12,
+          "distinctWins": 12,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 12,
+          "clears": 12,
+          "distinct": 11,
+          "distinctWins": 11,
+          "fights": 120,
+          "causes": {
+            "clear": 12
+          },
+          "losses": {}
+        },
+        "pairs": {
+          "build": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "gear": {
+            "pairs": 12,
+            "identical": 1,
+            "differentPlay": 11,
+            "differentChoice": 11,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          },
+          "mutation": {
+            "pairs": 12,
+            "identical": 0,
+            "differentPlay": 12,
+            "differentChoice": 12,
+            "leftMoreClears": 0,
+            "rightMoreClears": 0,
+            "leftOnlyWon": 0,
+            "rightOnlyWon": 0,
+            "bothWon": 12,
+            "neitherWon": 0
+          }
+        }
+      },
+      "hard-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 3,
+          "distinct": 3,
+          "distinctWins": 3,
+          "fights": 30,
+          "causes": {
+            "clear": 3
+          },
+          "losses": {}
+        },
+        "role": {
+          "runs": 3,
+          "clears": 2,
+          "distinct": 3,
+          "distinctWins": 2,
+          "fights": 23,
+          "causes": {
+            "clear": 2,
+            "partyDown": 1
+          },
+          "losses": {
+            "bellringer": 1
+          }
+        }
+      },
+      "insane-pair": {
+        "arms": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        },
+        "role": {
+          "runs": 3,
+          "clears": 0,
+          "distinct": 3,
+          "distinctWins": 0,
+          "fights": 3,
+          "causes": {
+            "partyDown": 3
+          },
+          "losses": {
+            "constable": 3
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "sourceCommit": "97b58201a46a7c997085b2a86c8247fbc28f5706",
+  "protocol": 130,
+  "previews": [
+    {
+      "audience": "testing",
+      "url": "http://127.0.0.1:5504/",
+      "endpoint": "http://127.0.0.1:2880",
+      "backendStartedAt": "2026-12-05T19:00:37.398Z",
+      "files": 2239,
+      "sourceCommit": "97b58201a46a7c997085b2a86c8247fbc28f5706",
+      "contentRevision": "1f887c46a55b65b8ce3c3ab6ff9ec627b70d2ac96ce8c563f0d64bd6291db5e8",
+      "rooms": 0,
+      "connections": 0
+    },
+    {
+      "audience": "public",
+      "url": "http://127.0.0.1:5505/",
+      "endpoint": "http://127.0.0.1:2881",
+      "backendStartedAt": "2026-12-05T19:00:37.399Z",
+      "files": 2239,
+      "sourceCommit": "97b58201a46a7c997085b2a86c8247fbc28f5706",
+      "contentRevision": "1f887c46a55b65b8ce3c3ab6ff9ec627b70d2ac96ce8c563f0d64bd6291db5e8",
+      "rooms": 0,
+      "connections": 0
+    }
+  ],
+  "rollback": {
+    "path": "output/review-rollback.zip",
+    "sourceCommit": "43757fce70fc6910cfec906282fead7433642dc9",
+    "protocol": 129,
+    "sha256": "86560903db976f83416a185e97fe3780725440d1dda32c602d68f3cb81059bac",
+    "restoredFiles": 4481,
+    "bytes": 898033038
+  },
+  "serviceYardWip": {
+    "patchExact": true,
+    "logExact": true,
+    "originalFocusedTests": {
+      "passed": 4,
+      "failed": 1,
+      "total": 5
+    }
+  },
+  "checkedAt": "2026-12-05T19:30:26.612Z"
+}

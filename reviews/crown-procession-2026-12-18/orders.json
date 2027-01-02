@@ -1,0 +1,1824 @@
+{
+  "passed": true,
+  "source": "011d400f392b34868a0351ee17a31be0f17d177b",
+  "protocol": 143,
+  "revision": "5d84b8188ab6dbfbe4a6e6d11ff7007039582ebccab29dcfd3b7ee37f97fd60d",
+  "sourceSnapshotSha256": "ec99ba6038130d8e48120cdc532fd2c87a9920b00162f1e4a53456919153eeb5",
+  "runtimeSourceSha256": "9c79bae5007166c5b186c704668ae645efd31a1bbaa9b8f5ac8640610000a783",
+  "driverSha256": "94c141c4c228c624e7d37573a912c7d3b066bb642d4371b0f8ca255066424a80",
+  "policySha256": "917da98204756063f6361cfc6c67df2c5bdc9f6832d9da8050ebc2ef89edf1a9",
+  "checkSha256": "8fe7ddfe57b8c999e618f7ead5fbf0bfa3065a34e6a4e1a15ca0fef88d640aaf",
+  "runtimeSha256": "55a5772b78730faf361ef61dda84d18bb6880588c225a1b5c3b3b7bec8edca7d",
+  "floorSha256": "9d1a030b508ae9916eef25df5d826aad7ca70b71e22abb3e69fd08788cfa0b60",
+  "controllerSha256": "6849909e5f5fc0b8c9fe83ecc9dfe87d88f375d5f8a43d47786b396fcc16191a",
+  "runnerSha256": "024577375be18f130bf21be72ba6a9e1de7a958cfcd75f93b7711daf583ce0cd",
+  "priorSha256": "d03cf69b35b0ca6641911f211882a384f060afd2a9719b1b4d61754d444c36a8",
+  "inputs": [
+    {
+      "name": "orders02-gatehouse.json",
+      "sha256": "d3ce2755bef7ebfa569738e7a526dc9476929a92b585b11e0e7551d636035a59"
+    },
+    {
+      "name": "orders02-triage-yard.json",
+      "sha256": "d1099146c013f8c41171937c7634b42e90c94aec6de19541c40189e11de2daf4"
+    },
+    {
+      "name": "orders02-ossuary-works.json",
+      "sha256": "56d448626437f4eebcded8a7529815401ee421f066c0ba3fe7b35d5929966ebc"
+    },
+    {
+      "name": "orders02-sunken-chapel.json",
+      "sha256": "cf51866e668493cbaf9c3f96a29add4189139682a89ae9cc0f80641cf8a1373b"
+    },
+    {
+      "name": "orders02-bell-foundry.json",
+      "sha256": "88a8e32c5a8e5d9d5f609a9c7741fc398d3c4ed053a3fe1efbd7698386c33380"
+    },
+    {
+      "name": "orders02-crown-crypt.json",
+      "sha256": "1f1112b73d7d181ca671afefa83a095809bd1d66a4c59626ec73d857556998f2"
+    }
+  ],
+  "summary": [
+    {
+      "sp": 10,
+      "focus": false,
+      "wins": 2,
+      "deadline": 3,
+      "earlier": 1,
+      "remainingPercent": 5.176172624709946,
+      "orders": 0
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "wins": 2,
+      "deadline": 3,
+      "earlier": 1,
+      "remainingPercent": 5.535548078956008,
+      "orders": 260
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "wins": 4,
+      "deadline": 1,
+      "earlier": 1,
+      "remainingPercent": 9.968676483228109,
+      "orders": 0
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "wins": 5,
+      "deadline": 1,
+      "earlier": 0,
+      "remainingPercent": 0.5965190944156756,
+      "orders": 309
+    }
+  ],
+  "rows": [
+    {
+      "sp": 10,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10796,
+      "skippedE": 10796,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "gatehouse",
+      "seed": 3181,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 593.4244208234311,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 3,
+        "last-word": 25
+      },
+      "red": 70,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 36,
+      "breaks": 68,
+      "markedBreaks": 36,
+      "transferred": 7379.078400000044,
+      "bonusDamage": 8675.04960000006,
+      "openingDamage": 26025.148799999974,
+      "direct": 27506.64816000007,
+      "shootingTicks": 10796,
+      "travel": 10790.370036315533,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "orders": 45,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10800,
+      "skippedE": 10800,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "gatehouse",
+      "seed": 3181,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 1857.5626208233255,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 2,
+        "last-word": 25
+      },
+      "red": 69,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 36,
+      "breaks": 53,
+      "markedBreaks": 36,
+      "transferred": 7729.722000000051,
+      "bonusDamage": 8059.53600000009,
+      "openingDamage": 24178.608000000284,
+      "direct": 25891.8663600004,
+      "shootingTicks": 10800,
+      "travel": 10115.028531275795,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10127,
+      "skippedE": 10127,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "gatehouse",
+      "seed": 3181,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 10132,
+      "hz": 30,
+      "seconds": 337.73333333333335,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 72,
+        "reply": 2,
+        "last-word": 24
+      },
+      "red": 62,
+      "marches": 24,
+      "opened": 24,
+      "cancelled": 36,
+      "breaks": 59,
+      "markedBreaks": 36,
+      "transferred": 7439.09400000014,
+      "bonusDamage": 8848.477180274444,
+      "openingDamage": 26545.431540823694,
+      "direct": 28040.056980823734,
+      "shootingTicks": 10127,
+      "travel": 8151.079033178679,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "orders": 55,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10775,
+      "skippedE": 10775,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "gatehouse",
+      "seed": 3181,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 1269.8394608230756,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 3,
+        "last-word": 26
+      },
+      "red": 61,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 45,
+      "breaks": 60,
+      "markedBreaks": 45,
+      "transferred": 8586.558000000125,
+      "bonusDamage": 8021.143200000122,
+      "openingDamage": 24063.429600000614,
+      "direct": 25622.75352000064,
+      "shootingTicks": 10775,
+      "travel": 10837.499632478883,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10762,
+      "skippedE": 10762,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "triage-yard",
+      "seed": 3187,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 2442.9589808233236,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 0,
+        "last-word": 25
+      },
+      "red": 63,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 40,
+      "breaks": 60,
+      "markedBreaks": 40,
+      "transferred": 7584.645600000047,
+      "bonusDamage": 7937.316000000096,
+      "openingDamage": 23811.94800000019,
+      "direct": 25451.54640000028,
+      "shootingTicks": 10762,
+      "travel": 9927.086606889861,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "orders": 50,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10400,
+      "skippedE": 10400,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "triage-yard",
+      "seed": 3187,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 10404,
+      "hz": 30,
+      "seconds": 346.8,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 75,
+        "reply": 3,
+        "last-word": 25
+      },
+      "red": 61,
+      "marches": 25,
+      "opened": 25,
+      "cancelled": 41,
+      "breaks": 55,
+      "markedBreaks": 41,
+      "transferred": 7308.975600000046,
+      "bonusDamage": 8825.873300274474,
+      "openingDamage": 26477.619900823556,
+      "direct": 28170.175380823675,
+      "shootingTicks": 10400,
+      "travel": 9740.723134553513,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10799,
+      "skippedE": 10799,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "triage-yard",
+      "seed": 3187,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 195.91566082300798,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 2,
+        "last-word": 25
+      },
+      "red": 68,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 37,
+      "breaks": 66,
+      "markedBreaks": 37,
+      "transferred": 7404.825600000128,
+      "bonusDamage": 8800.394400000145,
+      "openingDamage": 26401.183200000785,
+      "direct": 27878.409720000807,
+      "shootingTicks": 10799,
+      "travel": 10889.42136476421,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "orders": 51,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9954,
+      "skippedE": 9954,
+      "hits": [
+        {
+          "now": 4734,
+          "damage": 74.97,
+          "x": 600.2887466380361,
+          "y": 723.0985818631547,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "triage-yard",
+      "seed": 3187,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9957,
+      "hz": 30,
+      "seconds": 331.9,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 72,
+        "reply": 2,
+        "last-word": 24
+      },
+      "red": 54,
+      "marches": 24,
+      "opened": 24,
+      "cancelled": 43,
+      "breaks": 57,
+      "markedBreaks": 43,
+      "transferred": 7863.562800000122,
+      "bonusDamage": 8668.97114027448,
+      "openingDamage": 26006.913420823785,
+      "direct": 27615.588180823837,
+      "shootingTicks": 9954,
+      "travel": 8815.51946770094,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10670,
+      "skippedE": 10670,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "ossuary-works",
+      "seed": 3119,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 10678,
+      "hz": 30,
+      "seconds": 355.93333333333334,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 77,
+        "reply": 1,
+        "last-word": 25
+      },
+      "red": 62,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 40,
+      "breaks": 66,
+      "markedBreaks": 40,
+      "transferred": 6992.685420823284,
+      "bonusDamage": 9139.536000000062,
+      "openingDamage": 27418.60800000024,
+      "direct": 28486.465560000313,
+      "shootingTicks": 10670,
+      "travel": 9725.568239404669,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "orders": 42,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10764,
+      "skippedE": 10764,
+      "hits": [
+        {
+          "now": 9354,
+          "damage": 74.97,
+          "x": 873.6857631343082,
+          "y": 937.7521890118537,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "ossuary-works",
+      "seed": 3119,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 10777,
+      "hz": 30,
+      "seconds": 359.23333333333335,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 6,
+        "last-word": 25
+      },
+      "red": 71,
+      "marches": 26,
+      "opened": 25,
+      "cancelled": 38,
+      "breaks": 51,
+      "markedBreaks": 38,
+      "transferred": 7645.676400000025,
+      "bonusDamage": 8682.645600000065,
+      "openingDamage": 26047.936800000298,
+      "direct": 27833.474580823713,
+      "shootingTicks": 10764,
+      "travel": 12868.791151743355,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9110,
+      "skippedE": 9110,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "ossuary-works",
+      "seed": 3119,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9110,
+      "hz": 30,
+      "seconds": 303.6666666666667,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 66,
+        "reply": 0,
+        "last-word": 22
+      },
+      "red": 53,
+      "marches": 22,
+      "opened": 22,
+      "cancelled": 34,
+      "breaks": 57,
+      "markedBreaks": 34,
+      "transferred": 6018.436800000127,
+      "bonusDamage": 9338.646180274522,
+      "openingDamage": 28015.938540823685,
+      "direct": 29460.714180823743,
+      "shootingTicks": 9110,
+      "travel": 7056.649315298609,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "orders": 52,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9772,
+      "skippedE": 9772,
+      "hits": [
+        {
+          "now": 5575,
+          "damage": 74.97,
+          "x": 948.5920302566379,
+          "y": 260.8652811444368,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "ossuary-works",
+      "seed": 3119,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9791,
+      "hz": 30,
+      "seconds": 326.3666666666667,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 71,
+        "reply": 4,
+        "last-word": 23
+      },
+      "red": 56,
+      "marches": 24,
+      "opened": 23,
+      "cancelled": 41,
+      "breaks": 56,
+      "markedBreaks": 41,
+      "transferred": 7269.409980823061,
+      "bonusDamage": 8886.93120000014,
+      "openingDamage": 26660.793600000892,
+      "direct": 28209.741000000933,
+      "shootingTicks": 9772,
+      "travel": 9934.89196894924,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9367,
+      "skippedE": 9367,
+      "hits": [
+        {
+          "now": 8953,
+          "damage": 74.97,
+          "x": 1026.5501858304294,
+          "y": 279.5358426354301,
+          "style": "order"
+        },
+        {
+          "now": 9375,
+          "damage": 68.28,
+          "x": 577.8315644124165,
+          "y": 247.96870503672005,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "sunken-chapel",
+      "seed": 3191,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 9375,
+      "hz": 30,
+      "seconds": 312.5,
+      "initial": 35479.1509808236,
+      "remaining": 5946.298620823297,
+      "phaseCount": 4,
+      "counts": {
+        "order": 67,
+        "reply": 1,
+        "last-word": 22
+      },
+      "red": 67,
+      "marches": 23,
+      "opened": 22,
+      "cancelled": 23,
+      "breaks": 52,
+      "markedBreaks": 23,
+      "transferred": 5775.667200000029,
+      "bonusDamage": 7470.630000000083,
+      "openingDamage": 22411.890000000138,
+      "direct": 23757.185160000212,
+      "shootingTicks": 9367,
+      "travel": 8829.097017081396,
+      "remainingHealth": [
+        0
+      ],
+      "damageTaken": [
+        143.25
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "orders": 46,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10724,
+      "skippedE": 10724,
+      "hits": [
+        {
+          "now": 3531,
+          "damage": 74.97,
+          "x": 624.318675807331,
+          "y": 732.6088044491893,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "sunken-chapel",
+      "seed": 3191,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 1259.3992208232985,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 5,
+        "last-word": 26
+      },
+      "red": 71,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 37,
+      "breaks": 54,
+      "markedBreaks": 37,
+      "transferred": 7654.305600000043,
+      "bonusDamage": 8325.979200000103,
+      "openingDamage": 24977.937600000132,
+      "direct": 26565.44616000021,
+      "shootingTicks": 10724,
+      "travel": 9854.376968877012,
+      "remainingHealth": [
+        68.28
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10449,
+      "skippedE": 10449,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "sunken-chapel",
+      "seed": 3191,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 10535,
+      "hz": 30,
+      "seconds": 351.1666666666667,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 75,
+        "reply": 2,
+        "last-word": 25
+      },
+      "red": 68,
+      "marches": 25,
+      "opened": 25,
+      "cancelled": 34,
+      "breaks": 58,
+      "markedBreaks": 34,
+      "transferred": 7094.376000000135,
+      "bonusDamage": 8858.016380274465,
+      "openingDamage": 26574.049140823765,
+      "direct": 28384.77498082381,
+      "shootingTicks": 10449,
+      "travel": 9265.682193502456,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "orders": 53,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9723,
+      "skippedE": 9723,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "sunken-chapel",
+      "seed": 3191,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9744,
+      "hz": 30,
+      "seconds": 324.8,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 70,
+        "reply": 1,
+        "last-word": 23
+      },
+      "red": 48,
+      "marches": 24,
+      "opened": 23,
+      "cancelled": 45,
+      "breaks": 60,
+      "markedBreaks": 46,
+      "transferred": 7887.444180823171,
+      "bonusDamage": 8841.126000000113,
+      "openingDamage": 26523.378000000655,
+      "direct": 27591.706800000662,
+      "shootingTicks": 9723,
+      "travel": 8377.802336270519,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9118,
+      "skippedE": 9118,
+      "hits": [
+        {
+          "now": 6414,
+          "damage": 74.97,
+          "x": 957.5646725225844,
+          "y": 314.2856996172169,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "bell-foundry",
+      "seed": 3203,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9120,
+      "hz": 30,
+      "seconds": 304,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 66,
+        "reply": 1,
+        "last-word": 22
+      },
+      "red": 59,
+      "marches": 22,
+      "opened": 22,
+      "cancelled": 29,
+      "breaks": 56,
+      "markedBreaks": 29,
+      "transferred": 5743.148400000028,
+      "bonusDamage": 9499.096940274529,
+      "openingDamage": 28497.290820823542,
+      "direct": 29736.00258082361,
+      "shootingTicks": 9118,
+      "travel": 8921.721762876796,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "orders": 41,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10361,
+      "skippedE": 10361,
+      "hits": [
+        {
+          "now": 8572,
+          "damage": 74.97,
+          "x": 712.8514654915432,
+          "y": 339.49703732716046,
+          "style": "order"
+        },
+        {
+          "now": 10419,
+          "damage": 68.28,
+          "x": 387.976501772854,
+          "y": 229.06224970999494,
+          "style": "last-word"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "bell-foundry",
+      "seed": 3203,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10419,
+      "hz": 30,
+      "seconds": 347.3,
+      "initial": 35479.1509808236,
+      "remaining": 3280.1929808233103,
+      "phaseCount": 4,
+      "counts": {
+        "order": 75,
+        "reply": 5,
+        "last-word": 25
+      },
+      "red": 73,
+      "marches": 25,
+      "opened": 25,
+      "cancelled": 31,
+      "breaks": 54,
+      "markedBreaks": 31,
+      "transferred": 7059.506400000032,
+      "bonusDamage": 7774.016400000093,
+      "openingDamage": 23322.049200000238,
+      "direct": 25139.451600000313,
+      "shootingTicks": 10361,
+      "travel": 11363.2989261898,
+      "remainingHealth": [
+        0
+      ],
+      "damageTaken": [
+        143.25
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10136,
+      "skippedE": 10136,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "bell-foundry",
+      "seed": 3203,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 10141,
+      "hz": 30,
+      "seconds": 338.03333333333336,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 72,
+        "reply": 1,
+        "last-word": 24
+      },
+      "red": 61,
+      "marches": 24,
+      "opened": 24,
+      "cancelled": 36,
+      "breaks": 54,
+      "markedBreaks": 36,
+      "transferred": 7057.44000000012,
+      "bonusDamage": 8860.605600000135,
+      "openingDamage": 26581.81680000076,
+      "direct": 28421.710980823827,
+      "shootingTicks": 10136,
+      "travel": 8615.100195810575,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "orders": 46,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9506,
+      "skippedE": 9506,
+      "hits": [
+        {
+          "now": 7482,
+          "damage": 92.61,
+          "x": 640.2219416581677,
+          "y": 569.0448634711241,
+          "style": "last-word"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "bell-foundry",
+      "seed": 3203,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9563,
+      "hz": 30,
+      "seconds": 318.76666666666665,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 69,
+        "reply": 6,
+        "last-word": 23
+      },
+      "red": 59,
+      "marches": 23,
+      "opened": 23,
+      "cancelled": 38,
+      "breaks": 51,
+      "markedBreaks": 38,
+      "transferred": 6412.024800000142,
+      "bonusDamage": 9023.5156602745,
+      "openingDamage": 27070.54698082381,
+      "direct": 29067.126180823805,
+      "shootingTicks": 9506,
+      "travel": 10573.459414220177,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        92.61
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10800,
+      "skippedE": 10800,
+      "hits": [],
+      "classId": "summoner",
+      "arenaId": "crown-crypt",
+      "seed": 3163,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 2036.0905808233576,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 1,
+        "last-word": 26
+      },
+      "red": 72,
+      "marches": 26,
+      "opened": 26,
+      "cancelled": 32,
+      "breaks": 60,
+      "markedBreaks": 32,
+      "transferred": 6727.795200000017,
+      "bonusDamage": 8344.576800000046,
+      "openingDamage": 25033.73040000019,
+      "direct": 26715.26520000032,
+      "shootingTicks": 10800,
+      "travel": 10781.06386907522,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 10,
+      "focus": true,
+      "orders": 36,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 10727,
+      "skippedE": 10727,
+      "hits": [
+        {
+          "now": 6888,
+          "damage": 74.97,
+          "x": 799.72487769899,
+          "y": 636.4993993815367,
+          "style": "order"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "crown-crypt",
+      "seed": 3163,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 10800,
+      "hz": 30,
+      "seconds": 360,
+      "initial": 35479.1509808236,
+      "remaining": 5386.637940823362,
+      "phaseCount": 4,
+      "counts": {
+        "order": 78,
+        "reply": 6,
+        "last-word": 26
+      },
+      "red": 81,
+      "marches": 26,
+      "opened": 25,
+      "cancelled": 28,
+      "breaks": 52,
+      "markedBreaks": 28,
+      "transferred": 7471.645200000017,
+      "bonusDamage": 7083.115200000073,
+      "openingDamage": 21249.34560000016,
+      "direct": 22620.86784000026,
+      "shootingTicks": 10727,
+      "travel": 10813.651714281586,
+      "remainingHealth": [
+        68.28
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": false,
+      "orders": 0,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 4515,
+      "skippedE": 4515,
+      "hits": [
+        {
+          "now": 2692,
+          "damage": 74.97,
+          "x": 518.9377088836976,
+          "y": 568.7235188608546,
+          "style": "order"
+        },
+        {
+          "now": 4542,
+          "damage": 68.28,
+          "x": 526.3201791621642,
+          "y": 687.4105881136611,
+          "style": "last-word"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "crown-crypt",
+      "seed": 3163,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 4542,
+      "hz": 30,
+      "seconds": 151.4,
+      "initial": 35479.1509808236,
+      "remaining": 21024.895020823136,
+      "phaseCount": 2,
+      "counts": {
+        "order": 33,
+        "reply": 1,
+        "last-word": 11
+      },
+      "red": 29,
+      "marches": 11,
+      "opened": 11,
+      "cancelled": 16,
+      "breaks": 23,
+      "markedBreaks": 16,
+      "transferred": 2726.118000000097,
+      "bonusDamage": 3602.5836000001273,
+      "openingDamage": 10807.750800000384,
+      "direct": 11728.137960000367,
+      "shootingTicks": 4515,
+      "travel": 4551.649325102443,
+      "remainingHealth": [
+        0
+      ],
+      "damageTaken": [
+        143.25
+      ],
+      "unregulated": []
+    },
+    {
+      "sp": 12,
+      "focus": true,
+      "orders": 52,
+      "hold": true,
+      "usedE": 0,
+      "attemptedE": 9466,
+      "skippedE": 9466,
+      "hits": [
+        {
+          "now": 7899,
+          "damage": 92.61,
+          "x": 739.6185189060393,
+          "y": 673.5805830295399,
+          "style": "last-word"
+        }
+      ],
+      "classId": "summoner",
+      "arenaId": "crown-crypt",
+      "seed": 3163,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "marked",
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4",
+            "summoner-beaconwork-path-1-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 9473,
+      "hz": 30,
+      "seconds": 315.76666666666665,
+      "initial": 35479.1509808236,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "order": 69,
+        "reply": 0,
+        "last-word": 22
+      },
+      "red": 51,
+      "marches": 23,
+      "opened": 23,
+      "cancelled": 39,
+      "breaks": 53,
+      "markedBreaks": 39,
+      "transferred": 7184.156400000152,
+      "bonusDamage": 8995.158020274479,
+      "openingDamage": 26985.47406082373,
+      "direct": 28294.994580823757,
+      "shootingTicks": 9466,
+      "travel": 9015.676749563065,
+      "remainingHealth": [
+        105
+      ],
+      "damageTaken": [
+        92.61
+      ],
+      "unregulated": []
+    }
+  ],
+  "method": "Solo Summoner with the Braided Staff, a medkit and automatic primary, Q and ultimate requests. Leave Gather unused. Crazed on Hellish in six arenas. The 10 SP Escort measurements reproduced all six controls. The 12 SP test buys the first skill of both remaining Beaconwork lanes. Focus uses only visible marks through the normal retinue order."
+}

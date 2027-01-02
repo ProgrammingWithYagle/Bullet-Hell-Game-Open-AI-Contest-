@@ -1,0 +1,230 @@
+{
+  "passed": true,
+  "protocol": 140,
+  "tests": 3393,
+  "checks": 7,
+  "contentRevision": "fb029872b588fe9e33505ec2c590cee921398eaeeae485294e6092096390cee8",
+  "priorHead": "efd3e44d16cb81f7fed2186760e30785011e36a8",
+  "issuedPracticeFixtures": 26693,
+  "native": [
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "gatehouse",
+      "form": "normal",
+      "raw": "testing-worker-gatehouse-normal.json",
+      "rawSha256": "6053d8aedab0960cb3183102994d550119e96c00b843aad747b3de926debe6f7",
+      "log": "testing-worker-gatehouse-normal.log",
+      "logSha256": "2bf3b0dfec406ca0c7a8bd54b9a0af5f1f0cdd05cd33d489130f80e57ec78366",
+      "folder": "native-source01",
+      "damage": 143.01000000000022,
+      "openingDamage": 23.01000000000022,
+      "reversals": 1,
+      "windows": 1,
+      "physicalWarnings": 4,
+      "releasedRuptures": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "raw": "testing-worker-bell-foundry-brutal.json",
+      "rawSha256": "cc6a9cd4f2e98e7b82fcccd6fec941fa3c6f062780a80da6d625918fdf3f268f",
+      "log": "testing-worker-bell-foundry-brutal.log",
+      "logSha256": "d4eed668c6057bf9b5a4d0d5340f3c7734402163066f9f6764f1664deba9deac",
+      "folder": "native-source01",
+      "damage": 568.6949999999706,
+      "openingDamage": 448.6949999999706,
+      "reversals": 1,
+      "windows": 1,
+      "physicalWarnings": 7,
+      "releasedRuptures": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "worker",
+      "audience": "testing",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "raw": "testing-worker-ossuary-works-crazed.json",
+      "rawSha256": "91ce41733ca7f10e64dcdb18f3286a654125cd07a3134fb12e1340359f25ef2a",
+      "log": "testing-worker-ossuary-works-crazed.log",
+      "logSha256": "3f566a5dfbc6e876c380db4cec22da36b2a489658b99ab5c7f4ecb7f95a85ec1",
+      "folder": "native-source01",
+      "damage": 641.5599999999649,
+      "openingDamage": 483.2099999999664,
+      "reversals": 1,
+      "windows": 1,
+      "physicalWarnings": 8,
+      "releasedRuptures": 1
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "gatehouse",
+      "form": "normal",
+      "raw": "testing-peer-gatehouse-normal.json",
+      "rawSha256": "0d2c5b769bb6d8582bf36763a76b2a45ea62724de4a985852dcb3021f8a8af15",
+      "log": "testing-peer-gatehouse-normal.log",
+      "logSha256": "aba1059db86d1e3c92f6067343517133f215a48336f22b58c83503ee534053ca",
+      "folder": "native-source01",
+      "damage": 143.009765625,
+      "openingDamage": 23.009765625,
+      "reversals": 1,
+      "windows": 1,
+      "physicalWarnings": 4,
+      "releasedRuptures": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "raw": "testing-peer-bell-foundry-brutal.json",
+      "rawSha256": "a6f4c8167a887b5e868cbc4432e26663852a490c52aafc277f383bd945251bb7",
+      "log": "testing-peer-bell-foundry-brutal.log",
+      "logSha256": "1a907fde9d433bed5ff537b8a38410c3144c47305167d81739aed3f11ddfb3cb",
+      "folder": "native-source01",
+      "damage": 603.20703125,
+      "openingDamage": 483.20703125,
+      "reversals": 1,
+      "windows": 1,
+      "physicalWarnings": 7,
+      "releasedRuptures": 0
+    },
+    {
+      "passed": true,
+      "status": 0,
+      "transport": "peer",
+      "audience": "testing",
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "raw": "testing-peer-ossuary-works-crazed.json",
+      "rawSha256": "8c01e8d26c7771aac21db1e30daf388a929fdc9c3dadfd9efc488eb7b0fdec70",
+      "log": "testing-peer-ossuary-works-crazed.log",
+      "logSha256": "d2ae18a5a25f9afa7f2acf857fd3d02d0f5619d133793d9569ae50f346057842",
+      "folder": "native-source01",
+      "damage": 630.0546875,
+      "openingDamage": 494.71484375,
+      "reversals": 1,
+      "windows": 1,
+      "physicalWarnings": 8,
+      "releasedRuptures": 1
+    }
+  ],
+  "runtimeSourceSha256": "78f9cf2ff54283df99956724b69a7c67a9cc0c03e51ec1a32223eaeaab6314ff",
+  "sourceSnapshotSha256": "fba611485997f83a3790b8dbfa1a439d25a2da6853f7a73052815f69f60786e2",
+  "archivedReceipts": 103,
+  "files": [
+    {
+      "name": "cover-test-repair.json",
+      "sha256": "adee432bcf1487976f08f4b0594fdb833c3e8836b52e37c08083a6e8aa63b326"
+    },
+    {
+      "name": "late-approach.json",
+      "sha256": "f7c3bcbe77b28d27edf7301a423871113addad458634990e94d86cf8de5f8f92"
+    },
+    {
+      "name": "source-verification.json",
+      "sha256": "f9d1b22e8bf35326065cd62a122e4fe1126a580ed2e45581f233821bc8946d28"
+    },
+    {
+      "name": "issued-practice-binding.json",
+      "sha256": "dc401556faade36c9bc0fd7d22222af662de60daa8627b7522205ffa9165e676"
+    },
+    {
+      "name": "issued-terrain.json",
+      "sha256": "5cf51b78f14c577fafa979e8de3e2ff23403fd9592f8980af07cd629c86ca52c"
+    },
+    {
+      "name": "terrain.json",
+      "sha256": "34e08d073a9773e5a3a592ab06dd905297deec5bd319332cc391e0110802e808"
+    },
+    {
+      "name": "entrypoints.json",
+      "sha256": "f3e9210a6899b84a56a3ada1118df365bb1c2042a44543c5e5187acc7ff599ea"
+    },
+    {
+      "name": "floor.json",
+      "sha256": "3c9193d9df4515a07a8ecc44adb6256f13cca736fc471dac4ed47c1a5246aae1"
+    },
+    {
+      "name": "presentation.json",
+      "sha256": "18feb0b5d3a10997f0947b5c50216fcb22bc7ae3993508e84ef3da8cd668c25c"
+    },
+    {
+      "name": "rosters.json",
+      "sha256": "f54755e2c02577845b4fef6367f64b04907d62f8d1dfc72311847d03cd07faa8"
+    },
+    {
+      "name": "catalog-regeneration.json",
+      "sha256": "ebff7fd48c01f1444f1abf2e0e5a3de219ce86e831e3035b60299438d18848bb"
+    },
+    {
+      "name": "raid-baby.json",
+      "sha256": "0e238602e8dc6d0cdc70de539e2266a8d4e8e89067026b170ec6394cd1fe03c3"
+    },
+    {
+      "name": "raid-normal.json",
+      "sha256": "f5a38f8fc3954a429565bbf61d3ea50a9f2c0ed6876c9b91d8f24bbc056e9394"
+    },
+    {
+      "name": "light-original.json",
+      "sha256": "fcb9e1b7571d508a70e7af77c2c961e8850d1562736ad0770b3294092fea8ab8"
+    },
+    {
+      "name": "prepared-original.json",
+      "sha256": "1120fb59a2782c7c5d05921a792f9e25c4a370b4f77571f64913ccd36c099b45"
+    },
+    {
+      "name": "light-holdout.json",
+      "sha256": "19261de3e0bd075e27b99c94aac9d7778faed37424f61e07db46fa8e92185e3c"
+    },
+    {
+      "name": "prepared-holdout.json",
+      "sha256": "1ddca6704ece8694508c7aa2755fa64b971a7d89e7b11876f1cfb8ae4f2d6ae4"
+    },
+    {
+      "name": "light-accessible.json",
+      "sha256": "c55b8943601ab11f0f497fada586ef00b52db80134122dfda4bf8a9c5ff0756c"
+    },
+    {
+      "name": "prepared-accessible.json",
+      "sha256": "1f303cdebb39107ee5b0754b9200a89753e29b3e4ee4d5c77a605aa650a5b6d4"
+    },
+    {
+      "name": "digital-classes.json",
+      "sha256": "e28bff9ed28140362f7ef3bff5091033a039e6f0d8c70ef3c95027ee6616622e"
+    },
+    {
+      "name": "digital-lava.json",
+      "sha256": "0cf9a12d0d7373d6275b1a10bc16792bace6f31ff5ae126f782d90685f723043"
+    },
+    {
+      "name": "digital-walls.json",
+      "sha256": "505d51819557b750bc3ca228d2bde4921441e722032eb754f3aa5aafe49351c1"
+    },
+    {
+      "name": "native.json",
+      "sha256": "f033a6254db85b7a9ad4324e282fde5e0089c5fe63c78bf4900131213ad19bb3"
+    },
+    {
+      "name": "source-receipts.zip",
+      "sha256": "b8cc1ccd1ff81c970a3bae5d04055b1bbe5ce3a870b6871ff27da1ce08198100"
+    },
+    {
+      "name": "source-receipt-index.json",
+      "sha256": "5349c31adc018a8ccfe584c541298e6e85320f16eebd3654498f5c667164c27f"
+    }
+  ]
+}

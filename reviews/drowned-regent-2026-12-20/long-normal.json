@@ -1,0 +1,696 @@
+{
+  "passed": true,
+  "hashes": {
+    "game": "0b528ca9ded9e21744086ce28148f9dc450847ee991bb289e75bc94ffe8b7275",
+    "boss-director": "fc476db61b18f0042d45e29cb375b484ea4c2e923e5265d0c07b028c59cb2028",
+    "boss-threat": "cce7d24d1c7eb9f1adfe73290050b113a32961219432d1405d9776a49d4090af",
+    "district-director": "6d6919788bf25091f1fef2ceb39cfc4131bca1bc28247f200c8c43caed5ff4eb",
+    "drowned-regent": "a6bd02ddd9f67c134724dd4bda7c727f78b0909c3f47972effb9d5b994e4f0e1",
+    "regent-floor": "5cb832e9d7857783b96fb175615e13f45382454d3303e6b96f4681e86c40ba62",
+    "protocol": "c59c159820573d9abbd457b79207e558b964a9c0dea3dd7add13f09eb5488932"
+  },
+  "source": "2d3cf81e0c859472df38da1470d93162d19095e16a6ff8ec7d0ad515ac768d0c",
+  "restore": "9997bb17da9d8a0a55fd842621894aed01afd2fa3ade70f8e79f1d9d0d62f463",
+  "protocol": 145,
+  "revision": "b032dca8571a7e8d72955525c36fbd0c4b4f29553c1131fad604c34b56b01995",
+  "difficulty": "normal",
+  "driver": "edbb619d3765689e0a1bb4c8df8f89fa10ce9bf063ba1adc9450e306c0579461",
+  "policy": "e08b0000521612d9cedd918a6743c39bb9ca91249383914884294e15e5e9983c",
+  "leadIn": "f600e3f4e7d0fef39da9cc395e457e7b1f766417bd1496695f0118d794416e40",
+  "runtime": "a6bd02ddd9f67c134724dd4bda7c727f78b0909c3f47972effb9d5b994e4f0e1",
+  "method": "Soldier from the Constable in Normal Long with standard rules, purchases and votes. Restore the earned post-14 save for alternate firing rhythms against the Boiler Tender. Count every attempt. Choose the Regent only on an actual offer. Read contract IDs in the test harness to choose votes. Check the bank before declining an optional bonus fight.",
+  "trials": [
+    {
+      "seed": 2874,
+      "route": [
+        {
+          "id": "constable",
+          "number": 1,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "soldier-0",
+          "deadline": 3600,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 28.8,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 25,
+          "banked": 1
+        },
+        {
+          "id": "ashen-usher",
+          "number": 2,
+          "arena": "triage-yard",
+          "variant": "normal",
+          "start": 864,
+          "weapon": "soldier-0",
+          "deadline": 4464,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 20.933333333333334,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 74.55,
+          "banked": 2
+        },
+        {
+          "id": "lantern-warden",
+          "number": 3,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 1492,
+          "weapon": "soldier-0",
+          "deadline": 5092,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 27.833333333333332,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 121.92500000000001,
+          "banked": 3
+        },
+        {
+          "id": "tollkeeper",
+          "number": 4,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 2327,
+          "weapon": "soldier-1",
+          "deadline": 5477,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1,
+            "reload": 1,
+            "health": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 25.066666666666666,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 170.07500000000005,
+          "banked": 4
+        },
+        {
+          "id": "glass-surgeon",
+          "number": 5,
+          "arena": "triage-yard",
+          "variant": "normal",
+          "start": 3079,
+          "weapon": "soldier-1",
+          "deadline": 6679,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 3,
+            "fire-rate": 2,
+            "reload": 1,
+            "health": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 26.8,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 204.75000000000006,
+          "banked": 5
+        },
+        {
+          "id": "bell-triplets",
+          "number": 6,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 3883,
+          "weapon": "soldier-1",
+          "deadline": 10183,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 2,
+            "reload": 2,
+            "health": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 30.1,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 204.75000000000006,
+          "banked": 6
+        },
+        {
+          "id": "anatomist",
+          "number": 7,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 4786,
+          "weapon": "soldier-1",
+          "deadline": 9286,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 2,
+            "reload": 2,
+            "health": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 34.9,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 286.95000000000005,
+          "banked": 7
+        },
+        {
+          "id": "lamplighter",
+          "number": 8,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 5833,
+          "weapon": "soldier-1",
+          "deadline": 9433,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 3,
+            "reload": 2,
+            "health": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 28.733333333333334,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 323.55,
+          "banked": 8
+        },
+        {
+          "id": "pallbearer",
+          "number": 9,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 6695,
+          "weapon": "soldier-1",
+          "deadline": 11195,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 3,
+            "reload": 3,
+            "health": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 39.36666666666667,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 413.55,
+          "banked": 9
+        },
+        {
+          "id": "wire-seamstress",
+          "number": 10,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 7876,
+          "weapon": "soldier-1",
+          "deadline": 12376,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 4,
+            "reload": 3,
+            "health": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 28.833333333333332,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 422.55,
+          "banked": 10
+        },
+        {
+          "id": "bridge-ferryman",
+          "number": 11,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 8741,
+          "weapon": "soldier-1",
+          "deadline": 13241,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 4,
+            "reload": 3,
+            "health": 2,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 33.233333333333334,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 437.35,
+          "banked": 11
+        },
+        {
+          "id": "wire-harpist",
+          "number": 12,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 9738,
+          "weapon": "soldier-1",
+          "deadline": 14238,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 4,
+            "reload": 3,
+            "health": 2,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 36.2,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 437.35,
+          "banked": 12
+        },
+        {
+          "id": "chalk-magistrate",
+          "number": 13,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 10824,
+          "weapon": "soldier-1",
+          "deadline": 15324,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 3,
+            "health": 2,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 36.03333333333333,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 502.74999999999994,
+          "banked": 13
+        },
+        {
+          "id": "mirror-undertaker",
+          "number": 14,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 11905,
+          "weapon": "soldier-1",
+          "deadline": 16405,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "health": 2,
+            "magazine": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 33.833333333333336,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 502.74999999999994,
+          "banked": 14
+        },
+        {
+          "id": "boiler-tender",
+          "number": 15,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 12920,
+          "weapon": "soldier-1",
+          "deadline": 17420,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "health": 3,
+            "magazine": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 47.93333333333333,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 558.1499999999999,
+          "banked": 15
+        },
+        {
+          "id": "regent",
+          "number": 16,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 14358,
+          "weapon": "soldier-1",
+          "deadline": 19758,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "health": 3,
+            "magazine": 3
+          },
+          "afterCombat": "secretOffer",
+          "secretDeclined": true,
+          "outcome": "victory",
+          "cleared": true,
+          "seconds": 57.5,
+          "hp": 0,
+          "windows": 5,
+          "windowDamage": 7903.3291880645165,
+          "damageTaken": 558.1499999999999,
+          "banked": 16
+        }
+      ],
+      "offers": [
+        [
+          "ragpicker-kite",
+          "ratcatcher",
+          "ashen-usher"
+        ],
+        [
+          "matron",
+          "lantern-warden",
+          "tollkeeper"
+        ],
+        [
+          "matron",
+          "alchemist",
+          "tollkeeper"
+        ],
+        [
+          "stitchwright",
+          "bellringer",
+          "glass-surgeon"
+        ],
+        [
+          "stitchwright",
+          "bellringer",
+          "bell-triplets"
+        ],
+        [
+          "lamplighter",
+          "stationmaster",
+          "anatomist"
+        ],
+        [
+          "lamplighter",
+          "stationmaster",
+          "plague-gardener"
+        ],
+        [
+          "pallbearer",
+          "cinder-foreman",
+          "canal-diver"
+        ],
+        [
+          "wire-seamstress",
+          "gravedigger",
+          "clockmender"
+        ],
+        [
+          "bridge-ferryman",
+          "ice-custodian",
+          "porcelain-mourner"
+        ],
+        [
+          "wire-harpist",
+          "crow-shepherd",
+          "chalk-magistrate"
+        ],
+        [
+          "ledger-leech",
+          "crow-shepherd",
+          "chalk-magistrate"
+        ],
+        [
+          "ledger-leech",
+          "crow-shepherd",
+          "mirror-undertaker"
+        ],
+        [
+          "ledger-leech",
+          "crow-shepherd",
+          "boiler-tender"
+        ],
+        [
+          "city-eater",
+          "last-breath-saint",
+          "regent"
+        ]
+      ],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-2",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 1914
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-3",
+          "at": 4492
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 4492
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 4492
+        },
+        {
+          "kind": "weapon",
+          "item": "soldier-1",
+          "at": 7277
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 7277
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 9979
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 9979
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 12733
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 12733
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 15586
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 18583
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 21395
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 24526
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 27341
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 30288
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 33324
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 36355
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 36355
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 39320
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 42708
+        }
+      ],
+      "result": "earned clear",
+      "plan": {
+        "delay": 8,
+        "hold": "none",
+        "period": 30
+      }
+    }
+  ]
+}

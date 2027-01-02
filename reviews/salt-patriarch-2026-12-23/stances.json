@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "protocol": 146,
+  "revision": "3859b0405f5ddbe8449daa9c43750613212eb7f5cf205a89a82fac62439352fa",
+  "inputs": [
+    {
+      "name": "stances01-gatehouse.json",
+      "sha256": "2c8143fa151ff1fa72cb8233172e7a8af6bb2f4a85fa0656a24b12e560da5c77"
+    },
+    {
+      "name": "stances01-triage-yard.json",
+      "sha256": "4da9821b940e07693ba27c795b358c4a8caac667f1416176f5f5cc1337a2112f"
+    },
+    {
+      "name": "stances01-ossuary-works.json",
+      "sha256": "4ec150a6a71fa2f1bda7f1cb813bd95269ad65a44f323c6728b6dbd5abc39a01"
+    },
+    {
+      "name": "stances01-sunken-chapel.json",
+      "sha256": "8b305cb264d76c8f5ccf8ccaf36d1d0c0d7262ea1ea970c140e9a7466ab8cb2c"
+    },
+    {
+      "name": "stances01-bell-foundry.json",
+      "sha256": "09a0c2f5c7a00febae6300a56f0761d27b5c637584d58530f56d8364ef907b80"
+    },
+    {
+      "name": "stances01-crown-crypt.json",
+      "sha256": "3ba4109c869f8c076a6d8b134c3589e7d312911b3db99050605f0768ca65e02c"
+    }
+  ],
+  "summary": [
+    {
+      "mode": "still",
+      "trials": 36,
+      "survivors": 0,
+      "meanDamage": 140,
+      "gates": 145,
+      "crossed": 0,
+      "secondPad": 0,
+      "afterSeal": 0,
+      "hitTicks": {
+        "crystal": 122,
+        "wall": 7
+      }
+    },
+    {
+      "mode": "strafe",
+      "trials": 36,
+      "survivors": 8,
+      "meanDamage": 110,
+      "gates": 221,
+      "crossed": 0,
+      "secondPad": 0,
+      "afterSeal": 0,
+      "hitTicks": {
+        "wall": 44,
+        "crystal": 42
+      }
+    },
+    {
+      "mode": "gates",
+      "trials": 36,
+      "survivors": 6,
+      "meanDamage": 118.53333333333333,
+      "gates": 126,
+      "crossed": 126,
+      "secondPad": 0,
+      "afterSeal": 0,
+      "hitTicks": {
+        "crystal": 96
+      }
+    },
+    {
+      "mode": "late",
+      "trials": 36,
+      "survivors": 6,
+      "meanDamage": 118.53333333333333,
+      "gates": 129,
+      "crossed": 124,
+      "secondPad": 9,
+      "afterSeal": 114,
+      "hitTicks": {
+        "crystal": 94,
+        "lava": 15
+      }
+    },
+    {
+      "mode": "read",
+      "trials": 36,
+      "survivors": 36,
+      "meanDamage": 0,
+      "gates": 312,
+      "crossed": 309,
+      "secondPad": 0,
+      "afterSeal": 6,
+      "hitTicks": {}
+    },
+    {
+      "mode": "far",
+      "trials": 36,
+      "survivors": 36,
+      "meanDamage": 2.64,
+      "gates": 329,
+      "crossed": 245,
+      "secondPad": 206,
+      "afterSeal": 56,
+      "hitTicks": {
+        "crystal": 1
+      }
+    }
+  ],
+  "method": "First 54 seconds or until dropped. Identical seed, no purchases, no attacking, no forced protection. Stay still, walk a repeating four-direction pattern, move only for gates, read after 33 ticks with commands held four ticks, read after 12 ticks, or try for the far gate. Only visible information. These are movement probes, with no inference about human timing.",
+  "attribution": "Count changes in damage taken by tick. Identify lava first, then crystal strike, then active walls. Simultaneous sources may share a tick."
+}

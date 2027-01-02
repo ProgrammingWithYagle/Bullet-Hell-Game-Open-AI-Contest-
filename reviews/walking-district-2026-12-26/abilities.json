@@ -1,0 +1,3508 @@
+{
+  "passed": true,
+  "protocol": 148,
+  "revision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "source": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "inputs": {
+    "direct-center-damage-gatehouse.json": "af8085b3d6832d872e7bfb2d4fd8062d04e9b8d5236d1d1da61ec95b4f0b7b39",
+    "activate-ready-gatehouse.json": "b3f135375e3935cd130d54bbc0eaef27dc91fec28e5fbb5abd2886b52337913e",
+    "activate-bell-gatehouse.json": "99a4a2426b01b40e00e154a4286e3fc45696f8c53a41c1255ae6ca39ef51310f",
+    "activate-trained-gatehouse.json": "4f473a2612e0fb78966280192fc8ba20de4e12c0c23644050a5cb0c780a338c0",
+    "direct-center-damage-triage-yard.json": "56ea051d514636c0c9630cd8bba2b8be8279ed28228fdee743818aec8e785927",
+    "activate-ready-triage-yard.json": "cba2b5c51664ed3fe67630bc9c9ac40feb31d62a76f1f7fb50519de234d86452",
+    "activate-bell-triage-yard.json": "b1f116206b4026a41bb89178c1f38b72252e08e6f96f8355ca95cd00f9040a35",
+    "activate-trained-triage-yard.json": "a0530ad9fdbfa111ca3ff6623d46ed3f7d48fdc63246cd4afb5aae9246d483d2",
+    "direct-center-damage-ossuary-works.json": "5897e0a7ad62278bbe2fc5419d53d18a5d0c8c675a3eb47fcfb4f3d4480ba8a6",
+    "activate-ready-ossuary-works.json": "a541efca70c1cf50e2d9aa96d2357b9be477c073f1c51a58962c6facacc10ccf",
+    "activate-bell-ossuary-works.json": "652fdc4efa3b51aa8da8114fbc36d445c0c51f9f1e16a97db13031a748742be2",
+    "activate-trained-ossuary-works.json": "bd13ccc06165f60fd9da146e25ab99ff659c5e7b3b75ee204d67a028f59016bb",
+    "direct-center-damage-sunken-chapel.json": "82cfd83cc81ae89bc4caef2981a3f9039eb8b5623abe92040d57f2f668ebf17e",
+    "activate-ready-sunken-chapel.json": "926f764334eb68d1159b4675925d37c296cbcbdc7cddd9684be7de3c2f7bcd65",
+    "activate-bell-sunken-chapel.json": "89c4eabbca9fae409fdf762fc2ee3c948a815706a7b0cd24c6cccdf7cc0accce",
+    "activate-trained-sunken-chapel.json": "0aa4b49e5044790b355578bd5a0e7b5c070879645e67178fa7818f60527ad955",
+    "direct-center-damage-bell-foundry.json": "d649636d96fa39bec3806570568b592536fbe55312f69b2cefee157fe5634d10",
+    "activate-ready-bell-foundry.json": "39e509189fbb7da80042e57c1a016ef3ba72257817177f3c8f5cc6fda013ca8b",
+    "activate-bell-bell-foundry.json": "e8ad4ca593094133dace32981f89461a10f06880cf8025abff92781cd1cdf197",
+    "activate-trained-bell-foundry.json": "c385846bc78be87f50882820c355e7f346ce885f2ecbcd5e00bef9ef66d36327",
+    "direct-center-damage-crown-crypt.json": "47a1a11c0f627b6bfbadb3d6d6de069865a259310375130f150eb081f9e55ca4",
+    "activate-ready-crown-crypt.json": "34a2579b7dc07b8ad9448244a26b685f446c2e31ad701c561f7983cd4ef3c571",
+    "activate-bell-crown-crypt.json": "642365261e816cb8479c47a3c560e8538bb9a308038599810c91060dd49dc975",
+    "activate-trained-crown-crypt.json": "6fc99f44f85f6fecefb3ea90953b578b33aa5bb6bf4a3674e76704ae04d670b8"
+  },
+  "policy": "26c76fa7cf3ea761de6f2d4b04a5e5823316f6e7ff9989648d26b62671d03b11",
+  "nav": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+  "game": "e038a524a41e95ec721448b31ad2004abbf111844e186c15f73257dd1d135a1f",
+  "driver": "49103520d0b60b56cd0a13220827b19fd101928d76dcf27e55bbb88fab01173f",
+  "checker": "8de3562ffd0bf3fbf61a79db7a2047f3559576b63734af965582b684134d877e",
+  "summary": {
+    "primary": {
+      "n": 36,
+      "clears": 12,
+      "time": 272.4,
+      "timeout": 24,
+      "meanHPLeftPercent": 15.6,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ready": {
+      "n": 36,
+      "clears": 24,
+      "time": 243,
+      "timeout": 12,
+      "meanHPLeftPercent": 4.7,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        792,
+        1235,
+        176
+      ]
+    },
+    "bell": {
+      "n": 36,
+      "clears": 24,
+      "time": 238.9,
+      "timeout": 12,
+      "meanHPLeftPercent": 4.4,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        648,
+        864,
+        162
+      ]
+    },
+    "trained": {
+      "n": 18,
+      "clears": 18,
+      "time": 206.3,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        453,
+        660,
+        102
+      ]
+    }
+  },
+  "forms": {
+    "primary-normal-1": {
+      "n": 6,
+      "clears": 6,
+      "time": 202.6,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "primary-normal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 171.5,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "primary-brutal-1": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 21.8,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "primary-brutal-2": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 8.8,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "primary-crazed-1": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 37.6,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "primary-crazed-2": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 25.5,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ready-normal-1": {
+      "n": 6,
+      "clears": 6,
+      "time": 165.2,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        66,
+        112,
+        18
+      ]
+    },
+    "ready-normal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 116.6,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        89,
+        126,
+        24
+      ]
+    },
+    "ready-brutal-1": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 4.8,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        120,
+        210,
+        24
+      ]
+    },
+    "ready-brutal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 242,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        176,
+        256,
+        40
+      ]
+    },
+    "ready-crazed-1": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 23.2,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        120,
+        210,
+        24
+      ]
+    },
+    "ready-crazed-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 304.1,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        221,
+        321,
+        46
+      ]
+    },
+    "bell-normal-1": {
+      "n": 6,
+      "clears": 6,
+      "time": 164.5,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        53,
+        77,
+        12
+      ]
+    },
+    "bell-normal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 116.1,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        73,
+        91,
+        24
+      ]
+    },
+    "bell-brutal-1": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 2.9,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        96,
+        144,
+        24
+      ]
+    },
+    "bell-brutal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 240,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        150,
+        186,
+        36
+      ]
+    },
+    "bell-crazed-1": {
+      "n": 6,
+      "clears": 0,
+      "time": 315,
+      "timeout": 6,
+      "meanHPLeftPercent": 23.5,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        96,
+        144,
+        24
+      ]
+    },
+    "bell-crazed-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 282.8,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        180,
+        222,
+        42
+      ]
+    },
+    "trained-normal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 111.1,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        84,
+        120,
+        24
+      ]
+    },
+    "trained-brutal-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 225,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        165,
+        240,
+        36
+      ]
+    },
+    "trained-crazed-2": {
+      "n": 6,
+      "clears": 6,
+      "time": 282.8,
+      "timeout": 0,
+      "meanHPLeftPercent": 0,
+      "injuries": 0,
+      "lava": 0,
+      "cooldownStarts": [
+        204,
+        300,
+        42
+      ]
+    }
+  },
+  "paired": [
+    {
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 1,
+      "seed": 5141,
+      "initial": 14107.518476255127,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 197.23333333333332,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 30,
+        "ordinary": 2702.718476255215,
+        "bell": 11404.799999999912,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 161.96666666666667,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 3397.278476255151,
+        "bell": 10710.239999999976,
+        "injuries": 0,
+        "casts": [
+          [
+            11,
+            18,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 164.03333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 2586.566400000018,
+        "bell": 11520.95207625511,
+        "injuries": 0,
+        "casts": [
+          [
+            9,
+            13,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "gatehouse",
+      "form": "normal",
+      "party": 2,
+      "seed": 5141,
+      "initial": 23982.781409633717,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 168.63333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 6289.007999999962,
+        "bell": 17693.773409633755,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 116.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 9383.314199999972,
+        "bell": 14599.467209633745,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            13,
+            2
+          ],
+          [
+            7,
+            8,
+            2
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 114.56666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 6980.4532999999465,
+        "bell": 17002.32810963377,
+        "injuries": 0,
+        "casts": [
+          [
+            6,
+            9,
+            2
+          ],
+          [
+            6,
+            6,
+            2
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 110.96666666666667,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 9356.941409633733,
+        "bell": 14625.839999999984,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            13,
+            2
+          ],
+          [
+            7,
+            7,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 1,
+      "seed": 5141,
+      "initial": 28215.036952510254,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 5923.932952510536,
+        "breaks": 48,
+        "ordinary": 4207.103999999945,
+        "bell": 18083.999999999774,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 1160.3913525103826,
+        "breaks": 48,
+        "ordinary": 5585.625599999945,
+        "bell": 21469.019999999928,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 423.89615251039015,
+        "breaks": 48,
+        "ordinary": 4534.780799999946,
+        "bell": 23256.359999999917,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "gatehouse",
+      "form": "brutal",
+      "party": 2,
+      "seed": 5141,
+      "initial": 47965.562819267434,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 3961.3858192673397,
+        "breaks": 48,
+        "ordinary": 10899.851999999955,
+        "bell": 33104.32500000014,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 244.63333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 16952.366999999853,
+        "bell": 31013.19581926758,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            28,
+            4
+          ],
+          [
+            14,
+            16,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 244.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 16042.336399999884,
+        "bell": 31923.22641926755,
+        "injuries": 0,
+        "casts": [
+          [
+            13,
+            19,
+            3
+          ],
+          [
+            13,
+            13,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 226.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 36,
+        "ordinary": 17369.292819267186,
+        "bell": 30596.270000000248,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            26,
+            3
+          ],
+          [
+            13,
+            15,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 1,
+      "seed": 5141,
+      "initial": 33858.044343012305,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 12430.748343012585,
+        "breaks": 48,
+        "ordinary": 3565.055999999873,
+        "bell": 17862.239999999845,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7196.444343012412,
+        "breaks": 48,
+        "ordinary": 5360.519999999935,
+        "bell": 21301.079999999958,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 8127.932343012444,
+        "breaks": 48,
+        "ordinary": 4147.031999999948,
+        "bell": 21583.079999999914,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "gatehouse",
+      "form": "crazed",
+      "party": 2,
+      "seed": 5141,
+      "initial": 57558.67538312091,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 14041.866383120563,
+        "breaks": 48,
+        "ordinary": 10428.833999999952,
+        "bell": 33087.9750000004,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 303.8666666666667,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 46,
+        "ordinary": 20250.265383120495,
+        "bell": 37308.41000000042,
+        "injuries": 0,
+        "casts": [
+          [
+            19,
+            34,
+            4
+          ],
+          [
+            17,
+            19,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 282.43333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 15260.111399999769,
+        "bell": 42298.563983121145,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            22,
+            4
+          ],
+          [
+            15,
+            15,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 281.53333333333336,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 20660.450383120573,
+        "bell": 36898.22500000034,
+        "injuries": 0,
+        "casts": [
+          [
+            18,
+            32,
+            4
+          ],
+          [
+            16,
+            18,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 1,
+      "seed": 5142,
+      "initial": 14107.518476255127,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 203.5,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 32,
+        "ordinary": 2741.376000000073,
+        "bell": 11366.142476255054,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 166.66666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 3198.8544000000256,
+        "bell": 10908.664076255101,
+        "injuries": 0,
+        "casts": [
+          [
+            11,
+            19,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 164.33333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 2352.87360000001,
+        "bell": 11754.644876255117,
+        "injuries": 0,
+        "casts": [
+          [
+            9,
+            13,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "triage-yard",
+      "form": "normal",
+      "party": 2,
+      "seed": 5142,
+      "initial": 23982.781409633717,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 170.8,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 6029.431409633835,
+        "bell": 17953.349999999882,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 112.83333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 7242.1576596337545,
+        "bell": 16740.623749999962,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            13,
+            2
+          ],
+          [
+            7,
+            7,
+            2
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 116.56666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 6984.0132999999805,
+        "bell": 16998.768109633736,
+        "injuries": 0,
+        "casts": [
+          [
+            6,
+            9,
+            2
+          ],
+          [
+            6,
+            6,
+            2
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 104.56666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 16,
+        "ordinary": 6850.197199999951,
+        "bell": 17132.584209633766,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            12,
+            2
+          ],
+          [
+            6,
+            7,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 1,
+      "seed": 5142,
+      "initial": 28215.036952510254,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 6099.228952510516,
+        "breaks": 48,
+        "ordinary": 3979.007999999958,
+        "bell": 18136.79999999978,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 1176.2121525103578,
+        "breaks": 47,
+        "ordinary": 5110.204799999945,
+        "bell": 21928.61999999995,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 556.3185525103917,
+        "breaks": 48,
+        "ordinary": 4323.158399999949,
+        "bell": 23335.559999999914,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "triage-yard",
+      "form": "brutal",
+      "party": 2,
+      "seed": 5142,
+      "initial": 47965.562819267434,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 4247.966819267359,
+        "breaks": 48,
+        "ordinary": 10650.995999999926,
+        "bell": 33066.60000000015,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 232.53333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 36,
+        "ordinary": 14933.916399999936,
+        "bell": 33031.6464192675,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            26,
+            3
+          ],
+          [
+            13,
+            15,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 243.43333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 15097.860499999872,
+        "bell": 32867.70231926756,
+        "injuries": 0,
+        "casts": [
+          [
+            13,
+            19,
+            3
+          ],
+          [
+            13,
+            13,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 219.1,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 34,
+        "ordinary": 14839.083400000032,
+        "bell": 33126.4794192674,
+        "injuries": 0,
+        "casts": [
+          [
+            14,
+            25,
+            3
+          ],
+          [
+            13,
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 1,
+      "seed": 5142,
+      "initial": 33858.044343012305,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 12356.828343012545,
+        "breaks": 46,
+        "ordinary": 3491.1359999998785,
+        "bell": 18010.07999999988,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7697.266743012422,
+        "breaks": 48,
+        "ordinary": 5074.857599999919,
+        "bell": 21085.919999999966,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7414.604343012425,
+        "breaks": 46,
+        "ordinary": 4109.423999999955,
+        "bell": 22334.015999999923,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "triage-yard",
+      "form": "crazed",
+      "party": 2,
+      "seed": 5142,
+      "initial": 57558.67538312091,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 14870.094383120602,
+        "breaks": 48,
+        "ordinary": 10253.10599999989,
+        "bell": 32435.47500000042,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 307.3333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 48,
+        "ordinary": 20560.58779999979,
+        "bell": 36998.08758312112,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ],
+          [
+            18,
+            20,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 283.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 14594.062599999692,
+        "bell": 42964.61278312122,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            22,
+            4
+          ],
+          [
+            15,
+            15,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 283.8333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 20257.270000000033,
+        "bell": 37301.40538312088,
+        "injuries": 0,
+        "casts": [
+          [
+            18,
+            32,
+            4
+          ],
+          [
+            16,
+            18,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 1,
+      "seed": 5143,
+      "initial": 14107.518476255127,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 204.8,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 31,
+        "ordinary": 2802.6240000000744,
+        "bell": 11304.894476255053,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 165.53333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 25,
+        "ordinary": 3228.6480000000065,
+        "bell": 10878.87047625512,
+        "injuries": 0,
+        "casts": [
+          [
+            11,
+            19,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 166.4,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 24,
+        "ordinary": 2605.8911999999964,
+        "bell": 11501.62727625513,
+        "injuries": 0,
+        "casts": [
+          [
+            9,
+            13,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "ossuary-works",
+      "form": "normal",
+      "party": 2,
+      "seed": 5143,
+      "initial": 23982.781409633717,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 171.33333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 5981.656409633837,
+        "bell": 18001.12499999988,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 115.33333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 8372.016299999927,
+        "bell": 15610.76510963379,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            13,
+            2
+          ],
+          [
+            7,
+            8,
+            2
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 115.56666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 6799.920199999971,
+        "bell": 17182.861209633746,
+        "injuries": 0,
+        "casts": [
+          [
+            6,
+            9,
+            2
+          ],
+          [
+            6,
+            6,
+            2
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 112.36666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 8774.71279999992,
+        "bell": 15208.068609633798,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            13,
+            2
+          ],
+          [
+            7,
+            7,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 1,
+      "seed": 5143,
+      "initial": 28215.036952510254,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 6630.396952510488,
+        "breaks": 45,
+        "ordinary": 4350.7199999999175,
+        "bell": 17233.91999999985,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 1875.4497525103584,
+        "breaks": 46,
+        "ordinary": 5550.523199999949,
+        "bell": 20789.063999999948,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 2060.0217525103835,
+        "breaks": 44,
+        "ordinary": 5132.899199999927,
+        "bell": 21022.115999999944,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "ossuary-works",
+      "form": "brutal",
+      "party": 2,
+      "seed": 5143,
+      "initial": 47965.562819267434,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 4261.847819267377,
+        "breaks": 48,
+        "ordinary": 10694.939999999908,
+        "bell": 33008.77500000015,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 242.06666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 16275.07609999985,
+        "bell": 31690.486719267585,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            27,
+            3
+          ],
+          [
+            14,
+            15,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 233.8,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 36,
+        "ordinary": 13746.130399999856,
+        "bell": 34219.43241926758,
+        "injuries": 0,
+        "casts": [
+          [
+            12,
+            18,
+            3
+          ],
+          [
+            12,
+            12,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 220.5,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 34,
+        "ordinary": 15571.580000000064,
+        "bell": 32393.98281926737,
+        "injuries": 0,
+        "casts": [
+          [
+            14,
+            25,
+            3
+          ],
+          [
+            13,
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 1,
+      "seed": 5143,
+      "initial": 33858.044343012305,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 12999.93234301262,
+        "breaks": 47,
+        "ordinary": 3423.551999999854,
+        "bell": 17434.55999999983,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 8118.579543012445,
+        "breaks": 48,
+        "ordinary": 4781.836799999932,
+        "bell": 20957.627999999928,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 8881.777143012403,
+        "breaks": 46,
+        "ordinary": 4196.347199999967,
+        "bell": 20779.919999999933,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "ossuary-works",
+      "form": "crazed",
+      "party": 2,
+      "seed": 5143,
+      "initial": 57558.67538312091,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 14683.023383120613,
+        "breaks": 48,
+        "ordinary": 10000.151999999922,
+        "bell": 32875.50000000038,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 307.53333333333336,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 48,
+        "ordinary": 20185.617499999833,
+        "bell": 37373.05788312108,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            34,
+            4
+          ],
+          [
+            18,
+            20,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 282.23333333333335,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 14480.897599999727,
+        "bell": 43077.777783121186,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            22,
+            4
+          ],
+          [
+            15,
+            15,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 283.1333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 20280.272000000063,
+        "bell": 37278.40338312085,
+        "injuries": 0,
+        "casts": [
+          [
+            18,
+            32,
+            4
+          ],
+          [
+            16,
+            18,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 1,
+      "seed": 5144,
+      "initial": 14107.518476255127,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 206.23333333333332,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 31,
+        "ordinary": 2773.0560000000696,
+        "bell": 11334.462476255057,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 166.76666666666668,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 3252.360000000026,
+        "bell": 10855.158476255101,
+        "injuries": 0,
+        "casts": [
+          [
+            11,
+            19,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 164.63333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 2570.0928000000204,
+        "bell": 11537.425676255107,
+        "injuries": 0,
+        "casts": [
+          [
+            9,
+            13,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "sunken-chapel",
+      "form": "normal",
+      "party": 2,
+      "seed": 5144,
+      "initial": 23982.781409633717,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 171.1,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 6278.356409633838,
+        "bell": 17704.42499999988,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 123.2,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 20,
+        "ordinary": 9133.463909633778,
+        "bell": 14849.31749999994,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            14,
+            2
+          ],
+          [
+            7,
+            8,
+            2
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 117.7,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 7203.816199999965,
+        "bell": 16778.965209633752,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            9,
+            2
+          ],
+          [
+            6,
+            7,
+            2
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 114,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 9046.125599999945,
+        "bell": 14936.655809633772,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            13,
+            2
+          ],
+          [
+            7,
+            8,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 1,
+      "seed": 5144,
+      "initial": 28215.036952510254,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 6403.356952510517,
+        "breaks": 47,
+        "ordinary": 4118.39999999994,
+        "bell": 17693.2799999998,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 1856.7705525103647,
+        "breaks": 48,
+        "ordinary": 5138.726399999985,
+        "bell": 21219.539999999906,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 948.1545525103927,
+        "breaks": 47,
+        "ordinary": 4469.942399999949,
+        "bell": 22796.93999999991,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "sunken-chapel",
+      "form": "brutal",
+      "party": 2,
+      "seed": 5144,
+      "initial": 47965.562819267434,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 4183.62281926736,
+        "breaks": 48,
+        "ordinary": 10847.339999999916,
+        "bell": 32934.60000000016,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 247.36666666666667,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 17013.082299999955,
+        "bell": 30952.48051926748,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            28,
+            4
+          ],
+          [
+            14,
+            16,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 241.2,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 14321.839069267298,
+        "bell": 33643.723750000136,
+        "injuries": 0,
+        "casts": [
+          [
+            12,
+            18,
+            3
+          ],
+          [
+            12,
+            12,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 233.6,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 36,
+        "ordinary": 17142.643000000076,
+        "bell": 30822.919819267358,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            26,
+            3
+          ],
+          [
+            13,
+            15,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 1,
+      "seed": 5144,
+      "initial": 33858.044343012305,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 12783.452343012577,
+        "breaks": 47,
+        "ordinary": 3444.6719999998786,
+        "bell": 17629.91999999985,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 8342.038743012414,
+        "breaks": 48,
+        "ordinary": 4766.385599999947,
+        "bell": 20749.619999999944,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7849.001943012438,
+        "breaks": 47,
+        "ordinary": 4132.022399999943,
+        "bell": 21877.019999999924,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "sunken-chapel",
+      "form": "crazed",
+      "party": 2,
+      "seed": 5144,
+      "initial": 57558.67538312091,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 14728.107383120585,
+        "breaks": 48,
+        "ordinary": 10044.317999999897,
+        "bell": 32786.25000000043,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 306,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 48,
+        "ordinary": 19644.445383120466,
+        "bell": 37914.23000000045,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            34,
+            4
+          ],
+          [
+            17,
+            20,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 282.1,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 14237.35059999975,
+        "bell": 43321.32478312116,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            22,
+            4
+          ],
+          [
+            15,
+            15,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 283.96666666666664,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 19831.981400000048,
+        "bell": 37726.693983120866,
+        "injuries": 0,
+        "casts": [
+          [
+            18,
+            32,
+            4
+          ],
+          [
+            16,
+            18,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 1,
+      "seed": 5145,
+      "initial": 14107.518476255127,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 198.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 30,
+        "ordinary": 2702.7184762552115,
+        "bell": 11404.799999999916,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 165.33333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 3303.8784000000232,
+        "bell": 10803.640076255104,
+        "injuries": 0,
+        "casts": [
+          [
+            11,
+            19,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 163.03333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 2443.0384762551275,
+        "bell": 11664.48,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            12,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "bell-foundry",
+      "form": "normal",
+      "party": 2,
+      "seed": 5145,
+      "initial": 23982.781409633717,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 171.76666666666668,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 6230.581409633836,
+        "bell": 17752.19999999988,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 115.4,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 8589.124699999964,
+        "bell": 15393.656709633753,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            13,
+            2
+          ],
+          [
+            7,
+            8,
+            2
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 117.53333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 7342.680159633768,
+        "bell": 16640.10124999995,
+        "injuries": 0,
+        "casts": [
+          [
+            6,
+            9,
+            2
+          ],
+          [
+            6,
+            6,
+            2
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 112.1,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 8642.722599999937,
+        "bell": 15340.05880963378,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            13,
+            2
+          ],
+          [
+            7,
+            7,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 1,
+      "seed": 5145,
+      "initial": 28215.036952510254,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 5742.300952510522,
+        "breaks": 48,
+        "ordinary": 4177.5359999999455,
+        "bell": 18295.199999999786,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 857.4369525103766,
+        "breaks": 48,
+        "ordinary": 5399.879999999946,
+        "bell": 21957.719999999932,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 356.84015251039693,
+        "breaks": 48,
+        "ordinary": 4324.636799999938,
+        "bell": 23533.559999999918,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "bell-foundry",
+      "form": "brutal",
+      "party": 2,
+      "seed": 5145,
+      "initial": 47965.562819267434,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 4211.699819267371,
+        "breaks": 48,
+        "ordinary": 10814.237999999903,
+        "bell": 32939.62500000016,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 242.4,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 16243.016569267264,
+        "bell": 31722.54625000017,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            27,
+            4
+          ],
+          [
+            14,
+            16,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 234.1,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 36,
+        "ordinary": 13999.966399999874,
+        "bell": 33965.59641926756,
+        "injuries": 0,
+        "casts": [
+          [
+            12,
+            18,
+            3
+          ],
+          [
+            12,
+            12,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 229.33333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 36,
+        "ordinary": 16880.45240000006,
+        "bell": 31085.110419267374,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            26,
+            3
+          ],
+          [
+            13,
+            15,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 1,
+      "seed": 5145,
+      "initial": 33858.044343012305,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 12705.30834301254,
+        "breaks": 45,
+        "ordinary": 3501.695999999858,
+        "bell": 17651.039999999906,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7467.181143012454,
+        "breaks": 48,
+        "ordinary": 5021.923199999914,
+        "bell": 21368.939999999937,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7559.773143012438,
+        "breaks": 46,
+        "ordinary": 4147.771199999941,
+        "bell": 22150.499999999927,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "bell-foundry",
+      "form": "crazed",
+      "party": 2,
+      "seed": 5145,
+      "initial": 57558.67538312091,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 14859.975383120636,
+        "breaks": 48,
+        "ordinary": 9975.299999999872,
+        "bell": 32723.4000000004,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 298.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 46,
+        "ordinary": 18360.743199999757,
+        "bell": 39197.93218312116,
+        "injuries": 0,
+        "casts": [
+          [
+            19,
+            33,
+            4
+          ],
+          [
+            17,
+            19,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 284.06666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 14433.648899999695,
+        "bell": 43125.02648312122,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            22,
+            4
+          ],
+          [
+            15,
+            15,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 282.8,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 19371.764200000063,
+        "bell": 38186.91118312085,
+        "injuries": 0,
+        "casts": [
+          [
+            18,
+            32,
+            4
+          ],
+          [
+            16,
+            18,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 1,
+      "seed": 5146,
+      "initial": 14107.518476255127,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 205.1,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 32,
+        "ordinary": 2684.352000000068,
+        "bell": 11423.166476255059,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 164.66666666666666,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 3101.7312000000147,
+        "bell": 11005.787276255112,
+        "injuries": 0,
+        "casts": [
+          [
+            11,
+            18,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 164.63333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 26,
+        "ordinary": 2421.196800000005,
+        "bell": 11686.321676255122,
+        "injuries": 0,
+        "casts": [
+          [
+            9,
+            13,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "crown-crypt",
+      "form": "normal",
+      "party": 2,
+      "seed": 5146,
+      "initial": 23982.781409633717,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 175.5,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 28,
+        "ordinary": 6078.481409633834,
+        "bell": 17904.299999999883,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 115.93333333333334,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 8817.794699999931,
+        "bell": 15164.986709633786,
+        "injuries": 0,
+        "casts": [
+          [
+            8,
+            13,
+            2
+          ],
+          [
+            7,
+            8,
+            2
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 114.4,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 6218.528999999984,
+        "bell": 17764.252409633733,
+        "injuries": 0,
+        "casts": [
+          [
+            6,
+            9,
+            2
+          ],
+          [
+            6,
+            6,
+            2
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 112.5,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 18,
+        "ordinary": 8773.12419999992,
+        "bell": 15209.657209633797,
+        "injuries": 0,
+        "casts": [
+          [
+            7,
+            13,
+            2
+          ],
+          [
+            7,
+            7,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 1,
+      "seed": 5146,
+      "initial": 28215.036952510254,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 6171.036952510526,
+        "breaks": 48,
+        "ordinary": 3907.19999999995,
+        "bell": 18136.799999999777,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 1254.1449525103724,
+        "breaks": 48,
+        "ordinary": 5124.91199999996,
+        "bell": 21835.979999999923,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 586.9953525103778,
+        "breaks": 48,
+        "ordinary": 4325.481599999963,
+        "bell": 23302.559999999914,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "crown-crypt",
+      "form": "brutal",
+      "party": 2,
+      "seed": 5146,
+      "initial": 47965.562819267434,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 30
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 4458.698819267383,
+        "breaks": 48,
+        "ordinary": 10548.413999999902,
+        "bell": 32958.45000000015,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 243.23333333333332,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 16132.91169999987,
+        "bell": 31832.651119267564,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            27,
+            4
+          ],
+          [
+            14,
+            15,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 242.26666666666668,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 38,
+        "ordinary": 14549.908399999913,
+        "bell": 33415.65441926752,
+        "injuries": 0,
+        "casts": [
+          [
+            13,
+            19,
+            3
+          ],
+          [
+            13,
+            13,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 220.8,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 34,
+        "ordinary": 15875.731400000059,
+        "bell": 32089.831419267375,
+        "injuries": 0,
+        "casts": [
+          [
+            14,
+            25,
+            3
+          ],
+          [
+            13,
+            14,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 1,
+      "seed": 5146,
+      "initial": 33858.044343012305,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 13036.892343012632,
+        "breaks": 48,
+        "ordinary": 3529.151999999849,
+        "bell": 17291.999999999825,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 8339.401143012454,
+        "breaks": 48,
+        "ordinary": 5030.443199999914,
+        "bell": 20488.19999999994,
+        "injuries": 0,
+        "casts": [
+          [
+            20,
+            35,
+            4
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 7847.9843430124565,
+        "breaks": 47,
+        "ordinary": 4086.83999999992,
+        "bell": 21923.21999999993,
+        "injuries": 0,
+        "casts": [
+          [
+            16,
+            24,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "arena": "crown-crypt",
+      "form": "crazed",
+      "party": 2,
+      "seed": 5146,
+      "initial": 57558.67538312091,
+      "gear": [
+        {
+          "availableSP": 3,
+          "classId": "soldier",
+          "weapon": "soldier-0",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        },
+        {
+          "availableSP": 3,
+          "classId": "engineer",
+          "weapon": "engineer-0",
+          "skills": [],
+          "upgrades": {
+            "damage": 1
+          },
+          "coins": 12
+        }
+      ],
+      "primary": {
+        "seconds": 315,
+        "cleared": false,
+        "remaining": 14846.568383120595,
+        "breaks": 48,
+        "ordinary": 9989.981999999894,
+        "bell": 32722.125000000422,
+        "injuries": 0,
+        "casts": []
+      },
+      "ready": {
+        "seconds": 300.96666666666664,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 46,
+        "ordinary": 18539.22538312048,
+        "bell": 39019.450000000434,
+        "injuries": 0,
+        "casts": [
+          [
+            19,
+            34,
+            4
+          ],
+          [
+            17,
+            19,
+            3
+          ]
+        ]
+      },
+      "bell": {
+        "seconds": 281.8,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 13934.92769999968,
+        "bell": 43623.74768312123,
+        "injuries": 0,
+        "casts": [
+          [
+            15,
+            22,
+            4
+          ],
+          [
+            15,
+            15,
+            3
+          ]
+        ]
+      },
+      "engineerSkills": [
+        "engineer-demolitions-1",
+        "engineer-demolitions-2"
+      ],
+      "trained": {
+        "seconds": 281.3333333333333,
+        "cleared": true,
+        "remaining": 0,
+        "breaks": 44,
+        "ordinary": 18782.577600000084,
+        "bell": 38776.09778312083,
+        "injuries": 0,
+        "casts": [
+          [
+            18,
+            32,
+            4
+          ],
+          [
+            16,
+            18,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "method": "90 direct Endless starts matched to 36 primary-only controls. Both players buy damage. The Soldier spends three points in Ballistics. Keep positions, targets, seeds, timer and gear policies fixed. Primary means no active abilities. Ready requests abilities while firing as soon as cooldowns permit. Bell limits those requests to bell openings. Trained adds three Engineer skill points to Ready in the duo. Cooldown starts indicate actual activation. These routes do not exhaust legal builds or timings."
+}

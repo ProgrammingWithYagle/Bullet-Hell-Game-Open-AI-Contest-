@@ -1,0 +1,682 @@
+{
+  "passed": true,
+  "source": "73971e73596a4558d30c6987a6bdff590f41f53d",
+  "protocol": 147,
+  "revision": "00a1cd602eceecd16a7b58f48c66f7b3a60158ac7c65cea9ef13c9f6e0029582",
+  "inputs": [
+    {
+      "name": "bell-step.mjs",
+      "sha256": "a5529357adb2c0a6e3f476b1b79dc5ecb624ec57d4a2ee63b2753183f6f94ca8"
+    },
+    {
+      "name": "bell-step01.log",
+      "sha256": "5446c8f9ea9610dc9d45164f6b35ee33af724375d1162637b207e4015eeabf0c"
+    },
+    {
+      "name": "bell-step01.json",
+      "sha256": "5bd4a325f1e5ba9b87e3cf29e044ebfd3b5ef6da9dc7a72f0bbf3faf69eae761"
+    },
+    {
+      "name": "bell-gaps.mjs",
+      "sha256": "35264da0904af46665e88cf0157b295887507d7b123c9b7ec89f3355586079b9"
+    },
+    {
+      "name": "bell-gaps01.log",
+      "sha256": "636ee2f35f1b864164658cc2d61bbadcdea41e17a465f4e57f0a539552b9fa45"
+    },
+    {
+      "name": "bell-gaps01.json",
+      "sha256": "81532973170f61c5f7d3a0be1b173e4bb818193da0c59b1e8785dbf57fcbd628"
+    },
+    {
+      "name": "bell-check.mjs",
+      "sha256": "707376dd2ed2801c53f12653e6299781c5f811143f9c7a37d31aa9bedbe17f2b"
+    }
+  ],
+  "results": [
+    {
+      "loss": 0,
+      "trials": 4,
+      "scored": 4,
+      "hurt": 2,
+      "downed": 0,
+      "down705": 0
+    },
+    {
+      "loss": 6,
+      "trials": 60,
+      "scored": 59,
+      "hurt": 20,
+      "downed": 1,
+      "down705": 0
+    },
+    {
+      "loss": 12,
+      "trials": 60,
+      "scored": 57,
+      "hurt": 26,
+      "downed": 3,
+      "down705": 0
+    },
+    {
+      "loss": 24,
+      "trials": 60,
+      "scored": 46,
+      "hurt": 43,
+      "downed": 9,
+      "down705": 3
+    },
+    {
+      "loss": 36,
+      "trials": 60,
+      "scored": 23,
+      "hurt": 59,
+      "downed": 28,
+      "down705": 1
+    }
+  ],
+  "rooms": "The server chooses its own random seed. The seed field in a native peer report is the requested setting and does not fix the room layout. Worker fights use the supplied seed.",
+  "reference": "The first failed peer log records downed at tick 705 only. The diagnostic guest supplied the 372 gaps for the separate simulated trials. Neither experiment recovers the earlier input sequence.",
+  "fixed": [
+    {
+      "key": "1/0",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "1.5/0",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "1.5/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "1.5/2",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 16,
+      "downed": 0,
+      "down705": 0,
+      "spots": 16
+    },
+    {
+      "key": "1.5/4",
+      "trials": 16,
+      "firstAvoided": 0,
+      "rewards": 0,
+      "damaged": 0,
+      "hurt": 16,
+      "downed": 0,
+      "down705": 0,
+      "spots": 16
+    },
+    {
+      "key": "2/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "3/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "4/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "5/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "6/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 16,
+      "downed": 0,
+      "down705": 0,
+      "spots": 16
+    },
+    {
+      "key": "7/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 16,
+      "downed": 0,
+      "down705": 0,
+      "spots": 16
+    },
+    {
+      "key": "8/1",
+      "trials": 16,
+      "firstAvoided": 0,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 16,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "10/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 16,
+      "damaged": 16,
+      "hurt": 16,
+      "downed": 0,
+      "down705": 0,
+      "spots": 16
+    },
+    {
+      "key": "12/1",
+      "trials": 16,
+      "firstAvoided": 16,
+      "rewards": 0,
+      "damaged": 0,
+      "hurt": 16,
+      "downed": 16,
+      "down705": 0,
+      "spots": 16
+    }
+  ],
+  "periodic": [
+    {
+      "key": "0/0",
+      "trials": 1,
+      "firstAvoided": 1,
+      "rewards": 1,
+      "damaged": 1,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "6/0",
+      "trials": 15,
+      "firstAvoided": 15,
+      "rewards": 15,
+      "damaged": 15,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "12/0",
+      "trials": 15,
+      "firstAvoided": 15,
+      "rewards": 15,
+      "damaged": 15,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "24/0",
+      "trials": 15,
+      "firstAvoided": 15,
+      "rewards": 14,
+      "damaged": 14,
+      "hurt": 7,
+      "downed": 1,
+      "down705": 0,
+      "spots": 3
+    },
+    {
+      "key": "36/0",
+      "trials": 15,
+      "firstAvoided": 15,
+      "rewards": 8,
+      "damaged": 8,
+      "hurt": 14,
+      "downed": 6,
+      "down705": 0,
+      "spots": 7
+    },
+    {
+      "key": "0/1",
+      "trials": 1,
+      "firstAvoided": 1,
+      "rewards": 1,
+      "damaged": 1,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "6/1",
+      "trials": 15,
+      "firstAvoided": 15,
+      "rewards": 15,
+      "damaged": 15,
+      "hurt": 0,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "12/1",
+      "trials": 15,
+      "firstAvoided": 13,
+      "rewards": 15,
+      "damaged": 15,
+      "hurt": 3,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "24/1",
+      "trials": 15,
+      "firstAvoided": 14,
+      "rewards": 12,
+      "damaged": 12,
+      "hurt": 12,
+      "downed": 2,
+      "down705": 1,
+      "spots": 7
+    },
+    {
+      "key": "36/1",
+      "trials": 15,
+      "firstAvoided": 11,
+      "rewards": 9,
+      "damaged": 9,
+      "hurt": 15,
+      "downed": 3,
+      "down705": 0,
+      "spots": 10
+    },
+    {
+      "key": "0/2",
+      "trials": 1,
+      "firstAvoided": 1,
+      "rewards": 1,
+      "damaged": 1,
+      "hurt": 1,
+      "downed": 0,
+      "down705": 0,
+      "spots": 1
+    },
+    {
+      "key": "6/2",
+      "trials": 15,
+      "firstAvoided": 13,
+      "rewards": 15,
+      "damaged": 15,
+      "hurt": 11,
+      "downed": 0,
+      "down705": 0,
+      "spots": 9
+    },
+    {
+      "key": "12/2",
+      "trials": 15,
+      "firstAvoided": 14,
+      "rewards": 14,
+      "damaged": 14,
+      "hurt": 10,
+      "downed": 1,
+      "down705": 0,
+      "spots": 7
+    },
+    {
+      "key": "24/2",
+      "trials": 15,
+      "firstAvoided": 11,
+      "rewards": 9,
+      "damaged": 9,
+      "hurt": 12,
+      "downed": 4,
+      "down705": 2,
+      "spots": 9
+    },
+    {
+      "key": "36/2",
+      "trials": 15,
+      "firstAvoided": 11,
+      "rewards": 5,
+      "damaged": 5,
+      "hurt": 15,
+      "downed": 7,
+      "down705": 1,
+      "spots": 12
+    },
+    {
+      "key": "0/3",
+      "trials": 1,
+      "firstAvoided": 1,
+      "rewards": 1,
+      "damaged": 1,
+      "hurt": 1,
+      "downed": 0,
+      "down705": 0,
+      "spots": 0
+    },
+    {
+      "key": "6/3",
+      "trials": 15,
+      "firstAvoided": 7,
+      "rewards": 14,
+      "damaged": 14,
+      "hurt": 9,
+      "downed": 1,
+      "down705": 0,
+      "spots": 6
+    },
+    {
+      "key": "12/3",
+      "trials": 15,
+      "firstAvoided": 9,
+      "rewards": 13,
+      "damaged": 13,
+      "hurt": 13,
+      "downed": 2,
+      "down705": 0,
+      "spots": 7
+    },
+    {
+      "key": "24/3",
+      "trials": 15,
+      "firstAvoided": 8,
+      "rewards": 11,
+      "damaged": 11,
+      "hurt": 12,
+      "downed": 2,
+      "down705": 0,
+      "spots": 8
+    },
+    {
+      "key": "36/3",
+      "trials": 15,
+      "firstAvoided": 10,
+      "rewards": 1,
+      "damaged": 1,
+      "hurt": 15,
+      "downed": 12,
+      "down705": 0,
+      "spots": 14
+    }
+  ],
+  "methods": [
+    "Real Game in Brutal Bell Foundry, Engineer host and Soldier guest. The guest buys the same two skills and medkit as the native trial and skips the first set with the host. The guest then tries to score the second set and shoots only in the opening. Both players read a state with rounded positions at a fixed interval and submit commands after a fixed lag. The 1.5-tick interval alternates two and one tick. Only the game can expire a held input. No network traffic, dropped packets or interpolation. The room server chooses its own random seed, so these 16 fixed seeds cannot reproduce a specific earlier online run.",
+    "In the actual game simulation, use the 372 recorded gaps between guest views from the successful diagnostic session, cycling when necessary. Both actors issue commands together with 0 to 3 ticks of added input delay. In separate stress conditions, skip updates for 6, 12, 24 or 36 ticks in each 90-tick block at 15 start phases. The generator uses fixed seed 1453 in Bell Foundry and normal gameplay input expiry. Positions are rounded to the network precision. These gaps model irregular controls only. No sockets, exact reproduction of an earlier room or estimate of real packet loss."
+  ],
+  "sameTick": [
+    {
+      "phase": 6,
+      "loss": 24,
+      "lag": 1,
+      "counts": [
+        {
+          "at": 60,
+          "first": 114,
+          "axis": "y",
+          "side": 1,
+          "lane": 2,
+          "mask": 0
+        },
+        {
+          "at": 390,
+          "first": 444,
+          "axis": "x",
+          "side": -1,
+          "lane": 1,
+          "mask": 0
+        }
+      ],
+      "hits": [
+        [
+          285,
+          37.89999999999999,
+          "spot"
+        ],
+        [
+          330,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          615,
+          53.900000000000006,
+          "spot"
+        ],
+        [
+          705,
+          2.200000000000017,
+          "spot"
+        ]
+      ],
+      "strikes": [
+        240,
+        285,
+        330,
+        375,
+        570,
+        615,
+        660,
+        705
+      ]
+    },
+    {
+      "phase": 6,
+      "loss": 24,
+      "lag": 2,
+      "counts": [
+        {
+          "at": 60,
+          "first": 114,
+          "axis": "y",
+          "side": 1,
+          "lane": 2,
+          "mask": 1
+        },
+        {
+          "at": 390,
+          "first": 444,
+          "axis": "x",
+          "side": -1,
+          "lane": 1,
+          "mask": 0
+        }
+      ],
+      "hits": [
+        [
+          195,
+          18.299999999999997,
+          "other"
+        ],
+        [
+          330,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          615,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          705,
+          28.90000000000002,
+          "spot"
+        ]
+      ],
+      "strikes": [
+        240,
+        285,
+        330,
+        570,
+        615,
+        660,
+        705
+      ]
+    },
+    {
+      "phase": 18,
+      "loss": 24,
+      "lag": 2,
+      "counts": [
+        {
+          "at": 60,
+          "first": 114,
+          "axis": "y",
+          "side": -1,
+          "lane": 2,
+          "mask": 1
+        },
+        {
+          "at": 390,
+          "first": 444,
+          "axis": "x",
+          "side": -1,
+          "lane": 2,
+          "mask": 0
+        }
+      ],
+      "hits": [
+        [
+          141,
+          18.299999999999997,
+          "other"
+        ],
+        [
+          615,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          660,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          705,
+          28.90000000000002,
+          "spot"
+        ]
+      ],
+      "strikes": [
+        240,
+        285,
+        330,
+        570,
+        615,
+        660,
+        705
+      ]
+    },
+    {
+      "phase": 78,
+      "loss": 36,
+      "lag": 2,
+      "counts": [
+        {
+          "at": 60,
+          "first": 114,
+          "axis": "y",
+          "side": 1,
+          "lane": 2,
+          "mask": 0
+        },
+        {
+          "at": 390,
+          "first": 444,
+          "axis": "x",
+          "side": -1,
+          "lane": 2,
+          "mask": 0
+        }
+      ],
+      "hits": [
+        [
+          195,
+          18.299999999999997,
+          "other"
+        ],
+        [
+          330,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          615,
+          53.89999999999999,
+          "spot"
+        ],
+        [
+          705,
+          28.90000000000002,
+          "spot"
+        ]
+      ],
+      "strikes": [
+        240,
+        285,
+        330,
+        375,
+        570,
+        615,
+        660,
+        705
+      ]
+    }
+  ]
+}

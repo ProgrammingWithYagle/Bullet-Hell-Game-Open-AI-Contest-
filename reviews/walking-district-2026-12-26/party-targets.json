@@ -1,0 +1,6700 @@
+{
+  "passed": true,
+  "source": "1a714ffcdb7baad1404aa59f63a2c5a5e45af2dd",
+  "protocol": 148,
+  "revision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "snapshot": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "scripts": {
+    "partners.mjs": "3deb6e591d73e1bb8d1fd377a020a70139c16710632cdf60a05824f9a8036e34",
+    "partners-policy.mjs": "29ebb2bac100402f516f2e4196a86c85aba75d2c3b4d641c60de03324763395b",
+    "partners-check.mjs": "e3f8fbcfeabf4c753ebb5e90ff7d40a845eb2885c9122ef5cf1e350b9f752997",
+    "walk-street.mjs": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+    "group.mjs": "024577375be18f130bf21be72ba6a9e1de7a958cfcd75f93b7711daf583ce0cd"
+  },
+  "runtime": "2092bab772f81c290ebeb89b0f9862a9bffafc5319d64b3bf5d3bdcc1d1fe2d3",
+  "floor": "7b64b4a05ea03be8355969ebd268aaf91ae95bc5911a91d63ee0b72344d3d745",
+  "game": "e038a524a41e95ec721448b31ad2004abbf111844e186c15f73257dd1d135a1f",
+  "inputs": {
+    "partners-team01.json": "2678833a7835ec20cb8cb7b2a90dc1ab16b01b3c626431dde0adb606ecf96f08",
+    "partners-team02.json": "8af472e219bb51d9854bc40ef09fd87686bf86246b11bfffea366b20e3d6f00d",
+    "partners-team03.json": "545cd2b0d82a5ceb51bbd46bc5d9dbf05fdcec7dde91c15f4a0907898eb610d7",
+    "partners-team04.json": "4984e513f7495ccf5e1701dd2c2ee0ee8108ef46ed0ec7fb08cb47d2d88f4b2a",
+    "partners-team05.json": "fdaa202f2705116f39a67d3ca409050afa4e3b7380d45f57425e1b30563bfbac",
+    "partners-team06.json": "b8ba0641dfdb886c050b404b04f84cf25f460f2d2004e59455a78cf043d7a15c"
+  },
+  "paired": [
+    {
+      "arenaId": "gatehouse",
+      "seed": 5781,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "swordsman",
+          "weapon": "swordsman-1",
+          "skills": [
+            "swordsman-edgework-1",
+            "swordsman-edgework-2",
+            "swordsman-edgework-3",
+            "swordsman-edgework-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "medic",
+          "weapon": "medic-1",
+          "skills": [
+            "medic-chemistry-1",
+            "medic-chemistry-2",
+            "medic-chemistry-3",
+            "medic-chemistry-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2319,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 582.76,
+            "lastHits": 10,
+            "bell": 12469.112062041917,
+            "maximum": 12469.112062041917,
+            "walked": 4688.388983653298,
+            "triggers": 1870,
+            "q": 8,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 185.24,
+            "lastHits": 2,
+            "bell": 8109.000000000069,
+            "maximum": 8109.000000000069,
+            "walked": 1996.4440388532312,
+            "triggers": 2319,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 20578.11206204202,
+        "maximum": 20578.11206204202,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2324,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 643.98,
+            "lastHits": 12,
+            "bell": 12564.974999999962,
+            "maximum": 12564.974999999962,
+            "walked": 4800.388983653298,
+            "triggers": 1882,
+            "q": 8,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 124.01999999999998,
+            "lastHits": 0,
+            "bell": 8189.6270620420255,
+            "maximum": 8189.6270620420255,
+            "walked": 1996.4440388532312,
+            "triggers": 2324,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 20754.60206204202,
+        "maximum": 20754.60206204202,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2319,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 768,
+            "lastHits": 12,
+            "bell": 12404.240062041916,
+            "maximum": 12404.240062041916,
+            "walked": 4800.388983653298,
+            "triggers": 1877,
+            "q": 8,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 8132.850000000068,
+            "maximum": 8132.850000000068,
+            "walked": 1996.4440388532312,
+            "triggers": 2319,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 20537.090062042018,
+        "maximum": 20537.090062042018,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 5781,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "swordsman",
+          "weapon": "swordsman-1",
+          "skills": [
+            "swordsman-edgework-1",
+            "swordsman-edgework-2",
+            "swordsman-edgework-3",
+            "swordsman-edgework-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "medic",
+          "weapon": "medic-1",
+          "skills": [
+            "medic-chemistry-1",
+            "medic-chemistry-2",
+            "medic-chemistry-3",
+            "medic-chemistry-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4667,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 1423.92,
+            "lastHits": 24,
+            "bell": 25833.12750000009,
+            "maximum": 25833.12750000009,
+            "walked": 10284.858927941086,
+            "triggers": 3819,
+            "q": 16,
+            "e": 17,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 496.07999999999976,
+            "lastHits": 0,
+            "bell": 16656.62932408393,
+            "maximum": 16656.62932408393,
+            "walked": 4713.376470017707,
+            "triggers": 4667,
+            "q": 10,
+            "e": 13,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 24,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 42489.75682408385,
+        "maximum": 42489.75682408385,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4707,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 1609.7199999999998,
+            "lastHits": 23,
+            "bell": 25256.75250000009,
+            "maximum": 25256.75250000009,
+            "walked": 10377.198683733941,
+            "triggers": 3854,
+            "q": 16,
+            "e": 18,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 310.2799999999999,
+            "lastHits": 1,
+            "bell": 17044.849999999755,
+            "maximum": 17044.849999999755,
+            "walked": 4833.376470017707,
+            "triggers": 4707,
+            "q": 10,
+            "e": 14,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 24,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 42301.60249999966,
+        "maximum": 42301.60249999966,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4645,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 1920,
+            "lastHits": 24,
+            "bell": 25585.14482408427,
+            "maximum": 25585.14482408427,
+            "walked": 10236.858927941086,
+            "triggers": 3797,
+            "q": 16,
+            "e": 17,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 16400.89999999975,
+            "maximum": 16400.89999999975,
+            "walked": 4668.376470017707,
+            "triggers": 4645,
+            "q": 10,
+            "e": 13,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 24,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 41986.04482408387,
+        "maximum": 41986.04482408387,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 5781,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "swordsman",
+          "weapon": "swordsman-1",
+          "skills": [
+            "swordsman-edgework-1",
+            "swordsman-edgework-2",
+            "swordsman-edgework-3",
+            "swordsman-edgework-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "medic",
+          "weapon": "medic-1",
+          "skills": [
+            "medic-chemistry-1",
+            "medic-chemistry-2",
+            "medic-chemistry-3",
+            "medic-chemistry-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5684,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 1564.02,
+            "lastHits": 15,
+            "bell": 31712.15250000014,
+            "maximum": 31712.15250000014,
+            "walked": 16179.648786223195,
+            "triggers": 5149,
+            "q": 19,
+            "e": 21,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 1315.9799999999996,
+            "lastHits": 15,
+            "bell": 18857.449999999593,
+            "maximum": 18857.449999999593,
+            "walked": 9883.049657098389,
+            "triggers": 5684,
+            "q": 12,
+            "e": 16,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 131,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 14,
+        "bell": 50569.602499999455,
+        "maximum": 50569.602499999455,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5527,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 1754.0399999999997,
+            "lastHits": 19,
+            "bell": 32130.202500000127,
+            "maximum": 32130.202500000127,
+            "walked": 14321.268982334652,
+            "triggers": 5131,
+            "q": 19,
+            "e": 21,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 933.9600000000005,
+            "lastHits": 9,
+            "bell": 19167.499999999596,
+            "maximum": 19167.499999999596,
+            "walked": 8650.665918011115,
+            "triggers": 5527,
+            "q": 12,
+            "e": 16,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 131,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 13,
+        "bell": 51297.70249999942,
+        "maximum": 51297.70249999942,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 5831,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "swordsman",
+            "roof": 2880,
+            "lastHits": 30,
+            "bell": 33326.00250000016,
+            "maximum": 33326.00250000016,
+            "walked": 18812.993469135075,
+            "triggers": 5176,
+            "q": 20,
+            "e": 22,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "medic",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 19740.86462890078,
+            "maximum": 19740.86462890078,
+            "walked": 9734.216438871901,
+            "triggers": 5831,
+            "q": 13,
+            "e": 17,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 131,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 9,
+        "bell": 53066.8671289006,
+        "maximum": 53066.8671289006,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 5787,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "medic",
+          "weapon": "medic-1",
+          "skills": [
+            "medic-chemistry-1",
+            "medic-chemistry-2",
+            "medic-chemistry-3",
+            "medic-chemistry-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "swordsman",
+          "weapon": "swordsman-1",
+          "skills": [
+            "swordsman-edgework-1",
+            "swordsman-edgework-2",
+            "swordsman-edgework-3",
+            "swordsman-edgework-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2397,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 209.87999999999994,
+            "lastHits": 0,
+            "bell": 8180.5500000000775,
+            "maximum": 8180.5500000000775,
+            "walked": 2245.2926247150413,
+            "triggers": 2386,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 558.12,
+            "lastHits": 12,
+            "bell": 12910.799999999963,
+            "maximum": 12910.799999999963,
+            "walked": 5185.171236279502,
+            "triggers": 1900,
+            "q": 8,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 123,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 1,
+        "bell": 21091.350000000082,
+        "maximum": 21091.350000000082,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2396,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 114.47999999999999,
+            "lastHits": 0,
+            "bell": 8275.950000000072,
+            "maximum": 8275.950000000072,
+            "walked": 2008.4887394257416,
+            "triggers": 2385,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 653.5200000000001,
+            "lastHits": 12,
+            "bell": 13026.07499999996,
+            "maximum": 13026.07499999996,
+            "walked": 5137.761998556739,
+            "triggers": 1897,
+            "q": 8,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 121,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 21302.025000000074,
+        "maximum": 21302.025000000074,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2412,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 768.0000000000002,
+            "lastHits": 12,
+            "bell": 8252.100000000075,
+            "maximum": 8252.100000000075,
+            "walked": 2898.0206409716843,
+            "triggers": 2401,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 14063.549999999963,
+            "maximum": 14063.549999999963,
+            "walked": 4414.899734224934,
+            "triggers": 1849,
+            "q": 8,
+            "e": 8,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 172,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 22315.650000000078,
+        "maximum": 22315.650000000078,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 5787,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "medic",
+          "weapon": "medic-1",
+          "skills": [
+            "medic-chemistry-1",
+            "medic-chemistry-2",
+            "medic-chemistry-3",
+            "medic-chemistry-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "swordsman",
+          "weapon": "swordsman-1",
+          "skills": [
+            "swordsman-edgework-1",
+            "swordsman-edgework-2",
+            "swordsman-edgework-3",
+            "swordsman-edgework-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4750,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 518.8399999999997,
+            "lastHits": 1,
+            "bell": 16806.34999999974,
+            "maximum": 16806.34999999974,
+            "walked": 4326.092816436157,
+            "triggers": 4739,
+            "q": 10,
+            "e": 14,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 1401.16,
+            "lastHits": 23,
+            "bell": 25256.752500000093,
+            "maximum": 25256.752500000093,
+            "walked": 10620.671163394622,
+            "triggers": 3858,
+            "q": 16,
+            "e": 17,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 127,
+        "breaks": 24,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 42063.10249999967,
+        "maximum": 42063.10249999967,
+        "hurt": [
+          0,
+          110.25
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4721,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 362.5199999999998,
+            "lastHits": 0,
+            "bell": 16710.949999999746,
+            "maximum": 16710.949999999746,
+            "walked": 4209.228121610614,
+            "triggers": 4710,
+            "q": 10,
+            "e": 14,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 1557.4799999999998,
+            "lastHits": 24,
+            "bell": 25736.302524084305,
+            "maximum": 25736.302524084305,
+            "walked": 10363.76445794736,
+            "triggers": 3838,
+            "q": 16,
+            "e": 17,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 125,
+        "breaks": 24,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 42447.252524083895,
+        "maximum": 42447.252524083895,
+        "hurt": [
+          0,
+          73.5
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4848,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 1919.9999999999986,
+            "lastHits": 24,
+            "bell": 17005.049999999683,
+            "maximum": 17005.049999999683,
+            "walked": 5783.0370094544005,
+            "triggers": 4837,
+            "q": 11,
+            "e": 14,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 28484.45250000009,
+            "maximum": 28484.45250000009,
+            "walked": 9256.123541174871,
+            "triggers": 3735,
+            "q": 15,
+            "e": 18,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 176,
+        "breaks": 24,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 45489.50249999954,
+        "maximum": 45489.50249999954,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 5787,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "medic",
+          "weapon": "medic-1",
+          "skills": [
+            "medic-chemistry-1",
+            "medic-chemistry-2",
+            "medic-chemistry-3",
+            "medic-chemistry-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "swordsman",
+          "weapon": "swordsman-1",
+          "skills": [
+            "swordsman-edgework-1",
+            "swordsman-edgework-2",
+            "swordsman-edgework-3",
+            "swordsman-edgework-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5756,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 1154.5800000000006,
+            "lastHits": 11,
+            "bell": 19286.749999999516,
+            "maximum": 19286.749999999516,
+            "walked": 9895.614219908144,
+            "triggers": 5745,
+            "q": 12,
+            "e": 16,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 1725.42,
+            "lastHits": 19,
+            "bell": 33088.34022890114,
+            "maximum": 33088.34022890114,
+            "walked": 14751.918375606987,
+            "triggers": 4752,
+            "q": 19,
+            "e": 21,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 125,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 52375.09022890038,
+        "maximum": 52375.09022890038,
+        "hurt": [
+          0,
+          66.15
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5822,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 778.0800000000003,
+            "lastHits": 12,
+            "bell": 19620.649999999536,
+            "maximum": 19620.649999999536,
+            "walked": 9080.71722216942,
+            "triggers": 5811,
+            "q": 13,
+            "e": 17,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 2101.92,
+            "lastHits": 18,
+            "bell": 32871.17772890109,
+            "maximum": 32871.17772890109,
+            "walked": 14413.742570506467,
+            "triggers": 4768,
+            "q": 19,
+            "e": 21,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 125,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 13,
+        "bell": 52491.82772890033,
+        "maximum": 52491.82772890033,
+        "hurt": [
+          0,
+          66.15
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 6100,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "medic",
+            "roof": 3071.9999999999923,
+            "lastHits": 32,
+            "bell": 20079.029128900682,
+            "maximum": 20079.029128900682,
+            "walked": 12232.080858533049,
+            "triggers": 6089,
+            "q": 13,
+            "e": 17,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "swordsman",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 34046.827500000196,
+            "maximum": 34046.827500000196,
+            "walked": 15711.297359186494,
+            "triggers": 4822,
+            "q": 20,
+            "e": 22,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 182,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 11,
+        "bell": 54125.85662890054,
+        "maximum": 54125.85662890054,
+        "hurt": [
+          0,
+          132.3
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 5782,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "ranger",
+          "weapon": "ranger-1",
+          "skills": [
+            "ranger-bowcraft-1",
+            "ranger-bowcraft-2",
+            "ranger-bowcraft-3",
+            "ranger-bowcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2970,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 492,
+            "lastHits": 6,
+            "bell": 9142.181999999979,
+            "maximum": 9142.181999999979,
+            "walked": 3664.2834345536044,
+            "triggers": 2926,
+            "q": 3,
+            "e": 9,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 532,
+            "lastHits": 10,
+            "bell": 10340.083242042327,
+            "maximum": 10340.083242042327,
+            "walked": 3291.068531220571,
+            "triggers": 2938,
+            "q": 9,
+            "e": 8,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 144,
+        "breaks": 16,
+        "remaining": 0,
+        "canceled": 6,
+        "bell": 19482.265242042286,
+        "maximum": 19482.265242042286,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2957,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 387.9992,
+            "lastHits": 5,
+            "bell": 9173.93399999998,
+            "maximum": 9173.93399999998,
+            "walked": 2912.5356539611753,
+            "triggers": 2913,
+            "q": 3,
+            "e": 9,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 636.0008,
+            "lastHits": 11,
+            "bell": 10250.499999999964,
+            "maximum": 10250.499999999964,
+            "walked": 2994.5938802281294,
+            "triggers": 2925,
+            "q": 9,
+            "e": 8,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 137,
+        "breaks": 16,
+        "remaining": 0,
+        "canceled": 6,
+        "bell": 19424.43399999992,
+        "maximum": 19424.43399999992,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 3034,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 1023.9999999999998,
+            "lastHits": 16,
+            "bell": 9596.1144020423,
+            "maximum": 9361.135202042302,
+            "walked": 4389.660097222097,
+            "triggers": 2972,
+            "q": 5,
+            "e": 9,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 11020.85499999996,
+            "maximum": 10779.17499999996,
+            "walked": 3654.706307334932,
+            "triggers": 3002,
+            "q": 9,
+            "e": 8,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 144,
+        "breaks": 16,
+        "remaining": 0,
+        "canceled": 5,
+        "bell": 20616.96940204224,
+        "maximum": 20140.31020204224,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 5782,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "ranger",
+          "weapon": "ranger-1",
+          "skills": [
+            "ranger-bowcraft-1",
+            "ranger-bowcraft-2",
+            "ranger-bowcraft-3",
+            "ranger-bowcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 6170,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 1146.1535999999999,
+            "lastHits": 9,
+            "bell": 18092.58096408456,
+            "maximum": 18092.58096408456,
+            "walked": 8172.125903755693,
+            "triggers": 6126,
+            "q": 22,
+            "e": 18,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 1413.8464000000001,
+            "lastHits": 23,
+            "bell": 22468.850000000108,
+            "maximum": 22468.850000000108,
+            "walked": 7903.019947784166,
+            "triggers": 6138,
+            "q": 18,
+            "e": 16,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 152,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 14,
+        "bell": 40561.43096408477,
+        "maximum": 40561.43096408477,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 6256,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 988.5368000000003,
+            "lastHits": 16,
+            "bell": 19188.582004084517,
+            "maximum": 19188.582004084517,
+            "walked": 8131.296382300001,
+            "triggers": 6212,
+            "q": 24,
+            "e": 18,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 1571.4632000000004,
+            "lastHits": 16,
+            "bell": 23574.100000000108,
+            "maximum": 23574.100000000108,
+            "walked": 8041.338243744016,
+            "triggers": 6224,
+            "q": 18,
+            "e": 16,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 137,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 13,
+        "bell": 42762.682004084716,
+        "maximum": 42762.682004084716,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 7112,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 2880,
+            "lastHits": 36,
+            "bell": 16245.068400000127,
+            "maximum": 15434.334000000155,
+            "walked": 15041.03061632021,
+            "triggers": 6966,
+            "q": 30,
+            "e": 20,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 25534.70500000006,
+            "maximum": 21914.125000000087,
+            "walked": 12548.945960203564,
+            "triggers": 7080,
+            "q": 20,
+            "e": 19,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 156,
+        "breaks": 36,
+        "remaining": 0,
+        "canceled": 18,
+        "bell": 41779.77340000033,
+        "maximum": 37348.45900000038,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 5782,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "ranger",
+          "weapon": "ranger-1",
+          "skills": [
+            "ranger-bowcraft-1",
+            "ranger-bowcraft-2",
+            "ranger-bowcraft-3",
+            "ranger-bowcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 9219,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 1642.3728000000003,
+            "lastHits": 1,
+            "bell": 17828.421748900884,
+            "maximum": 17828.421748900884,
+            "walked": 17323.7385010793,
+            "triggers": 9214,
+            "q": 39,
+            "e": 24,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 2965.6272,
+            "lastHits": 47,
+            "bell": 33710.00000000027,
+            "maximum": 33710.00000000027,
+            "walked": 17148.391399661934,
+            "triggers": 9211,
+            "q": 26,
+            "e": 24,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 143,
+        "breaks": 48,
+        "remaining": 0,
+        "canceled": 15,
+        "bell": 51538.42174890133,
+        "maximum": 51538.42174890133,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 9245,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 1574.2404,
+            "lastHits": 22,
+            "bell": 17439.28200000007,
+            "maximum": 17439.28200000007,
+            "walked": 17799.397732428635,
+            "triggers": 9240,
+            "q": 39,
+            "e": 24,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 3033.759600000001,
+            "lastHits": 26,
+            "bell": 34008.93278890116,
+            "maximum": 34008.93278890116,
+            "walked": 17400.95259772746,
+            "triggers": 9237,
+            "q": 26,
+            "e": 24,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 142,
+        "breaks": 48,
+        "remaining": 0,
+        "canceled": 18,
+        "bell": 51448.214788901416,
+        "maximum": 51448.214788901416,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "summoner",
+            "roof": 4608.000000000002,
+            "lastHits": 48,
+            "bell": 13932.2628,
+            "maximum": 13318.362000000034,
+            "walked": 23077.882640958338,
+            "triggers": 9291,
+            "q": 40,
+            "e": 24,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "ranger",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 33603.34000000013,
+            "maximum": 26228.400000000205,
+            "walked": 21114.414616975624,
+            "triggers": 9442,
+            "q": 27,
+            "e": 24,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 238,
+        "breaks": 48,
+        "remaining": 4526.04022890091,
+        "canceled": 13,
+        "bell": 47535.60280000015,
+        "maximum": 39546.76200000031,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 5788,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "ranger",
+          "weapon": "ranger-1",
+          "skills": [
+            "ranger-bowcraft-1",
+            "ranger-bowcraft-2",
+            "ranger-bowcraft-3",
+            "ranger-bowcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2970,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 497.57759999999996,
+            "lastHits": 6,
+            "bell": 10379.699999999964,
+            "maximum": 10379.699999999964,
+            "walked": 3027.917698651162,
+            "triggers": 2901,
+            "q": 9,
+            "e": 8,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 526.4223999999999,
+            "lastHits": 10,
+            "bell": 9455.064042042322,
+            "maximum": 9455.064042042322,
+            "walked": 3096.9081225339273,
+            "triggers": 2898,
+            "q": 3,
+            "e": 9,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 144,
+        "breaks": 16,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 19834.764042042265,
+        "maximum": 19834.764042042265,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2987,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 433.3424,
+            "lastHits": 14,
+            "bell": 10626.813162042305,
+            "maximum": 10626.813162042305,
+            "walked": 3148.5431972595848,
+            "triggers": 2918,
+            "q": 9,
+            "e": 8,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 590.6576,
+            "lastHits": 2,
+            "bell": 9357.947999999975,
+            "maximum": 9357.947999999975,
+            "walked": 3296.2202304190014,
+            "triggers": 2915,
+            "q": 4,
+            "e": 9,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 137,
+        "breaks": 16,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 19984.761162042258,
+        "maximum": 19984.761162042258,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2993,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 807.6816,
+            "lastHits": 15,
+            "bell": 10681.79999999996,
+            "maximum": 10681.79999999996,
+            "walked": 3262.8880916938383,
+            "triggers": 2924,
+            "q": 9,
+            "e": 8,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 216.3184000000001,
+            "lastHits": 1,
+            "bell": 9793.164362042311,
+            "maximum": 9793.164362042311,
+            "walked": 3472.620209722496,
+            "triggers": 2921,
+            "q": 5,
+            "e": 9,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 152,
+        "breaks": 16,
+        "remaining": 0,
+        "canceled": 6,
+        "bell": 20474.964362042247,
+        "maximum": 20474.964362042247,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 5788,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "ranger",
+          "weapon": "ranger-1",
+          "skills": [
+            "ranger-bowcraft-1",
+            "ranger-bowcraft-2",
+            "ranger-bowcraft-3",
+            "ranger-bowcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 6220,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 1482.7559999999999,
+            "lastHits": 21,
+            "bell": 23386.07500000012,
+            "maximum": 23386.07500000012,
+            "walked": 8078.596299168027,
+            "triggers": 6151,
+            "q": 18,
+            "e": 16,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 1077.2440000000001,
+            "lastHits": 11,
+            "bell": 18959.02756408451,
+            "maximum": 18959.02756408451,
+            "walked": 8441.39860902091,
+            "triggers": 6148,
+            "q": 25,
+            "e": 18,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 152,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 13,
+        "bell": 42345.10256408472,
+        "maximum": 42345.10256408472,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 6214,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 1493.7784000000001,
+            "lastHits": 23,
+            "bell": 23155.624164084475,
+            "maximum": 23155.624164084475,
+            "walked": 7697.320469567738,
+            "triggers": 6145,
+            "q": 18,
+            "e": 16,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 1066.2215999999999,
+            "lastHits": 9,
+            "bell": 18780.984000000175,
+            "maximum": 18780.984000000175,
+            "walked": 8001.778005648059,
+            "triggers": 6142,
+            "q": 24,
+            "e": 18,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 137,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 16,
+        "bell": 41936.6081640848,
+        "maximum": 41936.6081640848,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 6344,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 2268.4112,
+            "lastHits": 31,
+            "bell": 23839.225000000126,
+            "maximum": 23839.225000000126,
+            "walked": 8729.651744643294,
+            "triggers": 6275,
+            "q": 18,
+            "e": 17,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 291.5888000000001,
+            "lastHits": 1,
+            "bell": 19651.590000000146,
+            "maximum": 19651.590000000146,
+            "walked": 9000.313953789298,
+            "triggers": 6272,
+            "q": 24,
+            "e": 18,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 152,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 9,
+        "bell": 43490.81500000045,
+        "maximum": 43490.81500000045,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 5788,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "ranger",
+          "weapon": "ranger-1",
+          "skills": [
+            "ranger-bowcraft-1",
+            "ranger-bowcraft-2",
+            "ranger-bowcraft-3",
+            "ranger-bowcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "summoner",
+          "weapon": "summoner-1",
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-beaconwork-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 9178,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 2481.084,
+            "lastHits": 37,
+            "bell": 33708.425000000236,
+            "maximum": 33708.425000000236,
+            "walked": 16716.235010263474,
+            "triggers": 9148,
+            "q": 26,
+            "e": 24,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 2126.916,
+            "lastHits": 11,
+            "bell": 18135.450000000117,
+            "maximum": 18135.450000000117,
+            "walked": 17255.856390573597,
+            "triggers": 9151,
+            "q": 38,
+            "e": 23,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 152,
+        "breaks": 48,
+        "remaining": 0,
+        "canceled": 15,
+        "bell": 51843.875000000546,
+        "maximum": 51843.875000000546,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 9214,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 2654.644800000001,
+            "lastHits": 22,
+            "bell": 34008.95000000024,
+            "maximum": 34008.95000000024,
+            "walked": 16489.612931666536,
+            "triggers": 9184,
+            "q": 26,
+            "e": 24,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 1953.3551999999993,
+            "lastHits": 26,
+            "bell": 18243.900000000125,
+            "maximum": 18243.900000000125,
+            "walked": 16893.24065668697,
+            "triggers": 9187,
+            "q": 39,
+            "e": 23,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 137,
+        "breaks": 48,
+        "remaining": 0,
+        "canceled": 18,
+        "bell": 52252.85000000056,
+        "maximum": 52252.85000000056,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 9317,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "ranger",
+            "roof": 4468.213199999999,
+            "lastHits": 47,
+            "bell": 35239.794548900936,
+            "maximum": 35239.794548900936,
+            "walked": 17837.847584807078,
+            "triggers": 9287,
+            "q": 26,
+            "e": 24,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "summoner",
+            "roof": 139.78680000000006,
+            "lastHits": 1,
+            "bell": 17709.606000000065,
+            "maximum": 17709.606000000065,
+            "walked": 18516.279254010766,
+            "triggers": 9290,
+            "q": 39,
+            "e": 24,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 152,
+        "breaks": 48,
+        "remaining": 0,
+        "canceled": 15,
+        "bell": 52949.40054890122,
+        "maximum": 52949.40054890122,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 5783,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "mage",
+          "weapon": "mage-1",
+          "skills": [
+            "mage-hexcraft-1",
+            "mage-hexcraft-2",
+            "mage-hexcraft-3",
+            "mage-hexcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "tank",
+          "weapon": "tank-1",
+          "skills": [
+            "tank-breaching-1",
+            "tank-breaching-2",
+            "tank-breaching-3",
+            "tank-breaching-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2674,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 505.24,
+            "lastHits": 7,
+            "bell": 8598.290762041996,
+            "maximum": 8598.290762041996,
+            "walked": 2770.34483598119,
+            "triggers": 2590,
+            "q": 8,
+            "e": 5,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 390.7599999999999,
+            "lastHits": 7,
+            "bell": 11630,
+            "maximum": 11630,
+            "walked": 5560.534574388218,
+            "triggers": 2590,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 20228.29076204198,
+        "maximum": 20228.29076204198,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2666,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 520.34,
+            "lastHits": 5,
+            "bell": 8267.049999999948,
+            "maximum": 8267.049999999948,
+            "walked": 2492.84483598119,
+            "triggers": 2582,
+            "q": 8,
+            "e": 5,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 375.65999999999997,
+            "lastHits": 9,
+            "bell": 11986.45076204207,
+            "maximum": 11986.45076204207,
+            "walked": 5341.266699060879,
+            "triggers": 2582,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 20253.500762041996,
+        "maximum": 20253.500762041996,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2678,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 896,
+            "lastHits": 14,
+            "bell": 8553.249999999944,
+            "maximum": 8553.249999999944,
+            "walked": 3140.787773245418,
+            "triggers": 2594,
+            "q": 8,
+            "e": 5,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 12412.230762042027,
+            "maximum": 12412.230762042027,
+            "walked": 5458.745304345356,
+            "triggers": 2594,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 20965.48076204195,
+        "maximum": 20965.48076204195,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 5783,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "mage",
+          "weapon": "mage-1",
+          "skills": [
+            "mage-hexcraft-1",
+            "mage-hexcraft-2",
+            "mage-hexcraft-3",
+            "mage-hexcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "tank",
+          "weapon": "tank-1",
+          "skills": [
+            "tank-breaching-1",
+            "tank-breaching-2",
+            "tank-breaching-3",
+            "tank-breaching-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5303,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 1293.2199999999996,
+            "lastHits": 17,
+            "bell": 17102.6250000002,
+            "maximum": 17102.6250000002,
+            "walked": 6000.396459219644,
+            "triggers": 5219,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 946.7799999999995,
+            "lastHits": 11,
+            "bell": 24154.375,
+            "maximum": 24154.375,
+            "walked": 11345.608846233394,
+            "triggers": 5219,
+            "q": 11,
+            "e": 18,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 41257.000000000364,
+        "maximum": 41257.000000000364,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5291,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 1315.6599999999994,
+            "lastHits": 11,
+            "bell": 17102.6250000002,
+            "maximum": 17102.6250000002,
+            "walked": 6033.395694849868,
+            "triggers": 5207,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 924.3399999999997,
+            "lastHits": 17,
+            "bell": 24750.625,
+            "maximum": 24750.625,
+            "walked": 11274.30157852858,
+            "triggers": 5207,
+            "q": 11,
+            "e": 18,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 6,
+        "bell": 41853.250000000364,
+        "maximum": 41853.250000000364,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 5371,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 2239.9999999999986,
+            "lastHits": 28,
+            "bell": 17326.772524083484,
+            "maximum": 17326.772524083484,
+            "walked": 6306.08438840941,
+            "triggers": 5287,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 23756.875,
+            "maximum": 23756.875,
+            "walked": 11432.885213626552,
+            "triggers": 5287,
+            "q": 11,
+            "e": 18,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 41083.647524083615,
+        "maximum": 41083.647524083615,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 5783,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "mage",
+          "weapon": "mage-1",
+          "skills": [
+            "mage-hexcraft-1",
+            "mage-hexcraft-2",
+            "mage-hexcraft-3",
+            "mage-hexcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "tank",
+          "weapon": "tank-1",
+          "skills": [
+            "tank-breaching-1",
+            "tank-breaching-2",
+            "tank-breaching-3",
+            "tank-breaching-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 3740.219999999994,
+            "lastHits": 38,
+            "bell": 31283.800000000305,
+            "maximum": 31283.800000000305,
+            "walked": 18749.685171718676,
+            "triggers": 9427,
+            "q": 27,
+            "e": 18,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 867.7799999999993,
+            "lastHits": 10,
+            "bell": 15000.375,
+            "maximum": 15000.375,
+            "walked": 7944.599856768629,
+            "triggers": 3230,
+            "q": 7,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 158,
+        "breaks": 48,
+        "remaining": 8644.08122890091,
+        "canceled": 18,
+        "bell": 46284.17500000085,
+        "maximum": 46284.17500000085,
+        "hurt": [
+          0,
+          208.25
+        ],
+        "lava": 14
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 6490,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 1363.8799999999992,
+            "lastHits": 10,
+            "bell": 20490.925000000334,
+            "maximum": 20490.925000000334,
+            "walked": 11252.713885543773,
+            "triggers": 6467,
+            "q": 18,
+            "e": 12,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 1900.1200000000017,
+            "lastHits": 24,
+            "bell": 29446.98922890061,
+            "maximum": 29446.98922890061,
+            "walked": 16990.93668004682,
+            "triggers": 6457,
+            "q": 14,
+            "e": 22,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 145,
+        "breaks": 34,
+        "remaining": 0,
+        "canceled": 17,
+        "bell": 49937.91422890121,
+        "maximum": 49937.91422890121,
+        "hurt": [
+          0,
+          132.3
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "mage",
+            "roof": 4607.999999999992,
+            "lastHits": 48,
+            "bell": 32052.325000000917,
+            "maximum": 32052.325000000917,
+            "walked": 17722.688068187093,
+            "triggers": 9427,
+            "q": 27,
+            "e": 18,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "tank",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 1913.75,
+            "maximum": 1913.75,
+            "walked": 1196.9569470169185,
+            "triggers": 581,
+            "q": 2,
+            "e": 2,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 158,
+        "breaks": 48,
+        "remaining": 27980.711228900658,
+        "canceled": 16,
+        "bell": 33966.07500000097,
+        "maximum": 33966.07500000097,
+        "hurt": [
+          0,
+          206
+        ],
+        "lava": 18
+      }
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 5789,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "tank",
+          "weapon": "tank-1",
+          "skills": [
+            "tank-breaching-1",
+            "tank-breaching-2",
+            "tank-breaching-3",
+            "tank-breaching-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "mage",
+          "weapon": "mage-1",
+          "skills": [
+            "mage-hexcraft-1",
+            "mage-hexcraft-2",
+            "mage-hexcraft-3",
+            "mage-hexcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2674,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 390.7599999999999,
+            "lastHits": 7,
+            "bell": 11703.75,
+            "maximum": 11703.75,
+            "walked": 5556.184538469688,
+            "triggers": 2590,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 505.24,
+            "lastHits": 7,
+            "bell": 8491.522762042001,
+            "maximum": 8491.522762042001,
+            "walked": 2825.5663803129924,
+            "triggers": 2590,
+            "q": 8,
+            "e": 5,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 20195.272762041976,
+        "maximum": 20195.272762041976,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2678,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 417.8,
+            "lastHits": 11,
+            "bell": 11842.29776204205,
+            "maximum": 11842.29776204205,
+            "walked": 5417.977134084045,
+            "triggers": 2594,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 478.20000000000005,
+            "lastHits": 3,
+            "bell": 8517.474999999951,
+            "maximum": 8517.474999999951,
+            "walked": 2720.4240372742943,
+            "triggers": 2594,
+            "q": 8,
+            "e": 5,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 20359.772762041976,
+        "maximum": 20359.772762041976,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2654,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 767.9999999999994,
+            "lastHits": 12,
+            "bell": 12140.993762042037,
+            "maximum": 12140.993762042037,
+            "walked": 5457.603340199412,
+            "triggers": 2570,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 128,
+            "lastHits": 2,
+            "bell": 8302.824999999953,
+            "maximum": 8302.824999999953,
+            "walked": 2825.5663803129924,
+            "triggers": 2570,
+            "q": 8,
+            "e": 5,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 20443.818762041967,
+        "maximum": 20443.818762041967,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 5789,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "tank",
+          "weapon": "tank-1",
+          "skills": [
+            "tank-breaching-1",
+            "tank-breaching-2",
+            "tank-breaching-3",
+            "tank-breaching-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "mage",
+          "weapon": "mage-1",
+          "skills": [
+            "mage-hexcraft-1",
+            "mage-hexcraft-2",
+            "mage-hexcraft-3",
+            "mage-hexcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5335,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 1061.759999999999,
+            "lastHits": 12,
+            "bell": 24313.375,
+            "maximum": 24313.375,
+            "walked": 11036.9510641736,
+            "triggers": 5251,
+            "q": 11,
+            "e": 18,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 1178.2399999999998,
+            "lastHits": 16,
+            "bell": 16942.21452408354,
+            "maximum": 16942.21452408354,
+            "walked": 5940,
+            "triggers": 5251,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 11,
+        "bell": 41255.589524083654,
+        "maximum": 41255.589524083654,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5335,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 1118.3199999999988,
+            "lastHits": 17,
+            "bell": 24353.125,
+            "maximum": 24353.125,
+            "walked": 11156.087838288438,
+            "triggers": 5251,
+            "q": 11,
+            "e": 18,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 1121.6799999999998,
+            "lastHits": 11,
+            "bell": 17114.53452408355,
+            "maximum": 17114.53452408355,
+            "walked": 6045,
+            "triggers": 5251,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 6,
+        "bell": 41467.65952408366,
+        "maximum": 41467.65952408366,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 5389,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 1920.000000000004,
+            "lastHits": 24,
+            "bell": 25565.5,
+            "maximum": 25565.5,
+            "walked": 11473.93331999789,
+            "triggers": 5305,
+            "q": 12,
+            "e": 18,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 320,
+            "lastHits": 4,
+            "bell": 17561.621524083694,
+            "maximum": 17561.621524083694,
+            "walked": 6385.076852905024,
+            "triggers": 5305,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 115,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 43127.12152408385,
+        "maximum": 43127.12152408385,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 5789,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "tank",
+          "weapon": "tank-1",
+          "skills": [
+            "tank-breaching-1",
+            "tank-breaching-2",
+            "tank-breaching-3",
+            "tank-breaching-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "mage",
+          "weapon": "mage-1",
+          "skills": [
+            "mage-hexcraft-1",
+            "mage-hexcraft-2",
+            "mage-hexcraft-3",
+            "mage-hexcraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 500.27999999999975,
+            "lastHits": 7,
+            "bell": 9642.5,
+            "maximum": 9642.5,
+            "walked": 5220.166705161836,
+            "triggers": 2085,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 4107.719999999994,
+            "lastHits": 41,
+            "bell": 31557.075000000506,
+            "maximum": 31557.075000000506,
+            "walked": 17103.12233318732,
+            "triggers": 9414,
+            "q": 27,
+            "e": 18,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 140,
+        "breaks": 48,
+        "remaining": 16552.26922890077,
+        "canceled": 17,
+        "bell": 41199.575000000856,
+        "maximum": 41199.575000000856,
+        "hurt": [
+          206,
+          0
+        ],
+        "lava": 18
+      },
+      "same": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 556.9199999999996,
+            "lastHits": 6,
+            "bell": 9443.75,
+            "maximum": 9443.75,
+            "walked": 5184.166705161836,
+            "triggers": 2085,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 4051.079999999992,
+            "lastHits": 42,
+            "bell": 32578.6000000005,
+            "maximum": 32578.6000000005,
+            "walked": 17455.763673662634,
+            "triggers": 9414,
+            "q": 27,
+            "e": 18,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 140,
+        "breaks": 48,
+        "remaining": 16159.430228900746,
+        "canceled": 20,
+        "bell": 42022.35000000088,
+        "maximum": 42022.35000000088,
+        "hurt": [
+          206,
+          0
+        ],
+        "lava": 18
+      },
+      "single": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "tank",
+            "roof": 959.9999999999994,
+            "lastHits": 10,
+            "bell": 9443.75,
+            "maximum": 9443.75,
+            "walked": 5402.873766803323,
+            "triggers": 1995,
+            "q": 5,
+            "e": 7,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "mage",
+            "roof": 357,
+            "lastHits": 2,
+            "bell": 16971.515000000196,
+            "maximum": 6101.1500000002125,
+            "walked": 27027.514700125896,
+            "triggers": 9414,
+            "q": 27,
+            "e": 18,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 140,
+        "breaks": 12,
+        "remaining": 26703.535228901055,
+        "canceled": 5,
+        "bell": 26415.265000000196,
+        "maximum": 15544.900000000212,
+        "hurt": [
+          208.25,
+          0
+        ],
+        "lava": 12
+      }
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 5784,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "assassin",
+          "weapon": "assassin-1",
+          "skills": [
+            "assassin-precision-1",
+            "assassin-precision-2",
+            "assassin-precision-3",
+            "assassin-precision-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3",
+            "soldier-ballistics-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2553,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 598.66,
+            "lastHits": 10,
+            "bell": 10523.17499999996,
+            "maximum": 10523.17499999996,
+            "walked": 5617.041420630553,
+            "triggers": 2542,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 297.3399999999999,
+            "lastHits": 4,
+            "bell": 9375.457499999917,
+            "maximum": 9375.457499999917,
+            "walked": 2552.60263755049,
+            "triggers": 2546,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 135,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 1,
+        "bell": 19898.63249999985,
+        "maximum": 19898.63249999985,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2566,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 600.563,
+            "lastHits": 8,
+            "bell": 10523.17499999996,
+            "maximum": 10523.17499999996,
+            "walked": 5617.041420630553,
+            "triggers": 2555,
+            "q": 6,
+            "e": 9,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 295.437,
+            "lastHits": 6,
+            "bell": 9375.457499999913,
+            "maximum": 9375.457499999913,
+            "walked": 2455.0907237608867,
+            "triggers": 2559,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 135,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 19898.63249999985,
+        "maximum": 19898.63249999985,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2562,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 896,
+            "lastHits": 14,
+            "bell": 10523.17499999996,
+            "maximum": 10523.17499999996,
+            "walked": 5736.041420630553,
+            "triggers": 2551,
+            "q": 6,
+            "e": 9,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 9375.457499999913,
+            "maximum": 9375.457499999913,
+            "walked": 2560.0907237608867,
+            "triggers": 2555,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 135,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 19898.63249999985,
+        "maximum": 19898.63249999985,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 5784,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "assassin",
+          "weapon": "assassin-1",
+          "skills": [
+            "assassin-precision-1",
+            "assassin-precision-2",
+            "assassin-precision-3",
+            "assassin-precision-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3",
+            "soldier-ballistics-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4957,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 1151.233,
+            "lastHits": 17,
+            "bell": 21968.01542408446,
+            "maximum": 21968.01542408446,
+            "walked": 11190.031332371644,
+            "triggers": 4948,
+            "q": 11,
+            "e": 17,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 928.7669999999995,
+            "lastHits": 9,
+            "bell": 19209.637500000223,
+            "maximum": 19209.637500000223,
+            "walked": 5257.892630963615,
+            "triggers": 4950,
+            "q": 11,
+            "e": 19,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 140,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 9,
+        "bell": 41177.65292408489,
+        "maximum": 41177.65292408489,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4961,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 1260.5964999999997,
+            "lastHits": 16,
+            "bell": 22041.98522408446,
+            "maximum": 22041.98522408446,
+            "walked": 11345.375706811097,
+            "triggers": 4952,
+            "q": 11,
+            "e": 17,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 819.4034999999999,
+            "lastHits": 10,
+            "bell": 19279.398750000222,
+            "maximum": 19279.398750000222,
+            "walked": 5315.842822133019,
+            "triggers": 4954,
+            "q": 11,
+            "e": 19,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 140,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 41321.383974084885,
+        "maximum": 41321.383974084885,
+        "hurt": [
+          36.75,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4983,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 2079.9999999999977,
+            "lastHits": 26,
+            "bell": 22264.580099084407,
+            "maximum": 22264.580099084407,
+            "walked": 11294.337517098358,
+            "triggers": 4974,
+            "q": 11,
+            "e": 17,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 19663.08562500023,
+            "maximum": 19663.08562500023,
+            "walked": 5624.023952849086,
+            "triggers": 4976,
+            "q": 11,
+            "e": 19,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 140,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 11,
+        "bell": 41927.66572408484,
+        "maximum": 41927.66572408484,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 5784,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "assassin",
+          "weapon": "assassin-1",
+          "skills": [
+            "assassin-precision-1",
+            "assassin-precision-2",
+            "assassin-precision-3",
+            "assassin-precision-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3",
+            "soldier-ballistics-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 7748,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 1188.5700000000002,
+            "lastHits": 12,
+            "bell": 19063.818750000148,
+            "maximum": 19063.818750000148,
+            "walked": 12915.084784025648,
+            "triggers": 4527,
+            "q": 10,
+            "e": 16,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 2651.430000000004,
+            "lastHits": 28,
+            "bell": 31390.485328901377,
+            "maximum": 31390.485328901377,
+            "walked": 14872.348345847236,
+            "triggers": 7741,
+            "q": 17,
+            "e": 29,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 142,
+        "breaks": 40,
+        "remaining": 0,
+        "canceled": 20,
+        "bell": 50454.3040789021,
+        "maximum": 50454.3040789021,
+        "hurt": [
+          128.25,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 497.8800000000001,
+            "lastHits": 3,
+            "bell": 6564.287500000122,
+            "maximum": 6564.287500000122,
+            "walked": 4149.330193063976,
+            "triggers": 1671,
+            "q": 4,
+            "e": 6,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 4110.120000000011,
+            "lastHits": 45,
+            "bell": 37964.53500000086,
+            "maximum": 37964.53500000086,
+            "walked": 18030.85286842244,
+            "triggers": 9443,
+            "q": 20,
+            "e": 35,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 142,
+        "breaks": 48,
+        "remaining": 10356.108578900874,
+        "canceled": 15,
+        "bell": 44528.82250000104,
+        "maximum": 44528.82250000104,
+        "hurt": [
+          126,
+          0
+        ],
+        "lava": 11
+      },
+      "single": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "assassin",
+            "roof": 1344.0000000000007,
+            "lastHits": 14,
+            "bell": 12451.831250000148,
+            "maximum": 12451.831250000148,
+            "walked": 7952.632408653296,
+            "triggers": 2800,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "soldier",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 22262.272125000258,
+            "maximum": 10896.101250000473,
+            "walked": 26339.443017983427,
+            "triggers": 9443,
+            "q": 20,
+            "e": 35,
+            "ult": 4
+          }
+        ],
+        "firstBreak": 142,
+        "breaks": 14,
+        "remaining": 14126.015003901177,
+        "canceled": 4,
+        "bell": 34714.10337500049,
+        "maximum": 23347.93250000062,
+        "hurt": [
+          128.25,
+          0
+        ],
+        "lava": 6
+      }
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 5790,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3",
+            "soldier-ballistics-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "assassin",
+          "weapon": "assassin-1",
+          "skills": [
+            "assassin-precision-1",
+            "assassin-precision-2",
+            "assassin-precision-3",
+            "assassin-precision-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2497,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 306.71849999999995,
+            "lastHits": 3,
+            "bell": 9659.669999999922,
+            "maximum": 9659.669999999922,
+            "walked": 2628.5089788631076,
+            "triggers": 2497,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 589.2815000000002,
+            "lastHits": 11,
+            "bell": 10517.212499999958,
+            "maximum": 10517.212499999958,
+            "walked": 5233.302208571444,
+            "triggers": 2497,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 127,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 20176.88249999986,
+        "maximum": 20176.88249999986,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2522,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 306.52224999999993,
+            "lastHits": 4,
+            "bell": 9659.669999999918,
+            "maximum": 9659.669999999918,
+            "walked": 2526.134126291005,
+            "triggers": 2522,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 589.4777500000001,
+            "lastHits": 10,
+            "bell": 10517.212499999958,
+            "maximum": 10517.212499999958,
+            "walked": 4995.880556908821,
+            "triggers": 2522,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 127,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 20176.882499999854,
+        "maximum": 20176.882499999854,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2582,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 895.9999999999998,
+            "lastHits": 14,
+            "bell": 9659.669999999915,
+            "maximum": 9659.669999999915,
+            "walked": 3014.310684196372,
+            "triggers": 2582,
+            "q": 6,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 10552.753812042305,
+            "maximum": 10552.753812042305,
+            "walked": 6084.80854967435,
+            "triggers": 2582,
+            "q": 6,
+            "e": 9,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 166,
+        "breaks": 14,
+        "remaining": 0,
+        "canceled": 5,
+        "bell": 20212.4238120422,
+        "maximum": 20212.4238120422,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 5790,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3",
+            "soldier-ballistics-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "assassin",
+          "weapon": "assassin-1",
+          "skills": [
+            "assassin-precision-1",
+            "assassin-precision-2",
+            "assassin-precision-3",
+            "assassin-precision-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4942,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 801.8004999999998,
+            "lastHits": 12,
+            "bell": 19545.41812500023,
+            "maximum": 19545.41812500023,
+            "walked": 5749.065098350855,
+            "triggers": 4942,
+            "q": 11,
+            "e": 19,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 1278.1995,
+            "lastHits": 14,
+            "bell": 21149.415625000147,
+            "maximum": 21149.415625000147,
+            "walked": 10774.270295077753,
+            "triggers": 4942,
+            "q": 11,
+            "e": 17,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 132,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 10,
+        "bell": 40694.83375000054,
+        "maximum": 40694.83375000054,
+        "hurt": [
+          0,
+          36.75
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4942,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 905.9614999999995,
+            "lastHits": 9,
+            "bell": 19575.238125000225,
+            "maximum": 19575.238125000225,
+            "walked": 5689.510858948667,
+            "triggers": 4942,
+            "q": 11,
+            "e": 19,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 1174.0385,
+            "lastHits": 17,
+            "bell": 21292.515625000146,
+            "maximum": 21292.515625000146,
+            "walked": 10963.985380904305,
+            "triggers": 4942,
+            "q": 11,
+            "e": 17,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 131,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 8,
+        "bell": 40867.75375000054,
+        "maximum": 40867.75375000054,
+        "hurt": [
+          0,
+          36.75
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4958,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 2080.000000000002,
+            "lastHits": 26,
+            "bell": 19869.7084240846,
+            "maximum": 19869.7084240846,
+            "walked": 5730.509697539549,
+            "triggers": 4958,
+            "q": 11,
+            "e": 19,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 22527.818750000137,
+            "maximum": 22527.818750000137,
+            "walked": 10683.503223350639,
+            "triggers": 4958,
+            "q": 11,
+            "e": 17,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 172,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 42397.527174084986,
+        "maximum": 42397.527174084986,
+        "hurt": [
+          0,
+          110.25
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 5790,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3",
+            "soldier-ballistics-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "assassin",
+          "weapon": "assassin-1",
+          "skills": [
+            "assassin-precision-1",
+            "assassin-precision-2",
+            "assassin-precision-3",
+            "assassin-precision-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 7755,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 2635.804500000004,
+            "lastHits": 27,
+            "bell": 31729.85587890136,
+            "maximum": 31729.85587890136,
+            "walked": 14636.671395877063,
+            "triggers": 7755,
+            "q": 17,
+            "e": 29,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 1204.1954999999998,
+            "lastHits": 13,
+            "bell": 19227.575000000146,
+            "maximum": 19227.575000000146,
+            "walked": 11140.861266432701,
+            "triggers": 4305,
+            "q": 9,
+            "e": 15,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 129,
+        "breaks": 40,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 50957.43087890212,
+        "maximum": 50957.43087890212,
+        "hurt": [
+          0,
+          128.25
+        ],
+        "lava": 6
+      },
+      "same": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 3789.951000000009,
+            "lastHits": 39,
+            "bell": 38149.38000000071,
+            "maximum": 38149.38000000071,
+            "walked": 17819.321193480926,
+            "triggers": 9450,
+            "q": 20,
+            "e": 35,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 818.0490000000002,
+            "lastHits": 9,
+            "bell": 10350.262500000143,
+            "maximum": 10350.262500000143,
+            "walked": 5960.2583289314825,
+            "triggers": 2499,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 129,
+        "breaks": 48,
+        "remaining": 4198.811878901002,
+        "canceled": 18,
+        "bell": 48499.64250000103,
+        "maximum": 48499.64250000103,
+        "hurt": [
+          0,
+          128.25
+        ],
+        "lava": 6
+      },
+      "single": {
+        "cleared": false,
+        "ticks": 9450,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "soldier",
+            "roof": 4608.00000000001,
+            "lastHits": 48,
+            "bell": 37533.04875000075,
+            "maximum": 37533.04875000075,
+            "walked": 19012.862494761634,
+            "triggers": 9450,
+            "q": 20,
+            "e": 35,
+            "ult": 4
+          },
+          {
+            "id": "peer",
+            "classId": "assassin",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 10362.187500000146,
+            "maximum": 10362.187500000146,
+            "walked": 6800.127719953477,
+            "triggers": 2499,
+            "q": 6,
+            "e": 9,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 167,
+        "breaks": 48,
+        "remaining": 5293.560528900903,
+        "canceled": 15,
+        "bell": 47895.23625000116,
+        "maximum": 47895.23625000116,
+        "hurt": [
+          0,
+          128.25
+        ],
+        "lava": 6
+      }
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 5785,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "engineer",
+          "weapon": "engineer-1",
+          "skills": [
+            "engineer-demolitions-1",
+            "engineer-demolitions-2",
+            "engineer-demolitions-3",
+            "engineer-demolitions-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "bard",
+          "weapon": "bard-1",
+          "skills": [
+            "bard-notecraft-1",
+            "bard-notecraft-2",
+            "bard-notecraft-3",
+            "bard-notecraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2375,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 347.03000000000014,
+            "lastHits": 5,
+            "bell": 8963.824999999937,
+            "maximum": 8963.824999999937,
+            "walked": 2339.2627000731686,
+            "triggers": 2301,
+            "q": 5,
+            "e": 5,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 420.97,
+            "lastHits": 7,
+            "bell": 11439.849999999915,
+            "maximum": 11439.849999999915,
+            "walked": 2371.9957949921627,
+            "triggers": 2302,
+            "q": 7,
+            "e": 6,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 117,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 20403.674999999796,
+        "maximum": 20403.674999999796,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2380,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 387.75000000000017,
+            "lastHits": 6,
+            "bell": 8963.824999999939,
+            "maximum": 8963.824999999939,
+            "walked": 2472.8424622074317,
+            "triggers": 2306,
+            "q": 5,
+            "e": 5,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 380.25000000000006,
+            "lastHits": 6,
+            "bell": 11439.849999999915,
+            "maximum": 11439.849999999915,
+            "walked": 2484.7502283094514,
+            "triggers": 2307,
+            "q": 7,
+            "e": 6,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 117,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 20403.674999999803,
+        "maximum": 20403.674999999803,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2479,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 762.0000000000002,
+            "lastHits": 12,
+            "bell": 8613.824999999939,
+            "maximum": 8613.824999999939,
+            "walked": 2923.9755810549536,
+            "triggers": 2405,
+            "q": 5,
+            "e": 6,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 36,
+            "lastHits": 0,
+            "bell": 11439.849999999911,
+            "maximum": 11439.849999999911,
+            "walked": 2945.229606935252,
+            "triggers": 2406,
+            "q": 7,
+            "e": 6,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 117,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 20053.674999999806,
+        "maximum": 20053.674999999806,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 5785,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "engineer",
+          "weapon": "engineer-1",
+          "skills": [
+            "engineer-demolitions-1",
+            "engineer-demolitions-2",
+            "engineer-demolitions-3",
+            "engineer-demolitions-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "bard",
+          "weapon": "bard-1",
+          "skills": [
+            "bard-notecraft-1",
+            "bard-notecraft-2",
+            "bard-notecraft-3",
+            "bard-notecraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4927,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 948.2700000000002,
+            "lastHits": 13,
+            "bell": 18084.024999999638,
+            "maximum": 18084.024999999638,
+            "walked": 5833.195697757025,
+            "triggers": 4853,
+            "q": 10,
+            "e": 11,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 1131.7299999999998,
+            "lastHits": 13,
+            "bell": 20805.925000000232,
+            "maximum": 20805.925000000232,
+            "walked": 5854.223441290813,
+            "triggers": 4854,
+            "q": 14,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 117,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 38889.94999999993,
+        "maximum": 38889.94999999993,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4941,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 1041.1350000000004,
+            "lastHits": 11,
+            "bell": 18034.024999999645,
+            "maximum": 18034.024999999645,
+            "walked": 5891.138563022529,
+            "triggers": 4867,
+            "q": 10,
+            "e": 11,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 1038.865,
+            "lastHits": 15,
+            "bell": 20734.375000000233,
+            "maximum": 20734.375000000233,
+            "walked": 5918.451704193158,
+            "triggers": 4868,
+            "q": 14,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 117,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 8,
+        "bell": 38768.39999999994,
+        "maximum": 38768.39999999994,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4953,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 1703.0000000000002,
+            "lastHits": 26,
+            "bell": 18193.23749999964,
+            "maximum": 18193.23749999964,
+            "walked": 6218.008712743528,
+            "triggers": 4879,
+            "q": 10,
+            "e": 11,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 377,
+            "lastHits": 0,
+            "bell": 21856.203024084734,
+            "maximum": 21856.203024084734,
+            "walked": 6140.27559345882,
+            "triggers": 4880,
+            "q": 14,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 117,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 10,
+        "bell": 40049.44052408441,
+        "maximum": 40049.44052408441,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 5785,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "engineer",
+          "weapon": "engineer-1",
+          "skills": [
+            "engineer-demolitions-1",
+            "engineer-demolitions-2",
+            "engineer-demolitions-3",
+            "engineer-demolitions-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "bard",
+          "weapon": "bard-1",
+          "skills": [
+            "bard-notecraft-1",
+            "bard-notecraft-2",
+            "bard-notecraft-3",
+            "bard-notecraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5846,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 1048.6700000000003,
+            "lastHits": 9,
+            "bell": 24091.105228900546,
+            "maximum": 24091.105228900546,
+            "walked": 9726.970896841722,
+            "triggers": 5811,
+            "q": 11,
+            "e": 13,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 1831.3299999999995,
+            "lastHits": 21,
+            "bell": 25318.950000000335,
+            "maximum": 25318.950000000335,
+            "walked": 10154.562076931734,
+            "triggers": 5817,
+            "q": 17,
+            "e": 13,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 132,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 15,
+        "bell": 49410.055228901,
+        "maximum": 49410.055228901,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5846,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 1022.0250000000003,
+            "lastHits": 11,
+            "bell": 24107.49522890055,
+            "maximum": 24107.49522890055,
+            "walked": 9597.970896841729,
+            "triggers": 5811,
+            "q": 11,
+            "e": 13,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 1857.975,
+            "lastHits": 19,
+            "bell": 25605.150000000333,
+            "maximum": 25605.150000000333,
+            "walked": 10045.804376991662,
+            "triggers": 5817,
+            "q": 17,
+            "e": 13,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 123,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 14,
+        "bell": 49712.64522890103,
+        "maximum": 49712.64522890103,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 6029,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "engineer",
+            "roof": 2563.999999999996,
+            "lastHits": 32,
+            "bell": 24406.97499999962,
+            "maximum": 24406.97499999962,
+            "walked": 11482.804230174906,
+            "triggers": 5994,
+            "q": 12,
+            "e": 13,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "bard",
+            "roof": 508,
+            "lastHits": 0,
+            "bell": 25943.07500000035,
+            "maximum": 25943.07500000035,
+            "walked": 12163.548284333767,
+            "triggers": 6000,
+            "q": 17,
+            "e": 14,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 132,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 50350.05000000013,
+        "maximum": 50350.05000000013,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 5791,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "bard",
+          "weapon": "bard-1",
+          "skills": [
+            "bard-notecraft-1",
+            "bard-notecraft-2",
+            "bard-notecraft-3",
+            "bard-notecraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "engineer",
+          "weapon": "engineer-1",
+          "skills": [
+            "engineer-demolitions-1",
+            "engineer-demolitions-2",
+            "engineer-demolitions-3",
+            "engineer-demolitions-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2351,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 420,
+            "lastHits": 6,
+            "bell": 11368.299999999923,
+            "maximum": 11368.299999999923,
+            "walked": 2453.9033331966975,
+            "triggers": 2310,
+            "q": 7,
+            "e": 6,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 348.0000000000001,
+            "lastHits": 6,
+            "bell": 8926.731762042164,
+            "maximum": 8926.731762042164,
+            "walked": 2205.0419925925544,
+            "triggers": 2321,
+            "q": 5,
+            "e": 5,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 121,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 20295.031762042043,
+        "maximum": 20295.031762042043,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2365,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 400.30000000000007,
+            "lastHits": 7,
+            "bell": 11439.849999999922,
+            "maximum": 11439.849999999922,
+            "walked": 2513.903333196698,
+            "triggers": 2324,
+            "q": 7,
+            "e": 6,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 367.70000000000005,
+            "lastHits": 5,
+            "bell": 8985.687499999947,
+            "maximum": 8985.687499999947,
+            "walked": 2262.3753259258865,
+            "triggers": 2335,
+            "q": 5,
+            "e": 5,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 121,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 20425.537499999824,
+        "maximum": 20425.537499999824,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2387,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 768,
+            "lastHits": 12,
+            "bell": 11439.849999999922,
+            "maximum": 11439.849999999922,
+            "walked": 2723.9033331966975,
+            "triggers": 2346,
+            "q": 7,
+            "e": 6,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 8985.687499999949,
+            "maximum": 8985.687499999949,
+            "walked": 2463.041992592549,
+            "triggers": 2357,
+            "q": 5,
+            "e": 5,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 121,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 20425.537499999824,
+        "maximum": 20425.537499999824,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 5791,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "bard",
+          "weapon": "bard-1",
+          "skills": [
+            "bard-notecraft-1",
+            "bard-notecraft-2",
+            "bard-notecraft-3",
+            "bard-notecraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "engineer",
+          "weapon": "engineer-1",
+          "skills": [
+            "engineer-demolitions-1",
+            "engineer-demolitions-2",
+            "engineer-demolitions-3",
+            "engineer-demolitions-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4902,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 1214.7599999999995,
+            "lastHits": 17,
+            "bell": 21361.775000000198,
+            "maximum": 21361.775000000198,
+            "walked": 5588.839900280918,
+            "triggers": 4861,
+            "q": 14,
+            "e": 11,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 865.2400000000004,
+            "lastHits": 9,
+            "bell": 17808.924999999632,
+            "maximum": 17808.924999999632,
+            "walked": 5526.550368615378,
+            "triggers": 4872,
+            "q": 10,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 10,
+        "bell": 39170.69999999991,
+        "maximum": 39170.69999999991,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4880,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 1294.1249999999995,
+            "lastHits": 14,
+            "bell": 21696.425000000196,
+            "maximum": 21696.425000000196,
+            "walked": 5568.054774684464,
+            "triggers": 4839,
+            "q": 14,
+            "e": 11,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 785.8750000000002,
+            "lastHits": 12,
+            "bell": 17765.199999999644,
+            "maximum": 17765.199999999644,
+            "walked": 5580.8047268017945,
+            "triggers": 4850,
+            "q": 9,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 121,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 9,
+        "bell": 39461.62499999994,
+        "maximum": 39461.62499999994,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4984,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 2079.9999999999995,
+            "lastHits": 26,
+            "bell": 21850.694024084798,
+            "maximum": 21850.694024084798,
+            "walked": 5804.999999999999,
+            "triggers": 4943,
+            "q": 14,
+            "e": 11,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 17511.96249999964,
+            "maximum": 17511.96249999964,
+            "walked": 5753.087052740805,
+            "triggers": 4954,
+            "q": 10,
+            "e": 11,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 126,
+        "breaks": 26,
+        "remaining": 0,
+        "canceled": 8,
+        "bell": 39362.65652408448,
+        "maximum": 39362.65652408448,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 5791,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "bard",
+          "weapon": "bard-1",
+          "skills": [
+            "bard-notecraft-1",
+            "bard-notecraft-2",
+            "bard-notecraft-3",
+            "bard-notecraft-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "engineer",
+          "weapon": "engineer-1",
+          "skills": [
+            "engineer-demolitions-1",
+            "engineer-demolitions-2",
+            "engineer-demolitions-3",
+            "engineer-demolitions-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5848,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 1722.3499999999992,
+            "lastHits": 16,
+            "bell": 26218.376228901103,
+            "maximum": 26218.376228901103,
+            "walked": 10364.631528927403,
+            "triggers": 5843,
+            "q": 17,
+            "e": 13,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 1157.6500000000003,
+            "lastHits": 14,
+            "bell": 22956.974999999606,
+            "maximum": 22956.974999999606,
+            "walked": 10069.236880833725,
+            "triggers": 5839,
+            "q": 11,
+            "e": 13,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 173,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 13,
+        "bell": 49175.351228900865,
+        "maximum": 49175.351228900865,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5848,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 1727.1449999999984,
+            "lastHits": 12,
+            "bell": 26261.306228901103,
+            "maximum": 26261.306228901103,
+            "walked": 10064.631528927404,
+            "triggers": 5843,
+            "q": 17,
+            "e": 13,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 1152.8550000000002,
+            "lastHits": 18,
+            "bell": 22956.974999999606,
+            "maximum": 22956.974999999606,
+            "walked": 9782.570214167077,
+            "triggers": 5839,
+            "q": 11,
+            "e": 13,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 171,
+        "breaks": 30,
+        "remaining": 0,
+        "canceled": 13,
+        "bell": 49218.281228900865,
+        "maximum": 49218.281228900865,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 6067,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "bard",
+            "roof": 3071.999999999995,
+            "lastHits": 32,
+            "bell": 26190.400000000336,
+            "maximum": 26190.400000000336,
+            "walked": 11722.982570231552,
+            "triggers": 6062,
+            "q": 17,
+            "e": 14,
+            "ult": 3
+          },
+          {
+            "id": "peer",
+            "classId": "engineer",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 23338.249999999614,
+            "maximum": 23338.249999999614,
+            "walked": 11237.403547500295,
+            "triggers": 6058,
+            "q": 12,
+            "e": 13,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 173,
+        "breaks": 32,
+        "remaining": 0,
+        "canceled": 11,
+        "bell": 49528.6500000001,
+        "maximum": 49528.6500000001,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 5786,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "heavy",
+          "weapon": "heavy-1",
+          "skills": [
+            "heavy-ordnance-1",
+            "heavy-ordnance-2",
+            "heavy-ordnance-3",
+            "heavy-ordnance-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "alchemist",
+          "weapon": "alchemist-1",
+          "skills": [
+            "alchemist-reagents-1",
+            "alchemist-reagents-2",
+            "alchemist-reagents-3",
+            "alchemist-reagents-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2054,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 272.3,
+            "lastHits": 5,
+            "bell": 12180.224999999828,
+            "maximum": 12180.224999999828,
+            "walked": 2318.3030100882547,
+            "triggers": 1970,
+            "q": 6,
+            "e": 4,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 367.7,
+            "lastHits": 5,
+            "bell": 7846.649999999973,
+            "maximum": 7846.649999999973,
+            "walked": 2401.390454067086,
+            "triggers": 1970,
+            "q": 13,
+            "e": 11,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 10,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 20026.87499999978,
+        "maximum": 20026.87499999978,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2077,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 333.51,
+            "lastHits": 3,
+            "bell": 12180.224999999828,
+            "maximum": 12180.224999999828,
+            "walked": 2146.0363434215838,
+            "triggers": 1993,
+            "q": 6,
+            "e": 4,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 306.49,
+            "lastHits": 7,
+            "bell": 7846.649999999972,
+            "maximum": 7846.649999999972,
+            "walked": 2398.32378740042,
+            "triggers": 1993,
+            "q": 13,
+            "e": 11,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 120,
+        "breaks": 10,
+        "remaining": 0,
+        "canceled": 0,
+        "bell": 20026.87499999978,
+        "maximum": 20026.87499999978,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2211,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 767.9999999999998,
+            "lastHits": 12,
+            "bell": 12231.899999999827,
+            "maximum": 12231.899999999827,
+            "walked": 2256.6108040514773,
+            "triggers": 2127,
+            "q": 6,
+            "e": 4,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 7679.699999999971,
+            "maximum": 7679.699999999971,
+            "walked": 2507.0523430882818,
+            "triggers": 2127,
+            "q": 14,
+            "e": 12,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 12,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 19911.59999999978,
+        "maximum": 19911.59999999978,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 5786,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "heavy",
+          "weapon": "heavy-1",
+          "skills": [
+            "heavy-ordnance-1",
+            "heavy-ordnance-2",
+            "heavy-ordnance-3",
+            "heavy-ordnance-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "alchemist",
+          "weapon": "alchemist-1",
+          "skills": [
+            "alchemist-reagents-1",
+            "alchemist-reagents-2",
+            "alchemist-reagents-3",
+            "alchemist-reagents-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4176,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 938.0099999999995,
+            "lastHits": 11,
+            "bell": 24936.41250000045,
+            "maximum": 24936.41250000045,
+            "walked": 4014.1493447220905,
+            "triggers": 4092,
+            "q": 12,
+            "e": 8,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 821.99,
+            "lastHits": 11,
+            "bell": 15921.14416694176,
+            "maximum": 15921.14416694176,
+            "walked": 4505.799923115023,
+            "triggers": 4092,
+            "q": 25,
+            "e": 23,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 22,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 40857.55666694262,
+        "maximum": 40857.55666694262,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4176,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 936.5099999999995,
+            "lastHits": 8,
+            "bell": 24936.41250000045,
+            "maximum": 24936.41250000045,
+            "walked": 4363.11952989289,
+            "triggers": 4092,
+            "q": 12,
+            "e": 8,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 823.4899999999999,
+            "lastHits": 14,
+            "bell": 16010.980738370323,
+            "maximum": 16010.980738370323,
+            "walked": 4964.062286587615,
+            "triggers": 4092,
+            "q": 25,
+            "e": 23,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 121,
+        "breaks": 22,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 40947.39323837118,
+        "maximum": 40947.39323837118,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4194,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 1738.0000000000016,
+            "lastHits": 22,
+            "bell": 25262.784524084887,
+            "maximum": 25262.784524084887,
+            "walked": 4349.995447395845,
+            "triggers": 4110,
+            "q": 12,
+            "e": 8,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 22,
+            "lastHits": 0,
+            "bell": 16138.50000000011,
+            "maximum": 16138.50000000011,
+            "walked": 4890.358309657322,
+            "triggers": 4110,
+            "q": 25,
+            "e": 23,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 22,
+        "remaining": 0,
+        "canceled": 6,
+        "bell": 41401.284524085415,
+        "maximum": 41401.284524085415,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 5786,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "heavy",
+          "weapon": "heavy-1",
+          "skills": [
+            "heavy-ordnance-1",
+            "heavy-ordnance-2",
+            "heavy-ordnance-3",
+            "heavy-ordnance-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "alchemist",
+          "weapon": "alchemist-1",
+          "skills": [
+            "alchemist-reagents-1",
+            "alchemist-reagents-2",
+            "alchemist-reagents-3",
+            "alchemist-reagents-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5390,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 1461.0650000000016,
+            "lastHits": 21,
+            "bell": 29009.58750000079,
+            "maximum": 29009.58750000079,
+            "walked": 9189.235146391225,
+            "triggers": 5343,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 1226.9349999999997,
+            "lastHits": 7,
+            "bell": 19347.90987175827,
+            "maximum": 19347.90987175827,
+            "walked": 9410.338250518973,
+            "triggers": 5351,
+            "q": 32,
+            "e": 30,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 14,
+        "bell": 48357.49737175978,
+        "maximum": 48357.49737175978,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5381,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 1470.4100000000005,
+            "lastHits": 22,
+            "bell": 29045.689285715078,
+            "maximum": 29045.689285715078,
+            "walked": 8898.303597280088,
+            "triggers": 5334,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 1217.5899999999997,
+            "lastHits": 6,
+            "bell": 19269.186943186807,
+            "maximum": 19269.186943186807,
+            "walked": 9263.607816534713,
+            "triggers": 5342,
+            "q": 32,
+            "e": 30,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 119,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 48314.87622890268,
+        "maximum": 48314.87622890268,
+        "hurt": [
+          36.38250000000001,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 5403,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "heavy",
+            "roof": 2684.0000000000064,
+            "lastHits": 28,
+            "bell": 29312.268086044514,
+            "maximum": 29312.268086044514,
+            "walked": 9533.445100976931,
+            "triggers": 5356,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "alchemist",
+            "roof": 4,
+            "lastHits": 0,
+            "bell": 20145.300000000185,
+            "maximum": 20145.300000000185,
+            "walked": 10009.78276975628,
+            "triggers": 5364,
+            "q": 32,
+            "e": 30,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 11,
+        "bell": 49457.568086045474,
+        "maximum": 49457.568086045474,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 5792,
+      "form": "normal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 210,
+      "initial": 29978.476762042144,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "alchemist",
+          "weapon": "alchemist-1",
+          "skills": [
+            "alchemist-reagents-1",
+            "alchemist-reagents-2",
+            "alchemist-reagents-3",
+            "alchemist-reagents-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "heavy",
+          "weapon": "heavy-1",
+          "skills": [
+            "heavy-ordnance-1",
+            "heavy-ordnance-2",
+            "heavy-ordnance-3",
+            "heavy-ordnance-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 2030,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 306.52,
+            "lastHits": 4,
+            "bell": 7735.349999999977,
+            "maximum": 7735.349999999977,
+            "walked": 2205.0448425124023,
+            "triggers": 1946,
+            "q": 13,
+            "e": 11,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 333.4800000000001,
+            "lastHits": 6,
+            "bell": 12206.062499999822,
+            "maximum": 12206.062499999822,
+            "walked": 2072.6000030017826,
+            "triggers": 1946,
+            "q": 6,
+            "e": 4,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 10,
+        "remaining": 0,
+        "canceled": 2,
+        "bell": 19941.41249999978,
+        "maximum": 19941.41249999978,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 2039,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 266.34,
+            "lastHits": 6,
+            "bell": 7735.349999999977,
+            "maximum": 7735.349999999977,
+            "walked": 2370.8489329964546,
+            "triggers": 1955,
+            "q": 13,
+            "e": 11,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 373.66,
+            "lastHits": 4,
+            "bell": 12128.549999999825,
+            "maximum": 12128.549999999825,
+            "walked": 2298.2106158033725,
+            "triggers": 1955,
+            "q": 6,
+            "e": 4,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 10,
+        "remaining": 0,
+        "canceled": 1,
+        "bell": 19863.899999999783,
+        "maximum": 19863.899999999783,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 2106,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 640,
+            "lastHits": 10,
+            "bell": 7932.299999999974,
+            "maximum": 7932.299999999974,
+            "walked": 2511.2075010203994,
+            "triggers": 2022,
+            "q": 14,
+            "e": 12,
+            "ult": 1
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 12076.874999999825,
+            "maximum": 12076.874999999825,
+            "walked": 2565.8375774745914,
+            "triggers": 2022,
+            "q": 6,
+            "e": 4,
+            "ult": 1
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 10,
+        "remaining": 0,
+        "canceled": 3,
+        "bell": 20009.17499999978,
+        "maximum": 20009.17499999978,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 5792,
+      "form": "brutal",
+      "party": 2,
+      "difficulty": "normal",
+      "timeLimit": 315,
+      "initial": 59956.95352408429,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "alchemist",
+          "weapon": "alchemist-1",
+          "skills": [
+            "alchemist-reagents-1",
+            "alchemist-reagents-2",
+            "alchemist-reagents-3",
+            "alchemist-reagents-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        },
+        {
+          "availableSP": 12,
+          "classId": "heavy",
+          "weapon": "heavy-1",
+          "skills": [
+            "heavy-ordnance-1",
+            "heavy-ordnance-2",
+            "heavy-ordnance-3",
+            "heavy-ordnance-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "coins": 20
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 4140,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 825.44,
+            "lastHits": 10,
+            "bell": 15582.000000000087,
+            "maximum": 15582.000000000087,
+            "walked": 4842.846919187624,
+            "triggers": 4056,
+            "q": 25,
+            "e": 23,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 934.5599999999995,
+            "lastHits": 12,
+            "bell": 24255.556095513555,
+            "maximum": 24255.556095513555,
+            "walked": 4564.013580188434,
+            "triggers": 4056,
+            "q": 12,
+            "e": 8,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 122,
+        "breaks": 22,
+        "remaining": 0,
+        "canceled": 4,
+        "bell": 39837.556095514,
+        "maximum": 39837.556095514,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 4147,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 805.4999999999998,
+            "lastHits": 13,
+            "bell": 15713.670309798907,
+            "maximum": 15713.670309798907,
+            "walked": 4873.599208139788,
+            "triggers": 4063,
+            "q": 25,
+            "e": 23,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 954.4999999999994,
+            "lastHits": 9,
+            "bell": 24367.987500000454,
+            "maximum": 24367.987500000454,
+            "walked": 4572.0478441736395,
+            "triggers": 4063,
+            "q": 12,
+            "e": 8,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 118,
+        "breaks": 22,
+        "remaining": 0,
+        "canceled": 7,
+        "bell": 40081.657809799726,
+        "maximum": 40081.657809799726,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 4195,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 1760,
+            "lastHits": 22,
+            "bell": 16251.554166941463,
+            "maximum": 16251.554166941463,
+            "walked": 5433.259596827493,
+            "triggers": 4111,
+            "q": 25,
+            "e": 23,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 25194.78750000046,
+            "maximum": 25194.78750000046,
+            "walked": 5150.553153300924,
+            "triggers": 4111,
+            "q": 12,
+            "e": 8,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 128,
+        "breaks": 22,
+        "remaining": 0,
+        "canceled": 10,
+        "bell": 41446.34166694236,
+        "maximum": 41446.34166694236,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      }
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 5792,
+      "form": "crazed",
+      "party": 2,
+      "difficulty": "hellish",
+      "timeLimit": 315,
+      "initial": 71948.34422890114,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "alchemist",
+          "weapon": "alchemist-1",
+          "skills": [
+            "alchemist-reagents-1",
+            "alchemist-reagents-2",
+            "alchemist-reagents-3",
+            "alchemist-reagents-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        },
+        {
+          "availableSP": 12,
+          "classId": "heavy",
+          "weapon": "heavy-1",
+          "skills": [
+            "heavy-ordnance-1",
+            "heavy-ordnance-2",
+            "heavy-ordnance-3",
+            "heavy-ordnance-4"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "delay": 12,
+      "opposite": {
+        "cleared": true,
+        "ticks": 5353,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 1222.74,
+            "lastHits": 8,
+            "bell": 19730.10000000019,
+            "maximum": 19730.10000000019,
+            "walked": 9563.536478010023,
+            "triggers": 5327,
+            "q": 32,
+            "e": 30,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 1465.260000000001,
+            "lastHits": 20,
+            "bell": 29209.463228901623,
+            "maximum": 29209.463228901623,
+            "walked": 9195.2939929352,
+            "triggers": 5322,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 124,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 11,
+        "bell": 48939.563228902654,
+        "maximum": 48939.563228902654,
+        "hurt": [
+          0,
+          36.38250000000001
+        ],
+        "lava": 0
+      },
+      "same": {
+        "cleared": true,
+        "ticks": 5377,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 1132.5149999999999,
+            "lastHits": 10,
+            "bell": 19755.750000000196,
+            "maximum": 19755.750000000196,
+            "walked": 9272.413405420324,
+            "triggers": 5351,
+            "q": 32,
+            "e": 30,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 1555.485000000001,
+            "lastHits": 18,
+            "bell": 28624.71765747303,
+            "maximum": 28624.71765747303,
+            "walked": 8828.266632118597,
+            "triggers": 5346,
+            "q": 15,
+            "e": 10,
+            "ult": 2
+          }
+        ],
+        "firstBreak": 119,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 12,
+        "bell": 48380.467657474044,
+        "maximum": 48380.467657474044,
+        "hurt": [
+          0,
+          0
+        ],
+        "lava": 0
+      },
+      "single": {
+        "cleared": true,
+        "ticks": 5452,
+        "actions": [
+          {
+            "id": "solo",
+            "classId": "alchemist",
+            "roof": 2688,
+            "lastHits": 28,
+            "bell": 20089.650000000187,
+            "maximum": 20089.650000000187,
+            "walked": 11044.5726570136,
+            "triggers": 5426,
+            "q": 32,
+            "e": 30,
+            "ult": 2
+          },
+          {
+            "id": "peer",
+            "classId": "heavy",
+            "roof": 0,
+            "lastHits": 0,
+            "bell": 31639.194086043884,
+            "maximum": 31639.194086043884,
+            "walked": 10328.900871042915,
+            "triggers": 5421,
+            "q": 16,
+            "e": 11,
+            "ult": 3
+          }
+        ],
+        "firstBreak": 187,
+        "breaks": 28,
+        "remaining": 0,
+        "canceled": 10,
+        "bell": 51728.84408604509,
+        "maximum": 51728.84408604509,
+        "hurt": [
+          0,
+          36.38250000000001
+        ],
+        "lava": 0
+      }
+    }
+  ],
+  "summary": {
+    "opposite": {
+      "attempts": 36,
+      "clears": 34,
+      "hurt": 8,
+      "lava": 38,
+      "meanSeconds": 163.9,
+      "breaks": 920,
+      "canceled": 305,
+      "bothContributed": 34,
+      "maxBonus": 36,
+      "bell": 1323858,
+      "abilities": 2119
+    },
+    "same": {
+      "attempts": 36,
+      "clears": 33,
+      "hurt": 9,
+      "lava": 35,
+      "meanSeconds": 164.5,
+      "breaks": 920,
+      "canceled": 300,
+      "bothContributed": 33,
+      "maxBonus": 36,
+      "bell": 1325197,
+      "abilities": 2120
+    },
+    "single": {
+      "attempts": 36,
+      "clears": 31,
+      "hurt": 7,
+      "lava": 42,
+      "meanSeconds": 170.2,
+      "breaks": 878,
+      "canceled": 294,
+      "bothContributed": 6,
+      "maxBonus": 36,
+      "bell": 1301140,
+      "abilities": 2150
+    }
+  },
+  "forms": {
+    "normal-opposite": {
+      "attempts": 12,
+      "clears": 12,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 83,
+      "breaks": 156,
+      "canceled": 33,
+      "bothContributed": 11,
+      "maxBonus": 12,
+      "bell": 242153,
+      "abilities": 378
+    },
+    "normal-same": {
+      "attempts": 12,
+      "clears": 12,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 83.2,
+      "breaks": 156,
+      "canceled": 26,
+      "bothContributed": 10,
+      "maxBonus": 12,
+      "bell": 242875,
+      "abilities": 380
+    },
+    "normal-single": {
+      "attempts": 12,
+      "clears": 12,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 84.5,
+      "breaks": 158,
+      "canceled": 47,
+      "bothContributed": 2,
+      "maxBonus": 12,
+      "bell": 245865,
+      "abilities": 388
+    },
+    "brutal-opposite": {
+      "attempts": 12,
+      "clears": 12,
+      "hurt": 2,
+      "lava": 0,
+      "meanSeconds": 168,
+      "breaks": 316,
+      "canceled": 96,
+      "bothContributed": 11,
+      "maxBonus": 12,
+      "bell": 490600,
+      "abilities": 770
+    },
+    "brutal-same": {
+      "attempts": 12,
+      "clears": 12,
+      "hurt": 3,
+      "lava": 0,
+      "meanSeconds": 168.3,
+      "breaks": 316,
+      "canceled": 91,
+      "bothContributed": 11,
+      "maxBonus": 12,
+      "bell": 494217,
+      "abilities": 772
+    },
+    "brutal-single": {
+      "attempts": 12,
+      "clears": 12,
+      "hurt": 1,
+      "lava": 0,
+      "meanSeconds": 172.2,
+      "breaks": 320,
+      "canceled": 115,
+      "bothContributed": 2,
+      "maxBonus": 12,
+      "bell": 503542,
+      "abilities": 787
+    },
+    "crazed-opposite": {
+      "attempts": 12,
+      "clears": 10,
+      "hurt": 6,
+      "lava": 38,
+      "meanSeconds": 240.8,
+      "breaks": 448,
+      "canceled": 176,
+      "bothContributed": 12,
+      "maxBonus": 12,
+      "bell": 591105,
+      "abilities": 971
+    },
+    "crazed-same": {
+      "attempts": 12,
+      "clears": 9,
+      "hurt": 6,
+      "lava": 35,
+      "meanSeconds": 241.9,
+      "breaks": 448,
+      "canceled": 183,
+      "bothContributed": 12,
+      "maxBonus": 12,
+      "bell": 588106,
+      "abilities": 968
+    },
+    "crazed-single": {
+      "attempts": 12,
+      "clears": 7,
+      "hurt": 6,
+      "lava": 42,
+      "meanSeconds": 254,
+      "breaks": 400,
+      "canceled": 132,
+      "bothContributed": 2,
+      "maxBonus": 12,
+      "bell": 551734,
+      "abilities": 975
+    }
+  },
+  "pairs": {
+    "medic/swordsman-opposite": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 2,
+      "lava": 0,
+      "meanSeconds": 142.1,
+      "breaks": 132,
+      "canceled": 31,
+      "bothContributed": 4,
+      "maxBonus": 6,
+      "bell": 229167,
+      "abilities": 329
+    },
+    "medic/swordsman-same": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 2,
+      "lava": 0,
+      "meanSeconds": 141.7,
+      "breaks": 130,
+      "canceled": 30,
+      "bothContributed": 3,
+      "maxBonus": 6,
+      "bell": 230595,
+      "abilities": 333
+    },
+    "medic/swordsman-single": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 1,
+      "lava": 0,
+      "meanSeconds": 145.3,
+      "breaks": 134,
+      "canceled": 39,
+      "bothContributed": 0,
+      "maxBonus": 6,
+      "bell": 237521,
+      "abilities": 338
+    },
+    "ranger/summoner-opposite": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 204,
+      "breaks": 192,
+      "canceled": 70,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 225606,
+      "abilities": 469
+    },
+    "ranger/summoner-same": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 204.8,
+      "breaks": 192,
+      "canceled": 75,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 227810,
+      "abilities": 472
+    },
+    "ranger/summoner-single": {
+      "attempts": 6,
+      "clears": 5,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 212.5,
+      "breaks": 196,
+      "canceled": 66,
+      "bothContributed": 3,
+      "maxBonus": 6,
+      "bell": 226848,
+      "abilities": 492
+    },
+    "mage/tank-opposite": {
+      "attempts": 6,
+      "clears": 4,
+      "hurt": 2,
+      "lava": 32,
+      "meanSeconds": 193.8,
+      "breaks": 180,
+      "canceled": 59,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 210420,
+      "abilities": 307
+    },
+    "mage/tank-same": {
+      "attempts": 6,
+      "clears": 5,
+      "hurt": 2,
+      "lava": 18,
+      "meanSeconds": 177.3,
+      "breaks": 166,
+      "canceled": 55,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 215894,
+      "abilities": 310
+    },
+    "mage/tank-single": {
+      "attempts": 6,
+      "clears": 4,
+      "hurt": 2,
+      "lava": 30,
+      "meanSeconds": 194.4,
+      "breaks": 144,
+      "canceled": 48,
+      "bothContributed": 3,
+      "maxBonus": 6,
+      "bell": 186001,
+      "abilities": 293
+    },
+    "assassin/soldier-opposite": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 3,
+      "lava": 6,
+      "meanSeconds": 169.2,
+      "breaks": 160,
+      "canceled": 55,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 223360,
+      "abilities": 348
+    },
+    "assassin/soldier-same": {
+      "attempts": 6,
+      "clears": 4,
+      "hurt": 4,
+      "lava": 17,
+      "meanSeconds": 188.3,
+      "breaks": 176,
+      "canceled": 53,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 215293,
+      "abilities": 340
+    },
+    "assassin/soldier-single": {
+      "attempts": 6,
+      "clears": 4,
+      "hurt": 3,
+      "lava": 12,
+      "meanSeconds": 188.8,
+      "breaks": 142,
+      "canceled": 50,
+      "bothContributed": 0,
+      "maxBonus": 6,
+      "bell": 207046,
+      "abilities": 348
+    },
+    "bard/engineer-opposite": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 145.8,
+      "breaks": 136,
+      "canceled": 50,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 217345,
+      "abilities": 268
+    },
+    "bard/engineer-same": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 145.9,
+      "breaks": 136,
+      "canceled": 48,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 217990,
+      "abilities": 267
+    },
+    "bard/engineer-single": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 0,
+      "lava": 0,
+      "meanSeconds": 149.4,
+      "breaks": 140,
+      "canceled": 48,
+      "bothContributed": 0,
+      "maxBonus": 6,
+      "bell": 219770,
+      "abilities": 274
+    },
+    "alchemist/heavy-opposite": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 1,
+      "lava": 0,
+      "meanSeconds": 128.6,
+      "breaks": 120,
+      "canceled": 40,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 217960,
+      "abilities": 398
+    },
+    "alchemist/heavy-same": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 1,
+      "lava": 0,
+      "meanSeconds": 128.9,
+      "breaks": 120,
+      "canceled": 39,
+      "bothContributed": 6,
+      "maxBonus": 6,
+      "bell": 217615,
+      "abilities": 398
+    },
+    "alchemist/heavy-single": {
+      "attempts": 6,
+      "clears": 6,
+      "hurt": 1,
+      "lava": 0,
+      "meanSeconds": 130.9,
+      "breaks": 122,
+      "canceled": 43,
+      "bothContributed": 0,
+      "maxBonus": 6,
+      "bell": 223955,
+      "abilities": 405
+    }
+  },
+  "method": "Six class pairs cover all twelve classes. Two maps and seeds per pair with player order reversed on the second map. Normal, Brutal and Hellish Crazed. Three plans per setup. Prioritize the same roof, opposite roofs or let only the leader aim at buildings. Where a preferred shot is blocked either player can hit the other roof. Primary, abilities and incidental contacts use real combat. Digital movement with a 12 tick street response. Timing includes losses. These are controlled Raid starts, not network sessions or natural progression."
+}

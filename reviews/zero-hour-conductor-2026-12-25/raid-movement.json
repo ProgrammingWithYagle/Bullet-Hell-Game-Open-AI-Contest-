@@ -1,0 +1,1996 @@
+{
+  "passed": true,
+  "source": "73971e73596a4558d30c6987a6bdff590f41f53d",
+  "protocol": 147,
+  "revision": "00a1cd602eceecd16a7b58f48c66f7b3a60158ac7c65cea9ef13c9f6e0029582",
+  "sourceSnapshotSha256": "f644337239a06d17de947a46848c5663b77831750b530e48b25d10ce946a07c6",
+  "runtimeSourceSha256": "4e5c7e641dc02fc1f286d81e582eaef1dce65fd81ad4403216d99583358ac68d",
+  "driverSha256": "ae3b41325e439a7a7e214447da63b53c9f5c7af5c59d19aa0d74b1d7a3333feb",
+  "policySha256": "f8750609a18d17ad4ee2f1e2b9e5d466cc802b6a5e510516a9aa4d7c73012771",
+  "checkSha256": "bf89d6e1c61ee04342b8dbf9797bde087be40eff79ea3528769c8dbc9f80b01c",
+  "runtimeSha256": "2b997615fc7a39db8a33a1f3e80e76b7ce17af67aecdb10a54be67f674e19196",
+  "floorSha256": "a747de1a4a8b76573458b8e8b2d6c887398b6fe90c632b10602cc2f9afc933a1",
+  "controllerSha256": "75685ce2b3b97a6aee0df85a0e29799642ebcb41142284f01a55f39f98a12699",
+  "runnerSha256": "024577375be18f130bf21be72ba6a9e1de7a958cfcd75f93b7711daf583ce0cd",
+  "prior": {
+    "mix01-assassin.json": "9945b128c443900d70fd9dc16e9c9e7482ad05a9a82930b078b1093d25b5a110",
+    "mix01-tank.json": "9944a5ddab2e7670136e32e94315790bbe69a311ae9813b069a1ac9ff7b40116",
+    "mix01-swordsman.json": "c2cd2c52831d06ac41710065df9ecff8deebcb33e795d9c923cfb6df13688f66"
+  },
+  "inputs": [
+    {
+      "name": "moves01-assassin-ready.json",
+      "sha256": "ad184584805fed486e0b102ac23fa89d93910aa9e370571b8084e8983009c476"
+    },
+    {
+      "name": "moves01-assassin-escape.json",
+      "sha256": "797da5cd41e6bbabc1e58de71b6e362fbeef7827c3d397121918c3246811d461"
+    },
+    {
+      "name": "moves01-assassin-travel.json",
+      "sha256": "c983a80843273f3f2ab45d70683a2b758cd6e6a0421ec5f806336dd487d65b06"
+    },
+    {
+      "name": "moves01-assassin-cloak.json",
+      "sha256": "a113f0de1ee9cad73f096a98b6723287fa7f5fa00f85436930fae4050406a176"
+    },
+    {
+      "name": "moves01-assassin-both.json",
+      "sha256": "e362df08812e4696628e4a96a8a0f422377a4f4928551a2039b7c5b2147f5ab4"
+    },
+    {
+      "name": "moves01-tank-ready.json",
+      "sha256": "220ec4ad2d82ea363c81ed82054e0724c8ce55657bffd8d793acfb3a8c9e0089"
+    },
+    {
+      "name": "moves01-tank-escape.json",
+      "sha256": "ed56af1efe1b240325aa103fb2aa430a97256b269aef9e2f0a088a63f259dd62"
+    },
+    {
+      "name": "moves01-tank-travel.json",
+      "sha256": "7f932744ad4a6748b006158c02ce33499128237ca655c1098ce85180a6678027"
+    },
+    {
+      "name": "moves01-swordsman-ready.json",
+      "sha256": "f536f82cd671085f720ede23206a38339cf6620035dd8136359af61773ef9866"
+    },
+    {
+      "name": "moves01-swordsman-escape.json",
+      "sha256": "771755bcc1fafa8286e40b5e2ab59604a4bd8828a0ad1c792be4f86607f36327"
+    },
+    {
+      "name": "moves01-swordsman-travel.json",
+      "sha256": "de7f3a2e3e1110e8252fe7c57e017bf535d7508bdb0b69a35ac600ef07f035e8"
+    }
+  ],
+  "rows": [
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 102.36666666666666,
+      "counts": 7,
+      "rewards": 7,
+      "opened": 7483.386655553947,
+      "deadline": false,
+      "early": false,
+      "hurt": 17.15,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 205.46666666666667,
+      "counts": 14,
+      "rewards": 13,
+      "opened": 13865.582499999862,
+      "deadline": false,
+      "early": false,
+      "hurt": 68.6,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 24,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 262.1,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 13937.924999999917,
+      "deadline": false,
+      "early": false,
+      "hurt": 123.47999999999998,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 17,
+        "e": 29,
+        "ultimate": 4
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 102.66666666666667,
+      "counts": 7,
+      "rewards": 7,
+      "opened": 7485.715000000024,
+      "deadline": false,
+      "early": false,
+      "hurt": 17.15,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 207.56666666666666,
+      "counts": 14,
+      "rewards": 14,
+      "opened": 13703.148311108234,
+      "deadline": false,
+      "early": false,
+      "hurt": 34.3,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 24,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 155.26666666666668,
+      "counts": 9,
+      "rewards": 9,
+      "opened": 8468.727499999906,
+      "deadline": false,
+      "early": true,
+      "hurt": 128.25,
+      "lava": 6,
+      "hits": 7,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 10,
+        "e": 16,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 102.36666666666666,
+      "counts": 7,
+      "rewards": 7,
+      "opened": 7483.386655553947,
+      "deadline": false,
+      "early": false,
+      "hurt": 17.15,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 205.46666666666667,
+      "counts": 14,
+      "rewards": 13,
+      "opened": 13865.582499999862,
+      "deadline": false,
+      "early": false,
+      "hurt": 68.6,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 24,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 262.1,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 13937.924999999917,
+      "deadline": false,
+      "early": false,
+      "hurt": 123.47999999999998,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 17,
+        "e": 29,
+        "ultimate": 4
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 102.66666666666667,
+      "counts": 7,
+      "rewards": 7,
+      "opened": 7485.715000000024,
+      "deadline": false,
+      "early": false,
+      "hurt": 17.15,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 207.56666666666666,
+      "counts": 14,
+      "rewards": 14,
+      "opened": 13703.148311108234,
+      "deadline": false,
+      "early": false,
+      "hurt": 34.3,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 24,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 259.1666666666667,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 14889.539999999899,
+      "deadline": false,
+      "early": false,
+      "hurt": 61.73999999999999,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 4,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 17,
+        "e": 29,
+        "ultimate": 4
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 99.43333333333334,
+      "counts": 7,
+      "rewards": 7,
+      "opened": 7919.16165555395,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 1038,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 200.06666666666666,
+      "counts": 13,
+      "rewards": 13,
+      "opened": 16110.62249999988,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 2001,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 19,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 258.1666666666667,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 16001.704999999916,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 3024,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 17,
+        "e": 19,
+        "ultimate": 4
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 99.43333333333334,
+      "counts": 7,
+      "rewards": 7,
+      "opened": 7871.461655553957,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 1038,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 7,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 196.2,
+      "counts": 13,
+      "rewards": 13,
+      "opened": 16717.197499999853,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 1998,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 19,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 255.6,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 16876.182973330015,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 3035,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 19,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 98.06666666666666,
+      "counts": 9,
+      "rewards": 9,
+      "opened": 8799.736655553967,
+      "deadline": false,
+      "early": false,
+      "hurt": 17.15,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 877,
+        "e": 0,
+        "ultimate": 250
+      },
+      "sent": {
+        "q": 5,
+        "e": 10,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 187.9,
+      "counts": 17,
+      "rewards": 17,
+      "opened": 18595.014999999778,
+      "deadline": false,
+      "early": false,
+      "hurt": 68.6,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1549,
+        "e": 0,
+        "ultimate": 295
+      },
+      "sent": {
+        "q": 9,
+        "e": 22,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 232.16666666666666,
+      "counts": 21,
+      "rewards": 20,
+      "opened": 21885.529999999904,
+      "deadline": false,
+      "early": false,
+      "hurt": 61.73999999999999,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 2117,
+        "e": 0,
+        "ultimate": 674
+      },
+      "sent": {
+        "q": 10,
+        "e": 27,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 93.73333333333333,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 9582.507500000029,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 654,
+        "e": 0,
+        "ultimate": 117
+      },
+      "sent": {
+        "q": 5,
+        "e": 13,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 188.53333333333333,
+      "counts": 17,
+      "rewards": 17,
+      "opened": 18576.72749999978,
+      "deadline": false,
+      "early": false,
+      "hurt": 34.3,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1549,
+        "e": 0,
+        "ultimate": 295
+      },
+      "sent": {
+        "q": 9,
+        "e": 22,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": false,
+      "seconds": 202.7,
+      "counts": 19,
+      "rewards": 18,
+      "opened": 18795.369999999963,
+      "deadline": false,
+      "early": true,
+      "hurt": 128.25,
+      "lava": 0,
+      "hits": 3,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1700,
+        "e": 0,
+        "ultimate": 330
+      },
+      "sent": {
+        "q": 9,
+        "e": 22,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 97.2,
+      "counts": 9,
+      "rewards": 9,
+      "opened": 9290.536655553968,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 864,
+        "e": 380,
+        "ultimate": 237
+      },
+      "sent": {
+        "q": 5,
+        "e": 9,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 185.13333333333333,
+      "counts": 17,
+      "rewards": 17,
+      "opened": 20012.073311108154,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1549,
+        "e": 581,
+        "ultimate": 295
+      },
+      "sent": {
+        "q": 9,
+        "e": 17,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 228.13333333333333,
+      "counts": 21,
+      "rewards": 21,
+      "opened": 23649.58297332994,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1995,
+        "e": 785,
+        "ultimate": 383
+      },
+      "sent": {
+        "q": 11,
+        "e": 21,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 97.2,
+      "counts": 9,
+      "rewards": 9,
+      "opened": 9409.786655553971,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 859,
+        "e": 375,
+        "ultimate": 232
+      },
+      "sent": {
+        "q": 5,
+        "e": 9,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 185.26666666666668,
+      "counts": 17,
+      "rewards": 17,
+      "opened": 20059.773311108165,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1549,
+        "e": 581,
+        "ultimate": 295
+      },
+      "sent": {
+        "q": 9,
+        "e": 17,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 228.2,
+      "counts": 21,
+      "rewards": 21,
+      "opened": 24019.25797332994,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 1942,
+        "e": 732,
+        "ultimate": 330
+      },
+      "sent": {
+        "q": 11,
+        "e": 21,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 88.66666666666667,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 9004.954999999878,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 6,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 183.13333333333333,
+      "counts": 17,
+      "rewards": 14,
+      "opened": 16165.12331110756,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 12,
+        "e": 18,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 204.5,
+      "counts": 19,
+      "rewards": 15,
+      "opened": 17127.454999999532,
+      "deadline": false,
+      "early": true,
+      "hurt": 208.24999999999997,
+      "lava": 0,
+      "hits": 5,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 21,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 89.63333333333334,
+      "counts": 8,
+      "rewards": 7,
+      "opened": 8702.854999999894,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 6,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 176.6,
+      "counts": 16,
+      "rewards": 13,
+      "opened": 16650.45999999954,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 11,
+        "e": 18,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 212.63333333333333,
+      "counts": 20,
+      "rewards": 17,
+      "opened": 20903.704999999434,
+      "deadline": false,
+      "early": false,
+      "hurt": 101.87099999999998,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 14,
+        "e": 21,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 88.66666666666667,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 9004.954999999878,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 6,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 183.13333333333333,
+      "counts": 17,
+      "rewards": 14,
+      "opened": 16165.12331110756,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 12,
+        "e": 18,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": false,
+      "seconds": 204.5,
+      "counts": 19,
+      "rewards": 15,
+      "opened": 17127.454999999532,
+      "deadline": false,
+      "early": true,
+      "hurt": 208.24999999999997,
+      "lava": 0,
+      "hits": 5,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 21,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 89.63333333333334,
+      "counts": 8,
+      "rewards": 7,
+      "opened": 8702.854999999894,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 6,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 176.6,
+      "counts": 16,
+      "rewards": 13,
+      "opened": 16650.45999999954,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 11,
+        "e": 18,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 212.63333333333333,
+      "counts": 20,
+      "rewards": 17,
+      "opened": 20903.704999999434,
+      "deadline": false,
+      "early": false,
+      "hurt": 101.87099999999998,
+      "lava": 0,
+      "hits": 2,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 14,
+        "e": 21,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 84.33333333333333,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 9620.46165555405,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 306,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 6,
+        "e": 8,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 165.16666666666666,
+      "counts": 15,
+      "rewards": 15,
+      "opened": 19956.42331110751,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 505,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 11,
+        "e": 15,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 202.06666666666666,
+      "counts": 19,
+      "rewards": 18,
+      "opened": 23461.199999999397,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 549,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 18,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 85,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 9898.711655554063,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 278,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 6,
+        "e": 8,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 169.73333333333332,
+      "counts": 16,
+      "rewards": 15,
+      "opened": 20230.724999999467,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 470,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 11,
+        "e": 15,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 202.93333333333334,
+      "counts": 19,
+      "rewards": 18,
+      "opened": 23748.19499999938,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 573,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 13,
+        "e": 18,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 86.06666666666666,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 11346.31215555403,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 9,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 161.16666666666666,
+      "counts": 15,
+      "rewards": 15,
+      "opened": 22243.194311108007,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 17,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 198.16666666666666,
+      "counts": 18,
+      "rewards": 18,
+      "opened": 27797.607973329574,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 18,
+        "e": 19,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 86.63333333333334,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 12099.27165555403,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 8,
+        "e": 8,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 172.16666666666666,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 23547.168311108013,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 16,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 193.5,
+      "counts": 18,
+      "rewards": 18,
+      "opened": 24026.46397332955,
+      "deadline": false,
+      "early": false,
+      "hurt": 61.73999999999999,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 18,
+        "e": 20,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 86.06666666666666,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 11346.31215555403,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 9,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 161.16666666666666,
+      "counts": 15,
+      "rewards": 15,
+      "opened": 22243.194311108007,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 17,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 198.16666666666666,
+      "counts": 18,
+      "rewards": 18,
+      "opened": 27797.607973329574,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 18,
+        "e": 19,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 86.63333333333334,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 12099.27165555403,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 8,
+        "e": 8,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 172.16666666666666,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 23547.168311108013,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 16,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 193.5,
+      "counts": 18,
+      "rewards": 18,
+      "opened": 24026.46397332955,
+      "deadline": false,
+      "early": false,
+      "hurt": 61.73999999999999,
+      "lava": 0,
+      "hits": 1,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 0,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 18,
+        "e": 20,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "form": "normal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 84.03333333333333,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 10649.112155554032,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 165,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 8,
+        "e": 9,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "form": "brutal",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 164.83333333333334,
+      "counts": 15,
+      "rewards": 15,
+      "opened": 23606.029811108012,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 148,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 15,
+        "e": 16,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "form": "crazed",
+      "arena": "ossuary-works",
+      "cleared": true,
+      "seconds": 180.8,
+      "counts": 17,
+      "rewards": 16,
+      "opened": 24922.546050000085,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 378,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 20,
+        "ultimate": 3
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "form": "normal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 87.03333333333333,
+      "counts": 8,
+      "rewards": 8,
+      "opened": 12099.27165555403,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 9,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 8,
+        "e": 8,
+        "ultimate": 1
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "form": "brutal",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 172.93333333333334,
+      "counts": 16,
+      "rewards": 16,
+      "opened": 23838.885311108013,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 51,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 16,
+        "e": 16,
+        "ultimate": 2
+      }
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "form": "crazed",
+      "arena": "crown-crypt",
+      "cleared": true,
+      "seconds": 187.3,
+      "counts": 17,
+      "rewards": 17,
+      "opened": 26497.453200000105,
+      "deadline": false,
+      "early": false,
+      "hurt": 0,
+      "lava": 0,
+      "hits": 0,
+      "withdrawals": 0,
+      "reserved": {
+        "q": 226,
+        "e": 0,
+        "ultimate": 0
+      },
+      "sent": {
+        "q": 17,
+        "e": 20,
+        "ultimate": 3
+      }
+    }
+  ],
+  "summary": [
+    {
+      "id": "assassin",
+      "plan": "ready",
+      "clears": 5,
+      "early": 1,
+      "timeouts": 0,
+      "counts": 67,
+      "rewards": 66,
+      "hits": 14,
+      "lava": 6,
+      "hurt": 6,
+      "steering": 0
+    },
+    {
+      "id": "assassin",
+      "plan": "escape",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 74,
+      "rewards": 73,
+      "hits": 8,
+      "lava": 0,
+      "hurt": 6,
+      "steering": 4
+    },
+    {
+      "id": "assassin",
+      "plan": "travel",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 72,
+      "rewards": 72,
+      "hits": 0,
+      "lava": 0,
+      "hurt": 0,
+      "steering": 0
+    },
+    {
+      "id": "assassin",
+      "plan": "cloak",
+      "clears": 5,
+      "early": 1,
+      "timeouts": 0,
+      "counts": 91,
+      "rewards": 89,
+      "hits": 8,
+      "lava": 0,
+      "hurt": 5,
+      "steering": 0
+    },
+    {
+      "id": "assassin",
+      "plan": "both",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 94,
+      "rewards": 94,
+      "hits": 0,
+      "lava": 0,
+      "hurt": 0,
+      "steering": 0
+    },
+    {
+      "id": "tank",
+      "plan": "ready",
+      "clears": 5,
+      "early": 1,
+      "timeouts": 0,
+      "counts": 88,
+      "rewards": 74,
+      "hits": 7,
+      "lava": 0,
+      "hurt": 2,
+      "steering": 0
+    },
+    {
+      "id": "tank",
+      "plan": "escape",
+      "clears": 5,
+      "early": 1,
+      "timeouts": 0,
+      "counts": 88,
+      "rewards": 74,
+      "hits": 7,
+      "lava": 0,
+      "hurt": 2,
+      "steering": 0
+    },
+    {
+      "id": "tank",
+      "plan": "travel",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 85,
+      "rewards": 82,
+      "hits": 0,
+      "lava": 0,
+      "hurt": 0,
+      "steering": 0
+    },
+    {
+      "id": "swordsman",
+      "plan": "ready",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 83,
+      "rewards": 83,
+      "hits": 1,
+      "lava": 0,
+      "hurt": 1,
+      "steering": 0
+    },
+    {
+      "id": "swordsman",
+      "plan": "escape",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 83,
+      "rewards": 83,
+      "hits": 1,
+      "lava": 0,
+      "hurt": 1,
+      "steering": 0
+    },
+    {
+      "id": "swordsman",
+      "plan": "travel",
+      "clears": 6,
+      "early": 0,
+      "timeouts": 0,
+      "counts": 81,
+      "rewards": 80,
+      "hits": 0,
+      "lava": 0,
+      "hurt": 0,
+      "steering": 0
+    }
+  ],
+  "method": "Solo Raid, same prepared loadouts on two maps and three forms for Assassin, Tank and Swordsman. Ready must repeat all 18 four-ring reference trials. Escape steers away from the lava center on contact. Other plans keep that steering and reserve selected skills until the damage window has been visible for nine ticks. Travel reserves Shadow Step, Rescue Charge or Measured Cut. Cloak reserves Invisibility and Unwritten Passage. Both reserves all three Assassin skills. Reserved and sent are input counts."
+}

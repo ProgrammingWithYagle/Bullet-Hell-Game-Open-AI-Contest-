@@ -1,0 +1,586 @@
+{
+  "passed": true,
+  "protocol": 151,
+  "revision": "d70d807bf555bc8a45cd9cb7f6b78d9b96791a429a38a660e03b04cb5109d9e5",
+  "difficulty": "easy",
+  "driver": "73c3308071cc4298472eaa30334ccac1520edb0a6e6f859d8f2cd011d3eeccac",
+  "road": "f8750609a18d17ad4ee2f1e2b9e5d466cc802b6a5e510516a9aa4d7c73012771",
+  "inputs": {
+    "game": "7c258e6a804fbf83925a97a1e768c6cf3d27474f91af95538e33284404e81041",
+    "last-knocker": "ed001cfa9fad70e6feabf4ea34fd3f1e7a124d2186dbe5f7a3d2bbae59ad00c3",
+    "knocker-floor": "128a3e79dec39abce59776a2c581e99f4efaee26e16236c5d971b0ff3ddc3b6f",
+    "endless-director": "b025db891bbfc6fc5c75685dc1d25452d3eb9cdec717a75eb92e9bac107ca10b",
+    "boss-director": "3b1ae1618e7f9c767e46b2aa2969a801e7f6050bbca5e088c468ff47780c4cea",
+    "protocol": "9a607b3d2e2bce35b9f78d3f14a3b2eba2e8f929ee0196a8254c0a4986fc4745"
+  },
+  "nav": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+  "policy": "735bc465ba83ab95babbb195cc41792bf4e0215d27e600e8244141129f1620a0",
+  "runtime": "ed001cfa9fad70e6feabf4ea34fd3f1e7a124d2186dbe5f7a3d2bbae59ad00c3",
+  "method": "No opening selection or forced phases. Start Endless at the Constable, use ordinary inputs and shop requests, restore earned intermissions, vote when the Last Knocker is offered in any of seven exclusive slots. Stop on first earned Last Knocker clear.",
+  "trials": [
+    {
+      "seed": 5201,
+      "route": [
+        {
+          "id": "constable",
+          "number": 1,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "soldier-0",
+          "deadline": 3600,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "cleared": true,
+          "seconds": 21.8,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 0,
+          "banked": 1
+        },
+        {
+          "id": "lantern-warden",
+          "number": 2,
+          "arena": "triage-yard",
+          "variant": "normal",
+          "start": 654,
+          "weapon": "soldier-1",
+          "deadline": 4254,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "cleared": true,
+          "seconds": 24.133333333333333,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 28.76899999999999,
+          "banked": 2
+        },
+        {
+          "id": "tollkeeper",
+          "number": 3,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 1378,
+          "weapon": "soldier-1",
+          "deadline": 4528,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 2
+          },
+          "cleared": true,
+          "seconds": 15.633333333333333,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 32.01249999999999,
+          "banked": 3
+        },
+        {
+          "id": "hourglass-widow",
+          "number": 4,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 1847,
+          "weapon": "soldier-1",
+          "deadline": 6347,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 3,
+            "fire-rate": 2,
+            "reload": 1,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 18.766666666666666,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 44.53799999999998,
+          "banked": 4
+        },
+        {
+          "id": "brass-toad",
+          "number": 5,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 2410,
+          "weapon": "soldier-1",
+          "deadline": 6010,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 2,
+            "reload": 1,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 7.366666666666666,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 44.53799999999998,
+          "banked": 5
+        },
+        {
+          "id": "candle-snail",
+          "number": 6,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 2631,
+          "weapon": "soldier-1",
+          "deadline": 6231,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 2,
+            "reload": 1,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 7.366666666666666,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 44.53799999999998,
+          "banked": 6
+        },
+        {
+          "id": "courier",
+          "number": 7,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 2852,
+          "weapon": "soldier-1",
+          "deadline": 5552,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 3,
+            "reload": 2,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 2.8,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 44.53799999999998,
+          "banked": 7
+        },
+        {
+          "id": "unlit-astronomer",
+          "number": 8,
+          "arena": "triage-yard",
+          "variant": "normal",
+          "start": 2936,
+          "weapon": "soldier-1",
+          "deadline": 8336,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 4,
+            "reload": 2,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 65,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 146.87300000000002,
+          "banked": 8
+        },
+        {
+          "id": "cobble-crab",
+          "number": 9,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 4886,
+          "weapon": "soldier-1",
+          "deadline": 8486,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 3,
+            "magazine": 1
+          },
+          "cleared": true,
+          "seconds": 12.7,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 146.87300000000002,
+          "banked": 9
+        },
+        {
+          "id": "mourning-kettle",
+          "number": 10,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 5267,
+          "weapon": "soldier-1",
+          "deadline": 8867,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 2,
+            "health": 1
+          },
+          "cleared": true,
+          "seconds": 8.066666666666666,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 154.07300000000004,
+          "banked": 10
+        },
+        {
+          "id": "ashen-usher",
+          "number": 11,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 5509,
+          "weapon": "soldier-1",
+          "deadline": 9109,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 3,
+            "health": 2
+          },
+          "cleared": true,
+          "seconds": 4.966666666666667,
+          "hp": 0,
+          "windows": 0,
+          "earned": 0,
+          "windowDamage": 0,
+          "damageTaken": 154.07300000000004,
+          "banked": 11
+        },
+        {
+          "id": "last-knocker",
+          "number": 12,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 5658,
+          "weapon": "soldier-1",
+          "deadline": 11058,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 4,
+            "health": 3
+          },
+          "events": {
+            "door-first": 3,
+            "door-second": 3,
+            "door-stop": 3,
+            "door-third": 3,
+            "door-enter": 3,
+            "door-catch": 3,
+            "door-slam": 2,
+            "door-chain": 1,
+            "door-bolt": 1
+          },
+          "knocks": [
+            {
+              "id": 1761,
+              "start": 5718,
+              "chain": false,
+              "phase": 0,
+              "bolts": 0,
+              "set": 5749,
+              "slam": 5796,
+              "force": 0.6756012681150684
+            },
+            {
+              "id": 1865,
+              "start": 6237,
+              "chain": true,
+              "phase": 1,
+              "bolts": 0,
+              "set": 6264,
+              "slam": 6321,
+              "force": 0.5945539431495994
+            },
+            {
+              "id": 1968,
+              "start": 6702,
+              "chain": false,
+              "phase": 2,
+              "bolts": 1,
+              "set": 6732,
+              "slam": 6784,
+              "force": 0.5617832621256957
+            }
+          ],
+          "encounterTaken": 0,
+          "cleared": true,
+          "seconds": 44.06666666666667,
+          "hp": 0,
+          "windows": 3,
+          "earned": 3,
+          "windowDamage": 9451.782641523945,
+          "damageTaken": 154.07300000000004,
+          "banked": 12
+        }
+      ],
+      "offers": [
+        [
+          "lantern-warden",
+          "tollkeeper",
+          "quarantine-clerk"
+        ],
+        [
+          "tollkeeper",
+          "quarantine-clerk",
+          "ratcatcher"
+        ],
+        [
+          "folded-man",
+          "hourglass-widow",
+          "red-comet"
+        ],
+        [
+          "ragpicker-kite",
+          "brass-toad",
+          "courier"
+        ],
+        [
+          "ragpicker-kite",
+          "cobble-crab",
+          "candle-snail"
+        ],
+        [
+          "quarantine-clerk",
+          "ratcatcher",
+          "courier"
+        ],
+        [
+          "unlit-astronomer",
+          "choir-of-moths",
+          "zero-hour-conductor"
+        ],
+        [
+          "mourning-kettle",
+          "cobble-crab",
+          "ashen-usher"
+        ],
+        [
+          "mourning-kettle",
+          "ratcatcher",
+          "ashen-usher"
+        ],
+        [
+          "ashen-usher",
+          "ratcatcher",
+          "ragpicker-kite"
+        ],
+        [
+          "choir-of-moths",
+          "last-knocker",
+          "walking-district"
+        ]
+      ],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-2",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "weapon",
+          "item": "soldier-1",
+          "at": 1704
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 1704
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-3",
+          "at": 4378
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 4378
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 4378
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 6797
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 6797
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 6797
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 9310
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 11481
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 13652
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 13652
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 15686
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 19586
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 19586
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 21917
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 21917
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 21917
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 24109
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 24109
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 26208
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 26208
+        }
+      ],
+      "result": "earned clear"
+    }
+  ]
+}

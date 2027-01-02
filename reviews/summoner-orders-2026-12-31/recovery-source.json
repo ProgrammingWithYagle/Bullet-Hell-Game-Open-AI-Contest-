@@ -1,0 +1,231 @@
+{
+  "passed": true,
+  "firstClear": 0,
+  "boss": "constable",
+  "fitting": "entry",
+  "bought": [
+    {
+      "item": "summoner-bonds-1",
+      "earned": 3,
+      "clears": 0
+    },
+    {
+      "item": "summoner-mending-bond-1",
+      "earned": 3,
+      "clears": 0
+    }
+  ],
+  "pauseRejected": true,
+  "attempts": [],
+  "result": {
+    "cue": {
+      "kind": "summoner-bond",
+      "id": 49,
+      "owner": "3etp6DzFn",
+      "unit": 7,
+      "x": 786.7895025731385,
+      "y": 421.0251804701057,
+      "ownerX": 805.6388480795831,
+      "ownerY": 597.9930006105985,
+      "radius": 15,
+      "at": 103,
+      "until": 223,
+      "state": "watch"
+    },
+    "focusCost": 2,
+    "before": {
+      "ammo": 4,
+      "health": 45.45000076293945,
+      "t": 101,
+      "x": 786.75,
+      "y": 421,
+      "mark": "boss"
+    },
+    "after": 40.849998474121094,
+    "repaired": 19.999998092651367,
+    "maxTravel": 0.25,
+    "witness": {
+      "joinedNonHost": true,
+      "sharedCue": {
+        "kind": "summoner-bond",
+        "id": 49,
+        "owner": "3etp6DzFn",
+        "unit": 7,
+        "x": 786.7895025731385,
+        "y": 421.0251804701057,
+        "ownerX": 805.6388480795831,
+        "ownerY": 597.9930006105985,
+        "radius": 15,
+        "at": 103,
+        "until": 223,
+        "state": "watch"
+      },
+      "ownerStateStayedPrivate": true
+    }
+  },
+  "rejoin": {
+    "before": 122,
+    "party": 2,
+    "offline": [
+      130,
+      131,
+      133
+    ],
+    "notices": [
+      "ui.reconnecting",
+      "ui.reconnected"
+    ],
+    "after": 135,
+    "restored": {
+      "q": false,
+      "e": false,
+      "ultimate": false,
+      "escort": true,
+      "hold": true,
+      "focus": false
+    }
+  },
+  "endpoint": "http://127.0.0.1:51153",
+  "peers": 2,
+  "sampled": {
+    "owner": 74,
+    "public": 86,
+    "empty": 6,
+    "present": 68,
+    "full": 68,
+    "ready": 2,
+    "linked": 11,
+    "commandsSeen": {
+      "q": 4,
+      "ultimate": 4,
+      "escort": 74,
+      "hold": 74,
+      "e": 68,
+      "focus": 60
+    },
+    "mismatch": [],
+    "traces": [
+      {
+        "at": 2,
+        "item": {
+          "cmd": {
+            "q": true,
+            "e": false,
+            "ultimate": true,
+            "escort": true,
+            "hold": true,
+            "focus": false
+          },
+          "count": 0,
+          "permanent": 0,
+          "stage": "companion"
+        }
+      },
+      {
+        "at": 6,
+        "item": {
+          "cmd": {
+            "q": false,
+            "e": true,
+            "ultimate": false,
+            "escort": true,
+            "hold": true,
+            "focus": false
+          },
+          "count": 4,
+          "permanent": 2,
+          "stage": "companion"
+        }
+      },
+      {
+        "at": 21,
+        "item": {
+          "cmd": {
+            "q": false,
+            "e": true,
+            "ultimate": false,
+            "escort": true,
+            "hold": true,
+            "focus": true
+          },
+          "count": 4,
+          "permanent": 2,
+          "stage": "companion"
+        }
+      },
+      {
+        "at": 99,
+        "item": {
+          "cmd": {
+            "q": false,
+            "e": true,
+            "ultimate": false,
+            "escort": true,
+            "hold": true,
+            "focus": true
+          },
+          "count": 4,
+          "permanent": 2,
+          "candidate": 7,
+          "stage": "ready"
+        }
+      },
+      {
+        "at": 103,
+        "item": {
+          "cmd": {
+            "q": false,
+            "e": true,
+            "ultimate": false,
+            "escort": true,
+            "hold": true,
+            "focus": true
+          },
+          "count": 4,
+          "permanent": 2,
+          "candidate": 7,
+          "stage": "linked"
+        }
+      },
+      {
+        "at": 122,
+        "item": {
+          "cmd": {
+            "q": false,
+            "e": true,
+            "ultimate": false,
+            "escort": true,
+            "hold": true,
+            "focus": true
+          },
+          "count": 4,
+          "permanent": 2,
+          "stage": "recovering"
+        }
+      },
+      {
+        "at": 134,
+        "item": {
+          "cmd": {
+            "q": false,
+            "e": false,
+            "ultimate": false,
+            "escort": true,
+            "hold": true,
+            "focus": false
+          },
+          "count": 0,
+          "permanent": 0,
+          "stage": "recovering"
+        }
+      }
+    ]
+  },
+  "protocol": 153,
+  "contentRevision": "dde591000dbafd782fc8781a476ebd8b0b4a8126b6be8d61bf4a3312085b3a9b",
+  "transport": "peer",
+  "audience": "testing",
+  "difficulty": "normal",
+  "driverSha256": "cba0dd692f0fbeda88602235f26869139905098dad79126035aad6fe22bf4eca",
+  "policySha256": "c142ec8fba5351817794ff50b11fbfdc53895de190d6cac53169fb1f72038da5"
+}

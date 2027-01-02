@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "protocol": 153,
+  "revision": "dde591000dbafd782fc8781a476ebd8b0b4a8126b6be8d61bf4a3312085b3a9b",
+  "source": "84d4c8702e471facc2e06feda0d181068a783d76",
+  "frozen": "96707c1488b1323c6a56ddf2f216a24fb88f8980559b56b26c53538f4da432f4",
+  "driver": "43e7d73ca0ac22d8e7ab34133e66b50179535eea1835542ee2d6bf7455c43823",
+  "folder": "rescue02",
+  "runs": [
+    {
+      "passed": true,
+      "audience": "testing",
+      "endpoint": "http://127.0.0.1:2930",
+      "backendStartedAt": "2027-01-02T00:14:44.479Z",
+      "driverSha256": "cba0dd692f0fbeda88602235f26869139905098dad79126035aad6fe22bf4eca",
+      "policySha256": "c142ec8fba5351817794ff50b11fbfdc53895de190d6cac53169fb1f72038da5",
+      "file": "rescue02/testing-peer-entry-rejoin",
+      "jsonSha256": "98b37f3ef7f868f8352c578a4ce26080e4c6a5dd8fb7cdf6849e4cf8f278c9a9",
+      "logSha256": "31f2342675e3128e3361a91a5be7750d8039644052c8c8a39cea7970b5e0222e",
+      "owner": 179,
+      "peer": 194,
+      "before": 320,
+      "after": 339,
+      "offline": [
+        331,
+        334,
+        335,
+        337
+      ],
+      "commands": {
+        "q": false,
+        "e": false,
+        "ultimate": false,
+        "escort": true,
+        "hold": true,
+        "focus": false
+      },
+      "repair": 20.000000953674316,
+      "remainingRooms": 0,
+      "remainingConnections": 0
+    },
+    {
+      "passed": true,
+      "audience": "public",
+      "endpoint": "http://127.0.0.1:2931",
+      "backendStartedAt": "2027-01-02T00:14:44.479Z",
+      "driverSha256": "cba0dd692f0fbeda88602235f26869139905098dad79126035aad6fe22bf4eca",
+      "policySha256": "c142ec8fba5351817794ff50b11fbfdc53895de190d6cac53169fb1f72038da5",
+      "file": "rescue02/public-peer-entry-rejoin",
+      "jsonSha256": "803294dd922b8c208632a592838855439e55bfda5ce78dfd41c4e7e9a148a16f",
+      "logSha256": "de88605eb53b006f2d09bbac35ebd7938de83475c4deb0a09e34a6e1333a3a0c",
+      "owner": 183,
+      "peer": 199,
+      "before": 329,
+      "after": 349,
+      "offline": [
+        341,
+        344,
+        345,
+        347
+      ],
+      "commands": {
+        "q": false,
+        "e": false,
+        "ultimate": false,
+        "escort": true,
+        "hold": true,
+        "focus": false
+      },
+      "repair": 20,
+      "remainingRooms": 0,
+      "remainingConnections": 0
+    }
+  ]
+}

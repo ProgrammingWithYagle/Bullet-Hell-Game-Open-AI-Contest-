@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "protocol": 150,
+  "revision": "cf3bf870cb39c84753ce6f62da1063148c1519f24e347410aa7cd7f4413688a5",
+  "source": "31250b876fe0cbb14ae6130344b7d4c00c675cda42bee436445abca079291b5a",
+  "audience": "testing",
+  "mode": "source",
+  "rows": [
+    {
+      "early": true,
+      "wounds": [
+        [
+          2,
+          110,
+          1135,
+          880,
+          "active",
+          true
+        ]
+      ],
+      "drop": 90,
+      "gate": [
+        8,
+        0,
+        1219.4867295252666,
+        763.2939514273944,
+        1075.4932488965112,
+        761.923719178382
+      ],
+      "course": [
+        1,
+        60,
+        204,
+        300,
+        384,
+        480
+      ],
+      "rig": 88,
+      "charges": [
+        [
+          285,
+          1
+        ],
+        [
+          321,
+          2
+        ],
+        [
+          331,
+          3
+        ]
+      ],
+      "charge": 3,
+      "sent": 321,
+      "offline": [
+        94,
+        95,
+        98
+      ],
+      "recovered": 99,
+      "notice": [
+        "ui.reconnecting",
+        "ui.reconnected"
+      ],
+      "damage": 395.203125,
+      "opening": {
+        "id": 369,
+        "at": 351,
+        "until": 531
+      },
+      "matchedAfter": 183,
+      "earliest": 99,
+      "latest": 424,
+      "digest": "bf53c567d80bafb6080ec991dab6a2e1308303b6459fcf8839b78e53ce712ce9",
+      "awayRigged": 3
+    },
+    {
+      "early": false,
+      "wounds": [
+        [
+          1,
+          110,
+          1135,
+          880,
+          "active",
+          true
+        ]
+      ],
+      "drop": 357,
+      "gate": [
+        8,
+        0,
+        1219.4867295252666,
+        763.2939514273944,
+        1075.493782063845,
+        761.8687913057793
+      ],
+      "course": [
+        1,
+        60,
+        204,
+        300,
+        384,
+        480
+      ],
+      "rig": 88,
+      "charges": [
+        [
+          284,
+          1
+        ],
+        [
+          322,
+          2
+        ],
+        [
+          330,
+          3
+        ]
+      ],
+      "charge": 3,
+      "sent": 321,
+      "offline": [
+        361,
+        363,
+        365
+      ],
+      "recovered": 367,
+      "notice": [
+        "ui.reconnecting",
+        "ui.reconnected"
+      ],
+      "damage": 309.6015625,
+      "opening": {
+        "id": 369,
+        "at": 351,
+        "until": 531
+      },
+      "matchedAfter": 32,
+      "earliest": 367,
+      "latest": 424,
+      "digest": "ef719ded6737a32a44638c27e6b49b16ccc6ed3a3ec3c04c70a6647f8c758e7d",
+      "awayRigged": 0
+    }
+  ],
+  "inputs": {
+    "src/client/session": "2e0f8a71fdca890b206bc7bb3a56db3e953f94829570ad2dac56b95425013bab",
+    "src/shared/protocol": "2f0b2d7a56718aa586cb45f94c2a6ab0de1b854e13b1c6dceeaea251fb0bf365",
+    "src/shared/last-breath-saint": "498bdf4e11aa3f03873a92b164bcd8da7b650152dd68a99a774c8e3a90053605",
+    "src/shared/game": "403791dc909456e54b8cdd738a0d3917d03db55d1e7c020ff680640f05715e3b",
+    "src/server/GraveRoom": "598a0792f5a8304a55b57629070ef1e4bc57af5878f2e3695b7976b5bfddc8a6",
+    "tests/helpers/tank-interceptor-transport": "f16444eace8b1571b702a48d65b0e7d3a02c74bf303287ae919f008dc4c610e7"
+  },
+  "driver": "f9c1e6f1e137713a5d17f4505b1124df1a95b1aca5db047a01454c3ac848f146",
+  "policy": "419e413e17ec955314a53fe96cfe3be677bf90fef8891dc499f09d102363264e",
+  "method": "Two native two-player Crazed rooms. Disconnect a visitor while their sail is rigged or while the earned attack window is active, wait for normal Session recovery, compare shared cues on return, and end the room. No saved identities or connection tokens."
+}

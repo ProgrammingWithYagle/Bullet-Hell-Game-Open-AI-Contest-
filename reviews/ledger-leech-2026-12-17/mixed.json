@@ -1,0 +1,6872 @@
+{
+  "passed": true,
+  "source": "8b6b6713e68d049ae06c6487405d7bdee9328129",
+  "protocol": 142,
+  "revision": "f8efdf963f569e008093995d18ebbed0f2085470c42fc25c2d61595cb59a146b",
+  "sourceSnapshotSha256": "670476a3e4a8f975ee5622a7e9ce567705b3b0deee72634aef980e346ccde1ea",
+  "runtimeSourceSha256": "3b2eb3d2f6db66f6c6ebe4ef17f491ea5352d35c31ed60ddb905c657aa6fe1cc",
+  "driverSha256": "3a8cc46e8393be829f4460f909617e13f19ac141eeb782cb0383e41d75de4ffb",
+  "policySha256": "f600e3f4e7d0fef39da9cc395e457e7b1f766417bd1496695f0118d794416e40",
+  "checkSha256": "f4d250a0bf7331733ea7099b9137fa34464df04a03ccfc51d2c4d87ae039c9af",
+  "runtimeSha256": "c1da7b980c91e50844562498e2f308b8b129537820b1aea83f7558f60af85007",
+  "floorSha256": "f30a943fd4466ddf4304216e659cdb4d33c83acec0c76d3f101a231a7f8aa1b5",
+  "method": "Solo Raid direct starts with ordinary transactions, movement and weapon inputs on Hellish. Repeat each pattern in order. G aims for gold, S aims for shield, and a dash means no deliberate collection. Delay postpones aiming movement for the circle while allowing ordinary movement and fire. Observed strings list visible bonuses. A final payout can end combat before its cue appears. Gold counts actual returns.",
+  "summary": [
+    {
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "first": 0,
+      "holdout": 0,
+      "clears": 0,
+      "timeouts": 12,
+      "earlierLosses": 0,
+      "earliest": null,
+      "latest": null,
+      "marked": 252,
+      "shield": 120,
+      "gold": 132,
+      "requestedGold": 132
+    },
+    {
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "first": 6,
+      "holdout": 5,
+      "clears": 11,
+      "timeouts": 1,
+      "earlierLosses": 0,
+      "earliest": 218.96666666666667,
+      "latest": 224.7,
+      "marked": 252,
+      "shield": 60,
+      "gold": 192,
+      "requestedGold": 192
+    },
+    {
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "first": 4,
+      "holdout": 4,
+      "clears": 8,
+      "timeouts": 4,
+      "earlierLosses": 0,
+      "earliest": 220.3,
+      "latest": 224.5,
+      "marked": 252,
+      "shield": 60,
+      "gold": 192,
+      "requestedGold": 192
+    },
+    {
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "first": 0,
+      "holdout": 0,
+      "clears": 0,
+      "timeouts": 12,
+      "earlierLosses": 0,
+      "earliest": null,
+      "latest": null,
+      "marked": 254,
+      "shield": 0,
+      "gold": 0,
+      "requestedGold": 0
+    },
+    {
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "first": 0,
+      "holdout": 0,
+      "clears": 0,
+      "timeouts": 12,
+      "earlierLosses": 0,
+      "earliest": null,
+      "latest": null,
+      "marked": 252,
+      "shield": 252,
+      "gold": 0,
+      "requestedGold": 0
+    },
+    {
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "first": 6,
+      "holdout": 6,
+      "clears": 12,
+      "timeouts": 0,
+      "earlierLosses": 0,
+      "earliest": 185.86666666666667,
+      "latest": 195.43333333333334,
+      "marked": 219,
+      "shield": 0,
+      "gold": 216,
+      "requestedGold": 219
+    },
+    {
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "first": 6,
+      "holdout": 6,
+      "clears": 12,
+      "timeouts": 0,
+      "earlierLosses": 0,
+      "earliest": 206.4,
+      "latest": 215.53333333333333,
+      "marked": 240,
+      "shield": 120,
+      "gold": 120,
+      "requestedGold": 120
+    },
+    {
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "first": 6,
+      "holdout": 6,
+      "clears": 12,
+      "timeouts": 0,
+      "earlierLosses": 0,
+      "earliest": 195.4,
+      "latest": 200.3,
+      "marked": 228,
+      "shield": 48,
+      "gold": 180,
+      "requestedGold": 180
+    },
+    {
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "first": 6,
+      "holdout": 6,
+      "clears": 12,
+      "timeouts": 0,
+      "earlierLosses": 0,
+      "earliest": 205.96666666666667,
+      "latest": 213.3,
+      "marked": 240,
+      "shield": 118,
+      "gold": 120,
+      "requestedGold": 120
+    }
+  ],
+  "inputs": [
+    {
+      "name": "mix01-original-gatehouse.json",
+      "sha256": "b8c98975f094a610843b70dc746a667ceaaaa02d791be530fab75898dd45c2af"
+    },
+    {
+      "name": "mix01-original-triage-yard.json",
+      "sha256": "6009bc325df0089cb79f107886447275c802d482af2e64e344bad566e664ca92"
+    },
+    {
+      "name": "mix01-original-ossuary-works.json",
+      "sha256": "de2d94565845336db381b7c6ee3d22c29c7a6e2a0dec3042ecc7c064dbbefe40"
+    },
+    {
+      "name": "mix01-original-sunken-chapel.json",
+      "sha256": "e34fbffe865f70d67838d62cb0fa71f929411fb00f9e1a02ac3e7f6247f1f0b6"
+    },
+    {
+      "name": "mix01-original-bell-foundry.json",
+      "sha256": "1e3fca83165eb10607cc3ac1585def898259c28b5a1423a043171e4e5bbb1944"
+    },
+    {
+      "name": "mix01-original-crown-crypt.json",
+      "sha256": "602722dc8ed3ce91bff13f34cb9047c5bf8c293539ba0b057c95267f3fed666c"
+    },
+    {
+      "name": "mix01-holdout-gatehouse.json",
+      "sha256": "2abd1ac43d5bb74a108923e7bf3e7da3091ec576886c31894dd09b934c395a8a"
+    },
+    {
+      "name": "mix01-holdout-triage-yard.json",
+      "sha256": "e65f10088d5305235c977051acb87d570938b0f751b9566a64f961343e72c3ba"
+    },
+    {
+      "name": "mix01-holdout-ossuary-works.json",
+      "sha256": "c534f5db1512380a8c45da11d54a4efcb9ef7acc97f44085fbe2b49fdcf190cd"
+    },
+    {
+      "name": "mix01-holdout-sunken-chapel.json",
+      "sha256": "bf4d044c8130631270538a3dae5043a06eb2928a29bdda9b609b6d977cfcdc60"
+    },
+    {
+      "name": "mix01-holdout-bell-foundry.json",
+      "sha256": "b9202e8ed9b08808aee028ecd5f0606c4b15cc92d477980cee793f384ff2aec3"
+    },
+    {
+      "name": "mix01-holdout-crown-crypt.json",
+      "sha256": "440b7e3d123d4400d320f0ddc0714f7dea98ccd0d28a27fc7da2d36fa83ca46f"
+    }
+  ],
+  "rows": [
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 943.1898537683683,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5053.199849999987,
+      "openingDamage": 13408.38285000002,
+      "direct": 25179.89685000002,
+      "shootingTicks": 6700,
+      "travel": 7054.289062499999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6569,
+      "hz": 30,
+      "seconds": 218.96666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 88,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5784.6575587578545,
+      "openingDamage": 14357.024703768371,
+      "direct": 25398.086703768404,
+      "shootingTicks": 6429,
+      "travel": 7331.546874999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6619,
+      "hz": 30,
+      "seconds": 220.63333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5756.49064447214,
+      "openingDamage": 14272.082703768367,
+      "direct": 25398.086703768404,
+      "shootingTicks": 6495,
+      "travel": 7427.383789062497,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 4999.566703768145,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22718.520000000506,
+      "shootingTicks": 6735,
+      "travel": 4039.77562400051,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 998.8075037681604,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 155,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4086.871200000038,
+      "openingDamage": 13168.807200000187,
+      "direct": 26719.279200000532,
+      "shootingTicks": 6688,
+      "travel": 6348.808593749998,
+      "remainingHealth": [
+        73.28
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5701,
+      "hz": 30,
+      "seconds": 190.03333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 51
+      },
+      "red": 145,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 5822.171999999955,
+      "openingDamage": 13585.067999999954,
+      "direct": 25108.086703768564,
+      "shootingTicks": 5643,
+      "travel": 6699.175781250002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6424,
+      "hz": 30,
+      "seconds": 214.13333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 90,
+        "copy": 60
+      },
+      "red": 157,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5090.509799999992,
+      "openingDamage": 13641.26580000006,
+      "direct": 26268.08670376872,
+      "shootingTicks": 6262,
+      "travel": 6944.847656249999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5984,
+      "hz": 30,
+      "seconds": 199.46666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 85,
+        "copy": 54
+      },
+      "red": 149,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 5469.267901614975,
+      "openingDamage": 13410.114703768337,
+      "direct": 25543.086703768604,
+      "shootingTicks": 5844,
+      "travel": 6640.613281249998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2081,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6289,
+      "hz": 30,
+      "seconds": 209.63333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5397.364149445311,
+      "openingDamage": 14318.642703768322,
+      "direct": 26268.08670376869,
+      "shootingTicks": 6147,
+      "travel": 6835.792968749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1301.2026537683673,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5207.413049999982,
+      "openingDamage": 13776.622049999996,
+      "direct": 24821.884050000055,
+      "shootingTicks": 6599,
+      "travel": 7682.453125000004,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6731,
+      "hz": 30,
+      "seconds": 224.36666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 169,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5707.483649999961,
+      "openingDamage": 14168.200649999913,
+      "direct": 25398.086703768447,
+      "shootingTicks": 6626,
+      "travel": 8157.652343750001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 179.84400376843192,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 1,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 171,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5457.053699999968,
+      "openingDamage": 13559.17169999995,
+      "direct": 25218.242700000017,
+      "shootingTicks": 6579,
+      "travel": 8445.8109679514,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5401.110703768123,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22316.976000000526,
+      "shootingTicks": 6608,
+      "travel": 4996.062500000002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1225.7029037682105,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 155,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4218.463800000028,
+      "openingDamage": 13592.827800000143,
+      "direct": 26492.383800000483,
+      "shootingTicks": 6632,
+      "travel": 6958.472656250003,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5693,
+      "hz": 30,
+      "seconds": 189.76666666666668,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 51
+      },
+      "red": 144,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6420.6269999999395,
+      "openingDamage": 14981.46299999992,
+      "direct": 25108.086703768524,
+      "shootingTicks": 5544,
+      "travel": 7284.210937499999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6342,
+      "hz": 30,
+      "seconds": 211.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5490.001799999976,
+      "openingDamage": 14626.549800000024,
+      "direct": 26268.086703768673,
+      "shootingTicks": 6191,
+      "travel": 7211.621093749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5895,
+      "hz": 30,
+      "seconds": 196.5,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6046.228587329254,
+      "openingDamage": 14907.858703768326,
+      "direct": 25543.086703768662,
+      "shootingTicks": 5790,
+      "travel": 7395.29296875,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2083,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6363,
+      "hz": 30,
+      "seconds": 212.1,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 1,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 151,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5414.434199999977,
+      "openingDamage": 14397.406200000025,
+      "direct": 26268.086703768648,
+      "shootingTicks": 6234,
+      "travel": 7508.682061701397,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1286.3493537683926,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 4963.150349999974,
+      "openingDamage": 13146.823349999984,
+      "direct": 24836.737350000007,
+      "shootingTicks": 6678,
+      "travel": 7688.343749999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6626,
+      "hz": 30,
+      "seconds": 220.86666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5668.684073043588,
+      "openingDamage": 14086.076703768384,
+      "direct": 25398.086703768444,
+      "shootingTicks": 6554,
+      "travel": 8018.156249999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6677,
+      "hz": 30,
+      "seconds": 222.56666666666666,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 167,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5571.187199999961,
+      "openingDamage": 13867.507199999947,
+      "direct": 25398.08670376844,
+      "shootingTicks": 6578,
+      "travel": 8328.542968750002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5335.12270376815,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22382.964000000495,
+      "shootingTicks": 6608,
+      "travel": 4897.986562499999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1456.8715037681957,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 154,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4140.3312000000205,
+      "openingDamage": 13341.06720000012,
+      "direct": 26261.215200000464,
+      "shootingTicks": 6584,
+      "travel": 7063.074218749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5609,
+      "hz": 30,
+      "seconds": 186.96666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 75,
+        "copy": 51
+      },
+      "red": 144,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6403.425730186412,
+      "openingDamage": 14941.326703768356,
+      "direct": 25108.086703768557,
+      "shootingTicks": 5458,
+      "travel": 7243.265624999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6192,
+      "hz": 30,
+      "seconds": 206.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5714.582494272915,
+      "openingDamage": 15125.870703768365,
+      "direct": 26268.08670376866,
+      "shootingTicks": 6120,
+      "travel": 7075.523437500001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5863,
+      "hz": 30,
+      "seconds": 195.43333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6085.500473043549,
+      "openingDamage": 15067.44670376835,
+      "direct": 25543.086703768648,
+      "shootingTicks": 5791,
+      "travel": 7094.996093749998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2087,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6236,
+      "hz": 30,
+      "seconds": 207.86666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5616.328563238433,
+      "openingDamage": 14847.338703768384,
+      "direct": 26268.08670376864,
+      "shootingTicks": 6135,
+      "travel": 7306.546875000001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1060.4144037683839,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5412.120299999977,
+      "openingDamage": 14248.302299999994,
+      "direct": 25062.6723,
+      "shootingTicks": 6531,
+      "travel": 7946.765624999997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6695,
+      "hz": 30,
+      "seconds": 223.16666666666666,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 169,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5953.591799999955,
+      "openingDamage": 14772.139799999915,
+      "direct": 25398.086703768433,
+      "shootingTicks": 6478,
+      "travel": 8319.687500000004,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6614,
+      "hz": 30,
+      "seconds": 220.46666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 88,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 6062.730815900719,
+      "openingDamage": 15014.252703768374,
+      "direct": 25398.08670376843,
+      "shootingTicks": 6405,
+      "travel": 8261.249487289571,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "----------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5593.5307037681005,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 89,
+        "copy": 63
+      },
+      "red": 173,
+      "marked": 22,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22124.55600000055,
+      "shootingTicks": 6660,
+      "travel": 4771.994999999997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1143.9361037681658,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 155,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4467.846600000024,
+      "openingDamage": 14396.394600000142,
+      "direct": 26574.150600000467,
+      "shootingTicks": 6582,
+      "travel": 7044.152343749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 19,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5838,
+      "hz": 30,
+      "seconds": 194.6,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 152,
+      "marked": 19,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6147.197999999953,
+      "openingDamage": 14343.461999999936,
+      "direct": 25108.086703768593,
+      "shootingTicks": 5618,
+      "travel": 7764.210937499997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6314,
+      "hz": 30,
+      "seconds": 210.46666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 150,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5682.4415999999765,
+      "openingDamage": 15080.385600000027,
+      "direct": 26268.086703768633,
+      "shootingTicks": 6095,
+      "travel": 7514.3125,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5984,
+      "hz": 30,
+      "seconds": 199.46666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 83,
+        "copy": 54
+      },
+      "red": 147,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6126.44039999996,
+      "openingDamage": 15097.640399999982,
+      "direct": 25543.08670376868,
+      "shootingTicks": 5767,
+      "travel": 7542.734375000002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2089,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6333,
+      "hz": 30,
+      "seconds": 211.1,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 151,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5577.238799999973,
+      "openingDamage": 14821.894800000013,
+      "direct": 26268.08670376864,
+      "shootingTicks": 6124,
+      "travel": 7555.9526122895695,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1757.8203537683473,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 4965.724349999995,
+      "openingDamage": 13139.101350000023,
+      "direct": 24365.26635000003,
+      "shootingTicks": 6562,
+      "travel": 7880.187499999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6700,
+      "hz": 30,
+      "seconds": 223.33333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 169,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5612.814449999968,
+      "openingDamage": 13914.03344999993,
+      "direct": 25398.086703768426,
+      "shootingTicks": 6625,
+      "travel": 7985.652343749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6651,
+      "hz": 30,
+      "seconds": 221.7,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5626.263599999959,
+      "openingDamage": 13947.645599999916,
+      "direct": 25398.086703768437,
+      "shootingTicks": 6570,
+      "travel": 8036.737082146116,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5337.930703768115,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 172,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22380.15600000054,
+      "shootingTicks": 6625,
+      "travel": 4792.089787619866,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 722.3023037681867,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 154,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4545.4284000000325,
+      "openingDamage": 14646.380400000171,
+      "direct": 26995.784400000513,
+      "shootingTicks": 6674,
+      "travel": 6898.586914062504,
+      "remainingHealth": [
+        73.28
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5599,
+      "hz": 30,
+      "seconds": 186.63333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 75,
+        "copy": 51
+      },
+      "red": 143,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6405.230873043546,
+      "openingDamage": 14945.538703768334,
+      "direct": 25108.08670376856,
+      "shootingTicks": 5524,
+      "travel": 7204.062500000002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6192,
+      "hz": 30,
+      "seconds": 206.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5755.68580461774,
+      "openingDamage": 15221.81070376836,
+      "direct": 26268.086703768666,
+      "shootingTicks": 6117,
+      "travel": 7235.554687499997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5862,
+      "hz": 30,
+      "seconds": 195.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 14,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2087.2099037683456,
+      "bonusDamage": 6136.62479999997,
+      "openingDamage": 15172.4808,
+      "direct": 25630.876800000307,
+      "shootingTicks": 5787,
+      "travel": 7261.4531250000055,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2099,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6179,
+      "hz": 30,
+      "seconds": 205.96666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 9,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5746.831199999986,
+      "openingDamage": 15175.807200000045,
+      "direct": 26268.08670376866,
+      "shootingTicks": 6106,
+      "travel": 7135.948019646118,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1184.7600537683918,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5050.537649999971,
+      "openingDamage": 13378.354649999983,
+      "direct": 24938.326650000035,
+      "shootingTicks": 6630,
+      "travel": 7749.992187500001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6741,
+      "hz": 30,
+      "seconds": 224.7,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 170,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5617.061549999966,
+      "openingDamage": 13957.748549999944,
+      "direct": 25398.086703768455,
+      "shootingTicks": 6621,
+      "travel": 8118.839843750002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 103.19730376844771,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 171,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5528.966399999959,
+      "openingDamage": 13746.530399999921,
+      "direct": 25294.88940000001,
+      "shootingTicks": 6636,
+      "travel": 8355.701581751053,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5287.386703768133,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22430.70000000052,
+      "shootingTicks": 6670,
+      "travel": 4736.797500000001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1284.2299037681694,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 153,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4156.6608000000315,
+      "openingDamage": 13393.684800000165,
+      "direct": 26433.85680000048,
+      "shootingTicks": 6648,
+      "travel": 6867.499999999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 19,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5863,
+      "hz": 30,
+      "seconds": 195.43333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 152,
+      "marked": 19,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 5974.046999999948,
+      "openingDamage": 13939.44299999992,
+      "direct": 25108.0867037686,
+      "shootingTicks": 5743,
+      "travel": 7508.551757812504,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6320,
+      "hz": 30,
+      "seconds": 210.66666666666666,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 150,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5619.255735652217,
+      "openingDamage": 14921.354703768367,
+      "direct": 26268.086703768637,
+      "shootingTicks": 6200,
+      "travel": 7232.93359375,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5910,
+      "hz": 30,
+      "seconds": 197,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6172.440473043545,
+      "openingDamage": 15203.634703768348,
+      "direct": 25543.086703768655,
+      "shootingTicks": 5790,
+      "travel": 7434.363281250002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2111,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6399,
+      "hz": 30,
+      "seconds": 213.3,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 154,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5257.623599999973,
+      "openingDamage": 14008.86360000002,
+      "direct": 26268.086703768648,
+      "shootingTicks": 6285,
+      "travel": 7377.175214563557,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "original"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1009.4703537683773,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5055.1303499999885,
+      "openingDamage": 13399.159350000016,
+      "direct": 25113.61634999999,
+      "shootingTicks": 6700,
+      "travel": 7054.289062499999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6624,
+      "hz": 30,
+      "seconds": 220.8,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5797.270158757858,
+      "openingDamage": 14382.335703768373,
+      "direct": 25398.08670376842,
+      "shootingTicks": 6484,
+      "travel": 7394.671874999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6624,
+      "hz": 30,
+      "seconds": 220.8,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5769.544501614999,
+      "openingDamage": 14299.109703768365,
+      "direct": 25398.086703768422,
+      "shootingTicks": 6500,
+      "travel": 7453.008789062497,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5165.70670376814,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22552.380000000514,
+      "shootingTicks": 6735,
+      "travel": 4039.77562400051,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1156.055503768156,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 155,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4082.659200000037,
+      "openingDamage": 13155.235200000185,
+      "direct": 26562.031200000514,
+      "shootingTicks": 6688,
+      "travel": 6348.808593749998,
+      "remainingHealth": [
+        73.28
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5802,
+      "hz": 30,
+      "seconds": 193.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 152,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 5804.270999999953,
+      "openingDamage": 13543.298999999944,
+      "direct": 25108.086703768597,
+      "shootingTicks": 5744,
+      "travel": 6782.769531250002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6466,
+      "hz": 30,
+      "seconds": 215.53333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 90,
+        "copy": 60
+      },
+      "red": 160,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5091.913799999995,
+      "openingDamage": 13637.989800000067,
+      "direct": 26268.086703768728,
+      "shootingTicks": 6304,
+      "travel": 6944.847656249999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6009,
+      "hz": 30,
+      "seconds": 200.3,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 85,
+        "copy": 54
+      },
+      "red": 149,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 5527.169999999983,
+      "openingDamage": 13550.274000000016,
+      "direct": 25543.086703768608,
+      "shootingTicks": 5869,
+      "travel": 6665.925781249998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "gatehouse",
+      "seed": 2113,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6312,
+      "hz": 30,
+      "seconds": 210.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 90,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5472.792839100488,
+      "openingDamage": 14560.13070376833,
+      "direct": 26268.086703768695,
+      "shootingTicks": 6170,
+      "travel": 6877.042968749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1240.520603768378,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5252.651099999983,
+      "openingDamage": 13890.071099999996,
+      "direct": 24882.566100000036,
+      "shootingTicks": 6599,
+      "travel": 7682.453125000004,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6696,
+      "hz": 30,
+      "seconds": 223.2,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 169,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5752.657349999959,
+      "openingDamage": 14280.298349999919,
+      "direct": 25398.086703768437,
+      "shootingTicks": 6591,
+      "travel": 8094.527343750001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 108.05085376842626,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 1,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 171,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5479.51184999997,
+      "openingDamage": 13618.952849999954,
+      "direct": 25290.03585000003,
+      "shootingTicks": 6579,
+      "travel": 8445.8109679514,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5348.694703768135,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22369.39200000052,
+      "shootingTicks": 6608,
+      "travel": 4996.062500000002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1157.0239037682163,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 155,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4230.046800000028,
+      "openingDamage": 13630.150800000145,
+      "direct": 26561.062800000473,
+      "shootingTicks": 6632,
+      "travel": 6958.472656250003,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5843,
+      "hz": 30,
+      "seconds": 194.76666666666668,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 152,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 5891.210999999942,
+      "openingDamage": 13746.158999999914,
+      "direct": 25108.086703768604,
+      "shootingTicks": 5738,
+      "travel": 7395.601562499998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6342,
+      "hz": 30,
+      "seconds": 211.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 90,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5263.000977031533,
+      "openingDamage": 14009.07870376836,
+      "direct": 26268.086703768644,
+      "shootingTicks": 6237,
+      "travel": 7166.895507812501,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5881,
+      "hz": 30,
+      "seconds": 196.03333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6015.220244472108,
+      "openingDamage": 14827.83070376832,
+      "direct": 25543.086703768662,
+      "shootingTicks": 5776,
+      "travel": 7395.29296875,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "triage-yard",
+      "seed": 2129,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6289,
+      "hz": 30,
+      "seconds": 209.63333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 1,
+        "gold": 10,
+        "line": 83,
+        "copy": 57
+      },
+      "red": 150,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5477.909804617741,
+      "openingDamage": 14504.90670376837,
+      "direct": 26268.086703768626,
+      "shootingTicks": 6164,
+      "travel": 7453.482842951398,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1342.8057537683758,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 4929.430949999974,
+      "openingDamage": 13065.913949999976,
+      "direct": 24780.28095000004,
+      "shootingTicks": 6678,
+      "travel": 7688.343749999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6698,
+      "hz": 30,
+      "seconds": 223.26666666666668,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 169,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5628.431249999956,
+      "openingDamage": 13989.236249999902,
+      "direct": 25398.086703768455,
+      "shootingTicks": 6626,
+      "travel": 8058.468749999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6735,
+      "hz": 30,
+      "seconds": 224.5,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 169,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5552.268299999959,
+      "openingDamage": 13831.428299999932,
+      "direct": 25398.08670376845,
+      "shootingTicks": 6636,
+      "travel": 8391.667968750002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5353.842703768129,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22364.244000000515,
+      "shootingTicks": 6608,
+      "travel": 4897.986562499999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1698.1993037681802,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 154,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 3916.7874000000247,
+      "openingDamage": 12620.759400000126,
+      "direct": 26019.8874000005,
+      "shootingTicks": 6584,
+      "travel": 7004.214843750001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5576,
+      "hz": 30,
+      "seconds": 185.86666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 75,
+        "copy": 51
+      },
+      "red": 143,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6547.266301614976,
+      "openingDamage": 15276.95470376834,
+      "direct": 25108.086703768553,
+      "shootingTicks": 5504,
+      "travel": 7226.640624999998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6206,
+      "hz": 30,
+      "seconds": 206.86666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5693.619321859115,
+      "openingDamage": 15078.60270376836,
+      "direct": 26268.08670376863,
+      "shootingTicks": 6134,
+      "travel": 7075.523437500001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5873,
+      "hz": 30,
+      "seconds": 195.76666666666668,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6080.085044472117,
+      "openingDamage": 15040.770703768345,
+      "direct": 25543.086703768655,
+      "shootingTicks": 5801,
+      "travel": 7168.386718749998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "ossuary-works",
+      "seed": 2131,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6265,
+      "hz": 30,
+      "seconds": 208.83333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5690.751735652218,
+      "openingDamage": 15106.754703768373,
+      "direct": 26268.086703768637,
+      "shootingTicks": 6166,
+      "travel": 7433.464843750001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1022.6838537683769,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5439.983849999983,
+      "openingDamage": 14324.642850000006,
+      "direct": 25100.402850000028,
+      "shootingTicks": 6531,
+      "travel": 7946.765624999997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6685,
+      "hz": 30,
+      "seconds": 222.83333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 168,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5989.177349999963,
+      "openingDamage": 14856.20234999994,
+      "direct": 25398.086703768426,
+      "shootingTicks": 6468,
+      "travel": 8319.687500000004,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6609,
+      "hz": 30,
+      "seconds": 220.3,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 88,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 6079.866301615008,
+      "openingDamage": 15054.578703768384,
+      "direct": 25398.086703768426,
+      "shootingTicks": 6400,
+      "travel": 8261.249487289571,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "----------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5563.110703768098,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 89,
+        "copy": 63
+      },
+      "red": 173,
+      "marked": 22,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22154.976000000563,
+      "shootingTicks": 6660,
+      "travel": 4771.994999999997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1352.4253037681726,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 153,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4174.205400000025,
+      "openingDamage": 13450.217400000136,
+      "direct": 26365.661400000492,
+      "shootingTicks": 6583,
+      "travel": 7027.558593750002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 19,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5833,
+      "hz": 30,
+      "seconds": 194.43333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 152,
+      "marked": 19,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6167.906999999954,
+      "openingDamage": 14391.782999999938,
+      "direct": 25108.08670376857,
+      "shootingTicks": 5613,
+      "travel": 7722.960937499997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6314,
+      "hz": 30,
+      "seconds": 210.46666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 150,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5720.209199999978,
+      "openingDamage": 15171.505200000036,
+      "direct": 26268.086703768633,
+      "shootingTicks": 6095,
+      "travel": 7514.3125,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6003,
+      "hz": 30,
+      "seconds": 200.1,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 83,
+        "copy": 54
+      },
+      "red": 147,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 5959.711330186403,
+      "openingDamage": 14652.258703768346,
+      "direct": 25543.086703768633,
+      "shootingTicks": 5786,
+      "travel": 7539.290039062501,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "seed": 2137,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6338,
+      "hz": 30,
+      "seconds": 211.26666666666668,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 151,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5609.881799999974,
+      "openingDamage": 14891.509800000023,
+      "direct": 26268.08670376864,
+      "shootingTicks": 6129,
+      "travel": 7555.9526122895695,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1573.9080537683449,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5033.806649999993,
+      "openingDamage": 13320.439650000015,
+      "direct": 24549.178650000063,
+      "shootingTicks": 6562,
+      "travel": 7880.187499999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6638,
+      "hz": 30,
+      "seconds": 221.26666666666668,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5629.545449999966,
+      "openingDamage": 13953.072449999936,
+      "direct": 25398.08670376842,
+      "shootingTicks": 6563,
+      "travel": 7937.839843749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6631,
+      "hz": 30,
+      "seconds": 221.03333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 60
+      },
+      "red": 164,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5648.206949999958,
+      "openingDamage": 14003.479949999923,
+      "direct": 25398.08670376843,
+      "shootingTicks": 6550,
+      "travel": 8036.737082146116,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5352.438703768111,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 172,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22365.648000000547,
+      "shootingTicks": 6625,
+      "travel": 4792.089787619866,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 718.4647037681762,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 154,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4519.314000000035,
+      "openingDamage": 14562.234000000184,
+      "direct": 26999.622000000512,
+      "shootingTicks": 6674,
+      "travel": 6898.586914062504,
+      "remainingHealth": [
+        73.28
+      ],
+      "damageTaken": [
+        74.97
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5608,
+      "hz": 30,
+      "seconds": 186.93333333333334,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 75,
+        "copy": 51
+      },
+      "red": 143,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6332.222873043546,
+      "openingDamage": 14775.186703768335,
+      "direct": 25108.086703768568,
+      "shootingTicks": 5533,
+      "travel": 7201.203124999999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6192,
+      "hz": 30,
+      "seconds": 206.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5737.094908066015,
+      "openingDamage": 15160.034703768362,
+      "direct": 26268.086703768655,
+      "shootingTicks": 6117,
+      "travel": 7235.554687499997,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5862,
+      "hz": 30,
+      "seconds": 195.4,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 14,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2133.0739037683456,
+      "bonusDamage": 6094.504799999971,
+      "openingDamage": 15064.8408,
+      "direct": 25585.012800000295,
+      "shootingTicks": 5787,
+      "travel": 7261.4531250000055,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "bell-foundry",
+      "seed": 2141,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSG-",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6184,
+      "hz": 30,
+      "seconds": 206.13333333333333,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 85,
+        "copy": 57
+      },
+      "red": 152,
+      "marked": 20,
+      "shield": 9,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5722.120799999985,
+      "openingDamage": 15100.552800000049,
+      "direct": 26268.08670376866,
+      "shootingTicks": 6111,
+      "travel": 7170.010519646119,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 11,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1349.1528537683764,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 11,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 166,
+      "marked": 21,
+      "shield": 10,
+      "gold": 11,
+      "goldDamage": 1595,
+      "bonusDamage": 5020.421849999975,
+      "openingDamage": 13281.31484999999,
+      "direct": 24773.933850000038,
+      "shootingTicks": 6630,
+      "travel": 7749.992187500001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 131.24535376842715,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 171,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5585.401349999969,
+      "openingDamage": 13869.460349999943,
+      "direct": 25266.841350000013,
+      "shootingTicks": 6630,
+      "travel": 8118.839843750002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 3,
+      "pattern": "GGGS",
+      "delay": 17,
+      "selected": 16,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGGSG",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 242.60085376844458,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 16,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 171,
+      "marked": 21,
+      "shield": 5,
+      "gold": 16,
+      "goldDamage": 2320,
+      "bonusDamage": 5497.241849999964,
+      "openingDamage": 13656.890849999922,
+      "direct": 25155.48585,
+      "shootingTicks": 6636,
+      "travel": 8355.701581751053,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "-",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "---------------------",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 5359.45870376814,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 21,
+        "gold": 0,
+        "line": 91,
+        "copy": 63
+      },
+      "red": 175,
+      "marked": 21,
+      "shield": 0,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 0,
+      "openingDamage": 0,
+      "direct": 22358.628000000514,
+      "shootingTicks": 6670,
+      "travel": 4736.797500000001,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "S",
+      "delay": 0,
+      "selected": 0,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "SSSSSSSSSSSSSSSSSSSSS",
+      "cleared": false,
+      "outcome": "defeat",
+      "ticks": 6750,
+      "hz": 30,
+      "seconds": 225,
+      "initial": 27718.08670376844,
+      "remaining": 1338.3307037681743,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 0,
+        "line": 93,
+        "copy": 63
+      },
+      "red": 153,
+      "marked": 21,
+      "shield": 21,
+      "gold": 0,
+      "goldDamage": 0,
+      "bonusDamage": 4146.552000000032,
+      "openingDamage": 13361.112000000167,
+      "direct": 26379.75600000049,
+      "shootingTicks": 6648,
+      "travel": 6818.816406249998,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "G",
+      "delay": 0,
+      "selected": 18,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGGGGGGGGGGGGGGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5627,
+      "hz": 30,
+      "seconds": 187.56666666666666,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 18,
+        "line": 75,
+        "copy": 51
+      },
+      "red": 144,
+      "marked": 18,
+      "shield": 0,
+      "gold": 18,
+      "goldDamage": 2610,
+      "bonusDamage": 6604.028015900688,
+      "openingDamage": 15409.398703768335,
+      "direct": 25108.086703768524,
+      "shootingTicks": 5507,
+      "travel": 7358.875000000005,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 0,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6341,
+      "hz": 30,
+      "seconds": 211.36666666666667,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 150,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5567.259599999978,
+      "openingDamage": 14765.979600000028,
+      "direct": 26268.086703768644,
+      "shootingTicks": 6221,
+      "travel": 7258.667968749999,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GGGS",
+      "delay": 0,
+      "selected": 15,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GGGSGGGSGGGSGGGSGGG",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 5915,
+      "hz": 30,
+      "seconds": 197.16666666666666,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 15,
+        "line": 80,
+        "copy": 54
+      },
+      "red": 148,
+      "marked": 19,
+      "shield": 4,
+      "gold": 15,
+      "goldDamage": 2175,
+      "bonusDamage": 6144.721501614973,
+      "openingDamage": 15135.774703768344,
+      "direct": 25543.086703768648,
+      "shootingTicks": 5795,
+      "travel": 7409.898437500002,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    },
+    {
+      "arenaId": "crown-crypt",
+      "seed": 2143,
+      "form": "crazed",
+      "difficulty": "hellish",
+      "party": 1,
+      "policy": "mixed",
+      "investment": 6,
+      "pattern": "GS",
+      "delay": 17,
+      "selected": 10,
+      "loadouts": [
+        {
+          "availableSP": 12,
+          "classId": "soldier",
+          "weapon": "soldier-1",
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 1,
+            "fire-rate": 1
+          },
+          "coins": 10
+        }
+      ],
+      "observed": "GSGSGSGSGSGSGSGSGSGS",
+      "cleared": true,
+      "outcome": "mutationVote",
+      "ticks": 6390,
+      "hz": 30,
+      "seconds": 213,
+      "initial": 27718.08670376844,
+      "remaining": 0,
+      "phaseCount": 4,
+      "counts": {
+        "seal": 0,
+        "gold": 10,
+        "line": 88,
+        "copy": 57
+      },
+      "red": 153,
+      "marked": 20,
+      "shield": 10,
+      "gold": 10,
+      "goldDamage": 1450,
+      "bonusDamage": 5298.620399999974,
+      "openingDamage": 14103.21240000002,
+      "direct": 26268.086703768648,
+      "shootingTicks": 6276,
+      "travel": 7377.175214563557,
+      "remainingHealth": [
+        110
+      ],
+      "damageTaken": [
+        0
+      ],
+      "unregulated": [],
+      "group": "holdout"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-15T18:04:00.370965+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "c2d6272f231d48490222193ab7b231becf0f47e7",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/choir-of-moths-2026-12-13",
+  "rollbackScope": "reviews/memory-taxer-2026-12-09",
+  "currentSourceCommit": "9d01995370e609d532fdab65be95841173c00d83",
+  "rollbackSourceCommit": "ba673f4ffd8f2a6f28d4e7dcf24209720311c82b",
+  "keep": [
+    {
+      "path": "output/playtest-choir-of-moths-2026-12-13-testing-9d01995",
+      "sourceCommit": "9d01995370e609d532fdab65be95841173c00d83",
+      "scope": "reviews/choir-of-moths-2026-12-13",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\choir-of-moths-2026-12-13-testing-files.json",
+      "manifestSha256": "fd3e9289b32c74956a0cf1fae59bfaeb1a59d26cc458b7dcaa48092dd6cc6d25",
+      "files": 2239,
+      "bytes": 960526398,
+      "treeStatSha256": "04b50522887e117a326a684f556ed5748ec4d781dcb38a9309c517602186ffab"
+    },
+    {
+      "path": "output/playtest-choir-of-moths-2026-12-13-public-9d01995",
+      "sourceCommit": "9d01995370e609d532fdab65be95841173c00d83",
+      "scope": "reviews/choir-of-moths-2026-12-13",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\choir-of-moths-2026-12-13-public-files.json",
+      "manifestSha256": "bfb8dd59c965479399153b2ebc0ae455c957ba80da805182e41f170b7eaa9288",
+      "files": 2239,
+      "bytes": 960521121,
+      "treeStatSha256": "0fe07793ea25b3b92c63848356a02d5b78243e9f494cb0cc2a74051bcd749e05"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-choir-of-moths-2026-12-13-9d01995.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-quarantine-heart-2026-12-13-public-c2d6272",
+      "files": 2239,
+      "bytes": 960547037,
+      "treeStatSha256": "77fdd275c40a626f6e4182d047fcf243dba5c32cc46f2d326d8e552c418cc1b7",
+      "identity": {
+        "sourceCommit": "c2d6272f231d48490222193ab7b231becf0f47e7",
+        "buildId": "2026.12.13-quarantine-heart",
+        "protocol": 140,
+        "contentRevision": "fb029872b588fe9e33505ec2c590cee921398eaeeae485294e6092096390cee8",
+        "audience": "public",
+        "runtimeSourceSha256": "78f9cf2ff54283df99956724b69a7c67a9cc0c03e51ec1a32223eaeaab6314ff",
+        "sourceSnapshotSha256": "fba611485997f83a3790b8dbfa1a439d25a2da6853f7a73052815f69f60786e2",
+        "endpoint": "http://127.0.0.1:2903"
+      },
+      "identitySha256": "dd3250dc14998f91e9e665aaf4f057b0bcf8768f1890fda80e351ac61d172f9e"
+    },
+    {
+      "path": "output/playtest-quarantine-heart-2026-12-13-testing-c2d6272",
+      "files": 2239,
+      "bytes": 960552314,
+      "treeStatSha256": "a56ca6faea2eced19de56f1681def108e7e42c7436aba7be2dc39dddf9328997",
+      "identity": {
+        "sourceCommit": "c2d6272f231d48490222193ab7b231becf0f47e7",
+        "buildId": "2026.12.13-quarantine-heart",
+        "protocol": 140,
+        "contentRevision": "fb029872b588fe9e33505ec2c590cee921398eaeeae485294e6092096390cee8",
+        "audience": "testing",
+        "runtimeSourceSha256": "78f9cf2ff54283df99956724b69a7c67a9cc0c03e51ec1a32223eaeaab6314ff",
+        "sourceSnapshotSha256": "fba611485997f83a3790b8dbfa1a439d25a2da6853f7a73052815f69f60786e2",
+        "endpoint": "http://127.0.0.1:2902"
+      },
+      "identitySha256": "44613d2549dd4adff81ae47fddb2bb128ba94cfb227286ee26596138bd625793"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-quarantine-heart-2026-12-13-c2d6272.mjs",
+      "bytes": 5070662,
+      "sha256": "c8ca5f05693da9467db46cabc90d3fa9e3f6e1818152949ca692cd13adf9a86e"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1926170013,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "0d6a93186006146205ae559d1676a3ba55cd324b1730ed0ee3d308803a5dae9d",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": true,
+  "existingRollbackArchiveSha256": "0d6a93186006146205ae559d1676a3ba55cd324b1730ed0ee3d308803a5dae9d"
+}

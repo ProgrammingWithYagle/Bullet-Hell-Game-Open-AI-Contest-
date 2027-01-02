@@ -1,0 +1,854 @@
+{
+  "passed": true,
+  "baseline": "cd8591ab3c2afa10cce59ee3a977e28eb7cdc53b",
+  "snapshot": {
+    "src/shared/game.ts": "0b528ca9ded9e21744086ce28148f9dc450847ee991bb289e75bc94ffe8b7275",
+    "src/shared/drowned-regent.ts": "a6bd02ddd9f67c134724dd4bda7c727f78b0909c3f47972effb9d5b994e4f0e1",
+    "src/shared/summoner-cohort.ts": "d3fabd6373b75b39091927ffb9ca5d3548a9e61b27a6449e1792f09b2e370a07",
+    "src/shared/summoner-kit.ts": "8e719fec09e6aa51d68fdf3dde836c06f97ac7fc14f69cb0a7f7f2985cf685a9",
+    "src/shared/boss-threat.ts": "cce7d24d1c7eb9f1adfe73290050b113a32961219432d1405d9776a49d4090af",
+    "src/shared/regent-floor.ts": "5cb832e9d7857783b96fb175615e13f45382454d3303e6b96f4681e86c40ba62"
+  },
+  "protocol": 145,
+  "revision": "b032dca8571a7e8d72955525c36fbd0c4b4f29553c1131fad604c34b56b01995",
+  "difficulty": "baby",
+  "driver": "520984a4a381a9889bf6ee551731222e674a679fb3859ac790ebd60389eef143",
+  "policy": "e08b0000521612d9cedd918a6743c39bb9ca91249383914884294e15e5e9983c",
+  "leadIn": "f600e3f4e7d0fef39da9cc395e457e7b1f766417bd1496695f0118d794416e40",
+  "runtime": "a6bd02ddd9f67c134724dd4bda7c727f78b0909c3f47972effb9d5b994e4f0e1",
+  "method": "Replay one prior Soldier seed as Summoner. Start at the Constable. Earn and restore each intermission and choose the Regent only if offered in slot 16. Use movement to earn damage windows. A passed trace means the run was recorded, including loss or a different last vote. Read result for the outcome.",
+  "trials": [
+    {
+      "seed": 2867,
+      "route": [
+        {
+          "id": "constable",
+          "orders": 0,
+          "number": 1,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "summoner-0",
+          "deadline": 3600,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 35.766666666666666,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 20.295,
+          "banked": 1
+        },
+        {
+          "id": "ashen-usher",
+          "orders": 0,
+          "number": 2,
+          "arena": "triage-yard",
+          "variant": "normal",
+          "start": 1073,
+          "weapon": "summoner-1",
+          "deadline": 4673,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1"
+          ],
+          "upgrades": {
+            "damage": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 16.8,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 31.837500000000002,
+          "banked": 2
+        },
+        {
+          "id": "lantern-warden",
+          "orders": 0,
+          "number": 3,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 1577,
+          "weapon": "summoner-1",
+          "deadline": 5177,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1,
+            "reload": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 27.966666666666665,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 60.35624999999999,
+          "banked": 3
+        },
+        {
+          "id": "tollkeeper",
+          "orders": 0,
+          "number": 4,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 2416,
+          "weapon": "summoner-1",
+          "deadline": 5566,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1"
+          ],
+          "upgrades": {
+            "damage": 3,
+            "fire-rate": 2,
+            "reload": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 24.166666666666668,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 60.35624999999999,
+          "banked": 4
+        },
+        {
+          "id": "glass-surgeon",
+          "orders": 0,
+          "number": 5,
+          "arena": "triage-yard",
+          "variant": "normal",
+          "start": 3141,
+          "weapon": "summoner-1",
+          "deadline": 6741,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 2,
+            "reload": 1,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 63.63333333333333,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 69.06375,
+          "banked": 5
+        },
+        {
+          "id": "bell-triplets",
+          "orders": 0,
+          "number": 6,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 5050,
+          "weapon": "summoner-1",
+          "deadline": 11350,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 2,
+            "reload": 1,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 22.266666666666666,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 69.06375,
+          "banked": 6
+        },
+        {
+          "id": "anatomist",
+          "orders": 0,
+          "number": 7,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 5718,
+          "weapon": "summoner-1",
+          "deadline": 10218,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 3,
+            "reload": 2,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 36.86666666666667,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 76.68374999999999,
+          "banked": 7
+        },
+        {
+          "id": "lamplighter",
+          "orders": 0,
+          "number": 8,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 6824,
+          "weapon": "summoner-1",
+          "deadline": 10424,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 4,
+            "reload": 2,
+            "magazine": 1,
+            "health": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 13.9,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 76.68374999999999,
+          "banked": 8
+        },
+        {
+          "id": "pallbearer",
+          "orders": 0,
+          "number": 9,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 7241,
+          "weapon": "summoner-1",
+          "deadline": 11741,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 2,
+            "magazine": 1,
+            "health": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 23.966666666666665,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 76.68374999999999,
+          "banked": 9
+        },
+        {
+          "id": "wire-seamstress",
+          "orders": 0,
+          "number": 10,
+          "arena": "gatehouse",
+          "variant": "normal",
+          "start": 7960,
+          "weapon": "summoner-1",
+          "deadline": 12460,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 3,
+            "magazine": 1,
+            "health": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 18.166666666666668,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 82.75874999999999,
+          "banked": 10
+        },
+        {
+          "id": "bridge-ferryman",
+          "orders": 0,
+          "number": 11,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 8505,
+          "weapon": "summoner-1",
+          "deadline": 13005,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3",
+            "summoner-bonds-2"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 2,
+            "health": 2
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 20.966666666666665,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 89.48624999999998,
+          "banked": 11
+        },
+        {
+          "id": "wire-harpist",
+          "orders": 0,
+          "number": 12,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 9134,
+          "weapon": "summoner-1",
+          "deadline": 13634,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3",
+            "summoner-bonds-2"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 2,
+            "health": 3
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 30.766666666666666,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 89.48624999999998,
+          "banked": 12
+        },
+        {
+          "id": "chalk-magistrate",
+          "orders": 0,
+          "number": 13,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 10057,
+          "weapon": "summoner-1",
+          "deadline": 14557,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3",
+            "summoner-bonds-2",
+            "summoner-bonds-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 3,
+            "health": 3
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 33,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 89.48624999999998,
+          "banked": 13
+        },
+        {
+          "id": "mirror-undertaker",
+          "orders": 0,
+          "number": 14,
+          "arena": "sunken-chapel",
+          "variant": "normal",
+          "start": 11047,
+          "weapon": "summoner-1",
+          "deadline": 15547,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3",
+            "summoner-bonds-2",
+            "summoner-bonds-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 4,
+            "health": 3
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 27,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 89.48624999999998,
+          "banked": 14
+        },
+        {
+          "id": "boiler-tender",
+          "orders": 0,
+          "number": 15,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 11857,
+          "weapon": "summoner-1",
+          "deadline": 16357,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3",
+            "summoner-bonds-2",
+            "summoner-bonds-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 4,
+            "health": 3
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 18.9,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 89.48624999999998,
+          "banked": 15
+        },
+        {
+          "id": "regent",
+          "orders": 0,
+          "number": 16,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 12424,
+          "weapon": "summoner-3",
+          "deadline": 17824,
+          "skills": [
+            "summoner-beaconwork-1",
+            "summoner-beaconwork-2",
+            "summoner-bonds-1",
+            "summoner-cohort-drive-1",
+            "summoner-beaconwork-path-1-1",
+            "summoner-cohort-cross-orders-1",
+            "summoner-beaconwork-path-2-1",
+            "summoner-beaconwork-path-2-2",
+            "summoner-beaconwork-path-1-2",
+            "summoner-beaconwork-3",
+            "summoner-bonds-2",
+            "summoner-bonds-3",
+            "summoner-beaconwork-4"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 5,
+            "reload": 4,
+            "magazine": 4,
+            "health": 3
+          },
+          "afterCombat": "victory",
+          "outcome": "victory",
+          "cleared": true,
+          "seconds": 22.433333333333334,
+          "hp": 0,
+          "windows": 1,
+          "windowDamage": 1308.630164999995,
+          "damageTaken": 89.48624999999998,
+          "banked": 16
+        }
+      ],
+      "offers": [
+        [
+          "quarantine-clerk",
+          "ratcatcher",
+          "ashen-usher"
+        ],
+        [
+          "matron",
+          "lantern-warden",
+          "bell-triplets"
+        ],
+        [
+          "matron",
+          "alchemist",
+          "tollkeeper"
+        ],
+        [
+          "stitchwright",
+          "bellringer",
+          "glass-surgeon"
+        ],
+        [
+          "stitchwright",
+          "bellringer",
+          "bell-triplets"
+        ],
+        [
+          "lamplighter",
+          "anatomist",
+          "stationmaster"
+        ],
+        [
+          "lamplighter",
+          "stationmaster",
+          "sluice-keeper"
+        ],
+        [
+          "pallbearer",
+          "cinder-foreman",
+          "canal-diver"
+        ],
+        [
+          "wire-seamstress",
+          "gravedigger",
+          "clockmender"
+        ],
+        [
+          "bridge-ferryman",
+          "porcelain-mourner",
+          "ice-custodian"
+        ],
+        [
+          "wire-harpist",
+          "crow-shepherd",
+          "chalk-magistrate"
+        ],
+        [
+          "ledger-leech",
+          "crow-shepherd",
+          "chalk-magistrate"
+        ],
+        [
+          "ledger-leech",
+          "crow-shepherd",
+          "mirror-undertaker"
+        ],
+        [
+          "ledger-leech",
+          "crow-shepherd",
+          "boiler-tender"
+        ],
+        [
+          "city-eater",
+          "last-breath-saint",
+          "regent"
+        ]
+      ],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-2",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-bonds-1",
+          "at": 2123
+        },
+        {
+          "kind": "weapon",
+          "item": "summoner-1",
+          "at": 2123
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-cohort-drive-1",
+          "at": 4577
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 4577
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 4577
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 4577
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-path-1-1",
+          "at": 7366
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 7366
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 7366
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-cohort-cross-orders-1",
+          "at": 10041
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 10041
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 10041
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-path-2-1",
+          "at": 13900
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 13900
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-path-2-2",
+          "at": 16518
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 16518
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 16518
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-path-1-2",
+          "at": 19574
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 19574
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 19574
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 21941
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-3",
+          "at": 24610
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 24610
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 24610
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-bonds-2",
+          "at": 27105
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 27105
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 27105
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 29684
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-bonds-3",
+          "at": 32557
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 32557
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 35497
+        },
+        {
+          "kind": "skill",
+          "item": "summoner-beaconwork-4",
+          "at": 40774
+        },
+        {
+          "kind": "weapon",
+          "item": "summoner-3",
+          "at": 40774
+        }
+      ],
+      "result": "earned clear"
+    }
+  ]
+}

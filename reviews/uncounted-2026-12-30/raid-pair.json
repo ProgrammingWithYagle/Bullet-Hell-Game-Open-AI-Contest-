@@ -1,0 +1,541 @@
+{
+  "passed": true,
+  "inputs": {
+    "game": "90ae2259adeec7a596c77bfc5d30d14c986a5de061345d69feb135598929ff1d",
+    "uncounted": "e36680f169a88923770f5206d095bbd1625d0c222304356df45eb8a36bb50ca9",
+    "uncounted-floor": "ab66e4092d00609d0f41d00d1817b5ca2670365231d08d7e1d0a6ab0f4ef776a",
+    "paper-cutout": "dcdded68d833dbabba7f61192f00c3cb2e426aa72bdad97ef29c1d69fe0e8606",
+    "endless-director": "8b055bab4138ebaf3f43f4d264a4bf8a4df19c2945aa8ca77ea90a92ff94eac2",
+    "boss-director": "b3ea7902367fa693da53ae6af388f67126a9235932ce8dcd795107cab568c657",
+    "protocol": "c84e68e055b61ef5aa6e8f9063d5134f1c55f085ad34f49be8999f8d75712769"
+  },
+  "plan": "pair",
+  "saint": "0226662ef87161f7b4d674ba731442931734e9531127b3e82de0429ce6e1bfb6",
+  "protocol": 152,
+  "revision": "14cb5ba6553bc0199a145eedde113aba76e459e81b9093de43a4f7492c362d34",
+  "difficulty": "normal",
+  "driver": "a3b73655076bc64129dfd7c524bdb23b94bbc10d39729fe732625c92657aab11",
+  "way": "6bb0d282d70518e72669c1a044646e4e6e6944a8318b306a8a4f317d7fbc6372",
+  "policy": "0a8f870b87c46dba68855797d5eb706760066eee748c145e1c4f25992468127a",
+  "leadIn": "d03f2daa8366f6c3be74312c23ce189e9fdfff253fed3c3da70b90a7d4ff29b4",
+  "runtime": "498bdf4e11aa3f03873a92b164bcd8da7b650152dd68a99a774c8e3a90053605",
+  "method": "No opening selection or forced phases. Start a Raid at Chain Colossus, use ordinary inputs and shop requests, restore earned intermissions, vote for the Heart in the second slot and Saint of the Last Breath in the finale. Verify declining on a restored copy and accept solo on the actual run. Verify the saved win and the outcome of The Uncounted.",
+  "trials": [
+    {
+      "seed": 2853,
+      "route": [
+        {
+          "id": "chain-colossus",
+          "number": 1,
+          "arena": "ossuary-works",
+          "variant": "normal",
+          "start": 0,
+          "weapon": "soldier-1",
+          "deadline": 6300,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 2,
+            "fire-rate": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 44.1,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 103.92500000000001,
+          "banked": 1
+        },
+        {
+          "id": "quarantine-heart",
+          "number": 2,
+          "arena": "bell-foundry",
+          "variant": "normal",
+          "start": 1323,
+          "weapon": "soldier-1",
+          "deadline": 7623,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 4,
+            "fire-rate": 2,
+            "reload": 1,
+            "health": 1,
+            "magazine": 1
+          },
+          "afterCombat": "mutationVote",
+          "outcome": "mutationVote",
+          "cleared": true,
+          "seconds": 62.96666666666667,
+          "hp": 0,
+          "windows": 0,
+          "windowDamage": 0,
+          "damageTaken": 103.92500000000001,
+          "banked": 2
+        },
+        {
+          "id": "last-breath-saint",
+          "number": 3,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 3212,
+          "weapon": "soldier-1",
+          "deadline": 10412,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 4,
+            "reload": 2,
+            "health": 2,
+            "magazine": 2
+          },
+          "breaths": [
+            {
+              "id": 966,
+              "at": 3272,
+              "release": 3416,
+              "gasp": 0,
+              "rig": 3309,
+              "charge": 3,
+              "caught": 9,
+              "send": 3503,
+              "vent": 3568
+            },
+            {
+              "id": 1121,
+              "at": 3693,
+              "release": 3837,
+              "gasp": 0,
+              "rig": 3733,
+              "charge": 3,
+              "caught": 11,
+              "send": 3924,
+              "vent": 3990
+            },
+            {
+              "id": 1269,
+              "at": 4114,
+              "release": 4258,
+              "gasp": 0,
+              "rig": 4174,
+              "charge": 3,
+              "caught": 11,
+              "send": 4345,
+              "vent": 4409
+            },
+            {
+              "id": 1417,
+              "at": 4535,
+              "release": 4679,
+              "gasp": 0,
+              "rig": 4592,
+              "charge": 3,
+              "caught": 11,
+              "send": 4766,
+              "vent": 4830
+            },
+            {
+              "id": 1565,
+              "at": 4956,
+              "release": 5100,
+              "gasp": 0,
+              "rig": 5014,
+              "charge": 3,
+              "caught": 11,
+              "send": 5187,
+              "vent": 5254
+            },
+            {
+              "id": 1720,
+              "at": 5377,
+              "release": 5521,
+              "gasp": 5617,
+              "rig": 5440,
+              "charge": 3,
+              "caught": 9,
+              "send": 5624,
+              "rescued": true,
+              "vent": 5690
+            },
+            {
+              "id": 1871,
+              "at": 5798,
+              "release": 5942,
+              "gasp": 6038,
+              "rig": 5861,
+              "charge": 3,
+              "caught": 9,
+              "send": 6045,
+              "rescued": true,
+              "vent": 6110
+            },
+            {
+              "id": 2026,
+              "at": 6219,
+              "release": 6363,
+              "gasp": 6459,
+              "rig": 6282,
+              "charge": 2,
+              "caught": 5,
+              "send": 6466,
+              "rescued": true
+            }
+          ],
+          "afterCombat": "secretOffer",
+          "bank": {
+            "runId": "simulation-279",
+            "mode": "raid",
+            "difficulty": "normal",
+            "encounters": 3,
+            "accords": 0,
+            "combatTick": 6473,
+            "timeouts": 0,
+            "bankedAt": 10373
+          },
+          "offer": true,
+          "outcome": "secretOffer",
+          "cleared": true,
+          "seconds": 108.7,
+          "hp": 0,
+          "windows": 7,
+          "windowDamage": 15380.910420990567,
+          "damageTaken": 103.92500000000001,
+          "banked": 3
+        },
+        {
+          "id": "uncounted",
+          "number": 4,
+          "arena": "crown-crypt",
+          "variant": "normal",
+          "start": 6473,
+          "weapon": "soldier-1",
+          "deadline": 12773,
+          "skills": [
+            "soldier-ballistics-1",
+            "soldier-ballistics-2",
+            "soldier-ballistics-3"
+          ],
+          "upgrades": {
+            "damage": 5,
+            "fire-rate": 4,
+            "reload": 2,
+            "health": 2,
+            "magazine": 2
+          },
+          "pages": [
+            {
+              "at": 6533,
+              "figures": 1,
+              "reverse": 0,
+              "repeat": 0,
+              "stamp": {
+                "x": 255,
+                "y": 820,
+                "at": 6578,
+                "index": 0,
+                "copy": false
+              },
+              "site": {
+                "x": 255.12591502167516,
+                "y": 703.0000677546892
+              },
+              "carry": false,
+              "hp": 130,
+              "end": 130,
+              "cuts": [
+                [
+                  1,
+                  6583,
+                  15
+                ]
+              ],
+              "trapped": 0
+            },
+            {
+              "at": 6833,
+              "figures": 1,
+              "reverse": 0,
+              "repeat": 0,
+              "stamp": {
+                "x": 256.1581169079632,
+                "y": 700.8162338159264,
+                "at": 6878,
+                "index": 0,
+                "copy": false
+              },
+              "site": {
+                "x": 360.7333402781612,
+                "y": 648.3469794180108
+              },
+              "carry": false,
+              "hp": 130,
+              "end": 130,
+              "cuts": [
+                [
+                  1,
+                  6884,
+                  16
+                ]
+              ],
+              "trapped": 0
+            },
+            {
+              "at": 7133,
+              "figures": 2,
+              "reverse": 0,
+              "repeat": 0,
+              "stamp": {
+                "x": 361.50267850310127,
+                "y": 648.3135553128251,
+                "at": 7178,
+                "index": 0,
+                "copy": false
+              },
+              "site": {
+                "x": 463.23433757486777,
+                "y": 590.5236812646333
+              },
+              "carry": false,
+              "hp": 130,
+              "end": 130,
+              "cuts": [
+                [
+                  3,
+                  7225,
+                  36
+                ]
+              ],
+              "trapped": 0
+            },
+            {
+              "at": 7433,
+              "figures": 2,
+              "reverse": 0,
+              "repeat": 0,
+              "stamp": {
+                "x": 460.91615241726697,
+                "y": 589.8797891287514,
+                "at": 7478,
+                "index": 0,
+                "copy": false
+              },
+              "site": {
+                "x": 564.8462219609952,
+                "y": 536.143947787652
+              },
+              "carry": true,
+              "hp": 130,
+              "end": 130,
+              "cuts": [
+                [
+                  3,
+                  7518,
+                  34
+                ]
+              ],
+              "trapped": 0
+            },
+            {
+              "at": 7733,
+              "figures": 2,
+              "reverse": 0,
+              "repeat": 7965,
+              "stamp": {
+                "x": 561.6631653645258,
+                "y": 536.7500813986592,
+                "at": 7778,
+                "index": 0,
+                "copy": false
+              },
+              "site": {
+                "x": 444.66549806687243,
+                "y": 536.0112668700938
+              },
+              "carry": true,
+              "hp": 130,
+              "end": 130,
+              "cuts": [
+                [
+                  3,
+                  7823,
+                  34
+                ]
+              ],
+              "trapped": 0
+            },
+            {
+              "at": 8033,
+              "figures": 2,
+              "reverse": 0,
+              "repeat": 8265,
+              "stamp": {
+                "x": 443.6375160884153,
+                "y": 539.5460229446776,
+                "at": 8078,
+                "index": 0,
+                "copy": false
+              },
+              "site": {
+                "x": 509.2603860645783,
+                "y": 442.68200002547604
+              },
+              "carry": true,
+              "hp": 130,
+              "end": 130,
+              "cuts": [
+                [
+                  3,
+                  8125,
+                  36
+                ]
+              ],
+              "trapped": 0
+            }
+          ],
+          "afterCombat": "victory",
+          "outcome": "victory",
+          "bank": {
+            "runId": "simulation-279",
+            "mode": "raid",
+            "difficulty": "normal",
+            "encounters": 3,
+            "accords": 0,
+            "combatTick": 6473,
+            "timeouts": 0,
+            "bankedAt": 10373
+          },
+          "secret": "cleared",
+          "cleared": true,
+          "seconds": 57.06666666666667,
+          "hp": 0,
+          "windows": 5,
+          "windowDamage": 9313.000000000045,
+          "damageTaken": 103.92500000000001,
+          "banked": 4
+        }
+      ],
+      "offers": [
+        [
+          "quarantine-heart",
+          "ossuary-leviathan",
+          "bell-triplets"
+        ],
+        [
+          "city-eater",
+          "last-breath-saint",
+          "crown-procession"
+        ]
+      ],
+      "transactions": [
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-1",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-2",
+          "at": 0
+        },
+        {
+          "kind": "skill",
+          "item": "soldier-ballistics-3",
+          "at": 0
+        },
+        {
+          "kind": "weapon",
+          "item": "soldier-1",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 0
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 2373
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 2373
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 2373
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 2373
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 2373
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 2373
+        },
+        {
+          "kind": "upgrade",
+          "item": "damage",
+          "at": 6212
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 6212
+        },
+        {
+          "kind": "upgrade",
+          "item": "reload",
+          "at": 6212
+        },
+        {
+          "kind": "upgrade",
+          "item": "health",
+          "at": 6212
+        },
+        {
+          "kind": "upgrade",
+          "item": "magazine",
+          "at": 6212
+        },
+        {
+          "kind": "upgrade",
+          "item": "fire-rate",
+          "at": 6212
+        }
+      ],
+      "result": "earned clear"
+    }
+  ]
+}

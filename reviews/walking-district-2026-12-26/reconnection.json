@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "protocol": 148,
+  "revision": "0a362ea673d9e22f8ca053cd13c2fee3b59a8f476cd7a6ba386ae59a7b6a8a60",
+  "source": "8e57bbdfc022264b2ef05402221cbfe3d065f58635c9bde9304cfee9f7469010",
+  "audience": "testing",
+  "mode": "source",
+  "rows": [
+    {
+      "early": true,
+      "drop": 167,
+      "gate": {
+        "kind": "endless-march",
+        "id": 4,
+        "landing": {
+          "x": 552,
+          "y": 524
+        },
+        "finish": {
+          "x": 696,
+          "y": 524
+        },
+        "arrive": 84,
+        "at": 60,
+        "until": 450
+      },
+      "marker": {
+        "at": 167,
+        "broken": 1,
+        "until": 384,
+        "level": 1,
+        "connected": true
+      },
+      "approaches": 67,
+      "offline": [
+        168,
+        171,
+        172,
+        174
+      ],
+      "recovered": 176,
+      "notice": [
+        "ui.reconnecting",
+        "ui.reconnected"
+      ],
+      "damage": 1006.25,
+      "opened": [
+        240
+      ],
+      "opening": {
+        "at": 240,
+        "until": 408,
+        "firstLevel": 2,
+        "level": 2,
+        "id": 3
+      },
+      "breaks": [
+        {
+          "at": 167,
+          "broken": 1,
+          "until": 384,
+          "level": 1,
+          "connected": true
+        },
+        {
+          "at": 231,
+          "broken": 3,
+          "until": 408,
+          "level": 2,
+          "connected": true
+        }
+      ],
+      "score": 3,
+      "matchedAfter": 120,
+      "earliest": 176,
+      "latest": 390,
+      "digest": "0c111546acede4dad7760866caefb8d758e1074d242c445086007cfadce35668"
+    },
+    {
+      "early": false,
+      "drop": 244,
+      "gate": {
+        "kind": "endless-march",
+        "id": 4,
+        "landing": {
+          "x": 528,
+          "y": 524
+        },
+        "finish": {
+          "x": 672,
+          "y": 524
+        },
+        "arrive": 84,
+        "at": 60,
+        "until": 450
+      },
+      "marker": {
+        "at": 167,
+        "broken": 1,
+        "until": 384,
+        "level": 1,
+        "connected": true
+      },
+      "approaches": 65,
+      "offline": [
+        248,
+        249,
+        251,
+        252
+      ],
+      "recovered": 254,
+      "notice": [
+        "ui.reconnecting",
+        "ui.reconnected"
+      ],
+      "damage": 967.5,
+      "opened": [
+        240
+      ],
+      "opening": {
+        "at": 240,
+        "until": 408,
+        "firstLevel": 2,
+        "level": 2,
+        "id": 3
+      },
+      "breaks": [
+        {
+          "at": 167,
+          "broken": 1,
+          "until": 384,
+          "level": 1,
+          "connected": true
+        },
+        {
+          "at": 233,
+          "broken": 3,
+          "until": 408,
+          "level": 2,
+          "connected": true
+        }
+      ],
+      "score": 3,
+      "matchedAfter": 75,
+      "earliest": 254,
+      "latest": 390,
+      "digest": "2e2a737c6b00b83487690a858a99b926787dc081701fd682888a3dc1ccf75e5e"
+    }
+  ],
+  "inputs": {
+    "src/client/session": "2e0f8a71fdca890b206bc7bb3a56db3e953f94829570ad2dac56b95425013bab",
+    "src/shared/protocol": "ee8c2bb3fc3dd4544514fefa37d582722a8d9acb2fd20100223d18dc92666abc",
+    "src/shared/walking-district": "2092bab772f81c290ebeb89b0f9862a9bffafc5319d64b3bf5d3bdcc1d1fe2d3",
+    "src/shared/game": "e038a524a41e95ec721448b31ad2004abbf111844e186c15f73257dd1d135a1f",
+    "src/server/GraveRoom": "598a0792f5a8304a55b57629070ef1e4bc57af5878f2e3695b7976b5bfddc8a6",
+    "tests/helpers/tank-interceptor-transport": "f16444eace8b1571b702a48d65b0e7d3a02c74bf303287ae919f008dc4c610e7"
+  },
+  "driver": "5655bcd19a3d84531942a4e61932a08d35f3542a3a34eb03b68fc17f6c6b4df1",
+  "policy": "26c76fa7cf3ea761de6f2d4b04a5e5823316f6e7ff9989648d26b62671d03b11",
+  "method": "Two native two-player Crazed rooms. Disconnect a visitor after breaking the first building alone or while the earned attack window is active, wait for normal Session recovery, compare shared cues on return, and end the room. No saved identities or connection tokens."
+}

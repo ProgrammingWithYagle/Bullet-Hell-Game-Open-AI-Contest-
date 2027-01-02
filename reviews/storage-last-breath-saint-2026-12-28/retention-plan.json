@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-29T00:54:30.537806+00:00",
+  "repo": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)",
+  "gitHead": "95424e415146a366d7f4772ee6e33087f42c5a68",
+  "branch": "feat/first-playable-loop",
+  "currentScope": "reviews/last-breath-saint-2026-12-28",
+  "rollbackScope": "reviews/city-eater-2026-12-27",
+  "currentSourceCommit": "95424e415146a366d7f4772ee6e33087f42c5a68",
+  "rollbackSourceCommit": "8f38c4f0915bbc0dff8cc1b3b3bff678283461e6",
+  "keep": [
+    {
+      "path": "output/playtest-last-breath-saint-2026-12-28-testing-95424e4",
+      "sourceCommit": "95424e415146a366d7f4772ee6e33087f42c5a68",
+      "scope": "reviews/last-breath-saint-2026-12-28",
+      "audience": "testing",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\last-breath-saint-2026-12-28-testing-files.json",
+      "manifestSha256": "f0881da61bb0acd187443f1753acadb9ead018ab02547f651afc47feef71c0f5",
+      "files": 2239,
+      "bytes": 960831722,
+      "treeStatSha256": "ad7c4e6bba902c7c9d4eed5b0606506e8412f2dda5c9654faf16d40c25c08933"
+    },
+    {
+      "path": "output/playtest-last-breath-saint-2026-12-28-public-95424e4",
+      "sourceCommit": "95424e415146a366d7f4772ee6e33087f42c5a68",
+      "scope": "reviews/last-breath-saint-2026-12-28",
+      "audience": "public",
+      "manifestPath": "C:\\Users\\yigal\\OneDrive\\Documents\\ChatGPT\\OpenAI Multiplayer Game Contest (Bullet Hell)\\output\\last-breath-saint-2026-12-28-public-files.json",
+      "manifestSha256": "ac6369fdb22a3fab25a10ed4332b93a573db7102a1a7cbde0f17257f5aab4a42",
+      "files": 2239,
+      "bytes": 960826432,
+      "treeStatSha256": "ff8800024cc379ea22fe5f32a6f2c0ca6d096cf94d5c5dd6de522d94ce20cf0f"
+    }
+  ],
+  "keepBackendPaths": [
+    "output/frozen-last-breath-saint-2026-12-28-95424e4.mjs"
+  ],
+  "retireDirectories": [
+    {
+      "path": "output/playtest-city-eater-2026-12-27-public-8f38c4f",
+      "files": 2239,
+      "bytes": 960787468,
+      "treeStatSha256": "383d477efa78272bc1e9bd3a78a164a371fd74d80762c48cbd2ef5bcb06a515c",
+      "identity": {
+        "sourceCommit": "8f38c4f0915bbc0dff8cc1b3b3bff678283461e6",
+        "buildId": "2026.12.27-city-eater",
+        "protocol": 149,
+        "contentRevision": "cbe33e84c32ad4cb70846fc86aabbee6b3966d8274f37577f075dc4ad3066f18",
+        "audience": "public",
+        "runtimeSourceSha256": "0c41529cdfba7d70eb9f0e174d850152c63baf2cbbcf293bbff4175f072a92e6",
+        "sourceSnapshotSha256": "50756d2623e2f0aca19887af0bfe9a4ce95735580f119555f3f90ad1ae2fe42d",
+        "endpoint": "http://127.0.0.1:2923"
+      },
+      "identitySha256": "c197e4510f64e5f6b407d535b41a919c62126cb6e9408c4a42d360c10a0281ed"
+    },
+    {
+      "path": "output/playtest-city-eater-2026-12-27-testing-8f38c4f",
+      "files": 2239,
+      "bytes": 960792745,
+      "treeStatSha256": "ad4826bacdb6aea266411544ff017debe9b402375d873572834899ffff9ff131",
+      "identity": {
+        "sourceCommit": "8f38c4f0915bbc0dff8cc1b3b3bff678283461e6",
+        "buildId": "2026.12.27-city-eater",
+        "protocol": 149,
+        "contentRevision": "cbe33e84c32ad4cb70846fc86aabbee6b3966d8274f37577f075dc4ad3066f18",
+        "audience": "testing",
+        "runtimeSourceSha256": "0c41529cdfba7d70eb9f0e174d850152c63baf2cbbcf293bbff4175f072a92e6",
+        "sourceSnapshotSha256": "50756d2623e2f0aca19887af0bfe9a4ce95735580f119555f3f90ad1ae2fe42d",
+        "endpoint": "http://127.0.0.1:2922"
+      },
+      "identitySha256": "7f000a72644edc971357da922ac16d6f1efc5fb703bddf0267cd1fdd4d12fea8"
+    }
+  ],
+  "retireBackends": [
+    {
+      "path": "output/frozen-city-eater-2026-12-27-8f38c4f.mjs",
+      "bytes": 5226668,
+      "sha256": "9430a0edd04f268e7d4cc1bf72281cb2ebb250eead105de081e4017dfee6ca62"
+    }
+  ],
+  "retireDirectoryCount": 2,
+  "retireFileBytes": 1926806881,
+  "candidateArchive": "output/review-rollback.next.zip",
+  "finalArchive": "output/review-rollback.zip",
+  "previousArchiveSha256": "3f70f475448130dbb3e00de67f3398e76e29c7e8bd12b15974e2e9e41babe093",
+  "sourceAssetsReviewsReleaseAndPrivateDatabasesExcluded": true,
+  "policy": "Keep one current expanded testing/public pair and one verified rollback archive; retire older expanded build copies and their exact preview services. Original receipts remain historical.",
+  "authorizedByUser": true,
+  "cleanupNotYetPerformed": true,
+  "reuseExistingVerifiedRollback": false,
+  "existingRollbackArchiveSha256": null
+}

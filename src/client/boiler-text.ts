@@ -1,0 +1,73 @@
+import type { BossCue } from '../shared/boss-director.ts';
+
+const copy={
+  en:['Stay on the green bypass to avoid the marked steam.',
+    'Hold Interact at a valve to shut down its steam and expose the Tender.',
+    'The valve is vented. Stay in its lane until the boiler opens.',
+    'The Tender is exposed. Strike now.'],
+  ar:['ابق على الممر الأخضر لتجنب البخار المحدد.',
+    'اضغط مطولًا على زر التفاعل عند صمام لقطع بخاره وكشف عامل المرجل.',
+    'نُفّس الصمام. ابق في مساره حتى ينفتح المرجل.',
+    'عامل المرجل مكشوف. اضرب الآن.'],
+  bn:['চিহ্নিত বাষ্প এড়াতে সবুজ পথ ধরে থাকুন।',
+    'একটি ভালভে ইন্টার‌্যাক্ট ধরে রাখুন। বাষ্প বন্ধ হয়ে তত্ত্বাবধায়ক অরক্ষিত হবে।',
+    'ভালভের চাপ ছাড়া হয়েছে। বয়লার খোলা পর্যন্ত এই পথে থাকুন।',
+    'তত্ত্বাবধায়ক অরক্ষিত। এখনই আঘাত করুন।'],
+  de:['Bleib auf dem grünen Umweg, um dem markierten Dampf auszuweichen.',
+    'Halte an einem Ventil die Interaktionstaste gedrückt. So stoppst du den Dampf und öffnest eine Lücke beim Kesselwärter.',
+    'Das Ventil ist entlüftet. Bleib in seiner Spur, bis sich der Kessel öffnet.',
+    'Der Kesselwärter ist schutzlos. Greif jetzt an.'],
+  es:['Mantente en el paso verde para evitar el vapor marcado.',
+    'Mantén pulsado Interactuar en una válvula para cortar su vapor y exponer al Fogonero.',
+    'La válvula se ha purgado. Quédate en su carril hasta que se abra la caldera.',
+    'El Fogonero está expuesto. Ataca ahora.'],
+  fr:['Reste sur le passage vert pour éviter la vapeur indiquée.',
+    'Maintiens Interagir près d’une vanne pour couper sa vapeur et exposer le Chauffeur.',
+    'La vanne est purgée. Reste dans son couloir jusqu’à l’ouverture de la chaudière.',
+    'Le Chauffeur est exposé. Frappe maintenant.'],
+  hi:['चिह्नित भाप से बचने के लिए हरे रास्ते पर रहें।',
+    'वाल्व पर इंटरैक्ट दबाए रखें। उसकी भाप बंद होगी और रखवाला असुरक्षित होगा।',
+    'वाल्व की भाप निकल चुकी है। बॉयलर खुलने तक इसी कतार में रहें।',
+    'रखवाला असुरक्षित है। अभी वार करें।'],
+  id:['Tetap di jalur hijau untuk menghindari uap yang ditandai.',
+    'Tahan Interaksi di katup untuk mematikan uapnya dan membuka pertahanan Si Penjaga Ketel.',
+    'Katup sudah dibuang tekanannya. Tetap di jalurnya sampai ketel terbuka.',
+    'Penjaga Ketel terbuka. Serang sekarang.'],
+  ja:['緑の迂回路にとどまれば、印のある蒸気を避けられます。',
+    '弁でインタラクトを長押しして蒸気を止めると、火夫に隙ができます。',
+    '弁の圧が抜けました。ボイラーが開くまでその列にとどまってください。',
+    '火夫が無防備です。今のうちに攻撃しましょう。'],
+  ko:['표시된 증기를 피하려면 초록색 우회로에 머무세요.',
+    '밸브에서 상호작용을 길게 눌러 증기를 막으면 보일러지기가 노출됩니다.',
+    '밸브의 압력이 빠졌습니다. 보일러가 열릴 때까지 그 통로에 머무세요.',
+    '보일러지기가 노출됐습니다. 지금 공격하세요.'],
+  'pt-BR':['Fique no desvio verde para evitar o vapor marcado.',
+    'Segure Interagir em uma válvula para cortar o vapor dela e expor o Foguista.',
+    'A válvula foi aliviada. Fique na faixa dela até a caldeira abrir.',
+    'O Foguista está exposto. Ataque agora.'],
+  ru:['Оставайтесь на зелёной тропе, чтобы избежать отмеченных струй пара.',
+    'Удерживайте кнопку взаимодействия у клапана, чтобы отключить его струю и открыть Кочегара для удара.',
+    'Давление сброшено. Оставайтесь в этом проходе, пока котёл не откроется.',
+    'Кочегар уязвим. Атакуйте сейчас.'],
+  ur:['نشان زدہ بھاپ سے بچنے کے لیے سبز راستے پر رہیں۔',
+    'والو کے پاس تعامل کا بٹن دبائے رکھیں تاکہ بھاپ بند ہو اور نگہبان بے دفاع ہو۔',
+    'والو کا دباؤ نکل گیا۔ بوائلر کھلنے تک اسی راستے میں رہیں۔',
+    'بوائلر نگہبان بے دفاع ہے۔ ابھی وار کریں۔'],
+  'zh-Hans':['停在绿色绕行道上，避开标出的蒸汽。',
+    '在阀门旁按住互动键，关掉对应的蒸汽并让司炉人露出破绽。',
+    '阀门已泄压。锅炉开启前留在这条通道。',
+    '司炉人露出了破绽。现在进攻。'],
+  'zh-Hant':['停在綠色繞行道上，避開標出的蒸氣。',
+    '在閥門旁按住互動鍵，關掉對應的蒸氣並讓司爐人露出破綻。',
+    '閥門已洩壓。鍋爐開啟前留在這條通道。',
+    '司爐人露出了破綻。現在進攻。'],
+} as const;
+const words=(locale:string)=>Object.hasOwn(copy,locale)?copy[locale as keyof typeof copy]:copy.en;
+export function boilerGuide(locale:string){const text=words(locale);return text[0]+' '+text[1];}
+export function boilerHint(locale:string,now:number,cues:readonly BossCue[]){
+  const text=words(locale);
+  if(cues.some(row=>row.kind==='district-boiler-open'&&now<row.until))return text[3];
+  const charge=cues.find(row=>row.kind==='district-boiler-charge'&&now<row.firstAt);
+  if(charge?.kind!=='district-boiler-charge')return text[0];
+  return charge.valve===undefined?text[1]:text[2];
+}

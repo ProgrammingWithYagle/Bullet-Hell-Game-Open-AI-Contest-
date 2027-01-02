@@ -1,0 +1,1757 @@
+{
+  "passed": true,
+  "protocol": 136,
+  "revision": "2df3c079fa8dfc08a4ef814f38e71b9679f067ba34bfb4c01f09217bb143b270",
+  "difficulty": "baby",
+  "dimensions": {
+    "dispatchRadius": 23,
+    "trailWidth": 30,
+    "refugeRadius": 17,
+    "playerRadius": 9,
+    "warning": 1.5,
+    "laterWarning": 1.35,
+    "replyWarning": 1.35,
+    "reserveWarning": 1.6,
+    "gap": 0.59,
+    "lateGap": 0.49,
+    "trailSeconds": 2.15,
+    "cooledTrailSeconds": 2.6,
+    "dispatchSeconds": 2.5,
+    "holdTicks": 15,
+    "openingSeconds": 2.9,
+    "openingMultiplier": 1.42,
+    "advancedMultiplier": 1.55,
+    "speed": 354,
+    "phaseSpeed": 18,
+    "advanceSpeed": 17,
+    "reserveSpeed": 24,
+    "maximumSpeed": 440,
+    "dashDamage": 17,
+    "trailDamage": 12,
+    "replyDamage": 19,
+    "reserveDamage": 21
+  },
+  "counts": {
+    "phases": 132,
+    "walks": 326,
+    "dashes": 735,
+    "returns": 140,
+    "reserves": 60,
+    "landings": 915,
+    "liveTrailTicks": 72294,
+    "cooledTrailTicks": 67233,
+    "mainSequences": 245,
+    "travel": 218371.04006183817,
+    "directDamage": 0,
+    "unsupported": 0
+  },
+  "distinctPathLengths": 25,
+  "violations": [],
+  "rooms": [
+    {
+      "arenaId": "gatehouse",
+      "variant": "normal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1903.667457358026,
+          "checks": 375
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1547.9057169050043,
+          "checks": 297
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1521.4739762887675,
+          "checks": 279
+        }
+      ]
+    },
+    {
+      "arenaId": "gatehouse",
+      "variant": "normal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1887.646955851374,
+          "checks": 373
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1451.833308995531,
+          "checks": 283
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1521.4944949205435,
+          "checks": 279
+        }
+      ]
+    },
+    {
+      "arenaId": "gatehouse",
+      "variant": "brutal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1623.0000000000005,
+          "checks": 321
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1717.999999999999,
+          "checks": 326
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1872.5882352941176,
+          "checks": 341
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1542.4117647058804,
+          "checks": 281
+        }
+      ]
+    },
+    {
+      "arenaId": "gatehouse",
+      "variant": "brutal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1623.0000000000005,
+          "checks": 321
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1718.0000000000016,
+          "checks": 326
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1872.5882352941148,
+          "checks": 341
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1542.4117647058827,
+          "checks": 281
+        }
+      ]
+    },
+    {
+      "arenaId": "gatehouse",
+      "variant": "crazed",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1625.0000000000007,
+          "checks": 319
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1447.9999999999989,
+          "checks": 279
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1298.9999999999984,
+          "checks": 238
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1882.9999999999998,
+          "checks": 330
+        }
+      ]
+    },
+    {
+      "arenaId": "gatehouse",
+      "variant": "crazed",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1625.0000000000007,
+          "checks": 319
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1447.9999999999989,
+          "checks": 279
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1298.999999999999,
+          "checks": 238
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1883.0000000000007,
+          "checks": 330
+        }
+      ]
+    },
+    {
+      "arenaId": "triage-yard",
+      "variant": "normal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1869.0148384444065,
+          "checks": 371
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1312.0599999999988,
+          "checks": 261
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1416.0000000000018,
+          "checks": 264
+        }
+      ]
+    },
+    {
+      "arenaId": "triage-yard",
+      "variant": "normal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1869.0148384444074,
+          "checks": 371
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1551.616640576258,
+          "checks": 297
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1416.000000000001,
+          "checks": 264
+        }
+      ]
+    },
+    {
+      "arenaId": "triage-yard",
+      "variant": "brutal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1459.7893145073713,
+          "checks": 295
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1683.5000000000014,
+          "checks": 320
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1885.9999999999995,
+          "checks": 344
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1555.2099999999998,
+          "checks": 284
+        }
+      ]
+    },
+    {
+      "arenaId": "triage-yard",
+      "variant": "brutal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1459.7893145073713,
+          "checks": 295
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1683.5000000000005,
+          "checks": 320
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1935.7569717356853,
+          "checks": 351
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1585.551747188685,
+          "checks": 286
+        }
+      ]
+    },
+    {
+      "arenaId": "triage-yard",
+      "variant": "crazed",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1576.681505111073,
+          "checks": 314
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1423.9956227241307,
+          "checks": 274
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1299.000000000001,
+          "checks": 238
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1883.0000000000007,
+          "checks": 330
+        }
+      ]
+    },
+    {
+      "arenaId": "triage-yard",
+      "variant": "crazed",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1576.681505111073,
+          "checks": 314
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1423.995622724134,
+          "checks": 274
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1267.1680819954506,
+          "checks": 233
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 1,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1858.0231332426076,
+          "checks": 331
+        }
+      ]
+    },
+    {
+      "arenaId": "ossuary-works",
+      "variant": "normal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 14,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 3,
+          "travel": 3166.411789152692,
+          "checks": 528
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 4,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 9,
+          "travel": 2195.7461901781635,
+          "checks": 403
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 3,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1401.9555793403606,
+          "checks": 261
+        }
+      ]
+    },
+    {
+      "arenaId": "ossuary-works",
+      "variant": "normal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 14,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 3,
+          "travel": 3166.411789152692,
+          "checks": 528
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 4,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 9,
+          "travel": 1796.6901107805695,
+          "checks": 336
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 919.1621621621623,
+          "checks": 187
+        }
+      ]
+    },
+    {
+      "arenaId": "ossuary-works",
+      "variant": "brutal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 1,
+          "walks": 13,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 4,
+          "travel": 3189.4337921548235,
+          "checks": 525
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1361.702842004827,
+          "checks": 268
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 4,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 2157.408929741637,
+          "checks": 383
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1287.6092737943056,
+          "checks": 245
+        }
+      ]
+    },
+    {
+      "arenaId": "ossuary-works",
+      "variant": "brutal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 1,
+          "walks": 13,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 4,
+          "travel": 3189.4337921548235,
+          "checks": 525
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 4,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1417.1190582210418,
+          "checks": 269
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 4,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1668.9467600088624,
+          "checks": 314
+        },
+        {
+          "phase": 3,
+          "mainSequences": 1,
+          "walks": 3,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1479.1292002786236,
+          "checks": 259
+        }
+      ]
+    },
+    {
+      "arenaId": "ossuary-works",
+      "variant": "crazed",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 1,
+          "walks": 13,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 4,
+          "travel": 3189.4337921548235,
+          "checks": 525
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1117.816161918192,
+          "checks": 225
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1246.5580976965457,
+          "checks": 238
+        },
+        {
+          "phase": 3,
+          "mainSequences": 1,
+          "walks": 2,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1489.6547124595827,
+          "checks": 262
+        }
+      ]
+    },
+    {
+      "arenaId": "ossuary-works",
+      "variant": "crazed",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 1,
+          "walks": 13,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 4,
+          "travel": 3189.4337921548235,
+          "checks": 525
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1117.816161918192,
+          "checks": 225
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1244.1661478985955,
+          "checks": 237
+        },
+        {
+          "phase": 3,
+          "mainSequences": 1,
+          "walks": 2,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1490.270064109877,
+          "checks": 262
+        }
+      ]
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "variant": "normal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1816.057553076182,
+          "checks": 365
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1404.7110717278954,
+          "checks": 274
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 1,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1322.0712265484783,
+          "checks": 248
+        }
+      ]
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "variant": "normal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1818.2575530761826,
+          "checks": 365
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1400.2931825019257,
+          "checks": 274
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1363.56,
+          "checks": 256
+        }
+      ]
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "variant": "brutal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1504.453122523896,
+          "checks": 305
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1640.450000000001,
+          "checks": 312
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1885.9999999999993,
+          "checks": 344
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1643.359999999999,
+          "checks": 297
+        }
+      ]
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "variant": "brutal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1504.453122523896,
+          "checks": 305
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 1,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1574.000000000001,
+          "checks": 302
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1833.559999999997,
+          "checks": 336
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1700.3533333333319,
+          "checks": 305
+        }
+      ]
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "variant": "crazed",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1606.153122523893,
+          "checks": 319
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1284.3199999999993,
+          "checks": 251
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 2,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1347.4530509041717,
+          "checks": 246
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 1,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1784.9167797339355,
+          "checks": 321
+        }
+      ]
+    },
+    {
+      "arenaId": "sunken-chapel",
+      "variant": "crazed",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1606.153122523893,
+          "checks": 319
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1284.3200000000006,
+          "checks": 251
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 1,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1345.198373988464,
+          "checks": 261
+        },
+        {
+          "phase": 3,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1769.9999999999998,
+          "checks": 302
+        }
+      ]
+    },
+    {
+      "arenaId": "bell-foundry",
+      "variant": "normal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 2,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 9,
+          "travel": 1689.332460476218,
+          "checks": 347
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1283.4249724566046,
+          "checks": 252
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1516.2728157760587,
+          "checks": 279
+        }
+      ]
+    },
+    {
+      "arenaId": "bell-foundry",
+      "variant": "normal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 9,
+          "travel": 1775.332460476219,
+          "checks": 361
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1248.0000000000002,
+          "checks": 248
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1475.232382317257,
+          "checks": 271
+        }
+      ]
+    },
+    {
+      "arenaId": "bell-foundry",
+      "variant": "brutal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1540.1417554778961,
+          "checks": 308
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1718.0000000000002,
+          "checks": 326
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1833.5599999999988,
+          "checks": 336
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1583.6666666666654,
+          "checks": 286
+        }
+      ]
+    },
+    {
+      "arenaId": "bell-foundry",
+      "variant": "brutal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1540.1417554778961,
+          "checks": 308
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1718.0000000000005,
+          "checks": 326
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1891.7003350768925,
+          "checks": 345
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1522.7766666666669,
+          "checks": 278
+        }
+      ]
+    },
+    {
+      "arenaId": "bell-foundry",
+      "variant": "crazed",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1573.9707473278995,
+          "checks": 311
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1448.000000000003,
+          "checks": 279
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1205.1599999999996,
+          "checks": 226
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1861.9108532613693,
+          "checks": 328
+        }
+      ]
+    },
+    {
+      "arenaId": "bell-foundry",
+      "variant": "crazed",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1573.9707473278995,
+          "checks": 311
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1448.0000000000002,
+          "checks": 279
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1246.0999999999992,
+          "checks": 232
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 1,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1797.000000000001,
+          "checks": 316
+        }
+      ]
+    },
+    {
+      "arenaId": "crown-crypt",
+      "variant": "normal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1895.4385095010837,
+          "checks": 373
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1470.76923076923,
+          "checks": 288
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1551.2069568852812,
+          "checks": 284
+        }
+      ]
+    },
+    {
+      "arenaId": "crown-crypt",
+      "variant": "normal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 3,
+          "walks": 3,
+          "dashes": 9,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1912.6533104430364,
+          "checks": 377
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1617.9545364815538,
+          "checks": 307
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 0,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1542.8042782227856,
+          "checks": 282
+        }
+      ]
+    },
+    {
+      "arenaId": "crown-crypt",
+      "variant": "brutal",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1529,
+          "checks": 308
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1717.999999999999,
+          "checks": 326
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1886.000000000003,
+          "checks": 344
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1620.2738108698072,
+          "checks": 291
+        }
+      ]
+    },
+    {
+      "arenaId": "crown-crypt",
+      "variant": "brutal",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 7,
+          "travel": 1529,
+          "checks": 308
+        },
+        {
+          "phase": 1,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1718,
+          "checks": 326
+        },
+        {
+          "phase": 2,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 8,
+          "travel": 1886.0000000000007,
+          "checks": 344
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 2,
+          "reserves": 0,
+          "landings": 6,
+          "travel": 1633.011461307506,
+          "checks": 293
+        }
+      ]
+    },
+    {
+      "arenaId": "crown-crypt",
+      "variant": "crazed",
+      "players": 1,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1671,
+          "checks": 326
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1447.999999999999,
+          "checks": 279
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1298.9999999999993,
+          "checks": 238
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1882.4574875180592,
+          "checks": 331
+        }
+      ]
+    },
+    {
+      "arenaId": "crown-crypt",
+      "variant": "crazed",
+      "players": 2,
+      "rows": [
+        {
+          "phase": 0,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1671,
+          "checks": 326
+        },
+        {
+          "phase": 1,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 2,
+          "reserves": 1,
+          "landings": 7,
+          "travel": 1448.0000000000005,
+          "checks": 279
+        },
+        {
+          "phase": 2,
+          "mainSequences": 1,
+          "walks": 1,
+          "dashes": 3,
+          "returns": 1,
+          "reserves": 2,
+          "landings": 6,
+          "travel": 1299.000000000001,
+          "checks": 238
+        },
+        {
+          "phase": 3,
+          "mainSequences": 2,
+          "walks": 2,
+          "dashes": 6,
+          "returns": 1,
+          "reserves": 1,
+          "landings": 8,
+          "travel": 1883.0000000000011,
+          "checks": 330
+        }
+      ]
+    }
+  ],
+  "driverSha256": "ab97fcc1325f25220ccefebf9f1ba30e83a2841a8a996317ddfccde4a6d4ac36"
+}
